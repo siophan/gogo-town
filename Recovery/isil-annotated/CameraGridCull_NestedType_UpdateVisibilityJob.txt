@@ -1,0 +1,525 @@
+Type: CameraGridCull+UpdateVisibilityJob
+  FIELD +0x0 (0) UpdateVisibilityJob.VisibleCells : ParallelWriter<int, int>
+  FIELD +0x10 (16) UpdateVisibilityJob.Planes : NativeArray<Plane>
+  FIELD +0x20 (32) UpdateVisibilityJob.GridWidth : int
+  FIELD +0x24 (36) UpdateVisibilityJob.GridHeight : int
+  FIELD +0x28 (40) UpdateVisibilityJob.ForceVisible : bool
+  FIELD static +0x0 (0) UpdateVisibilityJob.sqrt2 : float
+  VSLOT 4 @376 CameraGridCull+UpdateVisibilityJob::Execute(System.Int32)
+
+Method: System.Void Execute(System.Int32 index)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rsi
+	push rdi
+	sub rsp,30h
+	cmp byte ptr [184F27466h],0
+	mov esi,edx
+	mov rdi,rcx
+	jne short 0000000180679D85h
+	lea rcx,[184D58958h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F27466h],1
+	mov rcx,[184D58958h]
+	mov ebx,[rdi+20h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000180679DA4h
+	call 00000001804C1100h
+	mov rcx,[184D58958h]
+	mov rcx,[rcx+0B8h]
+	lea eax,[rbx+1]
+	cdq
+	movd xmm0,esi
+	cvtdq2ps xmm0,xmm0
+	idiv dword ptr [rcx+0Ch]
+	lea ebx,[rax+1]
+	movd xmm1,ebx
+	cvtdq2ps xmm1,xmm1
+	divss xmm0,xmm1
+	call 00000001805A68A0h
+	mov rcx,[184D58958h]
+	mov r9d,eax
+	imul ebx,eax
+	mov qword ptr [rsp+20h],0
+	mov rdx,[rcx+0B8h]
+	mov rcx,rdi
+	sub esi,ebx
+	mov r8d,esi
+	mov edx,[rdx+0Ch]
+	call 0000000180679E10h
+	mov rbx,[rsp+40h]
+	mov rsi,[rsp+48h]
+	add rsp,30h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -48
+	006 Compare [0x184F27466], 0
+	007 Move rsi, rdx
+	008 Move rdi, rcx
+	009 JumpIfNotEqual {14}
+	010 LoadAddress rcx, [0x184D58958]    ; [184D58958]=TypeInfo:CameraGridCull
+	011 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	012 Or stack:0x0, stack:0x0, 0
+	013 Move [0x184F27466], 1
+	014 Move rcx, typeof(CameraGridCull)
+	015 Move rbx, [rdi+32]
+	016 Compare [rcx+228], 0
+	017 JumpIfNotEqual {20}
+	018 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	019 Move rcx, typeof(CameraGridCull)
+	020 Move rcx, [rcx+184]
+	021 LoadAddress rax, [rbx+1]
+	022 Move TEMP, rax
+	023 ShiftRight TEMP, 31
+	024 Compare TEMP, 1
+	025 JumpIfNotEqual {28}
+	026 Move rdx, 0xFFFFFFFF
+	027 Goto {29}
+	028 Move rdx, 0
+	029 Nop 
+	030 Move xmm0, rsi
+	031 Move xmm0, xmm0
+	032 NotImplemented "idiv dword ptr [rcx+0Ch]"
+	033 LoadAddress rbx, [rax+1]
+	034 Move xmm1, rbx
+	035 Move xmm1, xmm1
+	036 Divide xmm0, xmm0, xmm1
+	037 Call 0x1805A68A0, rcx, rdx, r8, r9
+	038 Move rcx, typeof(CameraGridCull)
+	039 Move r9, rax
+	040 Multiply rbx, rbx, rax
+	041 Move stack:0x20, 0
+	042 Move rdx, [rcx+184]
+	043 Move rcx, rdi
+	044 Subtract rsi, rsi, rbx
+	045 Move r8, rsi
+	046 Move rdx, [rdx+12]
+	047 Call UpdateVisibilityJob.RecursiveCullQuad, rcx, rdx, r8, r9
+	048 Move rbx, stack:0x40
+	049 Move rsi, stack:0x48
+	050 ShiftStack 48
+	051 Move rdi, stack:0x0
+	052 ShiftStack 8
+	053 Return 
+
+Method: System.Void RecursiveCullQuad(System.Int32 quadSize, System.Int32 x, System.Int32 y)
+
+Disassembly:
+	mov rax,rsp
+	mov [rax+20h],r9d
+	mov [rax+18h],r8d
+	mov [rax+10h],edx
+	mov [rax+8],rcx
+	push rbx
+	push rsi
+	push rdi
+	push r13
+	push r14
+	push r15
+	sub rsp,0D8h
+	movaps [rax-48h],xmm6
+	movaps [rax-58h],xmm7
+	movaps [rax-68h],xmm8
+	mov ebx,r9d
+	mov esi,r8d
+	mov r15d,edx
+	mov r14,rcx
+	cmp byte ptr [184F27467h],0
+	jne short 0000000180679EB0h
+	lea rcx,[184D588B0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D588A8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D588A0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D58898h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D58890h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F27467h],1
+	xorps xmm0,xmm0
+	xor eax,eax
+	movups [rsp+48h],xmm0
+	movups [rsp+58h],xmm0
+	mov [rsp+68h],rax
+	mov ecx,r15d
+	imul ecx,esi
+	mov eax,r15d
+	imul eax,ebx
+	test ecx,ecx
+	js near ptr 000000018067A11Bh
+	cmp ecx,[r14+20h]
+	jge near ptr 000000018067A11Bh
+	test eax,eax
+	js near ptr 000000018067A11Bh
+	cmp eax,[r14+24h]
+	jge near ptr 000000018067A11Bh
+	movd xmm0,r15d
+	cvtdq2ps xmm0,xmm0
+	mulss xmm0,dword ptr [184807F40h]
+	cmp byte ptr [r14+28h],0
+	jne near ptr 000000018067A082h
+	movd xmm8,eax
+	cvtdq2ps xmm8,xmm8
+	addss xmm8,xmm0
+	movd xmm7,ecx
+	cvtdq2ps xmm7,xmm7
+	addss xmm7,xmm0
+	movd xmm6,r15d
+	cvtdq2ps xmm6,xmm6
+	mulss xmm6,dword ptr [184808098h]
+	xorps xmm6,[1848093D0h]
+	xorps xmm0,xmm0
+	xor eax,eax
+	movups [rsp+80h],xmm0
+	mov [rsp+90h],rax
+	mov rax,[184D58898h]
+	mov rcx,[rax+20h]
+	test byte ptr [rcx+135h],1
+	jne short 0000000180679F6Dh
+	call 00000001804B7750h
+	movups xmm1,[r14+10h]
+	mov dword ptr [rsp+80h],0FFFFFFFFh
+	xorps xmm0,xmm0
+	movups [rsp+84h],xmm0
+	movups [rsp+48h],xmm1
+	movups xmm0,[rsp+80h]
+	movups [rsp+58h],xmm0
+	movsd xmm1,qword ptr [rsp+90h]
+	movsd qword ptr [rsp+68h],xmm1
+	mov qword ptr [rsp+38h],0
+	lea rax,[rsp+48h]
+	mov [rsp+40h],rax
+	mov ecx,[rsp+58h]
+	inc ecx
+	mov [rsp+58h],ecx
+	cmp ecx,[rsp+50h]
+	jl short 0000000180679FD9h
+	xorps xmm0,xmm0
+	movups [rsp+5Ch],xmm0
+	jmp near ptr 000000018067A082h
+	mov rdi,[rsp+48h]
+	movsxd r13,ecx
+	mov rax,[184D588A8h]
+	mov rdx,[rax+20h]
+	test byte ptr [rdx+135h],1
+	jne short 000000018067A001h
+	mov rcx,rdx
+	call 00000001804B7750h
+	mov ecx,[rsp+58h]
+	mov rax,r13
+	add rax,rax
+	movups xmm0,[rdi+rax*8]
+	movups [rsp+5Ch],xmm0
+	movups xmm3,[rdi+rax*8]
+	movaps xmm0,xmm3
+	shufps xmm0,xmm3,55h
+	movaps xmm2,xmm3
+	shufps xmm2,xmm3,0AAh
+	xorps xmm1,xmm1
+	mulss xmm1,xmm0
+	movaps xmm0,xmm7
+	mulss xmm0,xmm3
+	addss xmm1,xmm0
+	movaps xmm0,xmm8
+	mulss xmm0,xmm2
+	addss xmm0,xmm1
+	shufps xmm3,xmm3,0FFh
+	addss xmm0,xmm3
+	comiss xmm6,xmm0
+	jbe near ptr 0000000180679FC0h
+	jmp near ptr 000000018067A11Bh
+	mov rcx,[rsp+38h]
+	test rcx,rcx
+	jne near ptr 000000018067A13Fh
+	mov ebx,[rsp+128h]
+	mov esi,[rsp+120h]
+	mov r15d,[rsp+118h]
+	mov r14,[rsp+110h]
+	mov rcx,r14
+	cmp r15d,1
+	je short 000000018067A101h
+	add esi,esi
+	lea edi,[rbx+rbx]
+	mov eax,r15d
+	cdq
+	sub eax,edx
+	sar eax,1
+	mov ebx,eax
+	mov qword ptr [rsp+20h],0
+	mov r9d,edi
+	mov r8d,esi
+	mov edx,eax
+	call 0000000180679E10h
+	lea r8d,[rsi+1]
+	mov qword ptr [rsp+20h],0
+	mov r9d,edi
+	mov edx,ebx
+	mov rcx,r14
+	call 0000000180679E10h
+	lea r9d,[rdi+1]
+	mov qword ptr [rsp+20h],0
+	mov r8d,esi
+	mov edx,ebx
+	mov rcx,r14
+	call 0000000180679E10h
+	lea r9d,[rdi+1]
+	lea r8d,[rsi+1]
+	mov qword ptr [rsp+20h],0
+	mov edx,ebx
+	mov rcx,r14
+	call 0000000180679E10h
+	jmp short 000000018067A11Bh
+	imul ebx,[r14+20h]
+	lea edx,[rsi+rbx]
+	mov r9,[184D58890h]
+	mov r8d,1
+	call 0000000180010230h
+	lea r11,[rsp+0D8h]
+	movaps xmm6,[r11-18h]
+	movaps xmm7,[r11-28h]
+	movaps xmm8,[r11-38h]
+	mov rsp,r11
+	pop r15
+	pop r14
+	pop r13
+	pop rdi
+	pop rsi
+	pop rbx
+	ret
+	call 00000001804BA9B0h
+
+ISIL:
+	001 Move rax, rsp
+	002 Move [rax+32], r9
+	003 Move [rax+24], r8
+	004 Move [rax+16], rdx
+	005 Move [rax+8], rcx
+	006 ShiftStack -8
+	007 Move stack:0x0, rbx
+	008 ShiftStack -8
+	009 Move stack:0x0, rsi
+	010 ShiftStack -8
+	011 Move stack:0x0, rdi
+	012 ShiftStack -8
+	013 Move stack:0x0, r13
+	014 ShiftStack -8
+	015 Move stack:0x0, r14
+	016 ShiftStack -8
+	017 Move stack:0x0, r15
+	018 ShiftStack -216
+	019 Move [rax-72], xmm6
+	020 Move [rax-88], xmm7
+	021 Move [rax-104], xmm8
+	022 Move rbx, r9
+	023 Move rsi, r8
+	024 Move r15, rdx
+	025 Move r14, rcx
+	026 Compare [0x184F27467], 0
+	027 JumpIfNotEqual {44}
+	028 LoadAddress rcx, [0x184D588B0]    ; [184D588B0]=MethodRef:System.Void Unity.Collections.NativeArray`1+Enumerator<UnityEngine.Plane>.Dispose
+	029 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	030 Or stack:0x0, stack:0x0, 0
+	031 LoadAddress rcx, [0x184D588A8]    ; [184D588A8]=MethodRef:System.Boolean Unity.Collections.NativeArray`1+Enumerator<UnityEngine.Plane>.MoveNext
+	032 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	033 Or stack:0x0, stack:0x0, 0
+	034 LoadAddress rcx, [0x184D588A0]    ; [184D588A0]=MethodRef:T Unity.Collections.NativeArray`1+Enumerator<UnityEngine.Plane>.get_Current
+	035 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	036 Or stack:0x0, stack:0x0, 0
+	037 LoadAddress rcx, [0x184D58898]    ; [184D58898]=MethodRef:Unity.Collections.NativeArray`1+Enumerator<T> Unity.Collections.NativeArray`1<UnityEngine.Plane>.GetEnumerator
+	038 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	039 Or stack:0x0, stack:0x0, 0
+	040 LoadAddress rcx, [0x184D58890]    ; [184D58890]=MethodRef:System.Boolean Unity.Collections.NativeParallelHashMap`2+ParallelWriter<int, int>.TryAdd
+	041 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	042 Or stack:0x0, stack:0x0, 0
+	043 Move [0x184F27467], 1
+	044 Move xmm0, 0
+	045 Move rax, 0
+	046 Move stack:0x48, xmm0
+	047 Move stack:0x58, xmm0
+	048 Move stack:0x68, rax
+	049 Move rcx, r15
+	050 Multiply rcx, rcx, rsi
+	051 Move rax, r15
+	052 Multiply rax, rax, rbx
+	053 Compare rcx, 0
+	054 JumpIfSign {201}
+	055 Compare rcx, [r14+32]
+	056 JumpIfGreaterOrEqual {201}
+	057 Compare rax, 0
+	058 JumpIfSign {201}
+	059 Compare rax, [r14+36]
+	060 JumpIfGreaterOrEqual {201}
+	061 Move xmm0, r15
+	062 Move xmm0, xmm0
+	063 Multiply xmm0, xmm0, [0x184807F40]
+	064 Compare [r14+40], 0
+	065 JumpIfNotEqual {155}
+	066 Move xmm8, rax
+	067 Move xmm8, xmm8
+	068 Add xmm8, xmm8, xmm0
+	069 Move xmm7, rcx
+	070 Move xmm7, xmm7
+	071 Add xmm7, xmm7, xmm0
+	072 Move xmm6, r15
+	073 Move xmm6, xmm6
+	074 Multiply xmm6, xmm6, [0x184808098]
+	075 Xor xmm6, xmm6, [0x1848093D0]    ; [1848093D0]=FieldInfo:Il2CppFieldDefinition[Name=A1B470CEE143CD68FCA69060DBEF5CD20641511F4D9E105EEF32B94683D7BBF8, FieldType=<PrivateImplementationDetails>+__StaticArrayInitTypeSize=6246]
+	076 Move xmm0, 0
+	077 Move rax, 0
+	078 Move stack:0x80, xmm0
+	079 Move stack:0x90, rax
+	080 Move rax, [0x184D58898]    ; [184D58898]=MethodRef:Unity.Collections.NativeArray`1+Enumerator<T> Unity.Collections.NativeArray`1<UnityEngine.Plane>.GetEnumerator
+	081 Move rcx, [rax+32]
+	082 Compare [rcx+309], 1
+	083 JumpIfNotEqual {85}
+	084 Call 0x1804B7750, rcx, rdx, r8, r9
+	085 Move xmm1, [r14+16]
+	086 Move stack:0x80, 0xFFFFFFFF
+	087 Move xmm0, 0
+	088 Move stack:0x84, xmm0
+	089 Move stack:0x48, xmm1
+	090 Move xmm0, stack:0x80
+	091 Move stack:0x58, xmm0
+	092 Move xmm1, stack:0x90
+	093 Move stack:0x68, xmm1
+	094 Move stack:0x38, 0
+	095 LoadAddress rax, stack:0x48
+	096 Move stack:0x40, rax
+	097 Move rcx, stack:0x58
+	098 Add rcx, rcx, 1
+	099 Move stack:0x58, rcx
+	100 Compare rcx, stack:0x50
+	101 JumpIfLess {105}
+	102 Move xmm0, 0
+	103 Move stack:0x5C, xmm0
+	104 Goto {155}
+	105 Move rdi, stack:0x48
+	106 Move r13, rcx
+	107 Move rax, [0x184D588A8]    ; [184D588A8]=MethodRef:System.Boolean Unity.Collections.NativeArray`1+Enumerator<UnityEngine.Plane>.MoveNext
+	108 Move rdx, [rax+32]
+	109 Compare [rdx+309], 1
+	110 JumpIfNotEqual {114}
+	111 Move rcx, rdx
+	112 Call 0x1804B7750, rcx, rdx, r8, r9
+	113 Move rcx, stack:0x58
+	114 Move rax, r13
+	115 Add rax, rax, rax
+	116 Move xmm0, [rdi+rax*8]
+	117 Move stack:0x5C, xmm0
+	118 Move xmm3, [rdi+rax*8]
+	119 Move xmm0, xmm3
+	120 Move XMM_TEMP.S[0], xmm0.S[1]
+	121 Move XMM_TEMP.S[1], xmm0.S[1]
+	122 Move XMM_TEMP.S[2], xmm3.S[1]
+	123 Move XMM_TEMP.S[3], xmm3.S[1]
+	124 Move xmm0, XMM_TEMP
+	125 Move xmm2, xmm3
+	126 Move XMM_TEMP.S[0], xmm2.S[2]
+	127 Move XMM_TEMP.S[1], xmm2.S[2]
+	128 Move XMM_TEMP.S[2], xmm3.S[2]
+	129 Move XMM_TEMP.S[3], xmm3.S[2]
+	130 Move xmm2, XMM_TEMP
+	131 Move xmm1, 0
+	132 Multiply xmm1, xmm1, xmm0
+	133 Move xmm0, xmm7
+	134 Multiply xmm0, xmm0, xmm3
+	135 Add xmm1, xmm1, xmm0
+	136 Move xmm0, xmm8
+	137 Multiply xmm0, xmm0, xmm2
+	138 Add xmm0, xmm0, xmm1
+	139 Move XMM_TEMP.S[0], xmm3.S[3]
+	140 Move XMM_TEMP.S[1], xmm3.S[3]
+	141 Move XMM_TEMP.S[2], xmm3.S[3]
+	142 Move XMM_TEMP.S[3], xmm3.S[3]
+	143 Move xmm3, XMM_TEMP
+	144 Add xmm0, xmm0, xmm3
+	145 Compare xmm6, xmm0
+	146 JumpIfLessOrEqual {98}
+	147 Goto {201}
+	148 Move rcx, stack:0x38
+	149 Compare rcx, 0
+	150 JumpIfNotEqual {219}
+	151 Move rbx, stack:0x128
+	152 Move rsi, stack:0x120
+	153 Move r15, stack:0x118
+	154 Move r14, stack:0x110
+	155 Move rcx, r14
+	156 Compare r15, 1
+	157 JumpIfEqual {196}
+	158 Add rsi, rsi, rsi
+	159 LoadAddress rdi, [rbx+rbx]
+	160 Move rax, r15
+	161 Move TEMP, rax
+	162 ShiftRight TEMP, 31
+	163 Compare TEMP, 1
+	164 JumpIfNotEqual {167}
+	165 Move rdx, 0xFFFFFFFF
+	166 Goto {168}
+	167 Move rdx, 0
+	168 Nop 
+	169 Subtract rax, rax, rdx
+	170 ShiftRight rax, 1
+	171 Move rbx, rax
+	172 Move stack:0x20, 0
+	173 Move r9, rdi
+	174 Move r8, rsi
+	175 Move rdx, rax
+	176 Call UpdateVisibilityJob.RecursiveCullQuad, rcx, rdx, r8, r9
+	177 LoadAddress r8, [rsi+1]
+	178 Move stack:0x20, 0
+	179 Move r9, rdi
+	180 Move rdx, rbx
+	181 Move rcx, r14
+	182 Call UpdateVisibilityJob.RecursiveCullQuad, rcx, rdx, r8, r9
+	183 LoadAddress r9, [rdi+1]
+	184 Move stack:0x20, 0
+	185 Move r8, rsi
+	186 Move rdx, rbx
+	187 Move rcx, r14
+	188 Call UpdateVisibilityJob.RecursiveCullQuad, rcx, rdx, r8, r9
+	189 LoadAddress r9, [rdi+1]
+	190 LoadAddress r8, [rsi+1]
+	191 Move stack:0x20, 0
+	192 Move rdx, rbx
+	193 Move rcx, r14
+	194 Call UpdateVisibilityJob.RecursiveCullQuad, rcx, rdx, r8, r9
+	195 Goto {201}
+	196 Multiply rbx, rbx, [r14+32]
+	197 LoadAddress rdx, [rsi+rbx]
+	198 Move r9, [0x184D58890]    ; [184D58890]=MethodRef:System.Boolean Unity.Collections.NativeParallelHashMap`2+ParallelWriter<int, int>.TryAdd
+	199 Move r8, 1
+	200 Call 0x180010230, rcx, rdx, r8, r9
+	201 LoadAddress r11, stack:0xD8
+	202 Move xmm6, [r11-24]
+	203 Move xmm7, [r11-40]
+	204 Move xmm8, [r11-56]
+	205 Move rsp, r11
+	206 Move r15, stack:0x0
+	207 ShiftStack 8
+	208 Move r14, stack:0x0
+	209 ShiftStack 8
+	210 Move r13, stack:0x0
+	211 ShiftStack 8
+	212 Move rdi, stack:0x0
+	213 ShiftStack 8
+	214 Move rsi, stack:0x0
+	215 ShiftStack 8
+	216 Move rbx, stack:0x0
+	217 ShiftStack 8
+	218 Return 
+	219 Call 0x1804BA9B0, rcx, rdx, r8, r9
+

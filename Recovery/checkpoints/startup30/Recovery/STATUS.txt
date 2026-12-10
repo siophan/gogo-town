@@ -1,0 +1,102 @@
+Go Go Town Unity 恢复记录
+日期：2026-11-16（Asia/Tokyo）
+
+当前结论
+已经在真实 Unity Editor 中执行 Loader → GameManager → GameState_Init 启动骨架。
+完整游戏尚不可玩，预加载未完成。不能把“可以进入 Play”理解为“已还原游戏”。
+boot-verification.json 的 outcome 保持 BLOCKED_NOT_PLAYABLE。
+
+DLL 检查
+检查了 AuxiliaryFiles/GameAssemblies 中 99 个导出程序集，并核对 DWC.Core 的原始备份。
+DWC.Core.dll：5,106 个类型，33,043 个方法，31,797 个方法体。
+其中 14,956 个方法体只有 ret；还有大量固定返回 false、null、default 的占位实现。
+导出的 DWC.Core SHA256 与工作前备份一致：
+00109afd7b759fd72ad44e4950e64235c33c9c13868f03690767c0ff58f9a351
+DOTween、Animancer、Steamworks 等导出 DLL 也包含占位方法，不能直接当成原始库运行。
+Unity 标准库应使用 Editor/Package Manager 的实现，不能使用这些导出引擎 DLL 替换它们。
+注意：ret-only 数量不是“丢失逻辑数量”。对照原生机器码，AddressableLoader.Awake、
+SteamPlatform.Init 等方法原本就为空。核心缺失结论依据具体原生方法与导出 IL 的对照。
+
+已落地改动
+1. 将 Loader 场景入口替换为 RecoveredAddressableLoader，按原生 Start 顺序调用主线程调度、
+   PlayerLoop 注入、GameOptions.Init，再实例化 GameManager，完成后销毁 Loader 对象。
+   原始管理器地址 GUID f6667cb8d8e95d7459072e63cc6a4957 对应导出后的
+   Assets/Content/Prefabs/Managers/GameManager.prefab。
+   Editor 中使用显式路径适配；没有伪造完整 Addressables 目录，也没有把 Windows bundle 当成 Mac bundle。
+2. 恢复回调容器、主线程队列、PlayerLoop 注入相关的 16 个方法。
+3. 恢复/适配 MonoManager、SingletonManager、GameManager、MonoStateMachine、MonoState
+   启动相关的 14 个方法。总计 30 个原程序集方法被定向补丁；Loader 是独立源脚本替换。
+   GameManager 恢复的是启动编排子集：会话 ID 使用 Editor 适配值，原崩溃上报、
+   SimThreadSafeVars、Physics.simulationMode 与完整更新循环尚未恢复。
+   状态切换的 UI 通知和泛型回调尚未恢复，不能宣称完整状态机已恢复。
+4. 为导出程序集缺失的默认接口实现映射补入 3,614 个具体方法，解决 Unity 类型加载/序列化崩溃。
+   这些复制的是现有接口方法体，只是兼容修复，不是额外恢复了 3,614 个玩法方法。
+5. 补回原游戏定制 UGUI 的 IPlayerOwnedUIBehaviour 接口并重定向类型引用，
+   解决 Splash、SignIn、Run_In、Pause 四个脚本缺失。
+6. 将占位 System.Runtime.CompilerServices.Unsafe.dll 及 meta 移至备份，
+   避免覆盖 Unity 真实库并造成 Burst 编译错误。
+
+验证结果（最终以同目录 JSON 和日志为准）
+- Unity 6000.6.9f1 批处理编译通过；原包版本为 6000.0.62f1，未验证原版本 Editor。
+- 回调顺序、删除/计数/复制、后台线程到主线程派发、PlayerLoop 重复注入检查通过。
+- 12 秒 Play Mode 实测：GameManager 有 81 个 MonoBehaviour、0 个缺失脚本。
+- 初始化编排遍历 29 个管理器；其中 15 个 InitInternal 为 ret-only，需逐项对照原生核查。
+- 单例引用与状态 Parent 绑定有效；当前状态 GameState_Init；原 Loader 已销毁。
+- 本次 Play 捕获的运行时异常为 0，预加载完成标记保持 false。
+- 这不是图形/玩法验收：最后几轮使用 -nographics 批处理，没有验证可见游戏画面。
+- Editor 退出时仍有 TMP_FontAsset.m_AtlasTextures 的 MissingReferenceException，
+  以及序列化基类属性警告；它们不在上述 Play 运行时异常计数中，后续 UI 恢复需要处理。
+
+已确认的下一层阻塞
+A. GameOptions.Init / Load 为占位实现。原生初始化涉及 StateHandler、PlatformOptions_PlainText、
+   OptionsCollection、选项参数与事件；预加载协程等待 Loaded，不能直接将其强设为 true。
+B. GameState_Init.OnEnterState 尚未补入。原生顺序是 PlatformController/SteamPlatform、
+   IPlatform.Init、IInvitePlatform.BeginInviteListener，再启动 LoadScene 协程。
+   SteamPlatform.Init 原生为空，但邀请监听依赖 SteamManager.Initialized 和 Steamworks 回调。
+   当前材料仅有 Windows steam_api64.dll，未提供可在此 Mac Editor 运行的同版本原生插件。
+   未伪造 Steam 登录、用户身份或成功状态。
+C. MonoManager.DoPreload、GameManager.DoPreloadInternal 及各子管理器的资源/UI/数据预加载未恢复。
+   原生 GameManager 预加载含等待、GameOptions.Load、WhatsNew/序列化和各 manager 的预加载。
+D. 游戏自定义逻辑仍有大量缺失：UI、输入适配、场景/世界生成、存档、模拟、角色与系统管理器等。
+   Game.unity 导出场景本身没有玩法对象，不能靠打开这个场景得到城镇。
+E. 导出后资源 GUID 改变，缺少原编辑器 Addressables 设置；目前只映射了启动管理器。
+   后续须重建资源映射并换成可用的第三方运行库；不能直接加载 Windows 专用资源完成 Mac 验证。
+
+自动还原的质量边界
+使用 Cpp2IL development 源码 b5ad444b82267cb1e4b88b8b373c008105bdea52 构建分析工具。
+来源 https://github.com/SamboyCoding/Cpp2IL
+生成了本地 native-metadata、native-analysis 和 recovered-assemblies。
+自动输出 DWC.Core 中有 16,204 个方法包含 NoteDecompilerIssue；还发现非法 IL/栈和托管类型问题。
+这些输出仅作分析材料，没有整包替换到 Unity Plugins。
+工具输出的“成功处理”统计不能当作可运行率。
+
+复现与文件
+关闭该项目的 Unity Editor 后，在项目父目录运行：
+python3 Recovery/rebuild_and_verify.py
+脚本从不可变备份重新生成兼容/运行补丁，再编译、执行基础检查和 12 秒 Play 检查。
+其成功表示启动恢复检查通过，仍会输出 BLOCKED_NOT_PLAYABLE，不会宣称整个游戏通过。
+Unity 路径可用 --editor 指定；补丁工具的引用路径当前针对本机 Editor 6000.6.9f1。
+
+重要文件：
+  original-all-assemblies.json        99 个原始导出 DLL 的方法体统计
+  original-loader-options-il.txt     原始 Loader/Options IL 证据
+  native-analysis/IsilDump/           原生反汇编/ISIL
+  runtime-patch.txt                  定向补丁方法清单
+  compatibility-patch.txt            接口兼容修复清单
+  foundation-checks.txt              基础层检查结果
+  boot-verification.json             结构化 Play 验证结果
+  probe-baseline.txt                 原始 Loader 的 Play 快照
+  probe-recovered.txt                恢复后 Play 快照及日志
+  batch-play.log                    Unity 完整运行日志
+  rebuild-verification.log           从备份重建并验证的执行结果
+  manifest.json                     原始备份、补丁与恢复源文件的 SHA256
+
+保留/回退
+原 Windows 游戏目录未修改。原始 DWC.Core.dll、DLL meta、Loader.unity、Unsafe DLL/meta
+保存在 Recovery/backups/Assets 下。
+若要回退本轮改动：先关闭 Unity，将上述备份复制回 ExportedProject/Assets 对应位置；
+将 Assets/Recovery 目录和新增的 Assets/Editor/RecoveryProbe.cs、FoundationChecks.cs
+及其 meta 移出 Assets。恢复 Unsafe 占位库会重新带回其原有 Burst 问题。
+不要把 recovered-assemblies 中的整包自动恢复 DLL 覆盖到项目。
+
+未完成的交付是“完整原游戏在 Unity 中可玩”；本轮交付是有原生证据、可复现的启动链恢复与实测结论。

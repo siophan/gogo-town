@@ -1,0 +1,95 @@
+Type: UnityEngine.Rendering.NoInterpMinFloatParameter
+
+Method: System.Single get_value()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+18h]
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+24]
+	002 Return xmm0
+
+Method: System.Void set_value(System.Single value)
+
+Disassembly:
+	xchg ax,ax
+	maxss xmm1,dword ptr [rcx+20h]
+	movss dword ptr [rcx+18h],xmm1
+	ret
+
+ISIL:
+	001 Nop 
+	002 Compare xmm1, [rcx+32]
+	003 JumpIfGreaterOrEqual {5}
+	004 Move xmm1, [rcx+32]
+	005 Nop 
+	006 Move [rcx+24], xmm1
+	007 Return 
+
+Method: System.Void .ctor(System.Single value, System.Single min, System.Boolean overrideState = False)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,40h
+	cmp byte ptr [184F34D32h],0
+	movzx edi,r9b
+	movaps [rsp+30h],xmm6
+	mov rbx,rcx
+	movaps [rsp+20h],xmm7
+	movaps xmm6,xmm2
+	movaps xmm7,xmm1
+	jne short 00000001833F4182h
+	lea rcx,[184CE6208h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F34D32h],1
+	mov r8,[rbx]
+	movzx edx,dil
+	movss dword ptr [rbx+18h],xmm7
+	mov rcx,rbx
+	mov rax,[r8+198h]
+	mov r8,[r8+1A0h]
+	call rax
+	movaps xmm7,[rsp+20h]
+	movss dword ptr [rbx+20h],xmm6
+	mov rbx,[rsp+50h]
+	movaps xmm6,[rsp+30h]
+	add rsp,40h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -64
+	005 Compare [0x184F34D32], 0
+	006 Move rdi, r9
+	007 Move stack:0x30, xmm6
+	008 Move rbx, rcx
+	009 Move stack:0x20, xmm7
+	010 Move xmm6, xmm2
+	011 Move xmm7, xmm1
+	012 JumpIfNotEqual {17}
+	013 LoadAddress rcx, [0x184CE6208]
+	014 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	015 Or stack:0x0, stack:0x0, 0
+	016 Move [0x184F34D32], 1
+	017 Move r8, [rbx]
+	018 Move rdx, rdi
+	019 Move [rbx+24], xmm7
+	020 Move rcx, rbx
+	021 Move rax, [r8+408]
+	022 Move r8, [r8+416]
+	023 Call rax
+	024 Move xmm7, stack:0x20
+	025 Move [rbx+32], xmm6
+	026 Move rbx, stack:0x50
+	027 Move xmm6, stack:0x30
+	028 ShiftStack 64
+	029 Move rdi, stack:0x0
+	030 ShiftStack 8
+	031 Return 
+

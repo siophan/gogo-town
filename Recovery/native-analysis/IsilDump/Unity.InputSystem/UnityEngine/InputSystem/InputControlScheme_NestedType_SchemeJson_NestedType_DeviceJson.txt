@@ -1,0 +1,158 @@
+Type: UnityEngine.InputSystem.InputControlScheme+SchemeJson+DeviceJson
+
+Method: UnityEngine.InputSystem.InputControlScheme+DeviceRequirement ToDeviceEntry()
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	xorps xmm0,xmm0
+	movups [rcx],xmm0
+	mov rax,[rdx]
+	mov r10,rdx
+	mov [rcx],rax
+	mov r8,rcx
+	je short 00000001831AFD21h
+	mov r9,rcx
+	lea rcx,[184F85C40h]
+	shr r9,0Ch
+	and r9d,1FFFFFh
+	mov eax,r9d
+	shr rax,6
+	and r9d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [rdx],rcx
+	jne short 00000001831AFD10h
+	cmp byte ptr [r10+8],0
+	jne short 00000001831AFD2Fh
+	and dword ptr [r8+8],0FFFFFFFEh
+	jmp short 00000001831AFD34h
+	or dword ptr [r8+8],1
+	cmp byte ptr [r10+9],0
+	mov rax,r8
+	jne short 00000001831AFD44h
+	and dword ptr [r8+8],0FFFFFFFDh
+	ret
+	or dword ptr [r8+8],2
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move xmm0, 0
+	003 Move [rcx], xmm0
+	004 Move rax, [rdx]
+	005 Move r10, rdx
+	006 Move [rcx], rax
+	007 Move r8, rcx
+	008 JumpIfEqual {30}
+	009 Move r9, rcx
+	010 LoadAddress rcx, [0x184F85C40]
+	011 ShiftRight r9, 12
+	012 And r9, r9, 0x1FFFFF
+	013 Move rax, r9
+	014 ShiftRight rax, 6
+	015 And r9, r9, 63
+	016 LoadAddress rdx, [rcx+rax*8]
+	017 Nop 
+	018 Nop 
+	019 Nop 
+	020 Move rax, [rdx]
+	021 Move rcx, rax
+	022 NotImplemented "bts rcx,r9"
+	023 Compare rax, [rdx]
+	024 JumpIfNotEqual {27}
+	025 Move [rdx], rcx
+	026 Goto {28}
+	027 Move rax, [rdx]
+	028 Nop 
+	029 JumpIfNotEqual {20}
+	030 Compare [r10+8], 0
+	031 JumpIfNotEqual {34}
+	032 And [r8+8], [r8+8], 18446744073709551614
+	033 Goto {35}
+	034 Or [r8+8], [r8+8], 1
+	035 Compare [r10+9], 0
+	036 Move rax, r8
+	037 JumpIfNotEqual {40}
+	038 And [r8+8], [r8+8], 18446744073709551613
+	039 Return rax
+	040 Or [r8+8], [r8+8], 2
+	041 Return rax
+
+Method: UnityEngine.InputSystem.InputControlScheme+SchemeJson+DeviceJson From(UnityEngine.InputSystem.InputControlScheme+DeviceRequirement requirement)
+
+Disassembly:
+	mov qword ptr [rcx+8],0
+	mov r10,rdx
+	cmp dword ptr [184F26B80h],0
+	mov r9,rcx
+	mov rax,[rdx]
+	mov [rcx],rax
+	je short 00000001831AFDB1h
+	mov r8,rcx
+	lea rcx,[184F85C40h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	nop dword ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001831AFDA0h
+	test byte ptr [r10+8],1
+	seta al
+	test byte ptr [r10+8],2
+	mov [r9+8],al
+	seta al
+	mov [r9+9],al
+	mov rax,r9
+	ret
+
+ISIL:
+	001 Move [rcx+8], 0
+	002 Move r10, rdx
+	003 Compare [0x184F26B80], 0
+	004 Move r9, rcx
+	005 Move rax, [rdx]
+	006 Move [rcx], rax
+	007 JumpIfEqual {29}
+	008 Move r8, rcx
+	009 LoadAddress rcx, [0x184F85C40]
+	010 ShiftRight r8, 12
+	011 And r8, r8, 0x1FFFFF
+	012 Move rax, r8
+	013 ShiftRight rax, 6
+	014 And r8, r8, 63
+	015 LoadAddress rdx, [rcx+rax*8]
+	016 Nop 
+	017 Nop 
+	018 Nop 
+	019 Move rax, [rdx]
+	020 Move rcx, rax
+	021 NotImplemented "bts rcx,r8"
+	022 Compare rax, [rdx]
+	023 JumpIfNotEqual {26}
+	024 Move [rdx], rcx
+	025 Goto {27}
+	026 Move rax, [rdx]
+	027 Nop 
+	028 JumpIfNotEqual {19}
+	029 Compare [r10+8], 1
+	030 NotImplemented "seta al"
+	031 Compare [r10+8], 2
+	032 Move [r9+8], rax
+	033 NotImplemented "seta al"
+	034 Move [r9+9], rax
+	035 Move rax, r9
+	036 Return rax
+

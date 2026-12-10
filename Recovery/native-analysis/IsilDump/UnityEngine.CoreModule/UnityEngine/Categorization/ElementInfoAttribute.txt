@@ -1,0 +1,61 @@
+Type: UnityEngine.Categorization.ElementInfoAttribute
+
+Method: System.Void set_Order(System.Int32 value)
+
+Disassembly:
+	mov [rcx+10h],edx
+	ret
+
+ISIL:
+	001 Move [rcx+16], rdx
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov dword ptr [rcx+10h],7FFFFFFFh
+	mov qword ptr [rcx+18h],0
+	je short 00000001837E33A1h
+	lea r8,[rcx+18h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001837E3390h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move [rcx+16], 0x7FFFFFFF
+	003 Move [rcx+24], 0
+	004 JumpIfEqual {24}
+	005 LoadAddress r8, [rcx+24]
+	006 ShiftRight r8, 12
+	007 LoadAddress rcx, [0x184F85C40]
+	008 And r8, r8, 0x1FFFFF
+	009 Move rax, r8
+	010 ShiftRight rax, 6
+	011 And r8, r8, 63
+	012 LoadAddress rdx, [rcx+rax*8]
+	013 Nop 
+	014 Move rax, [rdx]
+	015 Move rcx, rax
+	016 NotImplemented "bts rcx,r8"
+	017 Compare rax, [rdx]
+	018 JumpIfNotEqual {21}
+	019 Move [rdx], rcx
+	020 Goto {22}
+	021 Move rax, [rdx]
+	022 Nop 
+	023 JumpIfNotEqual {14}
+	024 Return 
+

@@ -1,0 +1,73 @@
+Type: TerrainTypeRuleset+Ruleset
+
+Method: System.Boolean IsValidPlaceOnTop(Core.Level.TerrainType a_oldTerrain, Core.Level.TerrainType a_newTerrain)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	mov rax,r8
+	mov rdi,rdx
+	mov rbx,rcx
+	mov rdx,rax
+	add rcx,8
+	xor r8d,r8d
+	call 00000001809D1270h
+	test al,al
+	je short 00000001809D145Fh
+	lea rcx,[rbx+20h]
+	xor r8d,r8d
+	mov rdx,rdi
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	jmp near ptr 00000001809D1270h
+	mov rbx,[rsp+30h]
+	xor al,al
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Move rax, r8
+	006 Move rdi, rdx
+	007 Move rbx, rcx
+	008 Move rdx, rax
+	009 Add rcx, rcx, 8
+	010 Move r8, 0
+	011 Call TileChoice.Contains, rcx, rdx
+	012 Compare rax, 0
+	013 JumpIfEqual {23}
+	014 LoadAddress rcx, [rbx+32]
+	015 Move r8, 0
+	016 Move rdx, rdi
+	017 Move rbx, stack:0x30
+	018 ShiftStack 32
+	019 Move rdi, stack:0x0
+	020 ShiftStack 8
+	021 Call TileChoice.Contains, rcx, rdx
+	022 Return rax
+	023 Move rbx, stack:0x30
+	024 Move rax, 0
+	025 ShiftStack 32
+	026 Move rdi, stack:0x0
+	027 ShiftStack 8
+	028 Return rax
+
+Method: System.Boolean IsValidPlaceable(Core.Level.TerrainType a_terrain)
+
+Disassembly:
+	add rcx,8
+	xor r8d,r8d
+	jmp near ptr 00000001809D1270h
+
+ISIL:
+	001 Add rcx, rcx, 8
+	002 Move r8, 0
+	003 Call TileChoice.Contains, rcx, rdx
+	004 Return rax
+

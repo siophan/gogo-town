@@ -1,0 +1,156 @@
+Type: UnityEngine.ProBuilder.VectorHash
+
+Method: System.Int32 HashFloat(System.Single f)
+
+Disassembly:
+	mulss xmm0,dword ptr [184808530h]
+	xorps xmm1,xmm1
+	comiss xmm1,xmm0
+	jbe short 000000018331DD47h
+	cvttss2si r8,xmm0
+	jmp short 000000018331DD74h
+	movss xmm1,dword ptr [18480858Ch]
+	xor eax,eax
+	comiss xmm0,xmm1
+	jb short 000000018331DD6Ch
+	subss xmm0,xmm1
+	comiss xmm0,xmm1
+	jae short 000000018331DD6Ch
+	mov rcx,8000000000000000h
+	mov rax,rcx
+	cvttss2si r8,xmm0
+	add r8,rax
+	mov rcx,r8
+	mov rax,200000005h
+	mul r8
+	sub rcx,rdx
+	shr rcx,1
+	add rcx,rdx
+	shr rcx,1Eh
+	imul ecx,7FFFFFFFh
+	sub r8d,ecx
+	mov eax,r8d
+	ret
+
+ISIL:
+	001 Multiply xmm0, xmm0, [0x184808530]
+	002 Move xmm1, 0
+	003 Compare xmm1, xmm0
+	004 JumpIfLessOrEqual {7}
+	005 NotImplemented "cvttss2si r8,xmm0"
+	006 Goto {18}
+	007 Move xmm1, [0x18480858C]
+	008 Move rax, 0
+	009 Compare xmm0, xmm1
+	010 JumpIfLess {16}
+	011 Subtract xmm0, xmm0, xmm1
+	012 Compare xmm0, xmm1
+	013 JumpIfGreaterOrEqual {16}
+	014 Move rcx, 9223372036854775808
+	015 Move rax, rcx
+	016 NotImplemented "cvttss2si r8,xmm0"
+	017 Add r8, r8, rax
+	018 Move rcx, r8
+	019 Move rax, 0x200000005
+	020 NotImplemented "mul r8"
+	021 Subtract rcx, rcx, rdx
+	022 ShiftRight rcx, 1
+	023 Add rcx, rcx, rdx
+	024 ShiftRight rcx, 30
+	025 Multiply rcx, rcx, 0x7FFFFFFF
+	026 Subtract r8, r8, rcx
+	027 Move rax, r8
+	028 Return rax
+
+Method: System.Int32 GetHashCode(UnityEngine.Vector2 v)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mov [rsp+40h],rcx
+	xor edx,edx
+	movss xmm0,dword ptr [rsp+40h]
+	call 000000018331DD30h
+	movss xmm0,dword ptr [rsp+44h]
+	add eax,30Fh
+	xor edx,edx
+	imul ebx,eax,1Dh
+	call 000000018331DD30h
+	add eax,ebx
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move stack:0x40, rcx
+	005 Move rdx, 0
+	006 Move xmm0, stack:0x40
+	007 Call VectorHash.HashFloat, xmm0, rdx
+	008 Move xmm0, stack:0x44
+	009 Add rax, rax, 783
+	010 Move rdx, 0
+	011 Multiply rbx, rax, 29
+	012 Call VectorHash.HashFloat, xmm0, rdx
+	013 Add rax, rax, rbx
+	014 ShiftStack 32
+	015 Move rbx, stack:0x0
+	016 ShiftStack 8
+	017 Return rax
+
+Method: System.Int32 GetHashCode(UnityEngine.Vector3 v)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	movss xmm0,dword ptr [rcx+4]
+	xor edx,edx
+	mov rdi,rcx
+	call 000000018331DD30h
+	movss xmm0,dword ptr [rdi]
+	xor edx,edx
+	mov ebx,eax
+	call 000000018331DD30h
+	movss xmm0,dword ptr [rdi+8]
+	add eax,30Fh
+	imul edx,eax,1Dh
+	add ebx,edx
+	xor edx,edx
+	imul ebx,1Dh
+	call 000000018331DD30h
+	add eax,ebx
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Move xmm0, [rcx+4]
+	006 Move rdx, 0
+	007 Move rdi, rcx
+	008 Call VectorHash.HashFloat, xmm0, rdx
+	009 Move xmm0, [rdi]
+	010 Move rdx, 0
+	011 Move rbx, rax
+	012 Call VectorHash.HashFloat, xmm0, rdx
+	013 Move xmm0, [rdi+8]
+	014 Add rax, rax, 783
+	015 Multiply rdx, rax, 29
+	016 Add rbx, rbx, rdx
+	017 Move rdx, 0
+	018 Multiply rbx, rbx, 29
+	019 Call VectorHash.HashFloat, xmm0, rdx
+	020 Add rax, rax, rbx
+	021 Move rbx, stack:0x30
+	022 ShiftStack 32
+	023 Move rdi, stack:0x0
+	024 ShiftStack 8
+	025 Return rax
+

@@ -1,0 +1,146 @@
+Type: System.Linq.Expressions.Interpreter.LoadLocalFromClosureBoxedInstruction
+
+Method: System.Void .ctor(System.Int32 index)
+
+Disassembly:
+	mov [rcx+10h],edx
+	ret
+
+ISIL:
+	001 Move [rcx+16], rdx
+	002 Return 
+
+Method: System.Int32 get_ProducedStack()
+
+Disassembly:
+	mov eax,1
+	ret
+
+ISIL:
+	001 Move rax, 1
+	002 Return rax
+
+Method: System.String get_InstructionName()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F31938h],0
+	jne short 0000000182BD1F75h
+	lea rcx,[184CF60A0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F31938h],1
+	mov rax,[184CF60A0h]
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F31938], 0
+	003 JumpIfNotEqual {8}
+	004 LoadAddress rcx, [0x184CF60A0]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 Move [0x184F31938], 1
+	008 Move rax, "LoadLocal"
+	009 ShiftStack 40
+	010 Return rax
+
+Method: System.Int32 Run(System.Linq.Expressions.Interpreter.InterpretedFrame frame)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rsi
+	push rdi
+	sub rsp,20h
+	test rdx,rdx
+	je short 0000000182BD200Bh
+	mov r8,[rdx+40h]
+	test r8,r8
+	je short 0000000182BD200Bh
+	movsxd rax,dword ptr [rcx+10h]
+	cmp eax,[r8+18h]
+	jae short 0000000182BD2011h
+	movsxd rsi,dword ptr [rdx+48h]
+	mov rbx,[r8+rax*8+20h]
+	mov rdi,[rdx+38h]
+	lea eax,[rsi+1]
+	mov [rdx+48h],eax
+	test rdi,rdi
+	je short 0000000182BD200Bh
+	test rbx,rbx
+	je short 0000000182BD1FE8h
+	mov rdx,[rdi]
+	mov rcx,rbx
+	mov rdx,[rdx+40h]
+	call 000000018050C160h
+	test rax,rax
+	je short 0000000182BD2017h
+	mov rdx,rsi
+	mov r8,rbx
+	mov rcx,rdi
+	call 00000001800022F0h
+	mov rbx,[rsp+30h]
+	mov eax,1
+	mov rsi,[rsp+38h]
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+	int 3
+	call 00000001804BAB90h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001804BA980h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -32
+	006 Compare rdx, 0
+	007 JumpIfEqual {40}
+	008 Move r8, [rdx+64]
+	009 Compare r8, 0
+	010 JumpIfEqual {40}
+	011 Move rax, [rcx+16]
+	012 Compare rax, [r8+24]
+	013 JumpIfGreaterOrEqual {42}
+	014 Move rsi, [rdx+72]
+	015 Move rbx, [r8+32+rax*8]
+	016 Move rdi, [rdx+56]
+	017 LoadAddress rax, [rsi+1]
+	018 Move [rdx+72], rax
+	019 Compare rdi, 0
+	020 JumpIfEqual {40}
+	021 Compare rbx, 0
+	022 JumpIfEqual {29}
+	023 Move rdx, [rdi]
+	024 Move rcx, rbx
+	025 Move rdx, [rdx+64]
+	026 Call 0x18050C160, rcx, rdx, r8, r9
+	027 Compare rax, 0
+	028 JumpIfEqual {44}
+	029 Move rdx, rsi
+	030 Move r8, rbx
+	031 Move rcx, rdi
+	032 Call 0x1800022F0, rcx, rdx, r8, r9
+	033 Move rbx, stack:0x30
+	034 Move rax, 1
+	035 Move rsi, stack:0x38
+	036 ShiftStack 32
+	037 Move rdi, stack:0x0
+	038 ShiftStack 8
+	039 Return rax
+	040 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	041 Interrupt 
+	042 Call 0x1804BA9D0, rcx, rdx, r8, r9
+	043 Interrupt 
+	044 Call 0x1804BAB90, rcx, rdx, r8, r9
+	045 Move rcx, rax
+	046 Move rdx, 0
+	047 Call 0x1804BA980, rcx, rdx, r8, r9
+

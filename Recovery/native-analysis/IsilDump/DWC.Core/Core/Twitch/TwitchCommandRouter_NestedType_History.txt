@@ -1,0 +1,56 @@
+Type: Core.Twitch.TwitchCommandRouter+History
+
+Method: System.Boolean IsOnCooldown(System.Int32 a_minuteCount, T a_command)
+
+Disassembly:
+	sub rsp,28h
+	test r8,r8
+	je short 000000018144BCA1h
+	cmp dword ptr [r8+18h],0
+	jle short 000000018144BC90h
+	mov eax,[r8+18h]
+	cmp [rcx+8],eax
+	jl short 000000018144BC90h
+	mov al,1
+	add rsp,28h
+	ret
+	mov eax,[rcx+0Ch]
+	add eax,[r8+1Ch]
+	cmp edx,eax
+	setl al
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare r8, 0
+	003 JumpIfEqual {18}
+	004 Compare [r8+24], 0
+	005 JumpIfLessOrEqual {12}
+	006 Move rax, [r8+24]
+	007 Compare [rcx+8], rax
+	008 JumpIfLess {12}
+	009 Move rax, 1
+	010 ShiftStack 40
+	011 Return rax
+	012 Move rax, [rcx+12]
+	013 Add rax, rax, [r8+28]
+	014 Compare rdx, rax
+	015 NotImplemented "setl al"
+	016 ShiftStack 40
+	017 Return rax
+	018 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void AddTrigger(System.Int32 a_minuteCount)
+
+Disassembly:
+	inc dword ptr [rcx+8]
+	mov [rcx+0Ch],edx
+	ret
+
+ISIL:
+	001 Add [rcx+8], [rcx+8], 1
+	002 Move [rcx+12], rdx
+	003 Return 
+

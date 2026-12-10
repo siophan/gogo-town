@@ -1,0 +1,72 @@
+Type: System.Runtime.CompilerServices.Unsafe
+
+Method: T Unbox(System.Object box)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp qword ptr [rdx+38h],0
+	mov rdi,rdx
+	mov rbx,rcx
+	jne short 000000018141BE6Fh
+	mov rcx,rdx
+	call 00000001804B77D0h
+	mov rax,[rdi+38h]
+	mov rax,[rax]
+	test byte ptr [rax+135h],1
+	jne short 000000018141BE87h
+	mov rcx,rax
+	call 00000001804B7750h
+	test rbx,rbx
+	je short 000000018141BEA8h
+	mov rdx,[rbx]
+	mov rcx,[rax+40h]
+	cmp [rdx+40h],rcx
+	jne short 000000018141BEAEh
+	lea rax,[rbx+10h]
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+	int 3
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BB150h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [rdx+56], 0
+	006 Move rdi, rdx
+	007 Move rbx, rcx
+	008 JumpIfNotEqual {11}
+	009 Move rcx, rdx
+	010 Call 0x1804B77D0, rcx, rdx, r8, r9
+	011 Move rax, [rdi+56]
+	012 Move rax, [rax]
+	013 Compare [rax+309], 1
+	014 JumpIfNotEqual {17}
+	015 Move rcx, rax
+	016 Call 0x1804B7750, rcx, rdx, r8, r9
+	017 Compare rbx, 0
+	018 JumpIfEqual {29}
+	019 Move rdx, [rbx]
+	020 Move rcx, [rax+64]
+	021 Compare [rdx+64], rcx
+	022 JumpIfNotEqual {31}
+	023 LoadAddress rax, [rbx+16]
+	024 Move rbx, stack:0x30
+	025 ShiftStack 32
+	026 Move rdi, stack:0x0
+	027 ShiftStack 8
+	028 Return rax
+	029 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	030 Interrupt 
+	031 Move rdx, rax
+	032 Move rcx, rbx
+	033 Call 0x1804BB150, rcx, rdx, r8, r9
+

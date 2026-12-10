@@ -1,0 +1,84 @@
+Type: Core.Rumble.RumbleController+RumbleOperation
+
+Method: System.Void .ctor(System.Single a_timeIn, System.Single a_timeOut, System.Single a_frequency, System.Single a_amplitude)
+
+Disassembly:
+	movss xmm0,dword ptr [rsp+28h]
+	movss dword ptr [rcx+10h],xmm1
+	addss xmm1,xmm2
+	movss dword ptr [rcx+14h],xmm2
+	movss dword ptr [rcx+18h],xmm3
+	movss dword ptr [rcx+1Ch],xmm0
+	movss dword ptr [rcx+20h],xmm1
+	ret
+
+ISIL:
+	001 Move xmm0, stack:0x28
+	002 Move [rcx+16], xmm1
+	003 Add xmm1, xmm1, xmm2
+	004 Move [rcx+20], xmm2
+	005 Move [rcx+24], xmm3
+	006 Move [rcx+28], xmm0
+	007 Move [rcx+32], xmm1
+	008 Return 
+
+Method: System.Boolean UpdateAndSum(ref System.Single summedFrequency, ref System.Single summedAmplitude, System.Single a_dt)
+
+Disassembly:
+	movss xmm2,dword ptr [rcx+20h]
+	xorps xmm0,xmm0
+	subss xmm2,xmm3
+	comiss xmm0,xmm2
+	movss dword ptr [rcx+20h],xmm2
+	jae short 00000001808F1340h
+	movss xmm0,dword ptr [rcx+14h]
+	comiss xmm2,xmm0
+	jbe short 00000001808F1317h
+	movss xmm1,dword ptr [184808048h]
+	subss xmm2,xmm0
+	divss xmm2,dword ptr [rcx+10h]
+	subss xmm1,xmm2
+	jmp short 00000001808F131Eh
+	movaps xmm1,xmm2
+	divss xmm1,xmm0
+	movaps xmm0,xmm1
+	xor al,al
+	mulss xmm0,dword ptr [rcx+18h]
+	addss xmm0,dword ptr [rdx]
+	movss dword ptr [rdx],xmm0
+	mulss xmm1,dword ptr [rcx+1Ch]
+	addss xmm1,dword ptr [r8]
+	movss dword ptr [r8],xmm1
+	ret
+	mov al,1
+	ret
+
+ISIL:
+	001 Move xmm2, [rcx+32]
+	002 Move xmm0, 0
+	003 Subtract xmm2, xmm2, xmm3
+	004 Compare xmm0, xmm2
+	005 Move [rcx+32], xmm2
+	006 JumpIfGreaterOrEqual {26}
+	007 Move xmm0, [rcx+20]
+	008 Compare xmm2, xmm0
+	009 JumpIfLessOrEqual {15}
+	010 Move xmm1, [0x184808048]
+	011 Subtract xmm2, xmm2, xmm0
+	012 Divide xmm2, xmm2, [rcx+16]
+	013 Subtract xmm1, xmm1, xmm2
+	014 Goto {17}
+	015 Move xmm1, xmm2
+	016 Divide xmm1, xmm1, xmm0
+	017 Move xmm0, xmm1
+	018 Move rax, 0
+	019 Multiply xmm0, xmm0, [rcx+24]
+	020 Add xmm0, xmm0, [rdx]
+	021 Move [rdx], xmm0
+	022 Multiply xmm1, xmm1, [rcx+28]
+	023 Add xmm1, xmm1, [r8]
+	024 Move [r8], xmm1
+	025 Return rax
+	026 Move rax, 1
+	027 Return rax
+

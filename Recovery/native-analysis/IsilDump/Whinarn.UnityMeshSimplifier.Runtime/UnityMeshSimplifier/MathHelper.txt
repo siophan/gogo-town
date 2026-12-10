@@ -1,0 +1,410 @@
+Type: UnityMeshSimplifier.MathHelper
+
+Method: System.Double Min(System.Double val1, System.Double val2, System.Double val3)
+
+Disassembly:
+	comisd xmm1,xmm0
+	jbe short 0000000183C4204Dh
+	comisd xmm2,xmm0
+	jbe short 0000000183C42057h
+	ret
+	comisd xmm2,xmm1
+	jbe short 0000000183C42057h
+	movaps xmm0,xmm1
+	ret
+	movaps xmm0,xmm2
+	ret
+
+ISIL:
+	001 NotImplemented "comisd xmm1,xmm0"
+	002 JumpIfLessOrEqual {6}
+	003 NotImplemented "comisd xmm2,xmm0"
+	004 JumpIfLessOrEqual {10}
+	005 Return xmm0
+	006 NotImplemented "comisd xmm2,xmm1"
+	007 JumpIfLessOrEqual {10}
+	008 Move xmm0, xmm1
+	009 Return xmm0
+	010 Move xmm0, xmm2
+	011 Return xmm0
+
+Method: System.Double Clamp(System.Double value, System.Double min, System.Double max)
+
+Disassembly:
+	comisd xmm0,xmm1
+	jb short 0000000183C42070h
+	comisd xmm2,xmm0
+	jae short 0000000183C42073h
+	movaps xmm0,xmm2
+	ret
+	movaps xmm0,xmm1
+	ret
+
+ISIL:
+	001 NotImplemented "comisd xmm0,xmm1"
+	002 JumpIfLess {7}
+	003 NotImplemented "comisd xmm2,xmm0"
+	004 JumpIfGreaterOrEqual {8}
+	005 Move xmm0, xmm2
+	006 Return xmm0
+	007 Move xmm0, xmm1
+	008 Return xmm0
+
+Method: System.Double TriangleArea(ref UnityMeshSimplifier.Vector3d p0, ref UnityMeshSimplifier.Vector3d p1, ref UnityMeshSimplifier.Vector3d p2)
+
+Disassembly:
+	mov rax,rsp
+	mov [rax+8],rbx
+	mov [rax+10h],rsi
+	mov [rax+18h],rdi
+	push rbp
+	lea rbp,[rax-5Fh]
+	sub rsp,0A0h
+	cmp byte ptr [184F3F77Fh],0
+	mov rsi,r8
+	movaps [rax-18h],xmm6
+	mov rdi,rdx
+	movaps [rax-28h],xmm7
+	mov rbx,rcx
+	jne short 0000000183C420DEh
+	lea rcx,[184D476A8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184CEFE00h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3F77Fh],1
+	movsd xmm0,qword ptr [rdi+10h]
+	mov rcx,[184CEFE00h]
+	movups xmm6,[rdi]
+	movups xmm7,[rbx]
+	cmp dword ptr [rcx+0E4h],0
+	movsd qword ptr [rbp+27h],xmm0
+	movsd xmm0,qword ptr [rbx+10h]
+	movsd qword ptr [rbp+7],xmm0
+	jne short 0000000183C4210Dh
+	call 00000001804C1100h
+	movsd xmm1,qword ptr [rbp+27h]
+	lea rcx,[rbp+17h]
+	subsd xmm1,qword ptr [rbp+7]
+	movups xmm2,[rbx]
+	movsd xmm3,qword ptr [rsi+10h]
+	movaps xmm0,xmm6
+	movsd xmm4,qword ptr [rbx+10h]
+	subsd xmm0,xmm7
+	movsd qword ptr [rbp+7],xmm1
+	movsd qword ptr [rbp+27h],xmm1
+	movups xmm1,[rsi]
+	movsd qword ptr [rbp+7],xmm3
+	subsd xmm3,xmm4
+	unpckhpd xmm7,xmm7
+	unpckhpd xmm6,xmm6
+	subsd xmm6,xmm7
+	movsd qword ptr [rbp+7],xmm4
+	movsd qword ptr [rbp-19h],xmm3
+	unpcklpd xmm0,xmm6
+	movups [rbp+17h],xmm0
+	movaps xmm0,xmm1
+	unpckhpd xmm1,xmm1
+	subsd xmm0,xmm2
+	unpckhpd xmm2,xmm2
+	subsd xmm1,xmm2
+	movsd qword ptr [rbp-29h],xmm0
+	movsd qword ptr [rbp-21h],xmm1
+	call 0000000183C577B0h
+	cmp byte ptr [184F3F7DEh],0
+	movaps xmm7,xmm0
+	jne short 0000000183C421BAh
+	lea rcx,[184D476A8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184CEFE00h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3F7DEh],1
+	mov rcx,[184CEFE00h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000183C421CFh
+	call 00000001804C1100h
+	cmp byte ptr [184F3F7E0h],0
+	jne short 0000000183C421F0h
+	lea rcx,[184CEFE00h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3F7E0h],1
+	mov rcx,[184CEFE00h]
+	xor eax,eax
+	xorps xmm0,xmm0
+	mov [rbp+7],rax
+	movups [rbp-9],xmm0
+	cmp [rcx+0E4h],eax
+	jne short 0000000183C42211h
+	call 00000001804C1100h
+	lea rdx,[rbp-9]
+	lea rcx,[rbp+17h]
+	call 0000000183C57B10h
+	cmp byte ptr [184F3F7E0h],0
+	jne short 0000000183C4223Fh
+	lea rcx,[184CEFE00h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3F7E0h],1
+	mov rcx,[184CEFE00h]
+	xor eax,eax
+	xorps xmm0,xmm0
+	mov [rbp+27h],rax
+	movups [rbp+17h],xmm0
+	cmp [rcx+0E4h],eax
+	jne short 0000000183C42260h
+	call 00000001804C1100h
+	lea rdx,[rbp+17h]
+	lea rcx,[rbp-29h]
+	call 0000000183C57B10h
+	movsd xmm0,qword ptr [rbp-1]
+	mulsd xmm0,qword ptr [rbp+1Fh]
+	movsd xmm6,qword ptr [rbp-9]
+	mulsd xmm6,qword ptr [rbp+17h]
+	movsd xmm1,qword ptr [rbp+7]
+	mulsd xmm1,qword ptr [rbp+27h]
+	addsd xmm6,xmm0
+	movsd xmm0,qword ptr [184808680h]
+	addsd xmm6,xmm1
+	comisd xmm6,xmm0
+	jb short 0000000183C422AFh
+	movsd xmm0,qword ptr [184808138h]
+	comisd xmm0,xmm6
+	jae short 0000000183C422B2h
+	movaps xmm6,xmm0
+	mov rcx,[184D476A8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000183C422C7h
+	call 00000001804C1100h
+	movaps xmm0,xmm6
+	call 000000018056EF60h
+	mov rcx,[184D476A8h]
+	movaps xmm6,xmm0
+	mulsd xmm6,qword ptr [1848081F8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000183C422EFh
+	call 00000001804C1100h
+	mulsd xmm6,qword ptr [184808078h]
+	movaps xmm0,xmm6
+	call 00000001805740C0h
+	cmp byte ptr [184F3F7DDh],0
+	movaps xmm6,xmm0
+	jne short 0000000183C42323h
+	lea rcx,[184D476A8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3F7DDh],1
+	mov rcx,[184D476A8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000183C42338h
+	call 00000001804C1100h
+	movsd xmm0,qword ptr [rbp-29h]
+	movsd xmm2,qword ptr [rbp-21h]
+	movsd xmm1,qword ptr [rbp-19h]
+	mulsd xmm2,xmm2
+	mulsd xmm0,xmm0
+	mulsd xmm1,xmm1
+	addsd xmm2,xmm0
+	xorps xmm0,xmm0
+	addsd xmm2,xmm1
+	ucomisd xmm0,xmm2
+	ja short 0000000183C4236Ah
+	sqrtpd xmm0,xmm2
+	jmp short 0000000183C42372h
+	movaps xmm0,xmm2
+	call 0000000180563890h
+	lea r11,[rsp+0A0h]
+	mulsd xmm0,xmm6
+	mov rbx,[r11+10h]
+	mov rsi,[r11+18h]
+	mov rdi,[r11+20h]
+	movaps xmm6,[r11-10h]
+	mulsd xmm0,xmm7
+	movaps xmm7,[r11-20h]
+	mulsd xmm0,qword ptr [1848080E8h]
+	mov rsp,r11
+	pop rbp
+	ret
+
+ISIL:
+	001 Move rax, rsp
+	002 Move [rax+8], rbx
+	003 Move [rax+16], rsi
+	004 Move [rax+24], rdi
+	005 ShiftStack -8
+	006 Move stack:0x0, rbp
+	007 LoadAddress rbp, [rax-95]
+	008 ShiftStack -160
+	009 Compare [0x184F3F77F], 0
+	010 Move rsi, r8
+	011 Move [rax-24], xmm6
+	012 Move rdi, rdx
+	013 Move [rax-40], xmm7
+	014 Move rbx, rcx
+	015 JumpIfNotEqual {23}
+	016 LoadAddress rcx, [0x184D476A8]
+	017 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	018 Or stack:0x0, stack:0x0, 0
+	019 LoadAddress rcx, [0x184CEFE00]
+	020 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	021 Or stack:0x0, stack:0x0, 0
+	022 Move [0x184F3F77F], 1
+	023 Move xmm0, [rdi+16]
+	024 Move rcx, typeof(UnityMeshSimplifier.Vector3d)
+	025 Move xmm6, [rdi]
+	026 Move xmm7, [rbx]
+	027 Compare [rcx+228], 0
+	028 Move [rbp+39], xmm0
+	029 Move xmm0, [rbx+16]
+	030 Move [rbp+7], xmm0
+	031 JumpIfNotEqual {33}
+	032 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	033 Move xmm1, [rbp+39]
+	034 LoadAddress rcx, [rbp+23]
+	035 NotImplemented "subsd xmm1,qword ptr [rbp+7]"
+	036 Move xmm2, [rbx]
+	037 Move xmm3, [rsi+16]
+	038 Move xmm0, xmm6
+	039 Move xmm4, [rbx+16]
+	040 NotImplemented "subsd xmm0,xmm7"
+	041 Move [rbp+7], xmm1
+	042 Move [rbp+39], xmm1
+	043 Move xmm1, [rsi]
+	044 Move [rbp+7], xmm3
+	045 NotImplemented "subsd xmm3,xmm4"
+	046 NotImplemented "unpckhpd xmm7,xmm7"
+	047 NotImplemented "unpckhpd xmm6,xmm6"
+	048 NotImplemented "subsd xmm6,xmm7"
+	049 Move [rbp+7], xmm4
+	050 Move [rbp-25], xmm3
+	051 NotImplemented "unpcklpd xmm0,xmm6"
+	052 Move [rbp+23], xmm0
+	053 Move xmm0, xmm1
+	054 NotImplemented "unpckhpd xmm1,xmm1"
+	055 NotImplemented "subsd xmm0,xmm2"
+	056 NotImplemented "unpckhpd xmm2,xmm2"
+	057 NotImplemented "subsd xmm1,xmm2"
+	058 Move [rbp-41], xmm0
+	059 Move [rbp-33], xmm1
+	060 Call 0x183C577B0, rcx, rdx, r8, r9
+	061 Compare [0x184F3F7DE], 0
+	062 Move xmm7, xmm0
+	063 JumpIfNotEqual {71}
+	064 LoadAddress rcx, [0x184D476A8]
+	065 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	066 Or stack:0x0, stack:0x0, 0
+	067 LoadAddress rcx, [0x184CEFE00]
+	068 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	069 Or stack:0x0, stack:0x0, 0
+	070 Move [0x184F3F7DE], 1
+	071 Move rcx, typeof(UnityMeshSimplifier.Vector3d)
+	072 Compare [rcx+228], 0
+	073 JumpIfNotEqual {75}
+	074 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	075 Compare [0x184F3F7E0], 0
+	076 JumpIfNotEqual {81}
+	077 LoadAddress rcx, [0x184CEFE00]
+	078 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	079 Or stack:0x0, stack:0x0, 0
+	080 Move [0x184F3F7E0], 1
+	081 Move rcx, typeof(UnityMeshSimplifier.Vector3d)
+	082 Move rax, 0
+	083 Move xmm0, 0
+	084 Move [rbp+7], rax
+	085 Move [rbp-9], xmm0
+	086 Compare [rcx+228], rax
+	087 JumpIfNotEqual {89}
+	088 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	089 LoadAddress rdx, [rbp-9]
+	090 LoadAddress rcx, [rbp+23]
+	091 Call 0x183C57B10, rcx, rdx, r8, r9
+	092 Compare [0x184F3F7E0], 0
+	093 JumpIfNotEqual {98}
+	094 LoadAddress rcx, [0x184CEFE00]
+	095 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	096 Or stack:0x0, stack:0x0, 0
+	097 Move [0x184F3F7E0], 1
+	098 Move rcx, typeof(UnityMeshSimplifier.Vector3d)
+	099 Move rax, 0
+	100 Move xmm0, 0
+	101 Move [rbp+39], rax
+	102 Move [rbp+23], xmm0
+	103 Compare [rcx+228], rax
+	104 JumpIfNotEqual {106}
+	105 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	106 LoadAddress rdx, [rbp+23]
+	107 LoadAddress rcx, [rbp-41]
+	108 Call 0x183C57B10, rcx, rdx, r8, r9
+	109 Move xmm0, [rbp-1]
+	110 NotImplemented "mulsd xmm0,qword ptr [rbp+1Fh]"
+	111 Move xmm6, [rbp-9]
+	112 NotImplemented "mulsd xmm6,qword ptr [rbp+17h]"
+	113 Move xmm1, [rbp+7]
+	114 NotImplemented "mulsd xmm1,qword ptr [rbp+27h]"
+	115 NotImplemented "addsd xmm6,xmm0"
+	116 Move xmm0, [0x184808680]
+	117 NotImplemented "addsd xmm6,xmm1"
+	118 NotImplemented "comisd xmm6,xmm0"
+	119 JumpIfLess {123}
+	120 Move xmm0, [0x184808138]
+	121 NotImplemented "comisd xmm0,xmm6"
+	122 JumpIfGreaterOrEqual {124}
+	123 Move xmm6, xmm0
+	124 Move rcx, typeof(System.Math)
+	125 Compare [rcx+228], 0
+	126 JumpIfNotEqual {128}
+	127 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	128 Move xmm0, xmm6
+	129 Call 0x18056EF60, rcx, rdx, r8, r9
+	130 Move rcx, typeof(System.Math)
+	131 Move xmm6, xmm0
+	132 NotImplemented "mulsd xmm6,qword ptr [1848081F8h]"
+	133 Compare [rcx+228], 0
+	134 JumpIfNotEqual {136}
+	135 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	136 NotImplemented "mulsd xmm6,qword ptr [184808078h]"
+	137 Move xmm0, xmm6
+	138 Call 0x1805740C0, rcx, rdx, r8, r9
+	139 Compare [0x184F3F7DD], 0
+	140 Move xmm6, xmm0
+	141 JumpIfNotEqual {146}
+	142 LoadAddress rcx, [0x184D476A8]
+	143 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	144 Or stack:0x0, stack:0x0, 0
+	145 Move [0x184F3F7DD], 1
+	146 Move rcx, typeof(System.Math)
+	147 Compare [rcx+228], 0
+	148 JumpIfNotEqual {150}
+	149 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	150 Move xmm0, [rbp-41]
+	151 Move xmm2, [rbp-33]
+	152 Move xmm1, [rbp-25]
+	153 NotImplemented "mulsd xmm2,xmm2"
+	154 NotImplemented "mulsd xmm0,xmm0"
+	155 NotImplemented "mulsd xmm1,xmm1"
+	156 NotImplemented "addsd xmm2,xmm0"
+	157 Move xmm0, 0
+	158 NotImplemented "addsd xmm2,xmm1"
+	159 NotImplemented "ucomisd xmm0,xmm2"
+	160 JumpIfGreater {163}
+	161 NotImplemented "sqrtpd xmm0,xmm2"
+	162 Goto {165}
+	163 Move xmm0, xmm2
+	164 Call 0x180563890, rcx, rdx, r8, r9
+	165 LoadAddress r11, stack:0xA0
+	166 NotImplemented "mulsd xmm0,xmm6"
+	167 Move rbx, [r11+16]
+	168 Move rsi, [r11+24]
+	169 Move rdi, [r11+32]
+	170 Move xmm6, [r11-16]
+	171 NotImplemented "mulsd xmm0,xmm7"
+	172 Move xmm7, [r11-32]
+	173 NotImplemented "mulsd xmm0,qword ptr [1848080E8h]"
+	174 Move rsp, r11
+	175 Move rbp, stack:0x0
+	176 ShiftStack 8
+	177 Return xmm0
+

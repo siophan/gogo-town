@@ -1,0 +1,67 @@
+Type: Animancer.CustomFade+NodeWeight
+  FIELD +0x0 (0) NodeWeight.Node : Animancer.AnimancerNode
+  FIELD +0x8 (8) NodeWeight.StartingWeight : float
+
+Method: System.Void .ctor(Animancer.AnimancerNode node)
+
+Disassembly:
+	sub rsp,28h
+	cmp dword ptr [184F26B80h],0
+	mov r10,rcx
+	mov [rcx],rdx
+	je short 00000001805B1EF3h
+	mov r9,rcx
+	lea r11,[184F85C40h]
+	shr r9,0Ch
+	and r9d,1FFFFFh
+	mov r8d,r9d
+	shr r8,6
+	and r9d,3Fh
+	prefetchw [r11+r8*8]
+	nop dword ptr [rax+rax]
+	mov rax,[r11+r8*8]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [r11+r8*8],rcx
+	jne short 00000001805B1EE0h
+	test rdx,rdx
+	je short 00000001805B1F04h
+	mov eax,[rdx+34h]
+	mov [r10+8],eax
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F26B80], 0
+	003 Move r10, rcx
+	004 Move [rcx], rdx
+	005 JumpIfEqual {25}
+	006 Move r9, rcx
+	007 LoadAddress r11, [0x184F85C40]
+	008 ShiftRight r9, 12
+	009 And r9, r9, 0x1FFFFF
+	010 Move r8, r9
+	011 ShiftRight r8, 6
+	012 And r9, r9, 63
+	013 Nop 
+	014 Nop 
+	015 Move rax, [r11+r8*8]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r9"
+	018 Compare rax, [r11+r8*8]
+	019 JumpIfNotEqual {22}
+	020 Move [r11+r8*8], rcx
+	021 Goto {23}
+	022 Move rax, [r11+r8*8]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Compare rdx, 0
+	026 JumpIfEqual {31}
+	027 Move rax, [rdx+52]
+	028 Move [r10+8], rax
+	029 ShiftStack 40
+	030 Return 
+	031 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

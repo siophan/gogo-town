@@ -1,0 +1,151 @@
+Type: LockedObjectPool`1+PooledObject
+  FIELD +0x0 (0) PooledObject._pool : LockedObjectPool<T>
+  FIELD +0x0 (0) PooledObject.Value : T
+  VSLOT 4 @376 LockedObjectPool`1+PooledObject::Dispose()
+
+Method: System.Void .ctor(LockedObjectPool`1<T> pool, T value)
+
+Disassembly:
+	mov eax,[184F26B80h]
+	lea r11,[184F3F960h]
+	mov [rcx],rdx
+	mov r10,r8
+	mov r8,rcx
+	test eax,eax
+	je short 00000001809B69AFh
+	mov r9,rcx
+	shr r9,0Ch
+	and r9d,1FFFFFh
+	mov eax,r9d
+	shr rax,6
+	and r9d,3Fh
+	lea rdx,[r11+rax*8]
+	prefetchw [rdx+462E0h]
+	xchg ax,ax
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 00000001809B6990h
+	mov eax,[184F26B80h]
+	mov [r8+8],r10
+	test eax,eax
+	je short 00000001809B69F9h
+	add r8,8
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[r11+rax*8]
+	prefetchw [rdx+462E0h]
+	nop dword ptr [rax]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 00000001809B69E0h
+	ret
+
+ISIL:
+	001 Move rax, [0x184F26B80]
+	002 LoadAddress r11, [0x184F3F960]
+	003 Move [rcx], rdx
+	004 Move r10, r8
+	005 Move r8, rcx
+	006 Compare rax, 0
+	007 JumpIfEqual {28}
+	008 Move r9, rcx
+	009 ShiftRight r9, 12
+	010 And r9, r9, 0x1FFFFF
+	011 Move rax, r9
+	012 ShiftRight rax, 6
+	013 And r9, r9, 63
+	014 LoadAddress rdx, [r11+rax*8]
+	015 Nop 
+	016 Nop 
+	017 Move rax, [rdx+0x462E0]
+	018 Move rcx, rax
+	019 NotImplemented "bts rcx,r9"
+	020 Compare rax, [rdx+0x462E0]
+	021 JumpIfNotEqual {24}
+	022 Move [rdx+0x462E0], rcx
+	023 Goto {25}
+	024 Move rax, [rdx+0x462E0]
+	025 Nop 
+	026 JumpIfNotEqual {17}
+	027 Move rax, [0x184F26B80]
+	028 Move [r8+8], r10
+	029 Compare rax, 0
+	030 JumpIfEqual {50}
+	031 Add r8, r8, 8
+	032 ShiftRight r8, 12
+	033 And r8, r8, 0x1FFFFF
+	034 Move rax, r8
+	035 ShiftRight rax, 6
+	036 And r8, r8, 63
+	037 LoadAddress rdx, [r11+rax*8]
+	038 Nop 
+	039 Nop 
+	040 Move rax, [rdx+0x462E0]
+	041 Move rcx, rax
+	042 NotImplemented "bts rcx,r8"
+	043 Compare rax, [rdx+0x462E0]
+	044 JumpIfNotEqual {47}
+	045 Move [rdx+0x462E0], rcx
+	046 Goto {48}
+	047 Move rax, [rdx+0x462E0]
+	048 Nop 
+	049 JumpIfNotEqual {40}
+	050 Return 
+
+Method: System.Void Dispose()
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mov rbx,[rcx]
+	test rbx,rbx
+	je short 0000000181CA1677h
+	mov [rsp+30h],rdi
+	mov rax,[rdx+20h]
+	mov rdi,[rcx+8]
+	test byte ptr [rax+135h],1
+	jne short 0000000181CA165Ch
+	mov rcx,rax
+	call 00000001804B7750h
+	mov r8,[rax+0C0h]
+	mov rdx,rdi
+	mov rcx,rbx
+	mov r8,[r8+18h]
+	call 0000000181B55240h
+	mov rdi,[rsp+30h]
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rbx, [rcx]
+	005 Compare rbx, 0
+	006 JumpIfEqual {20}
+	007 Move stack:0x30, rdi
+	008 Move rax, [rdx+32]
+	009 Move rdi, [rcx+8]
+	010 Compare [rax+309], 1
+	011 JumpIfNotEqual {14}
+	012 Move rcx, rax
+	013 Call 0x1804B7750, rcx, rdx, r8, r9
+	014 Move r8, [rax+192]
+	015 Move rdx, rdi
+	016 Move rcx, rbx
+	017 Move r8, [r8+24]
+	018 Call 0x181B55240, rcx, rdx    ; LockedObjectPool`1::Release(T)
+	019 Move rdi, stack:0x30
+	020 ShiftStack 32
+	021 Move rbx, stack:0x0
+	022 ShiftStack 8
+	023 Return 
+

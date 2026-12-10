@@ -1,0 +1,84 @@
+Type: Core.Utils.SpringHelper
+
+Method: System.Void EvalAnalyticSpring(ref System.Single currentVal, ref System.Single velocity, System.Single targetVal, System.Single damping, System.Single freq, System.Single timeDelta)
+
+Disassembly:
+	sub rsp,28h
+	movss xmm5,dword ptr [rsp+58h]
+	xorps xmm0,xmm0
+	comiss xmm0,xmm5
+	movaps [rsp+10h],xmm6
+	movaps xmm6,xmm3
+	movaps [rsp],xmm7
+	movaps xmm7,xmm2
+	jae short 0000000180B8E9A8h
+	movss xmm3,dword ptr [rsp+50h]
+	movaps xmm1,xmm7
+	subss xmm1,dword ptr [rcx]
+	movss xmm4,dword ptr [184808048h]
+	mulss xmm6,xmm5
+	mulss xmm6,xmm3
+	mulss xmm3,xmm3
+	addss xmm6,xmm4
+	mulss xmm3,xmm5
+	movaps xmm2,xmm3
+	mulss xmm1,xmm3
+	mulss xmm2,xmm5
+	mulss xmm5,dword ptr [rdx]
+	addss xmm1,dword ptr [rdx]
+	movaps xmm0,xmm2
+	mulss xmm2,xmm7
+	addss xmm0,xmm6
+	mulss xmm6,dword ptr [rcx]
+	addss xmm5,xmm6
+	divss xmm4,xmm0
+	addss xmm5,xmm2
+	mulss xmm5,xmm4
+	mulss xmm4,xmm1
+	movss dword ptr [rcx],xmm5
+	movss dword ptr [rdx],xmm4
+	movaps xmm6,[rsp+10h]
+	movaps xmm7,[rsp]
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Move xmm5, stack:0x58
+	003 Move xmm0, 0
+	004 Compare xmm0, xmm5
+	005 Move stack:0x10, xmm6
+	006 Move xmm6, xmm3
+	007 Move stack:0x0, xmm7
+	008 Move xmm7, xmm2
+	009 JumpIfGreaterOrEqual {35}
+	010 Move xmm3, stack:0x50
+	011 Move xmm1, xmm7
+	012 Subtract xmm1, xmm1, [rcx]
+	013 Move xmm4, [0x184808048]
+	014 Multiply xmm6, xmm6, xmm5
+	015 Multiply xmm6, xmm6, xmm3
+	016 Multiply xmm3, xmm3, xmm3
+	017 Add xmm6, xmm6, xmm4
+	018 Multiply xmm3, xmm3, xmm5
+	019 Move xmm2, xmm3
+	020 Multiply xmm1, xmm1, xmm3
+	021 Multiply xmm2, xmm2, xmm5
+	022 Multiply xmm5, xmm5, [rdx]
+	023 Add xmm1, xmm1, [rdx]
+	024 Move xmm0, xmm2
+	025 Multiply xmm2, xmm2, xmm7
+	026 Add xmm0, xmm0, xmm6
+	027 Multiply xmm6, xmm6, [rcx]
+	028 Add xmm5, xmm5, xmm6
+	029 Divide xmm4, xmm4, xmm0
+	030 Add xmm5, xmm5, xmm2
+	031 Multiply xmm5, xmm5, xmm4
+	032 Multiply xmm4, xmm4, xmm1
+	033 Move [rcx], xmm5
+	034 Move [rdx], xmm4
+	035 Move xmm6, stack:0x10
+	036 Move xmm7, stack:0x0
+	037 ShiftStack 40
+	038 Return 
+

@@ -1,0 +1,149 @@
+Type: UnityEngine.ParticleSystem+TrailModule
+
+Method: System.Void .ctor(UnityEngine.ParticleSystem particleSystem)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r8,rcx
+	mov [rcx],rdx
+	je short 000000018064DC71h
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 000000018064DC60h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r8, rcx
+	003 Move [rcx], rdx
+	004 JumpIfEqual {25}
+	005 ShiftRight r8, 12
+	006 LoadAddress rcx, [0x184F85C40]
+	007 And r8, r8, 0x1FFFFF
+	008 Move rax, r8
+	009 ShiftRight rax, 6
+	010 And r8, r8, 63
+	011 LoadAddress rdx, [rcx+rax*8]
+	012 Nop 
+	013 Nop 
+	014 Nop 
+	015 Move rax, [rdx]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r8"
+	018 Compare rax, [rdx]
+	019 JumpIfNotEqual {22}
+	020 Move [rdx], rcx
+	021 Goto {23}
+	022 Move rax, [rdx]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Return 
+
+Method: System.Boolean get_enabled()
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mov rax,[184F3CBB0h]
+	mov rbx,rcx
+	test rax,rax
+	jne short 000000018388905Dh
+	lea rcx,[183DF6898h]
+	call 00000001804C9E80h
+	test rax,rax
+	je short 0000000183889068h
+	mov [184F3CBB0h],rax
+	mov rcx,rbx
+	add rsp,20h
+	pop rbx
+	jmp rax
+	lea rcx,[183DF6898h]
+	call 00000001804C9B20h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001804C78B0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rax, [0x184F3CBB0]
+	005 Move rbx, rcx
+	006 Compare rax, 0
+	007 JumpIfNotEqual {13}
+	008 LoadAddress rcx, [0x183DF6898]
+	009 Call "InternalCalls_Resolve", rcx, rdx, r8, r9
+	010 Compare rax, 0
+	011 JumpIfEqual {18}
+	012 Move [0x184F3CBB0], rax
+	013 Move rcx, rbx
+	014 ShiftStack 32
+	015 Move rbx, stack:0x0
+	016 ShiftStack 8
+	017 CallNoReturn rax
+	018 LoadAddress rcx, [0x183DF6898]
+	019 Call 0x1804C9B20, rcx, rdx, r8, r9
+	020 Move rcx, rax
+	021 Move rdx, 0
+	022 Call "il2cpp_vm_exception_raise", rcx, rdx, r8, r9
+
+Method: System.Boolean get_worldSpace()
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mov rax,[184F3CBB8h]
+	mov rbx,rcx
+	test rax,rax
+	jne short 00000001838890ADh
+	lea rcx,[183DF68D0h]
+	call 00000001804C9E80h
+	test rax,rax
+	je short 00000001838890B8h
+	mov [184F3CBB8h],rax
+	mov rcx,rbx
+	add rsp,20h
+	pop rbx
+	jmp rax
+	lea rcx,[183DF68D0h]
+	call 00000001804C9B20h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001804C78B0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rax, [0x184F3CBB8]
+	005 Move rbx, rcx
+	006 Compare rax, 0
+	007 JumpIfNotEqual {13}
+	008 LoadAddress rcx, [0x183DF68D0]
+	009 Call "InternalCalls_Resolve", rcx, rdx, r8, r9
+	010 Compare rax, 0
+	011 JumpIfEqual {18}
+	012 Move [0x184F3CBB8], rax
+	013 Move rcx, rbx
+	014 ShiftStack 32
+	015 Move rbx, stack:0x0
+	016 ShiftStack 8
+	017 CallNoReturn rax
+	018 LoadAddress rcx, [0x183DF68D0]
+	019 Call 0x1804C9B20, rcx, rdx, r8, r9
+	020 Move rcx, rax
+	021 Move rdx, 0
+	022 Call "il2cpp_vm_exception_raise", rcx, rdx, r8, r9
+

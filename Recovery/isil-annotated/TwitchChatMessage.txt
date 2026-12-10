@@ -1,0 +1,65 @@
+Type: Core.Twitch.TwitchChatMessage
+  FIELD +0x10 (16) TwitchChatMessage.MessageId : string
+  FIELD +0x18 (24) TwitchChatMessage.ChatterUserId : string
+  FIELD +0x20 (32) TwitchChatMessage.ChatterLogin : string
+  FIELD +0x28 (40) TwitchChatMessage.ChatterDisplayName : string
+  FIELD +0x30 (48) TwitchChatMessage.Text : string
+  FIELD +0x38 (56) TwitchChatMessage.Color : string
+  FIELD +0x40 (64) TwitchChatMessage.IsBroadcaster : bool
+  FIELD +0x41 (65) TwitchChatMessage.IsModerator : bool
+  FIELD +0x42 (66) TwitchChatMessage.IsVip : bool
+  FIELD +0x43 (67) TwitchChatMessage.IsSubscriber : bool
+  FIELD +0x48 (72) TwitchChatMessage.ReceivedUtc : System.DateTime
+
+Method: Core.Twitch.ChatterInfo GetChatter()
+
+Disassembly:
+	push rbx
+	sub rsp,30h
+	mov rax,[rdx+18h]
+	mov rbx,rcx
+	mov r8,[rdx+20h]
+	xor ecx,ecx
+	mov r9,[rdx+28h]
+	xorps xmm0,xmm0
+	mov [rsp+20h],rcx
+	mov rdx,rax
+	movups [rbx],xmm0
+	mov [rbx+10h],rcx
+	mov rcx,rbx
+	call 00000001807E4950h
+	mov rax,rbx
+	add rsp,30h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -48
+	004 Move rax, [rdx+24]
+	005 Move rbx, rcx
+	006 Move r8, [rdx+32]
+	007 Move rcx, 0
+	008 Move r9, [rdx+40]
+	009 Move xmm0, 0
+	010 Move stack:0x20, rcx
+	011 Move rdx, rax
+	012 Move [rbx], xmm0
+	013 Move [rbx+16], rcx
+	014 Move rcx, rbx
+	015 Call 0x1807E4950, rcx, rdx, r8, r9    ; Core.Twitch.ChatterInfo::.ctor(System.String,System.String,System.String) | Core.Common.UIDCollectionBase`1+Ref::.ctor(Core.Utils.UID,Core.Utils.UID,System.String) | System.Runtime.Serialization.SerializationEntry::.ctor(System.String,System.Object,System.Type)
+	016 Move rax, rbx
+	017 ShiftStack 48
+	018 Move rbx, stack:0x0
+	019 ShiftStack 8
+	020 Return rax
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

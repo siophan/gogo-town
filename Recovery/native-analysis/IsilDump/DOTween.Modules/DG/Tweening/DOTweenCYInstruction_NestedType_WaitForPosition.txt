@@ -1,0 +1,103 @@
+Type: DG.Tweening.DOTweenCYInstruction+WaitForPosition
+
+Method: System.Boolean get_keepWaiting()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx+10h]
+	test rax,rax
+	je short 000000018061C0E4h
+	cmp byte ptr [rax+0E8h],0
+	jne short 000000018061C0BDh
+	xor al,al
+	add rsp,28h
+	ret
+	mov edx,[rax+10Ch]
+	movss xmm0,dword ptr [rcx+18h]
+	inc edx
+	movd xmm1,edx
+	cvtdq2ps xmm1,xmm1
+	mulss xmm1,dword ptr [rax+104h]
+	comiss xmm0,xmm1
+	seta al
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx+16]
+	003 Compare rax, 0
+	004 JumpIfEqual {20}
+	005 Compare [rax+232], 0
+	006 JumpIfNotEqual {10}
+	007 Move rax, 0
+	008 ShiftStack 40
+	009 Return rax
+	010 Move rdx, [rax+268]
+	011 Move xmm0, [rcx+24]
+	012 Add rdx, rdx, 1
+	013 Move xmm1, rdx
+	014 Move xmm1, xmm1
+	015 Multiply xmm1, xmm1, [rax+260]
+	016 Compare xmm0, xmm1
+	017 NotImplemented "seta al"
+	018 ShiftStack 40
+	019 Return rax
+	020 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor(DG.Tweening.Tween tween, System.Single position)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r9,rcx
+	mov [rcx+10h],rdx
+	je short 000000018061C14Ah
+	lea r8,[rcx+10h]
+	shr r8,0Ch
+	lea r10,[184F85C40h]
+	and r8d,1FFFFFh
+	mov edx,r8d
+	shr rdx,6
+	and r8d,3Fh
+	prefetchw [r10+rdx*8]
+	nop word ptr [rax+rax]
+	mov rax,[r10+rdx*8]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [r10+rdx*8],rcx
+	jne short 000000018061C130h
+	movss dword ptr [r9+18h],xmm2
+	ret
+	movss dword ptr [rcx+18h],xmm2
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r9, rcx
+	003 Move [rcx+16], rdx
+	004 JumpIfEqual {26}
+	005 LoadAddress r8, [rcx+16]
+	006 ShiftRight r8, 12
+	007 LoadAddress r10, [0x184F85C40]
+	008 And r8, r8, 0x1FFFFF
+	009 Move rdx, r8
+	010 ShiftRight rdx, 6
+	011 And r8, r8, 63
+	012 Nop 
+	013 Nop 
+	014 Move rax, [r10+rdx*8]
+	015 Move rcx, rax
+	016 NotImplemented "bts rcx,r8"
+	017 Compare rax, [r10+rdx*8]
+	018 JumpIfNotEqual {21}
+	019 Move [r10+rdx*8], rcx
+	020 Goto {22}
+	021 Move rax, [r10+rdx*8]
+	022 Nop 
+	023 JumpIfNotEqual {14}
+	024 Move [r9+24], xmm2
+	025 Return 
+	026 Move [rcx+24], xmm2
+	027 Return 
+

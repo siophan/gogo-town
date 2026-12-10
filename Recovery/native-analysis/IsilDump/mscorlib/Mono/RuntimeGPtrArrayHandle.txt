@@ -1,0 +1,208 @@
+Type: Mono.RuntimeGPtrArrayHandle
+
+Method: System.Void .ctor(System.IntPtr ptr)
+
+Disassembly:
+	mov [rcx],rdx
+	ret
+
+ISIL:
+	001 Move [rcx], rdx
+	002 Return 
+
+Method: System.Int32 get_Length()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx]
+	test rax,rax
+	je short 00000001827E0174h
+	mov eax,[rax+8]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx]
+	003 Compare rax, 0
+	004 JumpIfEqual {8}
+	005 Move rax, [rax+8]
+	006 ShiftStack 40
+	007 Return rax
+	008 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.IntPtr get_Item(System.Int32 i)
+
+Disassembly:
+	xor r8d,r8d
+	jmp near ptr 00000001827E0190h
+
+ISIL:
+	001 Move r8, 0
+	002 Call RuntimeGPtrArrayHandle.Lookup, rcx, rdx
+	003 Return rax
+
+Method: System.IntPtr Lookup(System.Int32 i)
+
+Disassembly:
+	sub rsp,28h
+	test edx,edx
+	js short 00000001827E01B9h
+	mov rax,[rcx]
+	test rax,rax
+	je short 00000001827E01FBh
+	cmp edx,[rax+8]
+	jge short 00000001827E01B9h
+	test rax,rax
+	je short 00000001827E01FBh
+	mov rax,[rax]
+	movsxd rcx,edx
+	mov rax,[rax+rcx*8]
+	add rsp,28h
+	ret
+	lea rcx,[184D31480h]
+	mov [rsp+20h],rbx
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	xor edx,edx
+	mov rcx,rax
+	mov rbx,rax
+	call 00000001829F9560h
+	lea rcx,[184CFE790h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+	mov rbx,[rsp+20h]
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare rdx, 0
+	003 JumpIfSign {16}
+	004 Move rax, [rcx]
+	005 Compare rax, 0
+	006 JumpIfEqual {31}
+	007 Compare rdx, [rax+8]
+	008 JumpIfGreaterOrEqual {16}
+	009 Compare rax, 0
+	010 JumpIfEqual {31}
+	011 Move rax, [rax]
+	012 Move rcx, rdx
+	013 Move rax, [rax+rcx*8]
+	014 ShiftStack 40
+	015 Return rax
+	016 LoadAddress rcx, [0x184D31480]
+	017 Move stack:0x20, rbx
+	018 Call 0x1804BA560, rcx, rdx, r8, r9
+	019 Move rcx, rax
+	020 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	021 Move rdx, 0
+	022 Move rcx, rax
+	023 Move rbx, rax
+	024 Call IndexOutOfRangeException..ctor, rcx, rdx
+	025 LoadAddress rcx, [0x184CFE790]
+	026 Call 0x1804BA560, rcx, rdx, r8, r9
+	027 Move rdx, rax
+	028 Move rcx, rbx
+	029 Call 0x1804BA980, rcx, rdx, r8, r9
+	030 Move rbx, stack:0x20
+	031 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void GPtrArrayFree(Mono.RuntimeStructs+GPtrArray* value)
+
+Disassembly:
+	test rcx,rcx
+	je short 00000001827E0241h
+	push rbx
+	sub rsp,20h
+	cmp qword ptr [rcx],0
+	mov rbx,rcx
+	je short 00000001827E0233h
+	mov rcx,[rcx]
+	call qword ptr [184F22618h]
+	mov qword ptr [rbx],0
+	mov rcx,rbx
+	call qword ptr [184F22618h]
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 Compare rcx, 0
+	002 JumpIfEqual {17}
+	003 ShiftStack -8
+	004 Move stack:0x0, rbx
+	005 ShiftStack -32
+	006 Compare [rcx], 0
+	007 Move rbx, rcx
+	008 JumpIfEqual {12}
+	009 Move rcx, [rcx]
+	010 Call 0, rcx, rdx, r8, r9, stack:0x0, stack:0x8, stack:0x10, stack:0x18, stack:0x20, stack:0x28, stack:0x30, stack:0x38, stack:0x40
+	011 Move [rbx], 0
+	012 Move rcx, rbx
+	013 Call 0, rcx, rdx, r8, r9, stack:0x0, stack:0x8, stack:0x10, stack:0x18, stack:0x20, stack:0x28, stack:0x30, stack:0x38, stack:0x40
+	014 ShiftStack 32
+	015 Move rbx, stack:0x0
+	016 ShiftStack 8
+	017 Return 
+
+Method: System.Void DestroyAndFree(ref Mono.RuntimeGPtrArrayHandle h)
+
+Disassembly:
+	mov [rsp+8],rsi
+	push rdi
+	sub rsp,20h
+	mov rdi,[rcx]
+	mov rsi,rcx
+	test rdi,rdi
+	je short 00000001827E0296h
+	cmp qword ptr [rdi],0
+	je short 00000001827E027Bh
+	mov rcx,[rdi]
+	call qword ptr [184F22618h]
+	mov qword ptr [rdi],0
+	mov rcx,rdi
+	call qword ptr [184F22618h]
+	mov qword ptr [rsi],0
+	mov rsi,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	mov rsi,[rsp+30h]
+	mov qword ptr [rcx],0
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rsi
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Move rdi, [rcx]
+	006 Move rsi, rcx
+	007 Compare rdi, 0
+	008 JumpIfEqual {22}
+	009 Compare [rdi], 0
+	010 JumpIfEqual {14}
+	011 Move rcx, [rdi]
+	012 Call 0, rcx, rdx, r8, r9, stack:0x0, stack:0x8, stack:0x10, stack:0x18, stack:0x20, stack:0x28, stack:0x30, stack:0x38, stack:0x40
+	013 Move [rdi], 0
+	014 Move rcx, rdi
+	015 Call 0, rcx, rdx, r8, r9, stack:0x0, stack:0x8, stack:0x10, stack:0x18, stack:0x20, stack:0x28, stack:0x30, stack:0x38, stack:0x40
+	016 Move [rsi], 0
+	017 Move rsi, stack:0x30
+	018 ShiftStack 32
+	019 Move rdi, stack:0x0
+	020 ShiftStack 8
+	021 Return 
+	022 Move rsi, stack:0x30
+	023 Move [rcx], 0
+	024 ShiftStack 32
+	025 Move rdi, stack:0x0
+	026 ShiftStack 8
+	027 Return 
+

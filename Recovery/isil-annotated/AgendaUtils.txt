@@ -1,0 +1,194 @@
+Type: Core.Calendar.Agenda.AgendaUtils
+
+Method: Core.Calendar.Agenda.AgendaUtils+AgendaDisplay GetPrintableAgenda(Core.Calendar.CalendarTime a_time, System.Boolean a_showAll = False)
+
+Disassembly:
+	mov [rsp+10h],rbp
+	mov [rsp+18h],rsi
+	push rdi
+	sub rsp,80h
+	cmp byte ptr [184F2A124h],0
+	movzx ebp,r8b
+	mov rdi,rdx
+	mov rsi,rcx
+	jne short 0000000180CD377Dh
+	lea rcx,[184D54380h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F2A124h],1
+	call 000000018000BB30h
+	test rax,rax
+	je near ptr 0000000180CD3810h
+	mov [rsp+90h],rbx
+	xor edx,edx
+	mov rbx,[rax+60h]
+	mov r8d,0B0h
+	mov rcx,rsi
+	call 00000001805791C0h
+	movups xmm0,[rdi]
+	movzx r9d,bpl
+	lea r8,[rsp+30h]
+	movups xmm1,[rdi+10h]
+	mov rdx,rbx
+	mov rcx,rsi
+	movaps [rsp+30h],xmm0
+	movups xmm0,[rdi+20h]
+	mov qword ptr [rsp+20h],0
+	movaps [rsp+40h],xmm1
+	movups xmm1,[rdi+30h]
+	movaps [rsp+50h],xmm0
+	movups xmm0,[rdi+40h]
+	movaps [rsp+60h],xmm1
+	movaps [rsp+70h],xmm0
+	call 0000000180CD4190h
+	mov rbx,[rsp+90h]
+	lea r11,[rsp+80h]
+	mov rbp,[r11+18h]
+	mov rax,rsi
+	mov rsi,[r11+20h]
+	mov rsp,r11
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x10, rbp
+	002 Move stack:0x18, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -128
+	006 Compare [0x184F2A124], 0
+	007 Move rbp, r8
+	008 Move rdi, rdx
+	009 Move rsi, rcx
+	010 JumpIfNotEqual {15}
+	011 LoadAddress rcx, [0x184D54380]    ; [184D54380]=MethodRef:T Core.Managers.SingletonManager`1<Core.Calendar.CalendarManager>.get_Instance
+	012 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	013 Or stack:0x0, stack:0x0, 0
+	014 Move [0x184F2A124], 1
+	015 Call 0x18000BB30, rcx, rdx, r8, r9
+	016 Compare rax, 0
+	017 JumpIfEqual {49}
+	018 Move stack:0x90, rbx
+	019 Move rdx, 0
+	020 Move rbx, [rax+96]
+	021 Move r8, 176
+	022 Move rcx, rsi
+	023 Call 0x1805791C0, rcx, rdx, r8, r9
+	024 Move xmm0, [rdi]
+	025 Move r9, rbp
+	026 LoadAddress r8, stack:0x30
+	027 Move xmm1, [rdi+16]
+	028 Move rdx, rbx
+	029 Move rcx, rsi
+	030 Move stack:0x30, xmm0
+	031 Move xmm0, [rdi+32]
+	032 Move stack:0x20, 0
+	033 Move stack:0x40, xmm1
+	034 Move xmm1, [rdi+48]
+	035 Move stack:0x50, xmm0
+	036 Move xmm0, [rdi+64]
+	037 Move stack:0x60, xmm1
+	038 Move stack:0x70, xmm0
+	039 Call AgendaDisplay..ctor, rcx, rdx, r8, r9
+	040 Move rbx, stack:0x90
+	041 LoadAddress r11, stack:0x80
+	042 Move rbp, [r11+24]
+	043 Move rax, rsi
+	044 Move rsi, [r11+32]
+	045 Move rsp, r11
+	046 Move rdi, stack:0x0
+	047 ShiftStack 8
+	048 Return rax
+	049 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: Core.Calendar.CalendarTime ClampTime(Core.Calendar.CalendarTime a_time, Core.Calendar.CalendarTime a_min, Core.Calendar.CalendarTime a_max)
+
+Disassembly:
+	sub rsp,58h
+	movups xmm3,[rdx]
+	mov rax,rcx
+	movups xmm2,[r8]
+	comisd xmm2,xmm3
+	ja short 0000000180CD3892h
+	movups xmm2,[r9]
+	comisd xmm3,xmm2
+	ja short 0000000180CD3866h
+	movups xmm1,[rdx+10h]
+	movups xmm0,[rdx+20h]
+	movups [rcx],xmm3
+	movups [rcx+10h],xmm1
+	movups xmm1,[rdx+30h]
+	movups [rcx+20h],xmm0
+	movups xmm0,[rdx+40h]
+	movups [rcx+30h],xmm1
+	movups [rcx+40h],xmm0
+	add rsp,58h
+	ret
+	movups xmm1,[r9+10h]
+	movups xmm0,[r9+20h]
+	movups [rcx],xmm2
+	movups [rcx+10h],xmm1
+	movups xmm1,[r9+30h]
+	movups [rcx+20h],xmm0
+	movups xmm0,[r9+40h]
+	movups [rcx+30h],xmm1
+	movups [rcx+40h],xmm0
+	add rsp,58h
+	ret
+	movups xmm1,[r8+10h]
+	movups xmm0,[r8+20h]
+	movups [rcx],xmm2
+	movups [rcx+10h],xmm1
+	movups xmm1,[r8+30h]
+	movups [rcx+20h],xmm0
+	movups xmm0,[r8+40h]
+	movups [rcx+30h],xmm1
+	movups [rcx+40h],xmm0
+	add rsp,58h
+	ret
+
+ISIL:
+	001 ShiftStack -88
+	002 Move xmm3, [rdx]
+	003 Move rax, rcx
+	004 Move xmm2, [r8]
+	005 NotImplemented "comisd xmm2,xmm3"
+	006 JumpIfGreater {32}
+	007 Move xmm2, [r9]
+	008 NotImplemented "comisd xmm3,xmm2"
+	009 JumpIfGreater {21}
+	010 Move xmm1, [rdx+16]
+	011 Move xmm0, [rdx+32]
+	012 Move [rcx], xmm3
+	013 Move [rcx+16], xmm1
+	014 Move xmm1, [rdx+48]
+	015 Move [rcx+32], xmm0
+	016 Move xmm0, [rdx+64]
+	017 Move [rcx+48], xmm1
+	018 Move [rcx+64], xmm0
+	019 ShiftStack 88
+	020 Return rax
+	021 Move xmm1, [r9+16]
+	022 Move xmm0, [r9+32]
+	023 Move [rcx], xmm2
+	024 Move [rcx+16], xmm1
+	025 Move xmm1, [r9+48]
+	026 Move [rcx+32], xmm0
+	027 Move xmm0, [r9+64]
+	028 Move [rcx+48], xmm1
+	029 Move [rcx+64], xmm0
+	030 ShiftStack 88
+	031 Return rax
+	032 Move xmm1, [r8+16]
+	033 Move xmm0, [r8+32]
+	034 Move [rcx], xmm2
+	035 Move [rcx+16], xmm1
+	036 Move xmm1, [r8+48]
+	037 Move [rcx+32], xmm0
+	038 Move xmm0, [r8+64]
+	039 Move [rcx+48], xmm1
+	040 Move [rcx+64], xmm0
+	041 ShiftStack 88
+	042 Return rax
+

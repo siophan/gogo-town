@@ -1,0 +1,148 @@
+Type: Interop+Kernel32+WIN32_FIND_DATA
+
+Method: System.ReadOnlySpan`1<System.Char> get_cFileName()
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F2FE28h],0
+	mov rdi,rdx
+	mov rbx,rcx
+	jne short 00000001827DD621h
+	lea rcx,[184CFE7B8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F2FE28h],1
+	mov qword ptr [rbx+8],104h
+	lea rax,[rdi+2Ch]
+	mov [rbx],rax
+	mov rax,rbx
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F2FE28], 0
+	006 Move rdi, rdx
+	007 Move rbx, rcx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184CFE7B8]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F2FE28], 1
+	013 Move [rbx+8], 260
+	014 LoadAddress rax, [rdi+44]
+	015 Move [rbx], rax
+	016 Move rax, rbx
+	017 Move rbx, stack:0x30
+	018 ShiftStack 32
+	019 Move rdi, stack:0x0
+	020 ShiftStack 8
+	021 Return rax
+
+Method: System.Void SetFileName(System.String fileName)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rsi
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F2FE29h],0
+	mov rdi,rdx
+	mov rsi,rcx
+	jne short 00000001827DD676h
+	lea rcx,[184D476A8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F2FE29h],1
+	test rdi,rdi
+	lea rbx,[rdi+14h]
+	cmove rbx,rdi
+	je short 00000001827DD6ECh
+	mov rcx,[184D476A8h]
+	mov edi,[rdi+10h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 00000001827DD69Bh
+	call 00000001804C1100h
+	mov r8d,103h
+	cmp edi,r8d
+	cmovle r8d,edi
+	movsxd rcx,r8d
+	test r8d,r8d
+	jle short 00000001827DD6D2h
+	mov rdx,rsi
+	sub rdx,rbx
+	nop word ptr [rax+rax]
+	movzx eax,word ptr [rbx]
+	mov [rbx+rdx+2Ch],ax
+	lea rbx,[rbx+2]
+	sub rcx,1
+	jne short 00000001827DD6C0h
+	mov rbx,[rsp+30h]
+	xor ecx,ecx
+	movsxd rax,r8d
+	mov [rsi+rax*2+2Ch],cx
+	mov rsi,[rsp+38h]
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -32
+	006 Compare [0x184F2FE29], 0
+	007 Move rdi, rdx
+	008 Move rsi, rcx
+	009 JumpIfNotEqual {14}
+	010 LoadAddress rcx, [0x184D476A8]
+	011 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	012 Or stack:0x0, stack:0x0, 0
+	013 Move [0x184F2FE29], 1
+	014 Compare rdi, 0
+	015 LoadAddress rbx, [rdi+20]
+	016 JumpIfNotEqual {18}
+	017 Move rbx, rdi
+	018 Nop 
+	019 JumpIfEqual {50}
+	020 Move rcx, typeof(System.Math)
+	021 Move rdi, [rdi+16]
+	022 Compare [rcx+228], 0
+	023 JumpIfNotEqual {25}
+	024 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	025 Move r8, 259
+	026 Compare rdi, r8
+	027 JumpIfGreater {29}
+	028 Move r8, rdi
+	029 Nop 
+	030 Move rcx, r8
+	031 Compare r8, 0
+	032 JumpIfLessOrEqual {41}
+	033 Move rdx, rsi
+	034 Subtract rdx, rdx, rbx
+	035 Nop 
+	036 Move rax, [rbx]
+	037 Move [rbx+44+rdx], rax
+	038 LoadAddress rbx, [rbx+2]
+	039 Subtract rcx, rcx, 1
+	040 JumpIfNotEqual {36}
+	041 Move rbx, stack:0x30
+	042 Move rcx, 0
+	043 Move rax, r8
+	044 Move [rsi+44+rax*2], rcx
+	045 Move rsi, stack:0x38
+	046 ShiftStack 32
+	047 Move rdi, stack:0x0
+	048 ShiftStack 8
+	049 Return 
+	050 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

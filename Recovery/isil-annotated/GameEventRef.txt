@@ -1,0 +1,216 @@
+Type: Core.GameEvents.GameEventRef
+  FIELD +0x0 (0) GameEventRef.m_event : Ref<GameEventCollection.Data>
+  FIELD +0x18 (24) GameEventRef.m_gameEvent : Core.GameEvents.ILogicEvent
+
+Method: Core.GameEvents.ILogicEvent get_GameEvent()
+
+Disassembly:
+	mov rax,[rcx+18h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+24]
+	002 Return rax
+
+Method: Core.Common.UIDCollectionBase`1+Ref<Core.GameEvents.GameEventCollection+Data> get_Event()
+
+Disassembly:
+	movups xmm0,[rdx]
+	mov rax,rcx
+	movsd xmm1,qword ptr [rdx+10h]
+	movups [rcx],xmm0
+	movsd qword ptr [rcx+10h],xmm1
+	ret
+
+ISIL:
+	001 Move xmm0, [rdx]
+	002 Move rax, rcx
+	003 Move xmm1, [rdx+16]
+	004 Move [rcx], xmm0
+	005 Move [rcx+16], xmm1
+	006 Return rax
+
+Method: System.Void Trigger(T a_owner)
+
+Disassembly:
+	mov [rsp+18h],rbx
+	mov [rsp+20h],rsi
+	push rdi
+	sub rsp,0A0h
+	cmp qword ptr [r8+38h],0
+	mov rbx,r8
+	mov rsi,rdx
+	mov rdi,rcx
+	jne short 000000018114CB4Ah
+	mov rcx,rbx
+	call 00000001804B77D0h
+	cmp qword ptr [rdi+18h],0
+	je near ptr 000000018114CC6Eh
+	mov [rsp+0B8h],r14
+	movups xmm0,[rdi]
+	mov rax,[rbx+38h]
+	xor ebx,ebx
+	mov r14,[rdi+18h]
+	movaps [rsp+20h],xmm0
+	movsd xmm0,qword ptr [rdi+10h]
+	mov rdi,[rax+8]
+	movzx eax,bx
+	mov r10,[r14]
+	movsd qword ptr [rsp+0B0h],xmm0
+	movzx r11d,word ptr [rdi+50h]
+	movzx r9d,word ptr [r10+12Eh]
+	mov rdx,[rdi+20h]
+	cmp bx,r9w
+	jae short 000000018114CBC9h
+	mov r8,[r10+0B0h]
+	nop word ptr [rax+rax]
+	movzx ecx,ax
+	add rcx,rcx
+	cmp [r8+rcx*8],rdx
+	je near ptr 000000018114CC83h
+	inc ax
+	cmp ax,r9w
+	jb short 000000018114CBB0h
+	movzx r8d,r11w
+	mov rcx,r14
+	call 00000001804B7C00h
+	mov rcx,[rax+8]
+	test byte ptr [rcx+53h],2
+	je short 000000018114CBEAh
+	mov rax,[rcx+40h]
+	mov rbx,[rax+8]
+	mov rcx,[rax]
+	mov rax,[rdi+40h]
+	mov [rsp+40h],rcx
+	mov [rsp+48h],rbx
+	mov rcx,[rax+10h]
+	mov [rsp+50h],rcx
+	lea rcx,[rsp+40h]
+	call 0000000180500CB0h
+	movups xmm0,[rsi]
+	mov r9,rax
+	lea r8,[rsp+60h]
+	movups xmm1,[rsi+10h]
+	mov r10,[rax+8]
+	lea rdx,[rsp+20h]
+	movaps [rsp+60h],xmm0
+	mov rcx,r14
+	movups xmm0,[rsi+20h]
+	movaps [rsp+70h],xmm1
+	movsd xmm1,qword ptr [rsi+30h]
+	movaps [rsp+80h],xmm0
+	movaps xmm0,[rsp+20h]
+	movsd qword ptr [rsp+90h],xmm1
+	movsd xmm1,qword ptr [rsp+0B0h]
+	movaps [rsp+20h],xmm0
+	movsd qword ptr [rsp+30h],xmm1
+	call r10
+	mov r14,[rsp+0B8h]
+	lea r11,[rsp+0A0h]
+	mov rbx,[r11+20h]
+	mov rsi,[r11+28h]
+	mov rsp,r11
+	pop rdi
+	ret
+	movzx edx,ax
+	add rdx,rdx
+	mov eax,[r8+rdx*8+8]
+	add eax,r11d
+	cdqe
+	shl rax,4
+	add rax,138h
+	add rax,r10
+	jmp near ptr 000000018114CBD5h
+
+ISIL:
+	001 Move stack:0x18, rbx
+	002 Move stack:0x20, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -160
+	006 Compare [r8+56], 0
+	007 Move rbx, r8
+	008 Move rsi, rdx
+	009 Move rdi, rcx
+	010 JumpIfNotEqual {13}
+	011 Move rcx, rbx
+	012 Call 0x1804B77D0, rcx, rdx, r8, r9
+	013 Compare [rdi+24], 0
+	014 JumpIfEqual {75}
+	015 Move stack:0xB8, r14
+	016 Move xmm0, [rdi]
+	017 Move rax, [rbx+56]
+	018 Move rbx, 0
+	019 Move r14, [rdi+24]
+	020 Move stack:0x20, xmm0
+	021 Move xmm0, [rdi+16]
+	022 Move rdi, [rax+8]
+	023 Move rax, rbx
+	024 Move r10, [r14]
+	025 Move stack:0xB0, xmm0
+	026 Move r11, [rdi+80]
+	027 Move r9, [r10+302]
+	028 Move rdx, [rdi+32]
+	029 Compare rbx, r9
+	030 JumpIfGreaterOrEqual {40}
+	031 Move r8, [r10+176]
+	032 Nop 
+	033 Move rcx, rax
+	034 Add rcx, rcx, rcx
+	035 Compare [r8+rcx*8], rdx
+	036 JumpIfEqual {82}
+	037 Add rax, rax, 1
+	038 Compare rax, r9
+	039 JumpIfLess {33}
+	040 Move r8, r11
+	041 Move rcx, r14
+	042 Call 0x1804B7C00, rcx, rdx, r8, r9
+	043 Move rcx, [rax+8]
+	044 Compare [rcx+83], 2
+	045 JumpIfEqual {49}
+	046 Move rax, [rcx+64]
+	047 Move rbx, [rax+8]
+	048 Move rcx, [rax]
+	049 Move rax, [rdi+64]
+	050 Move stack:0x40, rcx
+	051 Move stack:0x48, rbx
+	052 Move rcx, [rax+16]
+	053 Move stack:0x50, rcx
+	054 LoadAddress rcx, stack:0x40
+	055 Call 0x180500CB0, rcx, rdx, r8, r9
+	056 Move xmm0, [rsi]
+	057 Move r9, rax
+	058 LoadAddress r8, stack:0x60
+	059 Move xmm1, [rsi+16]
+	060 Move r10, [rax+8]
+	061 LoadAddress rdx, stack:0x20
+	062 Move stack:0x60, xmm0
+	063 Move rcx, r14
+	064 Move xmm0, [rsi+32]
+	065 Move stack:0x70, xmm1
+	066 Move xmm1, [rsi+48]
+	067 Move stack:0x80, xmm0
+	068 Move xmm0, stack:0x20
+	069 Move stack:0x90, xmm1
+	070 Move xmm1, stack:0xB0
+	071 Move stack:0x20, xmm0
+	072 Move stack:0x30, xmm1
+	073 Call r10
+	074 Move r14, stack:0xB8
+	075 LoadAddress r11, stack:0xA0
+	076 Move rbx, [r11+32]
+	077 Move rsi, [r11+40]
+	078 Move rsp, r11
+	079 Move rdi, stack:0x0
+	080 ShiftStack 8
+	081 Return 
+	082 Move rdx, rax
+	083 Add rdx, rdx, rdx
+	084 Move rax, [r8+8+rdx*8]
+	085 Add rax, rax, r11
+	086 Move rax, rax
+	087 ShiftLeft rax, 4
+	088 Add rax, rax, 312
+	089 Add rax, rax, r10
+	090 Goto {43}
+

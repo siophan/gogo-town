@@ -1,0 +1,53 @@
+Type: Microsoft.Win32.Win32Native
+
+Method: System.String GetMessage(System.Int32 hr)
+
+Disassembly:
+	mov [rsp+8],ecx
+	sub rsp,28h
+	cmp byte ptr [184F2FF88h],0
+	jne short 00000001828060C9h
+	lea rcx,[184D5B3C8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F2FF88h],1
+	xor edx,edx
+	lea rcx,[rsp+30h]
+	call 00000001829FA8C0h
+	mov rcx,[184D5B3C8h]
+	xor r8d,r8d
+	mov rdx,rax
+	add rsp,28h
+	jmp near ptr 000000018280BD50h
+
+ISIL:
+	001 Move stack:0x8, rcx
+	002 ShiftStack -40
+	003 Compare [0x184F2FF88], 0
+	004 JumpIfNotEqual {9}
+	005 LoadAddress rcx, [0x184D5B3C8]
+	006 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	007 Or stack:0x0, stack:0x0, 0
+	008 Move [0x184F2FF88], 1
+	009 Move rdx, 0
+	010 LoadAddress rcx, stack:0x30
+	011 Call Int32.ToString, rcx, rdx
+	012 Move rcx, "Error "
+	013 Move r8, 0
+	014 Move rdx, rax
+	015 ShiftStack 40
+	016 Call String.Concat, rcx, rdx, r8
+	017 Return rax
+
+Method: System.Int32 MakeHRFromErrorCode(System.Int32 errorCode)
+
+Disassembly:
+	or ecx,80070000h
+	mov eax,ecx
+	ret
+
+ISIL:
+	001 Or rcx, rcx, 0x80070000
+	002 Move rax, rcx
+	003 Return rax
+

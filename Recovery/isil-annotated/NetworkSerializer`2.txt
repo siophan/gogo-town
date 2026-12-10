@@ -1,0 +1,314 @@
+Type: Core.Utils.NetworkSerializer`2
+  FIELD +0x0 (0) NetworkSerializer`2.m_serializer1 : INetworkSerializer<T1>
+  FIELD +0x0 (0) NetworkSerializer`2.m_serializer2 : INetworkSerializer<T2>
+
+Method: System.Void .ctor(Core.Utils.INetworkSerializer`1<T1> serializer1, Core.Utils.INetworkSerializer`1<T2> serializer2)
+
+Disassembly:
+	mov eax,[184F26B80h]
+	lea r11,[184F3F960h]
+	mov [rcx+10h],rdx
+	mov r10,r8
+	mov r8,rcx
+	test eax,eax
+	je short 000000018067A63Fh
+	lea r9,[rcx+10h]
+	shr r9,0Ch
+	and r9d,1FFFFFh
+	mov eax,r9d
+	shr rax,6
+	and r9d,3Fh
+	lea rdx,[r11+rax*8]
+	prefetchw [rdx+462E0h]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 000000018067A620h
+	mov eax,[184F26B80h]
+	mov [r8+18h],r10
+	test eax,eax
+	je short 000000018067A689h
+	add r8,18h
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[r11+rax*8]
+	prefetchw [rdx+462E0h]
+	nop dword ptr [rax]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 000000018067A670h
+	ret
+
+ISIL:
+	001 Move rax, [0x184F26B80]
+	002 LoadAddress r11, [0x184F3F960]
+	003 Move [rcx+16], rdx
+	004 Move r10, r8
+	005 Move r8, rcx
+	006 Compare rax, 0
+	007 JumpIfEqual {27}
+	008 LoadAddress r9, [rcx+16]
+	009 ShiftRight r9, 12
+	010 And r9, r9, 0x1FFFFF
+	011 Move rax, r9
+	012 ShiftRight rax, 6
+	013 And r9, r9, 63
+	014 LoadAddress rdx, [r11+rax*8]
+	015 Nop 
+	016 Move rax, [rdx+0x462E0]
+	017 Move rcx, rax
+	018 NotImplemented "bts rcx,r9"
+	019 Compare rax, [rdx+0x462E0]
+	020 JumpIfNotEqual {23}
+	021 Move [rdx+0x462E0], rcx
+	022 Goto {24}
+	023 Move rax, [rdx+0x462E0]
+	024 Nop 
+	025 JumpIfNotEqual {16}
+	026 Move rax, [0x184F26B80]
+	027 Move [r8+24], r10
+	028 Compare rax, 0
+	029 JumpIfEqual {49}
+	030 Add r8, r8, 24
+	031 ShiftRight r8, 12
+	032 And r8, r8, 0x1FFFFF
+	033 Move rax, r8
+	034 ShiftRight rax, 6
+	035 And r8, r8, 63
+	036 LoadAddress rdx, [r11+rax*8]
+	037 Nop 
+	038 Nop 
+	039 Move rax, [rdx+0x462E0]
+	040 Move rcx, rax
+	041 NotImplemented "bts rcx,r8"
+	042 Compare rax, [rdx+0x462E0]
+	043 JumpIfNotEqual {46}
+	044 Move [rdx+0x462E0], rcx
+	045 Goto {47}
+	046 Move rax, [rdx+0x462E0]
+	047 Nop 
+	048 JumpIfNotEqual {39}
+	049 Return 
+
+Method: System.Void Write(Core.Serialization.SerializerNetworkWrite writer, T1 value1, T2 value2)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rbp
+	mov [rsp+18h],rsi
+	push rdi
+	push r14
+	push r15
+	sub rsp,30h
+	mov rbp,[rcx+10h]
+	movzx r15d,r9b
+	mov rsi,[rsp+70h]
+	mov r14d,r8d
+	mov rdi,rdx
+	mov rbx,rcx
+	test rbp,rbp
+	je short 0000000181C070A5h
+	mov rax,[rsi+20h]
+	mov r10,[rax+0C0h]
+	mov rax,[r10]
+	test byte ptr [rax+135h],1
+	jne short 0000000181C07092h
+	mov rcx,rax
+	call 00000001804B7750h
+	mov r9,rdi
+	mov [rsp+20h],r14d
+	mov r8,rbp
+	mov rdx,rax
+	call 000000018021D970h
+	mov rbx,[rbx+18h]
+	test rbx,rbx
+	je short 0000000181C070E1h
+	mov rax,[rsi+20h]
+	mov rcx,[rax+0C0h]
+	mov rax,[rcx+10h]
+	test byte ptr [rax+135h],1
+	jne short 0000000181C070CEh
+	mov rcx,rax
+	call 00000001804B7750h
+	mov r9,rdi
+	mov [rsp+20h],r15b
+	mov r8,rbx
+	mov rdx,rax
+	call 000000018021D790h
+	mov rbx,[rsp+50h]
+	mov rbp,[rsp+58h]
+	mov rsi,[rsp+60h]
+	add rsp,30h
+	pop r15
+	pop r14
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rbp
+	003 Move stack:0x18, rsi
+	004 ShiftStack -8
+	005 Move stack:0x0, rdi
+	006 ShiftStack -8
+	007 Move stack:0x0, r14
+	008 ShiftStack -8
+	009 Move stack:0x0, r15
+	010 ShiftStack -48
+	011 Move rbp, [rcx+16]
+	012 Move r15, r9
+	013 Move rsi, stack:0x70
+	014 Move r14, r8
+	015 Move rdi, rdx
+	016 Move rbx, rcx
+	017 Compare rbp, 0
+	018 JumpIfEqual {31}
+	019 Move rax, [rsi+32]
+	020 Move r10, [rax+192]
+	021 Move rax, [r10]
+	022 Compare [rax+309], 1
+	023 JumpIfNotEqual {26}
+	024 Move rcx, rax
+	025 Call 0x1804B7750, rcx, rdx, r8, r9
+	026 Move r9, rdi
+	027 Move stack:0x20, r14
+	028 Move r8, rbp
+	029 Move rdx, rax
+	030 Call 0x18021D970, rcx, rdx, r8, r9
+	031 Move rbx, [rbx+24]
+	032 Compare rbx, 0
+	033 JumpIfEqual {46}
+	034 Move rax, [rsi+32]
+	035 Move rcx, [rax+192]
+	036 Move rax, [rcx+16]
+	037 Compare [rax+309], 1
+	038 JumpIfNotEqual {41}
+	039 Move rcx, rax
+	040 Call 0x1804B7750, rcx, rdx, r8, r9
+	041 Move r9, rdi
+	042 Move stack:0x20, r15
+	043 Move r8, rbx
+	044 Move rdx, rax
+	045 Call 0x18021D790, rcx, rdx, r8, r9
+	046 Move rbx, stack:0x50
+	047 Move rbp, stack:0x58
+	048 Move rsi, stack:0x60
+	049 ShiftStack 48
+	050 Move r15, stack:0x0
+	051 ShiftStack 8
+	052 Move r14, stack:0x0
+	053 ShiftStack 8
+	054 Move rdi, stack:0x0
+	055 ShiftStack 8
+	056 Return 
+
+Method: System.ValueTuple`2<T1, T2> Read(Core.Serialization.SerializerNetworkRead reader)
+
+Disassembly:
+	mov [rsp+10h],rbx
+	mov [rsp+18h],rbp
+	mov [rsp+20h],rsi
+	push rdi
+	sub rsp,20h
+	mov rsi,[rcx+10h]
+	mov rbx,r8
+	mov rbp,rdx
+	mov rdi,rcx
+	test rsi,rsi
+	je near ptr 0000000181C071BBh
+	mov rax,[r8+20h]
+	mov r9,[rax+0C0h]
+	mov rax,[r9]
+	test byte ptr [rax+135h],1
+	jne short 0000000181C07149h
+	mov rcx,rax
+	call 00000001804B7750h
+	mov r9,rbp
+	mov r8,rsi
+	mov rdx,rax
+	call 000000018021D700h
+	mov esi,eax
+	mov rdi,[rdi+18h]
+	test rdi,rdi
+	je short 0000000181C071BBh
+	mov rcx,[rbx+20h]
+	mov rdx,[rcx+0C0h]
+	mov rax,[rdx+10h]
+	test byte ptr [rax+135h],1
+	jne short 0000000181C07182h
+	mov rcx,rax
+	call 00000001804B7750h
+	mov qword ptr [rsp+30h],0
+	mov r9,rbp
+	mov r8,rdi
+	mov [rsp+30h],esi
+	mov rdx,rax
+	call 000000018021D700h
+	mov rbx,[rsp+38h]
+	mov rbp,[rsp+40h]
+	mov rsi,[rsp+48h]
+	mov [rsp+34h],al
+	mov rax,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x10, rbx
+	002 Move stack:0x18, rbp
+	003 Move stack:0x20, rsi
+	004 ShiftStack -8
+	005 Move stack:0x0, rdi
+	006 ShiftStack -32
+	007 Move rsi, [rcx+16]
+	008 Move rbx, r8
+	009 Move rbp, rdx
+	010 Move rdi, rcx
+	011 Compare rsi, 0
+	012 JumpIfEqual {50}
+	013 Move rax, [r8+32]
+	014 Move r9, [rax+192]
+	015 Move rax, [r9]
+	016 Compare [rax+309], 1
+	017 JumpIfNotEqual {20}
+	018 Move rcx, rax
+	019 Call 0x1804B7750, rcx, rdx, r8, r9
+	020 Move r9, rbp
+	021 Move r8, rsi
+	022 Move rdx, rax
+	023 Call 0x18021D700, rcx, rdx, r8, r9
+	024 Move rsi, rax
+	025 Move rdi, [rdi+24]
+	026 Compare rdi, 0
+	027 JumpIfEqual {50}
+	028 Move rcx, [rbx+32]
+	029 Move rdx, [rcx+192]
+	030 Move rax, [rdx+16]
+	031 Compare [rax+309], 1
+	032 JumpIfNotEqual {35}
+	033 Move rcx, rax
+	034 Call 0x1804B7750, rcx, rdx, r8, r9
+	035 Move stack:0x30, 0
+	036 Move r9, rbp
+	037 Move r8, rdi
+	038 Move stack:0x30, rsi
+	039 Move rdx, rax
+	040 Call 0x18021D700, rcx, rdx, r8, r9
+	041 Move rbx, stack:0x38
+	042 Move rbp, stack:0x40
+	043 Move rsi, stack:0x48
+	044 Move stack:0x34, rax
+	045 Move rax, stack:0x30
+	046 ShiftStack 32
+	047 Move rdi, stack:0x0
+	048 ShiftStack 8
+	049 Return rax
+	050 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

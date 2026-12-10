@@ -1,0 +1,107 @@
+Type: Newtonsoft.Json.Linq.JsonCloneSettings
+
+Method: System.Void .ctor()
+
+Disassembly:
+	mov byte ptr [rcx+10h],1
+	ret
+
+ISIL:
+	001 Move [rcx+16], 1
+	002 Return 
+
+Method: System.Boolean get_CopyAnnotations()
+
+Disassembly:
+	movzx eax,byte ptr [rcx+10h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+16]
+	002 Return rax
+
+Method: System.Void set_CopyAnnotations(System.Boolean value)
+
+Disassembly:
+	mov [rcx+10h],dl
+	ret
+
+ISIL:
+	001 Move [rcx+16], rdx
+	002 Return 
+
+Method: System.Void .cctor()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F31431h],0
+	jne short 0000000182B28915h
+	lea rcx,[184CEB9A8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F31431h],1
+	mov rcx,[184CEB9A8h]
+	call 000000018050C220h
+	mov byte ptr [rax+10h],0
+	mov rcx,[184CEB9A8h]
+	mov rdx,[rcx+0B8h]
+	mov [rdx],rax
+	cmp dword ptr [184F26B80h],0
+	je short 0000000182B28982h
+	mov rax,[184CEB9A8h]
+	lea rcx,[184F85C40h]
+	mov r8,[rax+0B8h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000182B28971h
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F31431], 0
+	003 JumpIfNotEqual {8}
+	004 LoadAddress rcx, [0x184CEB9A8]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 Move [0x184F31431], 1
+	008 Move rcx, typeof(Newtonsoft.Json.Linq.JsonCloneSettings)
+	009 Call 0x18050C220, rcx, rdx, r8, r9
+	010 Move [rax+16], 0
+	011 Move rcx, typeof(Newtonsoft.Json.Linq.JsonCloneSettings)
+	012 Move rdx, [rcx+184]
+	013 Move [rdx], rax
+	014 Compare [0x184F26B80], 0
+	015 JumpIfEqual {36}
+	016 Move rax, typeof(Newtonsoft.Json.Linq.JsonCloneSettings)
+	017 LoadAddress rcx, [0x184F85C40]
+	018 Move r8, [rax+184]
+	019 ShiftRight r8, 12
+	020 And r8, r8, 0x1FFFFF
+	021 Move rax, r8
+	022 ShiftRight rax, 6
+	023 And r8, r8, 63
+	024 LoadAddress rdx, [rcx+rax*8]
+	025 Nop 
+	026 Move rax, [rdx]
+	027 Move rcx, rax
+	028 NotImplemented "bts rcx,r8"
+	029 Compare rax, [rdx]
+	030 JumpIfNotEqual {33}
+	031 Move [rdx], rcx
+	032 Goto {34}
+	033 Move rax, [rdx]
+	034 Nop 
+	035 JumpIfNotEqual {26}
+	036 ShiftStack 40
+	037 Return 
+

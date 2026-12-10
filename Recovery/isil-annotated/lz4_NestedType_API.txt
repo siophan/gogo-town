@@ -1,0 +1,315 @@
+Type: lz4+API
+  FIELD static +0x0 (0) API.LUADLL : string
+
+Method: System.Int32 Unity_LZ4_compress(System.IntPtr src, System.Int32 srcSize, System.IntPtr dst, System.Int32 dstCapacity, System.Int32 compressionLevel)
+
+Disassembly:
+	sub rsp,0A8h
+	xor eax,eax
+	movsxd r10,r9d
+	xorps xmm0,xmm0
+	mov [rsp+30h],rax
+	mov [rsp+38h],rax
+	mov r11,r8
+	movdqu [rsp+54h],xmm0
+	mov [rsp+48h],rax
+	mov r8,rcx
+	movups xmm0,[rsp+30h]
+	mov [rsp+64h],eax
+	mov rcx,r11
+	mov eax,[rsp+0D0h]
+	mov [rsp+50h],eax
+	lea rax,[rsp+68h]
+	movups [rsp+68h],xmm0
+	movsxd r9,edx
+	mov rdx,r10
+	movups xmm0,[rsp+50h]
+	mov qword ptr [rsp+40h],1
+	movups xmm1,[rsp+40h]
+	mov [rsp+20h],rax
+	movups [rsp+88h],xmm0
+	movups [rsp+78h],xmm1
+	movsd xmm1,qword ptr [rsp+60h]
+	movsd qword ptr [rsp+98h],xmm1
+	call 00000001804AC670h
+	add rsp,0A8h
+	ret
+
+ISIL:
+	001 ShiftStack -168
+	002 Move rax, 0
+	003 Move r10, r9
+	004 Move xmm0, 0
+	005 Move stack:0x30, rax
+	006 Move stack:0x38, rax
+	007 Move r11, r8
+	008 Move stack:0x54, xmm0
+	009 Move stack:0x48, rax
+	010 Move r8, rcx
+	011 Move xmm0, stack:0x30
+	012 Move stack:0x64, rax
+	013 Move rcx, r11
+	014 Move rax, stack:0xD0
+	015 Move stack:0x50, rax
+	016 LoadAddress rax, stack:0x68
+	017 Move stack:0x68, xmm0
+	018 Move r9, rdx
+	019 Move rdx, r10
+	020 Move xmm0, stack:0x50
+	021 Move stack:0x40, 1
+	022 Move xmm1, stack:0x40
+	023 Move stack:0x20, rax
+	024 Move stack:0x88, xmm0
+	025 Move stack:0x78, xmm1
+	026 Move xmm1, stack:0x60
+	027 Move stack:0x98, xmm1
+	028 Call 0x1804AC670, rcx, rdx, r8, r9
+	029 ShiftStack 168
+	030 Return rax
+
+Method: System.Int32 Unity_LZ4_compressSize(System.Int32 srcSize, System.Int32 compressionLevel)
+
+Disassembly:
+	mov r11,rsp
+	sub rsp,98h
+	xor eax,eax
+	movsxd rcx,ecx
+	mov [r11-78h],rax
+	xorps xmm2,xmm2
+	mov [r11-70h],rax
+	mov [r11-60h],rax
+	mov [rsp+54h],eax
+	movdqu [rsp+44h],xmm2
+	mov qword ptr [r11-68h],1
+	movups xmm0,[rsp+20h]
+	mov [rsp+40h],edx
+	lea rdx,[r11-40h]
+	movups xmm1,[rsp+30h]
+	movups [rsp+58h],xmm0
+	movups xmm0,[rsp+40h]
+	movups [rsp+68h],xmm1
+	movsd xmm1,qword ptr [rsp+50h]
+	movd eax,xmm2
+	movups [rsp+78h],xmm0
+	neg eax
+	movsd qword ptr [r11-10h],xmm1
+	sbb r8,r8
+	neg r8
+	dec r8
+	call 00000001804AC390h
+	add rsp,98h
+	ret
+
+ISIL:
+	001 Move r11, rsp
+	002 ShiftStack -152
+	003 Move rax, 0
+	004 Move rcx, rcx
+	005 Move [r11-120], rax
+	006 Move xmm2, 0
+	007 Move [r11-112], rax
+	008 Move [r11-96], rax
+	009 Move stack:0x54, rax
+	010 Move stack:0x44, xmm2
+	011 Move [r11-104], 1
+	012 Move xmm0, stack:0x20
+	013 Move stack:0x40, rdx
+	014 LoadAddress rdx, [r11-64]
+	015 Move xmm1, stack:0x30
+	016 Move stack:0x58, xmm0
+	017 Move xmm0, stack:0x40
+	018 Move stack:0x68, xmm1
+	019 Move xmm1, stack:0x50
+	020 Move rax, xmm2
+	021 Move stack:0x78, xmm0
+	022 Neg rax
+	023 Move [r11-16], xmm1
+	024 NotImplemented "sbb r8,r8"
+	025 Neg r8
+	026 Subtract r8, r8, 1
+	027 Call 0x1804AC390, rcx, rdx, r8, r9
+	028 ShiftStack 152
+	029 Return rax
+
+Method: System.Int32 Unity_LZ4_uncompressSize(System.IntPtr srcBuffer, System.Int32 srcSize)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,70h
+	movups xmm0,[184717B38h]
+	movsxd rax,edx
+	mov rdi,rcx
+	movups xmm1,[184717B48h]
+	mov edx,120h
+	mov ecx,1
+	movaps [rsp+20h],xmm0
+	movaps [rsp+30h],xmm1
+	mov [rsp+98h],rax
+	call 000000018054BA10h
+	mov rbx,rax
+	test rax,rax
+	je short 00000001809D9CAFh
+	movaps xmm0,[rsp+20h]
+	movaps xmm1,[rsp+30h]
+	movups [rax],xmm0
+	mov dword ptr [rax+40h],64h
+	movups [rax+10h],xmm1
+	xorps xmm0,xmm0
+	lea r9,[rsp+98h]
+	mov r8,rdi
+	lea rdx,[rsp+30h]
+	mov rcx,rbx
+	movups [rsp+30h],xmm0
+	movups [rsp+40h],xmm0
+	call 00000001804ADB40h
+	mov rcx,rbx
+	call 00000001804AD7C0h
+	mov eax,[rsp+40h]
+	mov rbx,[rsp+80h]
+	add rsp,70h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -112
+	005 Move xmm0, [0x184717B38]
+	006 Move rax, rdx
+	007 Move rdi, rcx
+	008 Move xmm1, [0x184717B48]
+	009 Move rdx, 288
+	010 Move rcx, 1
+	011 Move stack:0x20, xmm0
+	012 Move stack:0x30, xmm1
+	013 Move stack:0x98, rax
+	014 Call 0x18054BA10, rcx, rdx, r8, r9
+	015 Move rbx, rax
+	016 Compare rax, 0
+	017 JumpIfEqual {23}
+	018 Move xmm0, stack:0x20
+	019 Move xmm1, stack:0x30
+	020 Move [rax], xmm0
+	021 Move [rax+64], 100
+	022 Move [rax+16], xmm1
+	023 Move xmm0, 0
+	024 LoadAddress r9, stack:0x98
+	025 Move r8, rdi
+	026 LoadAddress rdx, stack:0x30
+	027 Move rcx, rbx
+	028 Move stack:0x30, xmm0
+	029 Move stack:0x40, xmm0
+	030 Call 0x1804ADB40, rcx, rdx, r8, r9
+	031 Move rcx, rbx
+	032 Call 0x1804AD7C0, rcx, rdx, r8, r9
+	033 Move rax, stack:0x40
+	034 Move rbx, stack:0x80
+	035 ShiftStack 112
+	036 Move rdi, stack:0x0
+	037 ShiftStack 8
+	038 Return rax
+
+Method: System.Int32 Unity_LZ4_decompress(System.IntPtr src, System.Int32 srcSize, System.IntPtr dst, System.Int32 dstCapacity)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rsi
+	push rdi
+	sub rsp,80h
+	movups xmm0,[184717B38h]
+	movsxd rax,r9d
+	mov rsi,rcx
+	movups xmm1,[184717B48h]
+	mov [rsp+38h],rax
+	mov ecx,1
+	movsxd rax,edx
+	mov rbx,r8
+	mov edx,120h
+	mov [rsp+30h],rax
+	movaps [rsp+40h],xmm0
+	movaps [rsp+50h],xmm1
+	call 000000018054BA10h
+	mov rdi,rax
+	test rax,rax
+	je short 00000001809D9D5Fh
+	movaps xmm0,[rsp+40h]
+	movaps xmm1,[rsp+50h]
+	movups [rax],xmm0
+	mov dword ptr [rax+40h],64h
+	movups [rax+10h],xmm1
+	lea rax,[rsp+30h]
+	mov qword ptr [rsp+28h],0
+	mov r9,rsi
+	mov [rsp+20h],rax
+	lea r8,[rsp+38h]
+	mov rdx,rbx
+	mov rcx,rdi
+	call 00000001804ADF10h
+	mov rcx,rdi
+	mov rbx,rax
+	call 00000001804AD7C0h
+	lea r11,[rsp+80h]
+	mov eax,ebx
+	mov rbx,[r11+10h]
+	mov rsi,[r11+18h]
+	mov rsp,r11
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -128
+	006 Move xmm0, [0x184717B38]
+	007 Move rax, r9
+	008 Move rsi, rcx
+	009 Move xmm1, [0x184717B48]
+	010 Move stack:0x38, rax
+	011 Move rcx, 1
+	012 Move rax, rdx
+	013 Move rbx, r8
+	014 Move rdx, 288
+	015 Move stack:0x30, rax
+	016 Move stack:0x40, xmm0
+	017 Move stack:0x50, xmm1
+	018 Call 0x18054BA10, rcx, rdx, r8, r9
+	019 Move rdi, rax
+	020 Compare rax, 0
+	021 JumpIfEqual {27}
+	022 Move xmm0, stack:0x40
+	023 Move xmm1, stack:0x50
+	024 Move [rax], xmm0
+	025 Move [rax+64], 100
+	026 Move [rax+16], xmm1
+	027 LoadAddress rax, stack:0x30
+	028 Move stack:0x28, 0
+	029 Move r9, rsi
+	030 Move stack:0x20, rax
+	031 LoadAddress r8, stack:0x38
+	032 Move rdx, rbx
+	033 Move rcx, rdi
+	034 Call 0x1804ADF10, rcx, rdx, r8, r9
+	035 Move rcx, rdi
+	036 Move rbx, rax
+	037 Call 0x1804AD7C0, rcx, rdx, r8, r9
+	038 LoadAddress r11, stack:0x80
+	039 Move rax, rbx
+	040 Move rbx, [r11+16]
+	041 Move rsi, [r11+24]
+	042 Move rsp, r11
+	043 Move rdi, stack:0x0
+	044 ShiftStack 8
+	045 Return rax
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

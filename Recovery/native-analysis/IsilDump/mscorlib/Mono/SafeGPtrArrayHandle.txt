@@ -1,0 +1,102 @@
+Type: Mono.SafeGPtrArrayHandle
+
+Method: System.Void .ctor(System.IntPtr ptr)
+
+Disassembly:
+	mov [rcx],rdx
+	ret
+
+ISIL:
+	001 Move [rcx], rdx
+	002 Return 
+
+Method: System.Void Dispose()
+
+Disassembly:
+	mov [rsp+8],rsi
+	push rdi
+	sub rsp,20h
+	mov rdi,[rcx]
+	mov rsi,rcx
+	test rdi,rdi
+	je short 00000001827E0296h
+	cmp qword ptr [rdi],0
+	je short 00000001827E027Bh
+	mov rcx,[rdi]
+	call qword ptr [184F22618h]
+	mov qword ptr [rdi],0
+	mov rcx,rdi
+	call qword ptr [184F22618h]
+	mov qword ptr [rsi],0
+	mov rsi,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	mov rsi,[rsp+30h]
+	mov qword ptr [rcx],0
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rsi
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Move rdi, [rcx]
+	006 Move rsi, rcx
+	007 Compare rdi, 0
+	008 JumpIfEqual {22}
+	009 Compare [rdi], 0
+	010 JumpIfEqual {14}
+	011 Move rcx, [rdi]
+	012 Call 0, rcx, rdx, r8, r9, stack:0x0, stack:0x8, stack:0x10, stack:0x18, stack:0x20, stack:0x28, stack:0x30, stack:0x38, stack:0x40
+	013 Move [rdi], 0
+	014 Move rcx, rdi
+	015 Call 0, rcx, rdx, r8, r9, stack:0x0, stack:0x8, stack:0x10, stack:0x18, stack:0x20, stack:0x28, stack:0x30, stack:0x38, stack:0x40
+	016 Move [rsi], 0
+	017 Move rsi, stack:0x30
+	018 ShiftStack 32
+	019 Move rdi, stack:0x0
+	020 ShiftStack 8
+	021 Return 
+	022 Move rsi, stack:0x30
+	023 Move [rcx], 0
+	024 ShiftStack 32
+	025 Move rdi, stack:0x0
+	026 ShiftStack 8
+	027 Return 
+
+Method: System.Int32 get_Length()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx]
+	test rax,rax
+	je short 00000001827E0174h
+	mov eax,[rax+8]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx]
+	003 Compare rax, 0
+	004 JumpIfEqual {8}
+	005 Move rax, [rax+8]
+	006 ShiftStack 40
+	007 Return rax
+	008 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.IntPtr get_Item(System.Int32 i)
+
+Disassembly:
+	xor r8d,r8d
+	jmp near ptr 00000001827E0190h
+
+ISIL:
+	001 Move r8, 0
+	002 Call RuntimeGPtrArrayHandle.Lookup, rcx, rdx
+	003 Return rax
+

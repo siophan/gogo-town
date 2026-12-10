@@ -1,0 +1,210 @@
+Type: Core.Tools.Extensions.Vector2IntExtensions
+
+Method: UnityEngine.Vector3 ToXZVec3(UnityEngine.Vector2Int a_value)
+
+Disassembly:
+	xchg ax,ax
+	movd xmm0,edx
+	mov rax,rcx
+	cvtdq2ps xmm0,xmm0
+	shr rdx,20h
+	mov dword ptr [rcx+4],0
+	movss dword ptr [rcx],xmm0
+	movd xmm0,edx
+	cvtdq2ps xmm0,xmm0
+	movss dword ptr [rcx+8],xmm0
+	ret
+
+ISIL:
+	001 Nop 
+	002 Move xmm0, rdx
+	003 Move rax, rcx
+	004 Move xmm0, xmm0
+	005 ShiftRight rdx, 32
+	006 Move [rcx+4], 0
+	007 Move [rcx], xmm0
+	008 Move xmm0, rdx
+	009 Move xmm0, xmm0
+	010 Move [rcx+8], xmm0
+	011 Return rax
+
+Method: UnityEngine.Vector3 ToXY(UnityEngine.Vector2Int a_value)
+
+Disassembly:
+	xchg ax,ax
+	movd xmm0,edx
+	mov rax,rcx
+	cvtdq2ps xmm0,xmm0
+	shr rdx,20h
+	mov dword ptr [rcx+8],0
+	movss dword ptr [rcx],xmm0
+	movd xmm0,edx
+	cvtdq2ps xmm0,xmm0
+	movss dword ptr [rcx+4],xmm0
+	ret
+
+ISIL:
+	001 Nop 
+	002 Move xmm0, rdx
+	003 Move rax, rcx
+	004 Move xmm0, xmm0
+	005 ShiftRight rdx, 32
+	006 Move [rcx+8], 0
+	007 Move [rcx], xmm0
+	008 Move xmm0, rdx
+	009 Move xmm0, xmm0
+	010 Move [rcx+4], xmm0
+	011 Return rax
+
+Method: System.Boolean Contains(UnityEngine.Vector2Int a_value, UnityEngine.Vector2 a_position)
+
+Disassembly:
+	mov [rsp+8],rdx
+	movss xmm1,dword ptr [rsp+8]
+	movd xmm0,ecx
+	cvtdq2ps xmm0,xmm0
+	comiss xmm1,xmm0
+	jb short 0000000180851D23h
+	lea eax,[rcx+1]
+	movd xmm0,eax
+	cvtdq2ps xmm0,xmm0
+	comiss xmm0,xmm1
+	jb short 0000000180851D23h
+	movss xmm1,dword ptr [rsp+0Ch]
+	mov rax,rcx
+	shr rax,20h
+	movd xmm0,eax
+	cvtdq2ps xmm0,xmm0
+	comiss xmm1,xmm0
+	jb short 0000000180851D23h
+	shr rcx,20h
+	inc ecx
+	movd xmm0,ecx
+	cvtdq2ps xmm0,xmm0
+	comiss xmm0,xmm1
+	setae al
+	ret
+	xor al,al
+	ret
+
+ISIL:
+	001 Move stack:0x8, rdx
+	002 Move xmm1, stack:0x8
+	003 Move xmm0, rcx
+	004 Move xmm0, xmm0
+	005 Compare xmm1, xmm0
+	006 JumpIfLess {26}
+	007 LoadAddress rax, [rcx+1]
+	008 Move xmm0, rax
+	009 Move xmm0, xmm0
+	010 Compare xmm0, xmm1
+	011 JumpIfLess {26}
+	012 Move xmm1, stack:0xC
+	013 Move rax, rcx
+	014 ShiftRight rax, 32
+	015 Move xmm0, rax
+	016 Move xmm0, xmm0
+	017 Compare xmm1, xmm0
+	018 JumpIfLess {26}
+	019 ShiftRight rcx, 32
+	020 Add rcx, rcx, 1
+	021 Move xmm0, rcx
+	022 Move xmm0, xmm0
+	023 Compare xmm0, xmm1
+	024 NotImplemented "setae al"
+	025 Return rax
+	026 Move rax, 0
+	027 Return rax
+
+Method: UnityEngine.Vector2Int Rotate(UnityEngine.Vector2Int a_value, System.Int32 a_angle)
+
+Disassembly:
+	mov [rsp+10h],rbx
+	push rdi
+	sub rsp,40h
+	movaps [rsp+30h],xmm6
+	mov rbx,rcx
+	movd xmm6,edx
+	cvtdq2ps xmm6,xmm6
+	movaps [rsp+20h],xmm7
+	mulss xmm6,dword ptr [184807DA8h]
+	movaps xmm0,xmm6
+	call 0000000180570EA0h
+	movaps xmm7,xmm0
+	movaps xmm0,xmm6
+	call 00000001805749A0h
+	movaps xmm6,xmm0
+	movd xmm0,ebx
+	mov rdi,rbx
+	cvtdq2ps xmm0,xmm0
+	shr rdi,20h
+	movd xmm1,edi
+	cvtdq2ps xmm1,xmm1
+	mulss xmm0,xmm7
+	mulss xmm1,xmm6
+	subss xmm0,xmm1
+	call 00000001805BFD50h
+	movd xmm0,ebx
+	cvtdq2ps xmm0,xmm0
+	mov [rsp+50h],eax
+	movd xmm1,edi
+	cvtdq2ps xmm1,xmm1
+	mulss xmm0,xmm6
+	mulss xmm1,xmm7
+	addss xmm0,xmm1
+	call 00000001805BFD50h
+	mov rbx,[rsp+58h]
+	movaps xmm6,[rsp+30h]
+	movaps xmm7,[rsp+20h]
+	mov [rsp+54h],eax
+	mov rax,[rsp+50h]
+	add rsp,40h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x10, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -64
+	005 Move stack:0x30, xmm6
+	006 Move rbx, rcx
+	007 Move xmm6, rdx
+	008 Move xmm6, xmm6
+	009 Move stack:0x20, xmm7
+	010 Multiply xmm6, xmm6, [0x184807DA8]
+	011 Move xmm0, xmm6
+	012 Call 0x180570EA0, rcx, rdx, r8, r9
+	013 Move xmm7, xmm0
+	014 Move xmm0, xmm6
+	015 Call 0x1805749A0, rcx, rdx, r8, r9
+	016 Move xmm6, xmm0
+	017 Move xmm0, rbx
+	018 Move rdi, rbx
+	019 Move xmm0, xmm0
+	020 ShiftRight rdi, 32
+	021 Move xmm1, rdi
+	022 Move xmm1, xmm1
+	023 Multiply xmm0, xmm0, xmm7
+	024 Multiply xmm1, xmm1, xmm6
+	025 Subtract xmm0, xmm0, xmm1
+	026 Call 0x1805BFD50, rcx, rdx, r8, r9
+	027 Move xmm0, rbx
+	028 Move xmm0, xmm0
+	029 Move stack:0x50, rax
+	030 Move xmm1, rdi
+	031 Move xmm1, xmm1
+	032 Multiply xmm0, xmm0, xmm6
+	033 Multiply xmm1, xmm1, xmm7
+	034 Add xmm0, xmm0, xmm1
+	035 Call 0x1805BFD50, rcx, rdx, r8, r9
+	036 Move rbx, stack:0x58
+	037 Move xmm6, stack:0x30
+	038 Move xmm7, stack:0x20
+	039 Move stack:0x54, rax
+	040 Move rax, stack:0x50
+	041 ShiftStack 64
+	042 Move rdi, stack:0x0
+	043 ShiftStack 8
+	044 Return rax
+

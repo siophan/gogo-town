@@ -1,0 +1,121 @@
+Type: Core.Conditions.Logic.Condition_HasReservedVehicle
+  FIELD +0x10 (16) ConditionElement.m_id : Core.Utils.UID
+  FIELD +0x18 (24) ConditionElement.Operation : ConditionElement.EOperation
+  FIELD +0x1C (28) ConditionElement.Invert : bool
+  FIELD +0x20 (32) LogicConditionElement.Target : LogicConditionElement_Base.EAgentType
+  VSLOT 4 @376 Core.Nesting.INestedElement::get_Colour()
+  VSLOT 5 @392 Core.Conditions.ConditionElement::get_ID()
+  VSLOT 6 @408 Core.Conditions.ConditionElement::set_ID(Core.Utils.UID)
+  VSLOT 7 @424 Core.Common.UIDValidation.IUIDSource::get_IDProperty()
+  VSLOT 8 @440 Core.Common.UIDValidation.IUIDSource::Validate(System.Collections.Generic.HashSet`1<Core.Utils.UID>,Core.Utils.UID)
+  VSLOT 9 @456 Core.Common.UIDValidation.IUIDSource::IsValid(System.Collections.Generic.List`1<Core.Common.UIDValidation.IUIDSource>)
+  VSLOT 10 @472 Core.Common.UIDValidation.IUIDSource::GetUniqueType()
+  VSLOT 11 @488 Core.Conditions.LogicConditionElement_Base::EvaluateInternal(Core.Conditions.ConditionElement+StateData)
+  VSLOT 12 @504 Core.Conditions.ConditionElement::get_GUI_Description()
+  VSLOT 13 @520 Core.Conditions.LogicConditionElement::GUI_DrawGUIInternal(UnityEngine.Rect,System.Boolean)
+  VSLOT 14 @536 Core.Conditions.ConditionElement::GUI_DrawGUIContentInternal(UnityEngine.Rect,System.Boolean)
+  VSLOT 15 @552 Core.Conditions.LogicConditionElement::get_TargetAgent()
+  VSLOT 16 @568 Core.Conditions.LogicConditionElement_Base::GetTarget(Core.Conditions.ConditionElement+StateData)
+  VSLOT 17 @584 Core.Conditions.Logic.Condition_HasReservedVehicle::EvaluateInternal(System.Int32,Core.Conditions.ConditionElement+StateData)
+
+Method: System.Boolean EvaluateInternal(System.Int32 a_target, Core.Conditions.ConditionElement+StateData a_stateData)
+
+Disassembly:
+	push rbx
+	sub rsp,40h
+	cmp byte ptr [184F29B69h],0
+	mov ebx,edx
+	jne short 0000000180BEC3B9h
+	lea rcx,[184D2EAC0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F29B69h],1
+	cmp byte ptr [184F24F55h],0
+	xorps xmm0,xmm0
+	movups [rsp+20h],xmm0
+	movups [rsp+30h],xmm0
+	jne short 0000000180BEC3E7h
+	lea rcx,[184D2EAA0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F24F55h],1
+	mov rax,[184D2EAA0h]
+	cmp dword ptr [rax+0E4h],0
+	jne short 0000000180BEC406h
+	mov rcx,rax
+	call 00000001804C1100h
+	mov rax,[184D2EAA0h]
+	mov rax,[rax+0B8h]
+	cmp qword ptr [rax],0
+	je short 0000000180BEC43Eh
+	mov r9,[184D2EAC0h]
+	lea r8,[rsp+20h]
+	mov edx,ebx
+	call 0000000180011D00h
+	test al,al
+	jne short 0000000180BEC430h
+	add rsp,40h
+	pop rbx
+	ret
+	cmp dword ptr [rsp+30h],0
+	setg al
+	add rsp,40h
+	pop rbx
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -64
+	004 Compare [0x184F29B69], 0
+	005 Move rbx, rdx
+	006 JumpIfNotEqual {11}
+	007 LoadAddress rcx, [0x184D2EAC0]    ; [184D2EAC0]=MethodRef:System.Boolean Core.Actors.ComponentCollection`1<VehicleDriverModule.Component>.TryGet
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 Move [0x184F29B69], 1
+	011 Compare [0x184F24F55], 0
+	012 Move xmm0, 0
+	013 Move stack:0x20, xmm0
+	014 Move stack:0x30, xmm0
+	015 JumpIfNotEqual {20}
+	016 LoadAddress rcx, [0x184D2EAA0]    ; [184D2EAA0]=TypeInfo:VehicleDriverModule.Component
+	017 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	018 Or stack:0x0, stack:0x0, 0
+	019 Move [0x184F24F55], 1
+	020 Move rax, typeof(Core.Actors.Modules.VehicleDriverModule+Component)
+	021 Compare [rax+228], 0
+	022 JumpIfNotEqual {26}
+	023 Move rcx, rax
+	024 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	025 Move rax, typeof(Core.Actors.Modules.VehicleDriverModule+Component)
+	026 Move rax, [rax+184]
+	027 Compare [rax], 0
+	028 JumpIfEqual {45}
+	029 Move r9, [0x184D2EAC0]    ; [184D2EAC0]=MethodRef:System.Boolean Core.Actors.ComponentCollection`1<VehicleDriverModule.Component>.TryGet
+	030 LoadAddress r8, stack:0x20
+	031 Move rdx, rbx
+	032 Call 0x180011D00, rcx, rdx, r8, r9
+	033 Compare rax, 0
+	034 JumpIfNotEqual {39}
+	035 ShiftStack 64
+	036 Move rbx, stack:0x0
+	037 ShiftStack 8
+	038 Return rax
+	039 Compare stack:0x30, 0
+	040 NotImplemented "setg al"
+	041 ShiftStack 64
+	042 Move rbx, stack:0x0
+	043 ShiftStack 8
+	044 Return rax
+	045 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

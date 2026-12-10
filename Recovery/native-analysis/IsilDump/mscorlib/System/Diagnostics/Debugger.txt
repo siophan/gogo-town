@@ -1,0 +1,89 @@
+Type: System.Diagnostics.Debugger
+
+Method: System.Void NotifyOfCrossThreadDependency()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+
+Method: System.Void .cctor()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F30875h],0
+	jne short 00000001829820E6h
+	lea rcx,[184CF2A20h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D4C158h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F30875h],1
+	mov rax,[184CF2A20h]
+	mov rcx,[rax+0B8h]
+	mov rax,[184D4C158h]
+	mov [rcx],rax
+	cmp dword ptr [184F26B80h],0
+	je short 0000000182982151h
+	mov rax,[184CF2A20h]
+	lea rcx,[184F85C40h]
+	mov r8,[rax+0B8h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000182982140h
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F30875], 0
+	003 JumpIfNotEqual {11}
+	004 LoadAddress rcx, [0x184CF2A20]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 LoadAddress rcx, [0x184D4C158]
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 Move [0x184F30875], 1
+	011 Move rax, typeof(System.Diagnostics.Debugger)
+	012 Move rcx, [rax+184]
+	013 Move rax, ""
+	014 Move [rcx], rax
+	015 Compare [0x184F26B80], 0
+	016 JumpIfEqual {38}
+	017 Move rax, typeof(System.Diagnostics.Debugger)
+	018 LoadAddress rcx, [0x184F85C40]
+	019 Move r8, [rax+184]
+	020 ShiftRight r8, 12
+	021 And r8, r8, 0x1FFFFF
+	022 Move rax, r8
+	023 ShiftRight rax, 6
+	024 And r8, r8, 63
+	025 LoadAddress rdx, [rcx+rax*8]
+	026 Nop 
+	027 Nop 
+	028 Move rax, [rdx]
+	029 Move rcx, rax
+	030 NotImplemented "bts rcx,r8"
+	031 Compare rax, [rdx]
+	032 JumpIfNotEqual {35}
+	033 Move [rdx], rcx
+	034 Goto {36}
+	035 Move rax, [rdx]
+	036 Nop 
+	037 JumpIfNotEqual {28}
+	038 ShiftStack 40
+	039 Return 
+

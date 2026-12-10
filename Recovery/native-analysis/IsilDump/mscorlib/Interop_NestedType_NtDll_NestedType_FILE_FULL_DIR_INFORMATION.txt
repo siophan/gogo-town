@@ -1,0 +1,97 @@
+Type: Interop+NtDll+FILE_FULL_DIR_INFORMATION
+
+Method: System.ReadOnlySpan`1<System.Char> get_FileName()
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F2FE60h],0
+	mov rdi,rdx
+	mov rbx,rcx
+	jne short 00000001827DDFD1h
+	lea rcx,[184CFE7B8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F2FE60h],1
+	mov eax,[rdi+3Ch]
+	xorps xmm0,xmm0
+	cdq
+	sub eax,edx
+	sar eax,1
+	movups [rbx],xmm0
+	js short 00000001827DDFF9h
+	mov [rbx+8],eax
+	lea rcx,[rdi+44h]
+	mov [rbx],rcx
+	mov rax,rbx
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	xor ecx,ecx
+	call 0000000182A22670h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F2FE60], 0
+	006 Move rdi, rdx
+	007 Move rbx, rcx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184CFE7B8]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F2FE60], 1
+	013 Move rax, [rdi+60]
+	014 Move xmm0, 0
+	015 Move TEMP, rax
+	016 ShiftRight TEMP, 31
+	017 Compare TEMP, 1
+	018 JumpIfNotEqual {21}
+	019 Move rdx, 0xFFFFFFFF
+	020 Goto {22}
+	021 Move rdx, 0
+	022 Nop 
+	023 Subtract rax, rax, rdx
+	024 ShiftRight rax, 1
+	025 Move [rbx], xmm0
+	026 JumpIfSign {36}
+	027 Move [rbx+8], rax
+	028 LoadAddress rcx, [rdi+68]
+	029 Move [rbx], rcx
+	030 Move rax, rbx
+	031 Move rbx, stack:0x30
+	032 ShiftStack 32
+	033 Move rdi, stack:0x0
+	034 ShiftStack 8
+	035 Return rax
+	036 Move rcx, 0
+	037 Call ThrowHelper.ThrowArgumentOutOfRangeException, rcx
+
+Method: Interop+NtDll+FILE_FULL_DIR_INFORMATION* GetNextInfo(Interop+NtDll+FILE_FULL_DIR_INFORMATION* info)
+
+Disassembly:
+	test rcx,rcx
+	je short 00000001827DE01Fh
+	mov eax,[rcx]
+	test eax,eax
+	je short 00000001827DE01Fh
+	add rax,rcx
+	ret
+	xor eax,eax
+	ret
+
+ISIL:
+	001 Compare rcx, 0
+	002 JumpIfEqual {8}
+	003 Move rax, [rcx]
+	004 Compare rax, 0
+	005 JumpIfEqual {8}
+	006 Add rax, rax, rcx
+	007 Return rax
+	008 Move rax, 0
+	009 Return rax
+

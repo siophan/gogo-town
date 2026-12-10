@@ -1,0 +1,186 @@
+Type: Core.Calendar.Agenda.AgendaQueueSO+TriggerEvent
+  FIELD +0x10 (16) TriggerEvent.Event : Core.Calendar.Agenda.AgendaEventSO
+  VSLOT 4 @376 Core.Calendar.Agenda.AgendaQueueSO+TriggerEvent::GetEvent(Core.Calendar.Agenda.AgendaQueueSO)
+  VSLOT 5 @392 Core.Calendar.Agenda.AgendaQueueSO+TriggerEvent::Contains(Core.Calendar.Agenda.AgendaEventSO)
+
+Method: Core.Calendar.Agenda.AgendaEventSO GetEvent(Core.Calendar.Agenda.AgendaQueueSO a_source)
+
+Disassembly:
+	mov rax,[rcx+10h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+16]
+	002 Return rax
+
+Method: System.Boolean Contains(Core.Calendar.Agenda.AgendaEventSO a_event)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F2A101h],0
+	mov rdi,rdx
+	mov rbx,rcx
+	jne short 0000000180CCF461h
+	lea rcx,[184D47A18h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F2A101h],1
+	mov rcx,[184D47A18h]
+	mov rbx,[rbx+10h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000180CCF47Ah
+	call 00000001804C1100h
+	cmp byte ptr [184F3A6A7h],0
+	jne short 0000000180CCF49Bh
+	lea rcx,[184D47A18h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3A6A7h],1
+	mov rcx,[184D47A18h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000180CCF4B0h
+	call 00000001804C1100h
+	cmp byte ptr [184F3A66Ah],0
+	jne short 0000000180CCF4D1h
+	lea rcx,[184D47A18h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3A66Ah],1
+	test rbx,rbx
+	sete cl
+	test rdi,rdi
+	sete al
+	test al,cl
+	jne short 0000000180CCF551h
+	test rdi,rdi
+	je short 0000000180CCF524h
+	test rbx,rbx
+	je short 0000000180CCF4FCh
+	cmp rbx,rdi
+	sete al
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	mov rcx,[184D47A18h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000180CCF511h
+	call 00000001804C1100h
+	cmp qword ptr [rdi+10h],0
+	sete al
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	mov rcx,[184D47A18h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000180CCF539h
+	call 00000001804C1100h
+	test rbx,rbx
+	je short 0000000180CCF55Eh
+	cmp qword ptr [rbx+10h],0
+	sete al
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	mov al,1
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F2A101], 0
+	006 Move rdi, rdx
+	007 Move rbx, rcx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184D47A18]    ; [184D47A18]=TypeInfo:UnityEngine.Object
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F2A101], 1
+	013 Move rcx, typeof(UnityEngine.Object)
+	014 Move rbx, [rbx+16]
+	015 Compare [rcx+228], 0
+	016 JumpIfNotEqual {18}
+	017 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	018 Compare [0x184F3A6A7], 0
+	019 JumpIfNotEqual {24}
+	020 LoadAddress rcx, [0x184D47A18]    ; [184D47A18]=TypeInfo:UnityEngine.Object
+	021 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	022 Or stack:0x0, stack:0x0, 0
+	023 Move [0x184F3A6A7], 1
+	024 Move rcx, typeof(UnityEngine.Object)
+	025 Compare [rcx+228], 0
+	026 JumpIfNotEqual {28}
+	027 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	028 Compare [0x184F3A66A], 0
+	029 JumpIfNotEqual {34}
+	030 LoadAddress rcx, [0x184D47A18]    ; [184D47A18]=TypeInfo:UnityEngine.Object
+	031 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	032 Or stack:0x0, stack:0x0, 0
+	033 Move [0x184F3A66A], 1
+	034 Compare rbx, 0
+	035 NotImplemented "sete cl"
+	036 Compare rdi, 0
+	037 NotImplemented "sete al"
+	038 Compare rax, rcx
+	039 JumpIfNotEqual {75}
+	040 Compare rdi, 0
+	041 JumpIfEqual {62}
+	042 Compare rbx, 0
+	043 JumpIfEqual {51}
+	044 Compare rbx, rdi
+	045 NotImplemented "sete al"
+	046 Move rbx, stack:0x30
+	047 ShiftStack 32
+	048 Move rdi, stack:0x0
+	049 ShiftStack 8
+	050 Return rax
+	051 Move rcx, typeof(UnityEngine.Object)
+	052 Compare [rcx+228], 0
+	053 JumpIfNotEqual {55}
+	054 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	055 Compare [rdi+16], 0
+	056 NotImplemented "sete al"
+	057 Move rbx, stack:0x30
+	058 ShiftStack 32
+	059 Move rdi, stack:0x0
+	060 ShiftStack 8
+	061 Return rax
+	062 Move rcx, typeof(UnityEngine.Object)
+	063 Compare [rcx+228], 0
+	064 JumpIfNotEqual {66}
+	065 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	066 Compare rbx, 0
+	067 JumpIfEqual {81}
+	068 Compare [rbx+16], 0
+	069 NotImplemented "sete al"
+	070 Move rbx, stack:0x30
+	071 ShiftStack 32
+	072 Move rdi, stack:0x0
+	073 ShiftStack 8
+	074 Return rax
+	075 Move rax, 1
+	076 Move rbx, stack:0x30
+	077 ShiftStack 32
+	078 Move rdi, stack:0x0
+	079 ShiftStack 8
+	080 Return rax
+	081 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

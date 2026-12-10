@@ -1,0 +1,112 @@
+Type: Core.UI.Parsing.TextNode
+  FIELD +0x10 (16) TextNode.<Text>k__BackingField : string
+
+Method: System.String get_Text()
+
+Disassembly:
+	mov rax,[rcx+10h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+16]
+	002 Return rax
+
+Method: System.Void .ctor(System.String text)
+
+Disassembly:
+	sub rsp,28h
+	test rdx,rdx
+	je short 0000000180F76796h
+	test rcx,rcx
+	je near ptr 0000000180F767E8h
+	cmp dword ptr [184F26B80h],0
+	mov [rcx+10h],rdx
+	je short 0000000180F76791h
+	lea r8,[rcx+10h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000180F76780h
+	add rsp,28h
+	ret
+	lea rcx,[184D47738h]
+	mov [rsp+20h],rbx
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D2C218h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rdx,rax
+	xor r8d,r8d
+	mov rcx,rbx
+	call 0000000182959CA0h
+	lea rcx,[184CFB738h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+	mov rbx,[rsp+20h]
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare rdx, 0
+	003 JumpIfEqual {31}
+	004 Compare rcx, 0
+	005 JumpIfEqual {49}
+	006 Compare [0x184F26B80], 0
+	007 Move [rcx+16], rdx
+	008 JumpIfEqual {29}
+	009 LoadAddress r8, [rcx+16]
+	010 ShiftRight r8, 12
+	011 LoadAddress rcx, [0x184F85C40]
+	012 And r8, r8, 0x1FFFFF
+	013 Move rax, r8
+	014 ShiftRight rax, 6
+	015 And r8, r8, 63
+	016 LoadAddress rdx, [rcx+rax*8]
+	017 Nop 
+	018 Nop 
+	019 Move rax, [rdx]
+	020 Move rcx, rax
+	021 NotImplemented "bts rcx,r8"
+	022 Compare rax, [rdx]
+	023 JumpIfNotEqual {26}
+	024 Move [rdx], rcx
+	025 Goto {27}
+	026 Move rax, [rdx]
+	027 Nop 
+	028 JumpIfNotEqual {19}
+	029 ShiftStack 40
+	030 Return 
+	031 LoadAddress rcx, [0x184D47738]    ; [184D47738]=TypeInfo:System.ArgumentNullException
+	032 Move stack:0x20, rbx
+	033 Call 0x1804BA560, rcx, rdx, r8, r9
+	034 Move rcx, rax
+	035 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	036 LoadAddress rcx, [0x184D2C218]    ; [184D2C218]=StringLiteral:text
+	037 Move rbx, rax
+	038 Call 0x1804BA560, rcx, rdx, r8, r9
+	039 Move rdx, rax
+	040 Move r8, 0
+	041 Move rcx, rbx
+	042 Call ArgumentNullException..ctor, rcx, rdx
+	043 LoadAddress rcx, [0x184CFB738]    ; [184CFB738]=MethodDef:Core.UI.Parsing.TextNode::.ctor(System.String)
+	044 Call 0x1804BA560, rcx, rdx, r8, r9
+	045 Move rdx, rax
+	046 Move rcx, rbx
+	047 Call 0x1804BA980, rcx, rdx, r8, r9
+	048 Move rbx, stack:0x20
+	049 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

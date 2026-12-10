@@ -1,0 +1,14 @@
+using Core.Input.Wrapper;using Core.Localization;using Core.UI.Visuals.Buttons;using Core.Utils;using UnityEngine;using UnityEngine.EventSystems;
+namespace GGT.Recovery.States {public static class RestoredUIHoldConfirmCoreCodex {
+ const string T="Core.UI.Visuals.Buttons.UIV_HoldToConfirmButton";
+ [Restores(T,".ctor")]public static void Ctor(UIV_HoldToConfirmButton self){self.m_cachedFallbackFillSize=-1;self.OnTargetReached=new Callback();self.OnHeldActive=new Callback<float>();self.OnHeldEnd=new Callback();}
+ [Restores(T,"SetFills")]public static void Fills(UIV_HoldToConfirmButton self){float value=self.m_eventDispatched?1:0;self.m_buttonFill.fillAmount=value;if(self.m_isFallbackWidthType)self.m_fallbackFill.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,value*self.m_cachedFallbackFillSize);else self.m_fallbackFill.fillAmount=value;}
+ [Restores(T,"ResetState")]public static void Reset(UIV_HoldToConfirmButton self){self.m_eventDispatched=false;self.StopHold();}
+ [Restores(T,"SetText")]public static void Text(UIV_HoldToConfirmButton self,LocalizedString value)=>self.m_label.Set(value,ELocalPlayerId.None);
+ [Restores(T,"OnPointerClick")]public static void Click(UIV_HoldToConfirmButton self,PointerEventData data){self.m_currentHoldTimeTarget=self.m_quickHoldTime;self.m_isDown=true;}
+ [Restores(T,"StartHold")]public static void Start(UIV_HoldToConfirmButton self){if(self.m_eventDispatched||(int)self.m_active!=4||!self.gameObject.activeInHierarchy)return;if(self.m_activeObject)self.m_activeObject.SetActive(true);self.m_currentHoldTimeTarget=self.m_holdTime;self.m_isDown=true;}
+ [Restores(T,"StopHold")]public static void Stop(UIV_HoldToConfirmButton self){self.m_isDown=false;self.m_currentHoldTime=0;if(self.m_activeObject)self.m_activeObject.SetActive(false);self.SetFills();self.OnHeldEnd?.Invoke();}
+ [Restores(T,"DoUpdateInternal")]public static void Update(UIV_HoldToConfirmButton self,float delta){if(!self.m_isDown||self.m_eventDispatched)return;self.m_currentHoldTime+=delta;float ratio=self.m_currentHoldTime/self.m_currentHoldTimeTarget,fill=Mathf.Clamp01(ratio);self.m_buttonFill.fillAmount=fill;if(self.m_isFallbackWidthType)self.m_fallbackFill.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,fill*self.m_cachedFallbackFillSize);else self.m_fallbackFill.fillAmount=fill;self.OnHeldActive?.Invoke(fill);if(ratio>=1){self.OnTargetReached?.Invoke();self.m_isDown=false;self.m_eventDispatched=true;}}
+ [Restores(T,"OnPointerEnter")]public static void Enter(UIV_HoldToConfirmButton self,PointerEventData data){if(self.m_highlight)self.m_highlight.SetActive(true);}
+ [Restores(T,"OnPointerExit")]public static void Exit(UIV_HoldToConfirmButton self,PointerEventData data){if(self.m_highlight)self.m_highlight.SetActive(false);}
+}}

@@ -1,0 +1,40 @@
+Type: Core.Twitch.TokenStore+TwitchTokens
+  FIELD +0x10 (16) TwitchTokens.AccessToken : string
+  FIELD +0x18 (24) TwitchTokens.RefreshToken : string
+  FIELD +0x20 (32) TwitchTokens.ExpiresAtUtc : System.DateTime
+  FIELD +0x28 (40) TwitchTokens.Scopes : string[]
+  FIELD +0x30 (48) TwitchTokens.UserId : string
+  FIELD +0x38 (56) TwitchTokens.Login : string
+
+Method: System.Boolean get_HasRefreshToken()
+
+Disassembly:
+	mov rax,[rcx+18h]
+	test rax,rax
+	je short 0000000180755152h
+	cmp dword ptr [rax+10h],0
+	jbe short 0000000180755152h
+	mov al,1
+	ret
+	xor al,al
+	ret
+
+ISIL:
+	001 Move rax, [rcx+24]
+	002 Compare rax, 0
+	003 JumpIfEqual {8}
+	004 Compare [rax+16], 0
+	005 JumpIfLessOrEqual {8}
+	006 Move rax, 1
+	007 Return rax
+	008 Move rax, 0
+	009 Return rax
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

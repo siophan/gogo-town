@@ -1,0 +1,229 @@
+Type: System.Text.DecoderReplacementFallbackBuffer
+
+Method: System.Void .ctor(System.Text.DecoderReplacementFallback fallback)
+
+Disassembly:
+	sub rsp,28h
+	mov qword ptr [rcx+28h],0FFFFFFFFFFFFFFFFh
+	test rdx,rdx
+	je short 0000000182AA9316h
+	cmp dword ptr [184F26B80h],0
+	mov rax,[rdx+10h]
+	mov [rcx+20h],rax
+	je short 0000000182AA9311h
+	lea r8,[rcx+20h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000182AA9300h
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move [rcx+40], 18446744073709551615
+	003 Compare rdx, 0
+	004 JumpIfEqual {31}
+	005 Compare [0x184F26B80], 0
+	006 Move rax, [rdx+16]
+	007 Move [rcx+32], rax
+	008 JumpIfEqual {29}
+	009 LoadAddress r8, [rcx+32]
+	010 ShiftRight r8, 12
+	011 LoadAddress rcx, [0x184F85C40]
+	012 And r8, r8, 0x1FFFFF
+	013 Move rax, r8
+	014 ShiftRight rax, 6
+	015 And r8, r8, 63
+	016 LoadAddress rdx, [rcx+rax*8]
+	017 Nop 
+	018 Nop 
+	019 Move rax, [rdx]
+	020 Move rcx, rax
+	021 NotImplemented "bts rcx,r8"
+	022 Compare rax, [rdx]
+	023 JumpIfNotEqual {26}
+	024 Move [rdx], rcx
+	025 Goto {27}
+	026 Move rax, [rdx]
+	027 Nop 
+	028 JumpIfNotEqual {19}
+	029 ShiftStack 40
+	030 Return 
+	031 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Boolean Fallback(System.Byte[] bytesUnknown, System.Int32 index)
+
+Disassembly:
+	sub rsp,28h
+	cmp dword ptr [rcx+28h],1
+	mov r9,rcx
+	jge short 0000000182AA9359h
+	mov rax,[rcx+20h]
+	test rax,rax
+	je short 0000000182AA9362h
+	cmp dword ptr [rax+10h],0
+	je short 0000000182AA9352h
+	mov ecx,[rax+10h]
+	mov al,1
+	mov [r9+28h],ecx
+	mov dword ptr [r9+2Ch],0FFFFFFFFh
+	add rsp,28h
+	ret
+	xor al,al
+	add rsp,28h
+	ret
+	xor r8d,r8d
+	call 0000000182AA7C80h
+	int 3
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [rcx+40], 1
+	003 Move r9, rcx
+	004 JumpIfGreaterOrEqual {19}
+	005 Move rax, [rcx+32]
+	006 Compare rax, 0
+	007 JumpIfEqual {22}
+	008 Compare [rax+16], 0
+	009 JumpIfEqual {16}
+	010 Move rcx, [rax+16]
+	011 Move rax, 1
+	012 Move [r9+40], rcx
+	013 Move [r9+44], 0xFFFFFFFF
+	014 ShiftStack 40
+	015 Return rax
+	016 Move rax, 0
+	017 ShiftStack 40
+	018 Return rax
+	019 Move r8, 0
+	020 Call DecoderFallbackBuffer.ThrowLastBytesRecursive, rcx, rdx
+	021 Interrupt 
+	022 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Char GetNextChar()
+
+Disassembly:
+	sub rsp,28h
+	movsxd r9,dword ptr [rcx+2Ch]
+	mov edx,[rcx+28h]
+	sub edx,1
+	mov [rcx+28h],edx
+	lea eax,[r9+1]
+	mov [rcx+2Ch],eax
+	js short 0000000182AA93BAh
+	cmp edx,7FFFFFFFh
+	je short 0000000182AA93B3h
+	mov r8,[rcx+20h]
+	test r8,r8
+	je short 0000000182AA93C9h
+	movsxd rcx,dword ptr [r8+10h]
+	lea edx,[r9+1]
+	cmp rdx,rcx
+	jge short 0000000182AA93C1h
+	movzx eax,word ptr [r8+r9*2+16h]
+	add rsp,28h
+	ret
+	mov dword ptr [rcx+28h],0FFFFFFFFh
+	xor eax,eax
+	add rsp,28h
+	ret
+	xor ecx,ecx
+	call 0000000182A225C0h
+	int 3
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move r9, [rcx+44]
+	003 Move rdx, [rcx+40]
+	004 Subtract rdx, rdx, 1
+	005 Move [rcx+40], rdx
+	006 LoadAddress rax, [r9+1]
+	007 Move [rcx+44], rax
+	008 JumpIfSign {22}
+	009 Compare rdx, 0x7FFFFFFF
+	010 JumpIfEqual {21}
+	011 Move r8, [rcx+32]
+	012 Compare r8, 0
+	013 JumpIfEqual {28}
+	014 Move rcx, [r8+16]
+	015 LoadAddress rdx, [r9+1]
+	016 Compare rdx, rcx
+	017 JumpIfGreaterOrEqual {25}
+	018 Move rax, [r8+22+r9*2]
+	019 ShiftStack 40
+	020 Return rax
+	021 Move [rcx+40], 0xFFFFFFFF
+	022 Move rax, 0
+	023 ShiftStack 40
+	024 Return rax
+	025 Move rcx, 0
+	026 Call ThrowHelper.ThrowIndexOutOfRangeException, rcx
+	027 Interrupt 
+	028 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Int32 get_Remaining()
+
+Disassembly:
+	cmp dword ptr [rcx+28h],0
+	jge short 0000000182AA93D9h
+	xor eax,eax
+	ret
+	mov eax,[rcx+28h]
+	ret
+
+ISIL:
+	001 Compare [rcx+40], 0
+	002 JumpIfGreaterOrEqual {5}
+	003 Move rax, 0
+	004 Return rax
+	005 Move rax, [rcx+40]
+	006 Return rax
+
+Method: System.Void Reset()
+
+Disassembly:
+	mov qword ptr [rcx+28h],0FFFFFFFFFFFFFFFFh
+	mov qword ptr [rcx+10h],0
+	ret
+
+ISIL:
+	001 Move [rcx+40], 18446744073709551615
+	002 Move [rcx+16], 0
+	003 Return 
+
+Method: System.Int32 InternalFallback(System.Byte[] bytes, System.Byte* pBytes)
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx+20h]
+	test rax,rax
+	je short 0000000182AA9415h
+	mov eax,[rax+10h]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx+32]
+	003 Compare rax, 0
+	004 JumpIfEqual {8}
+	005 Move rax, [rax+16]
+	006 ShiftStack 40
+	007 Return rax
+	008 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

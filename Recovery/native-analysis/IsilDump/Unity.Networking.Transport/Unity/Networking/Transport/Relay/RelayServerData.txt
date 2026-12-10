@@ -1,0 +1,212 @@
+Type: Unity.Networking.Transport.Relay.RelayServerData
+
+Method: System.Void IncrementNonce()
+
+Disassembly:
+	sub rsp,38h
+	movzx edx,word ptr [rcx+40h]
+	lea r9,[rcx+250h]
+	inc dx
+	mov qword ptr [rsp+20h],0
+	mov [rcx+40h],dx
+	lea r8,[rcx+42h]
+	add rcx,292h
+	call 00000001832F9F90h
+	add rsp,38h
+	ret
+
+ISIL:
+	001 ShiftStack -56
+	002 Move rdx, [rcx+64]
+	003 LoadAddress r9, [rcx+592]
+	004 Add rdx, rdx, 1
+	005 Move stack:0x20, 0
+	006 Move [rcx+64], rdx
+	007 LoadAddress r8, [rcx+66]
+	008 Add rcx, rcx, 658
+	009 Call RelayServerData.ComputeBindHMAC, rcx, rdx, r8, r9, stack:0x0
+	010 ShiftStack 56
+	011 Return 
+
+Method: System.Void ComputeBindHMAC(System.Byte* result, System.UInt16 nonce, ref Unity.Networking.Transport.Relay.RelayConnectionData connectionData, ref Unity.Networking.Transport.Relay.RelayHMACKey key)
+
+Disassembly:
+	push rbp
+	push r14
+	push r15
+	sub rsp,30h
+	lea rbp,[rsp+30h]
+	mov eax,[rsp]
+	mov r14,r8
+	mov [rbp+20h],rbx
+	mov r15,rcx
+	mov [rbp+28h],rsi
+	mov rsi,r9
+	mov [rbp+30h],rdi
+	movzx edi,dx
+	sub rsp,40h
+	lea rbx,[rsp+30h]
+	mov eax,[rbx]
+	mov rax,[184F37478h]
+	xorps xmm0,xmm0
+	movups [rbx],xmm0
+	movups [rbx+10h],xmm0
+	movups [rbx+20h],xmm0
+	movups [rbx+30h],xmm0
+	test rax,rax
+	jne short 00000001832F9FFFh
+	lea rcx,[183DBE6A0h]
+	call 00000001804C9E80h
+	test rax,rax
+	je near ptr 00000001832FA0B0h
+	mov [184F37478h],rax
+	mov r8d,40h
+	mov rdx,rsi
+	mov rcx,rbx
+	call rax
+	mov eax,[rsp]
+	mov eax,110h
+	sub rsp,rax
+	lea rbx,[rsp+30h]
+	mov eax,[rbx]
+	xor edx,edx
+	mov r8d,107h
+	mov rcx,rbx
+	call 00000001805791C0h
+	mov rax,[184F37478h]
+	mov word ptr [rbx],72DAh
+	mov [rbx+5],dil
+	shr di,8
+	mov [rbx+6],dil
+	mov byte ptr [rbx+7],0FFh
+	test rax,rax
+	jne short 00000001832FA068h
+	lea rcx,[183DBE6A0h]
+	call 00000001804C9E80h
+	test rax,rax
+	je short 00000001832FA0C7h
+	mov [184F37478h],rax
+	lea rcx,[rbx+8]
+	mov r8d,0FFh
+	mov rdx,r14
+	call rax
+	mov r9d,107h
+	mov qword ptr [rsp+28h],0
+	mov r8,rbx
+	mov [rsp+20h],r15
+	mov edx,40h
+	mov rcx,rsi
+	call 00000001832C96D0h
+	mov rbx,[rbp+20h]
+	mov rsi,[rbp+28h]
+	mov rdi,[rbp+30h]
+	mov rsp,rbp
+	pop r15
+	pop r14
+	pop rbp
+	ret
+	lea rcx,[183DBE6A0h]
+	call 00000001804C9B20h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001804C78B0h
+	int 3
+	lea rcx,[183DBE6A0h]
+	call 00000001804C9B20h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001804C78B0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbp
+	003 ShiftStack -8
+	004 Move stack:0x0, r14
+	005 ShiftStack -8
+	006 Move stack:0x0, r15
+	007 ShiftStack -48
+	008 LoadAddress rbp, stack:0x30
+	009 Move rax, stack:0x0
+	010 Move r14, r8
+	011 Move [rbp+32], rbx
+	012 Move r15, rcx
+	013 Move [rbp+40], rsi
+	014 Move rsi, r9
+	015 Move [rbp+48], rdi
+	016 Move rdi, rdx
+	017 ShiftStack -64
+	018 LoadAddress rbx, stack:0x30
+	019 Move rax, [rbx]
+	020 Move rax, [0x184F37478]
+	021 Move xmm0, 0
+	022 Move [rbx], xmm0
+	023 Move [rbx+16], xmm0
+	024 Move [rbx+32], xmm0
+	025 Move [rbx+48], xmm0
+	026 Compare rax, 0
+	027 JumpIfNotEqual {33}
+	028 LoadAddress rcx, [0x183DBE6A0]
+	029 Call "InternalCalls_Resolve", rcx, rdx, r8, r9
+	030 Compare rax, 0
+	031 JumpIfEqual {81}
+	032 Move [0x184F37478], rax
+	033 Move r8, 64
+	034 Move rdx, rsi
+	035 Move rcx, rbx
+	036 Call rax
+	037 Move rax, stack:0x0
+	038 Move rax, 272
+	039 Subtract rsp, rsp, rax
+	040 LoadAddress rbx, stack:0x30
+	041 Move rax, [rbx]
+	042 Move rdx, 0
+	043 Move r8, 263
+	044 Move rcx, rbx
+	045 Call 0x1805791C0, rcx, rdx, r8, r9
+	046 Move rax, [0x184F37478]
+	047 Move [rbx], 0x72DA
+	048 Move [rbx+5], rdi
+	049 ShiftRight rdi, 8
+	050 Move [rbx+6], rdi
+	051 Move [rbx+7], 255
+	052 Compare rax, 0
+	053 JumpIfNotEqual {59}
+	054 LoadAddress rcx, [0x183DBE6A0]
+	055 Call "InternalCalls_Resolve", rcx, rdx, r8, r9
+	056 Compare rax, 0
+	057 JumpIfEqual {87}
+	058 Move [0x184F37478], rax
+	059 LoadAddress rcx, [rbx+8]
+	060 Move r8, 255
+	061 Move rdx, r14
+	062 Call rax
+	063 Move r9, 263
+	064 Move stack:0x28, 0
+	065 Move r8, rbx
+	066 Move stack:0x20, r15
+	067 Move rdx, 64
+	068 Move rcx, rsi
+	069 Call HMACSHA256.ComputeHash, rcx, rdx, r8, r9, stack:0x0, stack:0x8
+	070 Move rbx, [rbp+32]
+	071 Move rsi, [rbp+40]
+	072 Move rdi, [rbp+48]
+	073 Move rsp, rbp
+	074 Move r15, stack:0x0
+	075 ShiftStack 8
+	076 Move r14, stack:0x0
+	077 ShiftStack 8
+	078 Move rbp, stack:0x0
+	079 ShiftStack 8
+	080 Return 
+	081 LoadAddress rcx, [0x183DBE6A0]
+	082 Call 0x1804C9B20, rcx, rdx, r8, r9
+	083 Move rcx, rax
+	084 Move rdx, 0
+	085 Call "il2cpp_vm_exception_raise", rcx, rdx, r8, r9
+	086 Interrupt 
+	087 LoadAddress rcx, [0x183DBE6A0]
+	088 Call 0x1804C9B20, rcx, rdx, r8, r9
+	089 Move rcx, rax
+	090 Move rdx, 0
+	091 Call "il2cpp_vm_exception_raise", rcx, rdx, r8, r9
+

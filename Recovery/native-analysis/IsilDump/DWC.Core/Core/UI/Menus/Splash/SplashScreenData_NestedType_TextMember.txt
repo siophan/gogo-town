@@ -1,0 +1,173 @@
+Type: Core.UI.Menus.Splash.SplashScreenData+TextMember
+
+Method: UnityEngine.GameObject get_SplashObject()
+
+Disassembly:
+	xor eax,eax
+	ret
+
+ISIL:
+	001 Move rax, 0
+	002 Return rax
+
+Method: System.Single get_FadeInTime()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+18h]
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+24]
+	002 Return xmm0
+
+Method: System.Single get_HoldTime()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+1Ch]
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+28]
+	002 Return xmm0
+
+Method: System.Single get_FadeOutTime()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+20h]
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+32]
+	002 Return xmm0
+
+Method: System.Boolean get_CanSkip()
+
+Disassembly:
+	movzx eax,byte ptr [rcx+24h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+36]
+	002 Return rax
+
+Method: System.Boolean get_WaitForLoad()
+
+Disassembly:
+	movzx eax,byte ptr [rcx+25h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+37]
+	002 Return rax
+
+Method: System.Void Set(Core.UI.Menus.Splash.UISplashScreen a_screen)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,50h
+	mov rbx,rdx
+	mov rdi,rcx
+	test rdx,rdx
+	je near ptr 0000000180698AC1h
+	mov rcx,[rdx+0F8h]
+	test rcx,rcx
+	je near ptr 0000000180698AC1h
+	xor edx,edx
+	call 00000001837B3E50h
+	test rax,rax
+	je near ptr 0000000180698AC1h
+	xor r8d,r8d
+	mov dl,1
+	mov rcx,rax
+	call 00000001837B9860h
+	mov rbx,[rbx+0F8h]
+	test rbx,rbx
+	je near ptr 0000000180698AC1h
+	cmp byte ptr [184F28B82h],0
+	movups xmm0,[rdi]
+	movaps [rsp+30h],xmm0
+	movsd xmm0,qword ptr [rdi+10h]
+	movsd qword ptr [rsp+20h],xmm0
+	jne short 0000000180698A6Ah
+	lea rcx,[184D58A68h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F28B82h],1
+	mov dword ptr [rbx+38h],0FFFFFFFFh
+	mov rcx,[184D58A68h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000180698A86h
+	call 00000001804C1100h
+	movaps xmm0,[rsp+30h]
+	lea rcx,[rbx+20h]
+	movsd xmm1,qword ptr [rsp+20h]
+	lea rdx,[rsp+30h]
+	xor r8d,r8d
+	movaps [rsp+30h],xmm0
+	movsd qword ptr [rsp+40h],xmm1
+	call 00000001809B3E60h
+	xor edx,edx
+	mov rcx,rbx
+	mov rbx,[rsp+60h]
+	add rsp,50h
+	pop rdi
+	jmp near ptr 00000001809B8CD0h
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -80
+	005 Move rbx, rdx
+	006 Move rdi, rcx
+	007 Compare rdx, 0
+	008 JumpIfEqual {54}
+	009 Move rcx, [rdx+248]
+	010 Compare rcx, 0
+	011 JumpIfEqual {54}
+	012 Move rdx, 0
+	013 Call Component.get_gameObject, rcx, rdx
+	014 Compare rax, 0
+	015 JumpIfEqual {54}
+	016 Move r8, 0
+	017 Move rdx, 1
+	018 Move rcx, rax
+	019 Call GameObject.SetActive, rcx, rdx
+	020 Move rbx, [rbx+248]
+	021 Compare rbx, 0
+	022 JumpIfEqual {54}
+	023 Compare [0x184F28B82], 0
+	024 Move xmm0, [rdi]
+	025 Move stack:0x30, xmm0
+	026 Move xmm0, [rdi+16]
+	027 Move stack:0x20, xmm0
+	028 JumpIfNotEqual {33}
+	029 LoadAddress rcx, [0x184D58A68]
+	030 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	031 Or stack:0x0, stack:0x0, 0
+	032 Move [0x184F28B82], 1
+	033 Move [rbx+56], 0xFFFFFFFF
+	034 Move rcx, typeof(Core.Localization.LocalizedString)
+	035 Compare [rcx+228], 0
+	036 JumpIfNotEqual {38}
+	037 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	038 Move xmm0, stack:0x30
+	039 LoadAddress rcx, [rbx+32]
+	040 Move xmm1, stack:0x20
+	041 LoadAddress rdx, stack:0x30
+	042 Move r8, 0
+	043 Move stack:0x30, xmm0
+	044 Move stack:0x40, xmm1
+	045 Call LocalizedString.Set, rcx, rdx
+	046 Move rdx, 0
+	047 Move rcx, rbx
+	048 Move rbx, stack:0x60
+	049 ShiftStack 80
+	050 Move rdi, stack:0x0
+	051 ShiftStack 8
+	052 Call LocalizedTextComponent.RefreshText, rcx, rdx
+	053 Return 
+	054 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

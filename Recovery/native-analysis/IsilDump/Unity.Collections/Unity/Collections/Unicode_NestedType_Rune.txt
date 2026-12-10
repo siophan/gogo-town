@@ -1,0 +1,147 @@
+Type: Unity.Collections.Unicode+Rune
+
+Method: Unity.Collections.Unicode+Rune op_Implicit(System.Char codepoint)
+
+Disassembly:
+	movzx eax,cx
+	ret
+
+ISIL:
+	001 Move rax, rcx
+	002 Return rax
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F33C91h],0
+	mov rbx,rdx
+	mov rdi,rcx
+	jne short 0000000183140D61h
+	lea rcx,[184D423C0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F33C91h],1
+	test rbx,rbx
+	je short 0000000183140D9Bh
+	mov rdx,[184D423C0h]
+	xor eax,eax
+	cmp [rbx],rdx
+	cmove rax,rbx
+	test rax,rax
+	je short 0000000183140D9Bh
+	mov rcx,[rbx]
+	mov rax,[rdx+40h]
+	cmp [rcx+40h],rax
+	jne short 0000000183140DA8h
+	mov eax,[rbx+10h]
+	cmp [rdi],eax
+	sete al
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	mov rbx,[rsp+30h]
+	xor al,al
+	add rsp,20h
+	pop rdi
+	ret
+	mov rcx,rbx
+	call 00000001804BB150h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F33C91], 0
+	006 Move rbx, rdx
+	007 Move rdi, rcx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184D423C0]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F33C91], 1
+	013 Compare rbx, 0
+	014 JumpIfEqual {35}
+	015 Move rdx, typeof(Unity.Collections.Unicode+Rune)
+	016 Move rax, 0
+	017 Compare [rbx], rdx
+	018 JumpIfNotEqual {20}
+	019 Move rax, rbx
+	020 Nop 
+	021 Compare rax, 0
+	022 JumpIfEqual {35}
+	023 Move rcx, [rbx]
+	024 Move rax, [rdx+64]
+	025 Compare [rcx+64], rax
+	026 JumpIfNotEqual {41}
+	027 Move rax, [rbx+16]
+	028 Compare [rdi], rax
+	029 NotImplemented "sete al"
+	030 Move rbx, stack:0x30
+	031 ShiftStack 32
+	032 Move rdi, stack:0x0
+	033 ShiftStack 8
+	034 Return rax
+	035 Move rbx, stack:0x30
+	036 Move rax, 0
+	037 ShiftStack 32
+	038 Move rdi, stack:0x0
+	039 ShiftStack 8
+	040 Return rax
+	041 Move rcx, rbx
+	042 Call 0x1804BB150, rcx, rdx, r8, r9
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	mov eax,[rcx]
+	ret
+
+ISIL:
+	001 Move rax, [rcx]
+	002 Return rax
+
+Method: System.Int32 LengthInUtf8Bytes()
+
+Disassembly:
+	cmp dword ptr [rcx],0
+	jl short 0000000183140DEDh
+	cmp dword ptr [rcx],7Fh
+	jbe short 0000000183140DE7h
+	cmp dword ptr [rcx],7FFh
+	jbe short 0000000183140DE1h
+	xor eax,eax
+	cmp dword ptr [rcx],0FFFFh
+	seta al
+	add eax,3
+	ret
+	mov eax,2
+	ret
+	mov eax,1
+	ret
+	mov eax,4
+	ret
+
+ISIL:
+	001 Compare [rcx], 0
+	002 JumpIfLess {16}
+	003 Compare [rcx], 127
+	004 JumpIfLessOrEqual {14}
+	005 Compare [rcx], 2047
+	006 JumpIfLessOrEqual {12}
+	007 Move rax, 0
+	008 Compare [rcx], 0xFFFF
+	009 NotImplemented "seta al"
+	010 Add rax, rax, 3
+	011 Return rax
+	012 Move rax, 2
+	013 Return rax
+	014 Move rax, 1
+	015 Return rax
+	016 Move rax, 4
+	017 Return rax
+

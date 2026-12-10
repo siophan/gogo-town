@@ -1,0 +1,113 @@
+Type: Core.Alerts.AlertCollection+Distances
+  FIELD +0x0 (0) Distances.Far : float
+  FIELD +0x4 (4) Distances.Medium : float
+  FIELD +0x8 (8) Distances.Close : float
+
+Method: System.Single GetDistance(Core.Alerts.AlertDef+EDistance a_distance)
+
+Disassembly:
+	sub rsp,38h
+	mov r8d,edx
+	test edx,edx
+	je short 0000000180CEF54Ah
+	sub r8d,1
+	je short 0000000180CEF541h
+	sub r8d,1
+	je short 0000000180CEF537h
+	cmp r8d,1
+	jne short 0000000180CEF557h
+	movss xmm0,dword ptr [rcx+8]
+	add rsp,38h
+	ret
+	movss xmm0,dword ptr [rcx+4]
+	add rsp,38h
+	ret
+	movss xmm0,dword ptr [rcx]
+	add rsp,38h
+	ret
+	movss xmm0,dword ptr [184808660h]
+	add rsp,38h
+	ret
+	mov [rsp+40h],rbx
+	mov [rsp+30h],rdi
+	lea rcx,[184D50EF0h]
+	mov [rsp+48h],edx
+	call 00000001804BA560h
+	mov rcx,rax
+	lea rdx,[rsp+48h]
+	call 00000001804BA800h
+	lea rcx,[184D47A58h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D50EE8h]
+	mov rdi,rax
+	call 00000001804BA560h
+	mov rdx,rax
+	mov qword ptr [rsp+20h],0
+	xor r9d,r9d
+	mov r8,rbx
+	mov rcx,rdi
+	call 0000000182959E10h
+	lea rcx,[184D50F00h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rdi
+	call 00000001804BA980h
+	mov rdi,[rsp+30h]
+	mov rbx,[rsp+40h]
+
+ISIL:
+	001 ShiftStack -56
+	002 Move r8, rdx
+	003 Compare rdx, 0
+	004 JumpIfEqual {20}
+	005 Subtract r8, r8, 1
+	006 JumpIfEqual {17}
+	007 Subtract r8, r8, 1
+	008 JumpIfEqual {14}
+	009 Compare r8, 1
+	010 JumpIfNotEqual {23}
+	011 Move xmm0, [rcx+8]
+	012 ShiftStack 56
+	013 Return xmm0
+	014 Move xmm0, [rcx+4]
+	015 ShiftStack 56
+	016 Return xmm0
+	017 Move xmm0, [rcx]
+	018 ShiftStack 56
+	019 Return xmm0
+	020 Move xmm0, [0x184808660]
+	021 ShiftStack 56
+	022 Return xmm0
+	023 Move stack:0x40, rbx
+	024 Move stack:0x30, rdi
+	025 LoadAddress rcx, [0x184D50EF0]    ; [184D50EF0]=TypeInfo:AlertDef.EDistance
+	026 Move stack:0x48, rdx
+	027 Call 0x1804BA560, rcx, rdx, r8, r9
+	028 Move rcx, rax
+	029 LoadAddress rdx, stack:0x48
+	030 Call "il2cpp_value_box", rcx, rdx, r8, r9
+	031 LoadAddress rcx, [0x184D47A58]    ; [184D47A58]=TypeInfo:System.ArgumentOutOfRangeException
+	032 Move rbx, rax
+	033 Call 0x1804BA560, rcx, rdx, r8, r9
+	034 Move rcx, rax
+	035 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	036 LoadAddress rcx, [0x184D50EE8]    ; [184D50EE8]=StringLiteral:a_distance
+	037 Move rdi, rax
+	038 Call 0x1804BA560, rcx, rdx, r8, r9
+	039 Move rdx, rax
+	040 Move stack:0x20, 0
+	041 Move r9, 0
+	042 Move r8, rbx
+	043 Move rcx, rdi
+	044 Call ArgumentOutOfRangeException..ctor, rcx, rdx, r8, r9
+	045 LoadAddress rcx, [0x184D50F00]    ; [184D50F00]=MethodDef:Core.Alerts.AlertCollection+Distances::GetDistance(Core.Alerts.AlertDef+EDistance)
+	046 Call 0x1804BA560, rcx, rdx, r8, r9
+	047 Move rdx, rax
+	048 Move rcx, rdi
+	049 Call 0x1804BA980, rcx, rdx, r8, r9
+	050 Move rdi, stack:0x30
+	051 Move rbx, stack:0x40
+

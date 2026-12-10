@@ -1,0 +1,60 @@
+Type: <PrivateImplementationDetails>
+
+Method: System.UInt32 ComputeStringHash(System.String s)
+
+Disassembly:
+	sub rsp,28h
+	xor edx,edx
+	mov r10d,edx
+	test rcx,rcx
+	je short 0000000180F38272h
+	movsxd r9,dword ptr [rcx+10h]
+	lea r8,[rcx+14h]
+	mov r10d,811C9DC5h
+	mov eax,edx
+	xchg ax,ax
+	cmp edx,r9d
+	jge short 0000000180F38272h
+	mov eax,edx
+	cmp rax,r9
+	jge short 0000000180F3827Ah
+	movzx eax,word ptr [r8]
+	inc edx
+	xor eax,r10d
+	imul r10d,eax,1000193h
+	add r8,2
+	jmp short 0000000180F3824Ch
+	mov eax,r10d
+	add rsp,28h
+	ret
+	xor ecx,ecx
+	call 0000000182A225C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rdx, 0
+	003 Move r10, rdx
+	004 Compare rcx, 0
+	005 JumpIfEqual {22}
+	006 Move r9, [rcx+16]
+	007 LoadAddress r8, [rcx+20]
+	008 Move r10, 0x811C9DC5
+	009 Move rax, rdx
+	010 Nop 
+	011 Compare rdx, r9
+	012 JumpIfGreaterOrEqual {22}
+	013 Move rax, rdx
+	014 Compare rax, r9
+	015 JumpIfGreaterOrEqual {25}
+	016 Move rax, [r8]
+	017 Add rdx, rdx, 1
+	018 Xor rax, rax, r10
+	019 Multiply r10, rax, 0x1000193
+	020 Add r8, r8, 2
+	021 Goto {9}
+	022 Move rax, r10
+	023 ShiftStack 40
+	024 Return rax
+	025 Move rcx, 0
+	026 Call ThrowHelper.ThrowIndexOutOfRangeException, rcx
+

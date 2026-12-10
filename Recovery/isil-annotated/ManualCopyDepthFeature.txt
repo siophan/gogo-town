@@ -1,0 +1,345 @@
+Type: ManualCopyDepthFeature
+  FIELD static +0x0 (0) Object.kInstanceID_None : int
+  FIELD +0x10 (16) Object.m_CachedPtr : IntPtr
+  FIELD static +0x0 (0) Object.OffsetOfInstanceIDInCPlusPlusObject : int
+  FIELD static +0x0 (0) Object.objectIsNullMessage : string
+  FIELD static +0x0 (0) Object.cloneDestroyedMessage : string
+  FIELD +0x18 (24) ScriptableRendererFeature.m_Active : bool
+  FIELD +0x20 (32) ManualCopyDepthFeature.settings : ManualCopyDepthFeature.Settings
+  FIELD +0x28 (40) ManualCopyDepthFeature.m_Pass : ManualCopyDepthFeature.ManualCopyDepthPass
+  VSLOT 4 @376 UnityEngine.Rendering.Universal.ScriptableRendererFeature::Dispose()
+  VSLOT 5 @392 ManualCopyDepthFeature::Create()
+  VSLOT 6 @408 UnityEngine.Rendering.Universal.ScriptableRendererFeature::OnCameraPreCull(UnityEngine.Rendering.Universal.ScriptableRenderer,UnityEngine.Rendering.Universal.CameraData)
+  VSLOT 7 @424 ManualCopyDepthFeature::AddRenderPasses(UnityEngine.Rendering.Universal.ScriptableRenderer,UnityEngine.Rendering.Universal.RenderingData)
+  VSLOT 8 @440 UnityEngine.Rendering.Universal.ScriptableRendererFeature::SetupRenderPasses(UnityEngine.Rendering.Universal.ScriptableRenderer,UnityEngine.Rendering.Universal.RenderingData)
+  VSLOT 9 @456 UnityEngine.Rendering.Universal.ScriptableRendererFeature::SupportsNativeRenderPass()
+  VSLOT 10 @472 UnityEngine.Rendering.Universal.ScriptableRendererFeature::RequireRenderingLayers(System.Boolean,System.Boolean,UnityEngine.Rendering.Universal.RenderingLayerUtils+Event,UnityEngine.Rendering.Universal.RenderingLayerUtils+MaskSize)
+  VSLOT 11 @488 ManualCopyDepthFeature::Dispose(System.Boolean)
+
+Method: System.Void Create()
+
+Disassembly:
+	mov [rsp+18h],rbp
+	push rsi
+	sub rsp,20h
+	cmp byte ptr [184F27DECh],0
+	mov rbp,rcx
+	jne short 000000018080F9FEh
+	lea rcx,[184D323A0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F27DECh],1
+	mov rsi,[rbp+20h]
+	test rsi,rsi
+	je near ptr 000000018080FA9Ch
+	mov rax,[rbp+20h]
+	mov rcx,[184D323A0h]
+	mov esi,[rsi+10h]
+	mov [rsp+30h],rbx
+	mov ebx,[rax+14h]
+	mov [rsp+38h],rdi
+	call 000000018050C220h
+	xor r9d,r9d
+	mov r8d,ebx
+	mov edx,esi
+	mov rcx,rax
+	mov rdi,rax
+	call 000000018080FC40h
+	cmp dword ptr [184F26B80h],0
+	mov rbx,[rsp+30h]
+	mov [rbp+28h],rdi
+	mov rdi,[rsp+38h]
+	je short 000000018080FA91h
+	lea r8,[rbp+28h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 000000018080FA80h
+	mov rbp,[rsp+40h]
+	add rsp,20h
+	pop rsi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x18, rbp
+	002 ShiftStack -8
+	003 Move stack:0x0, rsi
+	004 ShiftStack -32
+	005 Compare [0x184F27DEC], 0
+	006 Move rbp, rcx
+	007 JumpIfNotEqual {12}
+	008 LoadAddress rcx, [0x184D323A0]    ; [184D323A0]=TypeInfo:ManualCopyDepthFeature.ManualCopyDepthPass
+	009 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	010 Or stack:0x0, stack:0x0, 0
+	011 Move [0x184F27DEC], 1
+	012 Move rsi, [rbp+32]
+	013 Compare rsi, 0
+	014 JumpIfEqual {58}
+	015 Move rax, [rbp+32]
+	016 Move rcx, typeof(ManualCopyDepthFeature+ManualCopyDepthPass)
+	017 Move rsi, [rsi+16]
+	018 Move stack:0x30, rbx
+	019 Move rbx, [rax+20]
+	020 Move stack:0x38, rdi
+	021 Call 0x18050C220, rcx, rdx, r8, r9
+	022 Move r9, 0
+	023 Move r8, rbx
+	024 Move rdx, rsi
+	025 Move rcx, rax
+	026 Move rdi, rax
+	027 Call ManualCopyDepthPass..ctor, rcx, rdx, r8
+	028 Compare [0x184F26B80], 0
+	029 Move rbx, stack:0x30
+	030 Move [rbp+40], rdi
+	031 Move rdi, stack:0x38
+	032 JumpIfEqual {53}
+	033 LoadAddress r8, [rbp+40]
+	034 ShiftRight r8, 12
+	035 LoadAddress rcx, [0x184F85C40]
+	036 And r8, r8, 0x1FFFFF
+	037 Move rax, r8
+	038 ShiftRight rax, 6
+	039 And r8, r8, 63
+	040 LoadAddress rdx, [rcx+rax*8]
+	041 Nop 
+	042 Nop 
+	043 Move rax, [rdx]
+	044 Move rcx, rax
+	045 NotImplemented "bts rcx,r8"
+	046 Compare rax, [rdx]
+	047 JumpIfNotEqual {50}
+	048 Move [rdx], rcx
+	049 Goto {51}
+	050 Move rax, [rdx]
+	051 Nop 
+	052 JumpIfNotEqual {43}
+	053 Move rbp, stack:0x40
+	054 ShiftStack 32
+	055 Move rsi, stack:0x0
+	056 ShiftStack 8
+	057 Return 
+	058 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void AddRenderPasses(UnityEngine.Rendering.Universal.ScriptableRenderer renderer, ref UnityEngine.Rendering.Universal.RenderingData renderingData)
+
+Disassembly:
+	sub rsp,28h
+	mov rax,rdx
+	test rdx,rdx
+	je short 0000000180808E0Fh
+	mov rdx,[rcx+28h]
+	xor r8d,r8d
+	mov rcx,rax
+	add rsp,28h
+	jmp near ptr 00000001834E7CA0h    ; TAILCALL UnityEngine.Rendering.Universal.ScriptableRenderer::EnqueuePass(UnityEngine.Rendering.Universal.ScriptableRenderPass)
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, rdx
+	003 Compare rdx, 0
+	004 JumpIfEqual {11}
+	005 Move rdx, [rcx+40]
+	006 Move r8, 0
+	007 Move rcx, rax
+	008 ShiftStack 40
+	009 Call ScriptableRenderer.EnqueuePass, rcx, rdx
+	010 Return 
+	011 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void Dispose(System.Boolean disposing)
+
+Disassembly:
+	sub rsp,28h
+	test dl,dl
+	je near ptr 000000018080FB76h
+	cmp qword ptr [rcx+28h],0
+	je near ptr 000000018080FB76h
+	cmp byte ptr [184F27DEFh],0
+	mov [rsp+30h],rbx
+	mov rbx,[rcx+28h]
+	mov [rsp+20h],rdi
+	jne short 000000018080FAF6h
+	lea rcx,[184D32708h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F27DEFh],1
+	mov rcx,[184D32708h]
+	mov rdi,[rbx+0B8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018080FB12h
+	call 00000001804C1100h
+	xor edx,edx
+	mov rcx,rdi
+	call 00000001833E1450h
+	cmp dword ptr [184F26B80h],0
+	mov rdi,[rsp+20h]
+	mov qword ptr [rbx+0B8h],0
+	je short 000000018080FB71h
+	lea r8,[rbx+0B8h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 000000018080FB60h
+	mov rbx,[rsp+30h]
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare rdx, 0
+	003 JumpIfEqual {47}
+	004 Compare [rcx+40], 0
+	005 JumpIfEqual {47}
+	006 Compare [0x184F27DEF], 0
+	007 Move stack:0x30, rbx
+	008 Move rbx, [rcx+40]
+	009 Move stack:0x20, rdi
+	010 JumpIfNotEqual {15}
+	011 LoadAddress rcx, [0x184D32708]    ; [184D32708]=TypeInfo:UnityEngine.Rendering.CoreUtils
+	012 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	013 Or stack:0x0, stack:0x0, 0
+	014 Move [0x184F27DEF], 1
+	015 Move rcx, typeof(UnityEngine.Rendering.CoreUtils)
+	016 Move rdi, [rbx+184]
+	017 Compare [rcx+228], 0
+	018 JumpIfNotEqual {20}
+	019 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	020 Move rdx, 0
+	021 Move rcx, rdi
+	022 Call CoreUtils.Destroy, rcx, rdx
+	023 Compare [0x184F26B80], 0
+	024 Move rdi, stack:0x20
+	025 Move [rbx+184], 0
+	026 JumpIfEqual {46}
+	027 LoadAddress r8, [rbx+184]
+	028 ShiftRight r8, 12
+	029 LoadAddress rcx, [0x184F85C40]
+	030 And r8, r8, 0x1FFFFF
+	031 Move rax, r8
+	032 ShiftRight rax, 6
+	033 And r8, r8, 63
+	034 LoadAddress rdx, [rcx+rax*8]
+	035 Nop 
+	036 Move rax, [rdx]
+	037 Move rcx, rax
+	038 NotImplemented "bts rcx,r8"
+	039 Compare rax, [rdx]
+	040 JumpIfNotEqual {43}
+	041 Move [rdx], rcx
+	042 Goto {44}
+	043 Move rax, [rdx]
+	044 Nop 
+	045 JumpIfNotEqual {36}
+	046 Move rbx, stack:0x30
+	047 ShiftStack 40
+	048 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	cmp byte ptr [184F27DEDh],0
+	mov rbx,rcx
+	jne short 000000018080FBAAh
+	lea rcx,[184D32390h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F27DEDh],1
+	mov rcx,[184D32390h]
+	call 000000018050C220h
+	cmp dword ptr [184F26B80h],0
+	mov dword ptr [rax+10h],12Ch
+	mov [rbx+20h],rax
+	je short 000000018080FC11h
+	lea r8,[rbx+20h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 000000018080FC00h
+	xor edx,edx
+	mov byte ptr [rbx+18h],1
+	mov rcx,rbx
+	add rsp,20h
+	pop rbx
+	jmp near ptr 00000001837BEC10h    ; TAILCALL UnityEngine.ScriptableObject::.ctor()
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare [0x184F27DED], 0
+	005 Move rbx, rcx
+	006 JumpIfNotEqual {11}
+	007 LoadAddress rcx, [0x184D32390]    ; [184D32390]=TypeInfo:ManualCopyDepthFeature.Settings
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 Move [0x184F27DED], 1
+	011 Move rcx, typeof(ManualCopyDepthFeature+Settings)
+	012 Call 0x18050C220, rcx, rdx, r8, r9
+	013 Compare [0x184F26B80], 0
+	014 Move [rax+16], 300
+	015 Move [rbx+32], rax
+	016 JumpIfEqual {38}
+	017 LoadAddress r8, [rbx+32]
+	018 ShiftRight r8, 12
+	019 LoadAddress rcx, [0x184F85C40]
+	020 And r8, r8, 0x1FFFFF
+	021 Move rax, r8
+	022 ShiftRight rax, 6
+	023 And r8, r8, 63
+	024 LoadAddress rdx, [rcx+rax*8]
+	025 Nop 
+	026 Nop 
+	027 Nop 
+	028 Move rax, [rdx]
+	029 Move rcx, rax
+	030 NotImplemented "bts rcx,r8"
+	031 Compare rax, [rdx]
+	032 JumpIfNotEqual {35}
+	033 Move [rdx], rcx
+	034 Goto {36}
+	035 Move rax, [rdx]
+	036 Nop 
+	037 JumpIfNotEqual {28}
+	038 Move rdx, 0
+	039 Move [rbx+24], 1
+	040 Move rcx, rbx
+	041 ShiftStack 32
+	042 Move rbx, stack:0x0
+	043 ShiftStack 8
+	044 Call ScriptableObject..ctor, rcx, rdx
+	045 Return 
+

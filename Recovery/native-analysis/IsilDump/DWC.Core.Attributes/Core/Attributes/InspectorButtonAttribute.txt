@@ -1,0 +1,147 @@
+Type: Core.Attributes.InspectorButtonAttribute
+
+Method: System.Single get_ButtonWidth()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+20h]
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+32]
+	002 Return xmm0
+
+Method: System.Void set_ButtonWidth(System.Single value)
+
+Disassembly:
+	movss dword ptr [rcx+20h],xmm1
+	ret
+
+ISIL:
+	001 Move [rcx+32], xmm1
+	002 Return 
+
+Method: System.Void .ctor(System.String MethodName)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F27368h],0
+	mov rdi,rdx
+	mov rbx,rcx
+	jne short 0000000180642171h
+	lea rcx,[184D53C10h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F27368h],1
+	mov rax,[184D53C10h]
+	cmp dword ptr [rax+0E4h],0
+	jne short 0000000180642190h
+	mov rcx,rax
+	call 00000001804C1100h
+	mov rax,[184D53C10h]
+	cmp dword ptr [184F26B80h],0
+	mov rax,[rax+0B8h]
+	mov ecx,[rax]
+	mov [rbx+20h],ecx
+	mov byte ptr [rbx+10h],0
+	mov [rbx+18h],rdi
+	je short 00000001806421E6h
+	lea r8,[rbx+18h]
+	shr r8,0Ch
+	lea r9,[184F85C40h]
+	and r8d,1FFFFFh
+	mov edx,r8d
+	shr rdx,6
+	and r8d,3Fh
+	prefetchw [r9+rdx*8]
+	mov rax,[r9+rdx*8]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [r9+rdx*8],rcx
+	jne short 00000001806421D3h
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F27368], 0
+	006 Move rdi, rdx
+	007 Move rbx, rcx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184D53C10]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F27368], 1
+	013 Move rax, typeof(Core.Attributes.InspectorButtonAttribute)
+	014 Compare [rax+228], 0
+	015 JumpIfNotEqual {19}
+	016 Move rcx, rax
+	017 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	018 Move rax, typeof(Core.Attributes.InspectorButtonAttribute)
+	019 Compare [0x184F26B80], 0
+	020 Move rax, [rax+184]
+	021 Move rcx, [rax]
+	022 Move [rbx+32], rcx
+	023 Move [rbx+16], 0
+	024 Move [rbx+24], rdi
+	025 JumpIfEqual {44}
+	026 LoadAddress r8, [rbx+24]
+	027 ShiftRight r8, 12
+	028 LoadAddress r9, [0x184F85C40]
+	029 And r8, r8, 0x1FFFFF
+	030 Move rdx, r8
+	031 ShiftRight rdx, 6
+	032 And r8, r8, 63
+	033 Nop 
+	034 Move rax, [r9+rdx*8]
+	035 Move rcx, rax
+	036 NotImplemented "bts rcx,r8"
+	037 Compare rax, [r9+rdx*8]
+	038 JumpIfNotEqual {41}
+	039 Move [r9+rdx*8], rcx
+	040 Goto {42}
+	041 Move rax, [r9+rdx*8]
+	042 Nop 
+	043 JumpIfNotEqual {34}
+	044 Move rbx, stack:0x30
+	045 ShiftStack 32
+	046 Move rdi, stack:0x0
+	047 ShiftStack 8
+	048 Return 
+
+Method: System.Void .cctor()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F27369h],0
+	jne short 0000000180642225h
+	lea rcx,[184D53C10h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F27369h],1
+	mov rax,[184D53C10h]
+	mov rcx,[rax+0B8h]
+	mov dword ptr [rcx],42A00000h
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F27369], 0
+	003 JumpIfNotEqual {8}
+	004 LoadAddress rcx, [0x184D53C10]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 Move [0x184F27369], 1
+	008 Move rax, typeof(Core.Attributes.InspectorButtonAttribute)
+	009 Move rcx, [rax+184]
+	010 Move [rcx], 0x42A00000
+	011 ShiftStack 40
+	012 Return 
+

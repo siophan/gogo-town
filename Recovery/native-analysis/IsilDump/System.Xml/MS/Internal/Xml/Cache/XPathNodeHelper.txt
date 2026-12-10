@@ -1,0 +1,1038 @@
+Type: MS.Internal.Xml.Cache.XPathNodeHelper
+
+Method: System.Int32 GetLocalNamespaces(MS.Internal.Xml.Cache.XPathNode[] pageElem, System.Int32 idxElem, out MS.Internal.Xml.Cache.XPathNode[] pageNmsp)
+
+Disassembly:
+	sub rsp,38h
+	test rcx,rcx
+	je near ptr 0000000182EA7A48h
+	cmp edx,[rcx+18h]
+	jae near ptr 0000000182EA7A4Eh
+	movsxd rax,edx
+	shl rax,5
+	test dword ptr [rax+rcx+30h],200h
+	ja short 0000000182EA7A08h
+	cmp dword ptr [184F26B80h],0
+	mov qword ptr [r8],0
+	je short 0000000182EA7A01h
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000182EA79F0h
+	xor eax,eax
+	add rsp,38h
+	ret
+	cmp edx,[rcx+18h]
+	jae short 0000000182EA7A4Eh
+	movsxd rax,edx
+	inc rax
+	shl rax,5
+	mov r9,[rax+rcx]
+	test r9,r9
+	je short 0000000182EA7A48h
+	mov rax,[r9+38h]
+	test rax,rax
+	je short 0000000182EA7A48h
+	mov r9,r8
+	mov qword ptr [rsp+20h],0
+	mov r8d,edx
+	mov rdx,rcx
+	mov rcx,rax
+	call 0000000182F25F00h
+	add rsp,38h
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -56
+	002 Compare rcx, 0
+	003 JumpIfEqual {54}
+	004 Compare rdx, [rcx+24]
+	005 JumpIfGreaterOrEqual {56}
+	006 Move rax, rdx
+	007 ShiftLeft rax, 5
+	008 Compare [rax+48+rcx], 512
+	009 JumpIfGreater {35}
+	010 Compare [0x184F26B80], 0
+	011 Move [r8], 0
+	012 JumpIfEqual {32}
+	013 ShiftRight r8, 12
+	014 LoadAddress rcx, [0x184F85C40]
+	015 And r8, r8, 0x1FFFFF
+	016 Move rax, r8
+	017 ShiftRight rax, 6
+	018 And r8, r8, 63
+	019 LoadAddress rdx, [rcx+rax*8]
+	020 Nop 
+	021 Nop 
+	022 Move rax, [rdx]
+	023 Move rcx, rax
+	024 NotImplemented "bts rcx,r8"
+	025 Compare rax, [rdx]
+	026 JumpIfNotEqual {29}
+	027 Move [rdx], rcx
+	028 Goto {30}
+	029 Move rax, [rdx]
+	030 Nop 
+	031 JumpIfNotEqual {22}
+	032 Move rax, 0
+	033 ShiftStack 56
+	034 Return rax
+	035 Compare rdx, [rcx+24]
+	036 JumpIfGreaterOrEqual {56}
+	037 Move rax, rdx
+	038 Add rax, rax, 1
+	039 ShiftLeft rax, 5
+	040 Move r9, [rax+rcx]
+	041 Compare r9, 0
+	042 JumpIfEqual {54}
+	043 Move rax, [r9+56]
+	044 Compare rax, 0
+	045 JumpIfEqual {54}
+	046 Move r9, r8
+	047 Move stack:0x20, 0
+	048 Move r8, rdx
+	049 Move rdx, rcx
+	050 Move rcx, rax
+	051 Call XPathDocument.LookupNamespaces, rcx, rdx, r8, r9
+	052 ShiftStack 56
+	053 Return rax
+	054 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	055 Interrupt 
+	056 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: System.Int32 GetInScopeNamespaces(MS.Internal.Xml.Cache.XPathNode[] pageElem, System.Int32 idxElem, out MS.Internal.Xml.Cache.XPathNode[] pageNmsp)
+
+Disassembly:
+	mov [rsp+8],rcx
+	push rbx
+	sub rsp,30h
+	mov r10,r8
+	test rcx,rcx
+	je near ptr 0000000182EA7C09h
+	cmp edx,[rcx+18h]
+	jae near ptr 0000000182EA7C0Fh
+	movsxd rax,edx
+	shl rax,5
+	mov r9d,[rax+rcx+30h]
+	and r9b,0Fh
+	cmp r9b,1
+	je short 0000000182EA7AF1h
+	cmp dword ptr [184F26B80h],0
+	mov qword ptr [r8],0
+	je short 0000000182EA7AE9h
+	shr r10,0Ch
+	lea rbx,[184F3F960h]
+	and r10d,1FFFFFh
+	mov eax,r10d
+	shr rax,6
+	and r10d,3Fh
+	lea rdx,[rbx+rax*8]
+	prefetchw [rdx+462E0h]
+	nop dword ptr [rax]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r10
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 0000000182EA7AD0h
+	xor eax,eax
+	add rsp,30h
+	pop rbx
+	ret
+	cmp edx,[rcx+18h]
+	jae near ptr 0000000182EA7C0Fh
+	movsxd rax,edx
+	inc rax
+	shl rax,5
+	mov r8,[rax+rcx]
+	test r8,r8
+	je near ptr 0000000182EA7C09h
+	mov r11,[r8+38h]
+	lea rbx,[184F3F960h]
+	nop dword ptr [rax]
+	test rcx,rcx
+	je near ptr 0000000182EA7C09h
+	cmp edx,[rcx+18h]
+	jae near ptr 0000000182EA7C0Fh
+	movsxd rax,edx
+	shl rax,5
+	test dword ptr [rax+rcx+30h],200h
+	ja near ptr 0000000182EA7BE4h
+	movsxd rax,edx
+	inc rax
+	movsxd r9,edx
+	shl rax,5
+	shl r9,5
+	add r9,rcx
+	mov rcx,[rax+rcx]
+	test rcx,rcx
+	je near ptr 0000000182EA7C09h
+	cmp dword ptr [184F26B80h],0
+	mov rcx,[rcx+28h]
+	mov [rsp+40h],rcx
+	je short 0000000182EA7BBEh
+	lea r8,[rsp+40h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rbx+rax*8]
+	prefetchw [rdx+462E0h]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 0000000182EA7BA0h
+	mov rcx,[rsp+40h]
+	movzx edx,word ptr [r9+2Ah]
+	test edx,edx
+	jne near ptr 0000000182EA7B20h
+	test r11,r11
+	je short 0000000182EA7C09h
+	xor r8d,r8d
+	mov rdx,r10
+	mov rcx,r11
+	call 0000000182F25EA0h
+	add rsp,30h
+	pop rbx
+	ret
+	test r11,r11
+	je short 0000000182EA7C09h
+	mov r8d,edx
+	mov qword ptr [rsp+20h],0
+	mov rdx,rcx
+	mov r9,r10
+	mov rcx,r11
+	call 0000000182F25F00h
+	add rsp,30h
+	pop rbx
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 Move stack:0x8, rcx
+	002 ShiftStack -8
+	003 Move stack:0x0, rbx
+	004 ShiftStack -48
+	005 Move r10, r8
+	006 Compare rcx, 0
+	007 JumpIfEqual {119}
+	008 Compare rdx, [rcx+24]
+	009 JumpIfGreaterOrEqual {121}
+	010 Move rax, rdx
+	011 ShiftLeft rax, 5
+	012 Move r9, [rax+48+rcx]
+	013 And r9, r9, 15
+	014 Compare r9, 1
+	015 JumpIfEqual {43}
+	016 Compare [0x184F26B80], 0
+	017 Move [r8], 0
+	018 JumpIfEqual {38}
+	019 ShiftRight r10, 12
+	020 LoadAddress rbx, [0x184F3F960]
+	021 And r10, r10, 0x1FFFFF
+	022 Move rax, r10
+	023 ShiftRight rax, 6
+	024 And r10, r10, 63
+	025 LoadAddress rdx, [rbx+rax*8]
+	026 Nop 
+	027 Nop 
+	028 Move rax, [rdx+0x462E0]
+	029 Move rcx, rax
+	030 NotImplemented "bts rcx,r10"
+	031 Compare rax, [rdx+0x462E0]
+	032 JumpIfNotEqual {35}
+	033 Move [rdx+0x462E0], rcx
+	034 Goto {36}
+	035 Move rax, [rdx+0x462E0]
+	036 Nop 
+	037 JumpIfNotEqual {28}
+	038 Move rax, 0
+	039 ShiftStack 48
+	040 Move rbx, stack:0x0
+	041 ShiftStack 8
+	042 Return rax
+	043 Compare rdx, [rcx+24]
+	044 JumpIfGreaterOrEqual {121}
+	045 Move rax, rdx
+	046 Add rax, rax, 1
+	047 ShiftLeft rax, 5
+	048 Move r8, [rax+rcx]
+	049 Compare r8, 0
+	050 JumpIfEqual {119}
+	051 Move r11, [r8+56]
+	052 LoadAddress rbx, [0x184F3F960]
+	053 Nop 
+	054 Compare rcx, 0
+	055 JumpIfEqual {119}
+	056 Compare rdx, [rcx+24]
+	057 JumpIfGreaterOrEqual {121}
+	058 Move rax, rdx
+	059 ShiftLeft rax, 5
+	060 Compare [rax+48+rcx], 512
+	061 JumpIfGreater {107}
+	062 Move rax, rdx
+	063 Add rax, rax, 1
+	064 Move r9, rdx
+	065 ShiftLeft rax, 5
+	066 ShiftLeft r9, 5
+	067 Add r9, r9, rcx
+	068 Move rcx, [rax+rcx]
+	069 Compare rcx, 0
+	070 JumpIfEqual {119}
+	071 Compare [0x184F26B80], 0
+	072 Move rcx, [rcx+40]
+	073 Move stack:0x40, rcx
+	074 JumpIfEqual {94}
+	075 LoadAddress r8, stack:0x40
+	076 ShiftRight r8, 12
+	077 And r8, r8, 0x1FFFFF
+	078 Move rax, r8
+	079 ShiftRight rax, 6
+	080 And r8, r8, 63
+	081 LoadAddress rdx, [rbx+rax*8]
+	082 Nop 
+	083 Move rax, [rdx+0x462E0]
+	084 Move rcx, rax
+	085 NotImplemented "bts rcx,r8"
+	086 Compare rax, [rdx+0x462E0]
+	087 JumpIfNotEqual {90}
+	088 Move [rdx+0x462E0], rcx
+	089 Goto {91}
+	090 Move rax, [rdx+0x462E0]
+	091 Nop 
+	092 JumpIfNotEqual {83}
+	093 Move rcx, stack:0x40
+	094 Move rdx, [r9+42]
+	095 Compare rdx, 0
+	096 JumpIfNotEqual {54}
+	097 Compare r11, 0
+	098 JumpIfEqual {119}
+	099 Move r8, 0
+	100 Move rdx, r10
+	101 Move rcx, r11
+	102 Call XPathDocument.GetXmlNamespaceNode, rcx, rdx
+	103 ShiftStack 48
+	104 Move rbx, stack:0x0
+	105 ShiftStack 8
+	106 Return rax
+	107 Compare r11, 0
+	108 JumpIfEqual {119}
+	109 Move r8, rdx
+	110 Move stack:0x20, 0
+	111 Move rdx, rcx
+	112 Move r9, r10
+	113 Move rcx, r11
+	114 Call XPathDocument.LookupNamespaces, rcx, rdx, r8, r9
+	115 ShiftStack 48
+	116 Move rbx, stack:0x0
+	117 ShiftStack 8
+	118 Return rax
+	119 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	120 Interrupt 
+	121 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: System.Boolean GetParent(ref MS.Internal.Xml.Cache.XPathNode[] pageNode, ref System.Int32 idxNode)
+
+Disassembly:
+	sub rsp,28h
+	mov r8,rcx
+	mov r10,rdx
+	mov rcx,[rcx]
+	mov [rsp+30h],rcx
+	test rcx,rcx
+	je near ptr 0000000182EA7D3Ah
+	movsxd rax,dword ptr [rdx]
+	cmp eax,[rcx+18h]
+	jae near ptr 0000000182EA7D40h
+	lea r11,[rax+1]
+	shl r11,5
+	add r11,rcx
+	mov rax,[r11]
+	test rax,rax
+	je near ptr 0000000182EA7D3Ah
+	mov rax,[rax+28h]
+	mov ecx,[184F26B80h]
+	mov [rsp+20h],rbx
+	lea rbx,[184F3F960h]
+	mov [rsp+30h],rax
+	test ecx,ecx
+	je short 0000000182EA7CD4h
+	lea r9,[rsp+30h]
+	shr r9,0Ch
+	and r9d,1FFFFFh
+	mov eax,r9d
+	shr rax,6
+	and r9d,3Fh
+	lea rdx,[rbx+rax*8]
+	prefetchw [rdx+462E0h]
+	nop dword ptr [rax]
+	nop word ptr [rax+rax]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 0000000182EA7CB0h
+	mov rax,[rsp+30h]
+	mov ecx,[184F26B80h]
+	movzx r9d,word ptr [r11+0Ah]
+	test r9d,r9d
+	jne short 0000000182EA7CEAh
+	mov rbx,[rsp+20h]
+	xor al,al
+	add rsp,28h
+	ret
+	mov [r8],rax
+	test ecx,ecx
+	je short 0000000182EA7D2Bh
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rbx+rax*8]
+	prefetchw [rdx+462E0h]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 0000000182EA7D12h
+	mov rbx,[rsp+20h]
+	mov al,1
+	mov [r10],r9d
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move r8, rcx
+	003 Move r10, rdx
+	004 Move rcx, [rcx]
+	005 Move stack:0x30, rcx
+	006 Compare rcx, 0
+	007 JumpIfEqual {78}
+	008 Move rax, [rdx]
+	009 Compare rax, [rcx+24]
+	010 JumpIfGreaterOrEqual {80}
+	011 LoadAddress r11, [rax+1]
+	012 ShiftLeft r11, 5
+	013 Add r11, r11, rcx
+	014 Move rax, [r11]
+	015 Compare rax, 0
+	016 JumpIfEqual {78}
+	017 Move rax, [rax+40]
+	018 Move rcx, [0x184F26B80]
+	019 Move stack:0x20, rbx
+	020 LoadAddress rbx, [0x184F3F960]
+	021 Move stack:0x30, rax
+	022 Compare rcx, 0
+	023 JumpIfEqual {46}
+	024 LoadAddress r9, stack:0x30
+	025 ShiftRight r9, 12
+	026 And r9, r9, 0x1FFFFF
+	027 Move rax, r9
+	028 ShiftRight rax, 6
+	029 And r9, r9, 63
+	030 LoadAddress rdx, [rbx+rax*8]
+	031 Nop 
+	032 Nop 
+	033 Nop 
+	034 Move rax, [rdx+0x462E0]
+	035 Move rcx, rax
+	036 NotImplemented "bts rcx,r9"
+	037 Compare rax, [rdx+0x462E0]
+	038 JumpIfNotEqual {41}
+	039 Move [rdx+0x462E0], rcx
+	040 Goto {42}
+	041 Move rax, [rdx+0x462E0]
+	042 Nop 
+	043 JumpIfNotEqual {34}
+	044 Move rax, stack:0x30
+	045 Move rcx, [0x184F26B80]
+	046 Move r9, [r11+10]
+	047 Compare r9, 0
+	048 JumpIfNotEqual {53}
+	049 Move rbx, stack:0x20
+	050 Move rax, 0
+	051 ShiftStack 40
+	052 Return rax
+	053 Move [r8], rax
+	054 Compare rcx, 0
+	055 JumpIfEqual {73}
+	056 ShiftRight r8, 12
+	057 And r8, r8, 0x1FFFFF
+	058 Move rax, r8
+	059 ShiftRight rax, 6
+	060 And r8, r8, 63
+	061 LoadAddress rdx, [rbx+rax*8]
+	062 Nop 
+	063 Move rax, [rdx+0x462E0]
+	064 Move rcx, rax
+	065 NotImplemented "bts rcx,r8"
+	066 Compare rax, [rdx+0x462E0]
+	067 JumpIfNotEqual {70}
+	068 Move [rdx+0x462E0], rcx
+	069 Goto {71}
+	070 Move rax, [rdx+0x462E0]
+	071 Nop 
+	072 JumpIfNotEqual {63}
+	073 Move rbx, stack:0x20
+	074 Move rax, 1
+	075 Move [r10], r9
+	076 ShiftStack 40
+	077 Return rax
+	078 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	079 Interrupt 
+	080 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: System.Int32 GetLocation(MS.Internal.Xml.Cache.XPathNode[] pageNode, System.Int32 idxNode)
+
+Disassembly:
+	sub rsp,28h
+	test rcx,rcx
+	je short 0000000182EA7D7Eh
+	cmp dword ptr [rcx+18h],0
+	jbe short 0000000182EA7D84h
+	mov rax,[rcx+20h]
+	test rax,rax
+	je short 0000000182EA7D7Eh
+	mov rax,[rax+48h]
+	test rax,rax
+	je short 0000000182EA7D7Eh
+	mov eax,[rax+10h]
+	shl eax,10h
+	or eax,edx
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare rcx, 0
+	003 JumpIfEqual {17}
+	004 Compare [rcx+24], 0
+	005 JumpIfLessOrEqual {19}
+	006 Move rax, [rcx+32]
+	007 Compare rax, 0
+	008 JumpIfEqual {17}
+	009 Move rax, [rax+72]
+	010 Compare rax, 0
+	011 JumpIfEqual {17}
+	012 Move rax, [rax+16]
+	013 ShiftLeft rax, 16
+	014 Or rax, rax, rdx
+	015 ShiftStack 40
+	016 Return rax
+	017 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	018 Interrupt 
+	019 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: System.Boolean GetTextFollowing(ref MS.Internal.Xml.Cache.XPathNode[] pageCurrent, ref System.Int32 idxCurrent, MS.Internal.Xml.Cache.XPathNode[] pageEnd, System.Int32 idxEnd)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+18h],rbp
+	mov [rsp+20h],rsi
+	mov [rsp+10h],rdx
+	push rdi
+	push r12
+	push r13
+	push r14
+	push r15
+	sub rsp,20h
+	mov ebx,[rdx]
+	mov r14,r8
+	mov rdi,[rcx]
+	inc ebx
+	movsxd rax,ebx
+	mov r13,rcx
+	movsxd r12,r9d
+	cmp rdi,r14
+	jne short 0000000182EA7DD2h
+	cmp rax,r12
+	jle near ptr 0000000182EA7ED0h
+	shl rax,5
+	lea rsi,[rax+30h]
+	add rsi,rdi
+	test rdi,rdi
+	je near ptr 0000000182EA7F75h
+	cmp dword ptr [rdi+18h],0
+	jbe near ptr 0000000182EA7F7Bh
+	mov rax,[rdi+20h]
+	test rax,rax
+	je near ptr 0000000182EA7F75h
+	mov rcx,[rax+48h]
+	test rcx,rcx
+	je near ptr 0000000182EA7F75h
+	cmp ebx,[rcx+14h]
+	jge near ptr 0000000182EA7E8Bh
+	cmp ebx,[rdi+18h]
+	jae near ptr 0000000182EA7F7Bh
+	cmp byte ptr [184F32A91h],0
+	jne short 0000000182EA7E3Dh
+	lea rcx,[184D5CEF0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F32A91h],1
+	mov rcx,[184D5CEF0h]
+	mov ebp,[rsi]
+	and ebp,0Fh
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000182EA7E57h
+	call 00000001804C1100h
+	lea eax,[rbp-4]
+	cmp eax,2
+	jbe near ptr 0000000182EA7F5Ah
+	cmp ebx,[rdi+18h]
+	jae near ptr 0000000182EA7F7Bh
+	mov eax,[rsi]
+	and al,0Fh
+	cmp al,1
+	jne short 0000000182EA7E80h
+	test dword ptr [rsi],80h
+	ja near ptr 0000000182EA7F5Ah
+	inc ebx
+	add rsi,20h
+	jmp near ptr 0000000182EA7DE6h
+	test rax,rax
+	je near ptr 0000000182EA7F75h
+	test rcx,rcx
+	je near ptr 0000000182EA7F75h
+	mov rdi,[rcx+18h]
+	mov ebx,1
+	mov eax,ebx
+	test rdi,rdi
+	jne near ptr 0000000182EA7DC4h
+	xor al,al
+	mov rbx,[rsp+50h]
+	mov rbp,[rsp+60h]
+	mov rsi,[rsp+68h]
+	add rsp,20h
+	pop r15
+	pop r14
+	pop r13
+	pop r12
+	pop rdi
+	ret
+	cmp ebx,r12d
+	je short 0000000182EA7EB1h
+	shl rax,5
+	lea rsi,[rax+30h]
+	add rsi,rdi
+	test rdi,rdi
+	je near ptr 0000000182EA7F75h
+	cmp ebx,[rdi+18h]
+	jae near ptr 0000000182EA7F7Bh
+	cmp byte ptr [184F32A91h],0
+	jne short 0000000182EA7F13h
+	lea rcx,[184D5CEF0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F32A91h],1
+	mov rcx,[184D5CEF0h]
+	mov ebp,[rsi]
+	and ebp,0Fh
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000182EA7F2Dh
+	call 00000001804C1100h
+	lea eax,[rbp-4]
+	cmp eax,2
+	jbe short 0000000182EA7F5Ah
+	cmp ebx,[rdi+18h]
+	jae short 0000000182EA7F7Bh
+	mov eax,[rsi]
+	and al,0Fh
+	cmp al,1
+	jne short 0000000182EA7F4Ah
+	test dword ptr [rsi],80h
+	ja short 0000000182EA7F5Ah
+	inc ebx
+	add rsi,20h
+	cmp ebx,r12d
+	jne short 0000000182EA7EE0h
+	jmp near ptr 0000000182EA7EB1h
+	mov rcx,r13
+	mov [r13],rdi
+	call 00000001804BA2B0h
+	mov r9,[rsp+58h]
+	mov al,1
+	mov [r9],ebx
+	jmp near ptr 0000000182EA7EB3h
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x18, rbp
+	003 Move stack:0x20, rsi
+	004 Move stack:0x10, rdx
+	005 ShiftStack -8
+	006 Move stack:0x0, rdi
+	007 ShiftStack -8
+	008 Move stack:0x0, r12
+	009 ShiftStack -8
+	010 Move stack:0x0, r13
+	011 ShiftStack -8
+	012 Move stack:0x0, r14
+	013 ShiftStack -8
+	014 Move stack:0x0, r15
+	015 ShiftStack -32
+	016 Move rbx, [rdx]
+	017 Move r14, r8
+	018 Move rdi, [rcx]
+	019 Add rbx, rbx, 1
+	020 Move rax, rbx
+	021 Move r13, rcx
+	022 Move r12, r9
+	023 Compare rdi, r14
+	024 JumpIfNotEqual {27}
+	025 Compare rax, r12
+	026 JumpIfLessOrEqual {95}
+	027 ShiftLeft rax, 5
+	028 LoadAddress rsi, [rax+48]
+	029 Add rsi, rsi, rdi
+	030 Compare rdi, 0
+	031 JumpIfEqual {139}
+	032 Compare [rdi+24], 0
+	033 JumpIfLessOrEqual {141}
+	034 Move rax, [rdi+32]
+	035 Compare rax, 0
+	036 JumpIfEqual {139}
+	037 Move rcx, [rax+72]
+	038 Compare rcx, 0
+	039 JumpIfEqual {139}
+	040 Compare rbx, [rcx+20]
+	041 JumpIfGreaterOrEqual {70}
+	042 Compare rbx, [rdi+24]
+	043 JumpIfGreaterOrEqual {141}
+	044 Compare [0x184F32A91], 0
+	045 JumpIfNotEqual {50}
+	046 LoadAddress rcx, [0x184D5CEF0]
+	047 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	048 Or stack:0x0, stack:0x0, 0
+	049 Move [0x184F32A91], 1
+	050 Move rcx, typeof(System.Xml.XPath.XPathNavigator)
+	051 Move rbp, [rsi]
+	052 And rbp, rbp, 15
+	053 Compare [rcx+228], 0
+	054 JumpIfNotEqual {56}
+	055 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	056 LoadAddress rax, [rbp-4]
+	057 Compare rax, 2
+	058 JumpIfLessOrEqual {132}
+	059 Compare rbx, [rdi+24]
+	060 JumpIfGreaterOrEqual {141}
+	061 Move rax, [rsi]
+	062 And rax, rax, 15
+	063 Compare rax, 1
+	064 JumpIfNotEqual {67}
+	065 Compare [rsi], 128
+	066 JumpIfGreater {132}
+	067 Add rbx, rbx, 1
+	068 Add rsi, rsi, 32
+	069 Goto {32}
+	070 Compare rax, 0
+	071 JumpIfEqual {139}
+	072 Compare rcx, 0
+	073 JumpIfEqual {139}
+	074 Move rdi, [rcx+24]
+	075 Move rbx, 1
+	076 Move rax, rbx
+	077 Compare rdi, 0
+	078 JumpIfNotEqual {23}
+	079 Move rax, 0
+	080 Move rbx, stack:0x50
+	081 Move rbp, stack:0x60
+	082 Move rsi, stack:0x68
+	083 ShiftStack 32
+	084 Move r15, stack:0x0
+	085 ShiftStack 8
+	086 Move r14, stack:0x0
+	087 ShiftStack 8
+	088 Move r13, stack:0x0
+	089 ShiftStack 8
+	090 Move r12, stack:0x0
+	091 ShiftStack 8
+	092 Move rdi, stack:0x0
+	093 ShiftStack 8
+	094 Return rax
+	095 Compare rbx, r12
+	096 JumpIfEqual {79}
+	097 ShiftLeft rax, 5
+	098 LoadAddress rsi, [rax+48]
+	099 Add rsi, rsi, rdi
+	100 Compare rdi, 0
+	101 JumpIfEqual {139}
+	102 Compare rbx, [rdi+24]
+	103 JumpIfGreaterOrEqual {141}
+	104 Compare [0x184F32A91], 0
+	105 JumpIfNotEqual {110}
+	106 LoadAddress rcx, [0x184D5CEF0]
+	107 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	108 Or stack:0x0, stack:0x0, 0
+	109 Move [0x184F32A91], 1
+	110 Move rcx, typeof(System.Xml.XPath.XPathNavigator)
+	111 Move rbp, [rsi]
+	112 And rbp, rbp, 15
+	113 Compare [rcx+228], 0
+	114 JumpIfNotEqual {116}
+	115 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	116 LoadAddress rax, [rbp-4]
+	117 Compare rax, 2
+	118 JumpIfLessOrEqual {132}
+	119 Compare rbx, [rdi+24]
+	120 JumpIfGreaterOrEqual {141}
+	121 Move rax, [rsi]
+	122 And rax, rax, 15
+	123 Compare rax, 1
+	124 JumpIfNotEqual {127}
+	125 Compare [rsi], 128
+	126 JumpIfGreater {132}
+	127 Add rbx, rbx, 1
+	128 Add rsi, rsi, 32
+	129 Compare rbx, r12
+	130 JumpIfNotEqual {100}
+	131 Goto {79}
+	132 Move rcx, r13
+	133 Move [r13], rdi
+	134 Call 0x1804BA2B0, rcx, rdx, r8, r9
+	135 Move r9, stack:0x58
+	136 Move rax, 1
+	137 Move [r9], rbx
+	138 Goto {80}
+	139 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	140 Interrupt 
+	141 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: System.Boolean GetNonDescendant(ref MS.Internal.Xml.Cache.XPathNode[] pageNode, ref System.Int32 idxNode)
+
+Disassembly:
+	mov [rsp+10h],rbx
+	mov [rsp+18h],rsi
+	push rdi
+	sub rsp,20h
+	mov r8,[rcx]
+	lea rsi,[184F3F960h]
+	mov r9d,[rdx]
+	mov rdi,rdx
+	mov r10d,[184F26B80h]
+	mov rbx,rcx
+	mov [rsp+30h],r8
+	xchg ax,ax
+	test r8,r8
+	je near ptr 0000000182EA8106h
+	cmp r9d,[r8+18h]
+	jae near ptr 0000000182EA810Ch
+	movsxd rax,r9d
+	shl rax,5
+	cmp word ptr [rax+r8+28h],0
+	ja near ptr 0000000182EA8085h
+	movsxd rax,r9d
+	inc rax
+	movsxd r11,r9d
+	shl rax,5
+	shl r11,5
+	add r11,r8
+	mov r8,[rax+r8]
+	test r8,r8
+	je near ptr 0000000182EA8106h
+	mov r8,[r8+28h]
+	mov [rsp+30h],r8
+	test r10d,r10d
+	je short 0000000182EA8065h
+	lea r8,[rsp+30h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rsi+rax*8]
+	prefetchw [rdx+462E0h]
+	nop dword ptr [rax]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 0000000182EA8040h
+	mov r8,[rsp+30h]
+	mov r10d,[184F26B80h]
+	movzx r9d,word ptr [r11+2Ah]
+	test r9d,r9d
+	jne near ptr 0000000182EA7FC0h
+	xor al,al
+	mov rbx,[rsp+38h]
+	mov rsi,[rsp+40h]
+	add rsp,20h
+	pop rdi
+	ret
+	mov [rbx],r8
+	test r10d,r10d
+	je short 0000000182EA80CFh
+	mov r8,rbx
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rsi+rax*8]
+	prefetchw [rdx+462E0h]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 0000000182EA80B1h
+	mov r8,[rsp+30h]
+	test r8,r8
+	je short 0000000182EA8106h
+	cmp r9d,[r8+18h]
+	jae short 0000000182EA810Ch
+	movsxd rcx,r9d
+	mov rdx,rbx
+	inc rcx
+	shl rcx,5
+	add rcx,r8
+	xor r8d,r8d
+	call 0000000182EA77A0h
+	mov rbx,[rsp+38h]
+	mov rsi,[rsp+40h]
+	mov [rdi],eax
+	mov al,1
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 Move stack:0x10, rbx
+	002 Move stack:0x18, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -32
+	006 Move r8, [rcx]
+	007 LoadAddress rsi, [0x184F3F960]
+	008 Move r9, [rdx]
+	009 Move rdi, rdx
+	010 Move r10, [0x184F26B80]
+	011 Move rbx, rcx
+	012 Move stack:0x30, r8
+	013 Nop 
+	014 Compare r8, 0
+	015 JumpIfEqual {107}
+	016 Compare r9, [r8+24]
+	017 JumpIfGreaterOrEqual {109}
+	018 Move rax, r9
+	019 ShiftLeft rax, 5
+	020 Compare [rax+40+r8], 0
+	021 JumpIfGreater {66}
+	022 Move rax, r9
+	023 Add rax, rax, 1
+	024 Move r11, r9
+	025 ShiftLeft rax, 5
+	026 ShiftLeft r11, 5
+	027 Add r11, r11, r8
+	028 Move r8, [rax+r8]
+	029 Compare r8, 0
+	030 JumpIfEqual {107}
+	031 Move r8, [r8+40]
+	032 Move stack:0x30, r8
+	033 Compare r10, 0
+	034 JumpIfEqual {56}
+	035 LoadAddress r8, stack:0x30
+	036 ShiftRight r8, 12
+	037 And r8, r8, 0x1FFFFF
+	038 Move rax, r8
+	039 ShiftRight rax, 6
+	040 And r8, r8, 63
+	041 LoadAddress rdx, [rsi+rax*8]
+	042 Nop 
+	043 Nop 
+	044 Move rax, [rdx+0x462E0]
+	045 Move rcx, rax
+	046 NotImplemented "bts rcx,r8"
+	047 Compare rax, [rdx+0x462E0]
+	048 JumpIfNotEqual {51}
+	049 Move [rdx+0x462E0], rcx
+	050 Goto {52}
+	051 Move rax, [rdx+0x462E0]
+	052 Nop 
+	053 JumpIfNotEqual {44}
+	054 Move r8, stack:0x30
+	055 Move r10, [0x184F26B80]
+	056 Move r9, [r11+42]
+	057 Compare r9, 0
+	058 JumpIfNotEqual {14}
+	059 Move rax, 0
+	060 Move rbx, stack:0x38
+	061 Move rsi, stack:0x40
+	062 ShiftStack 32
+	063 Move rdi, stack:0x0
+	064 ShiftStack 8
+	065 Return rax
+	066 Move [rbx], r8
+	067 Compare r10, 0
+	068 JumpIfEqual {88}
+	069 Move r8, rbx
+	070 ShiftRight r8, 12
+	071 And r8, r8, 0x1FFFFF
+	072 Move rax, r8
+	073 ShiftRight rax, 6
+	074 And r8, r8, 63
+	075 LoadAddress rdx, [rsi+rax*8]
+	076 Nop 
+	077 Move rax, [rdx+0x462E0]
+	078 Move rcx, rax
+	079 NotImplemented "bts rcx,r8"
+	080 Compare rax, [rdx+0x462E0]
+	081 JumpIfNotEqual {84}
+	082 Move [rdx+0x462E0], rcx
+	083 Goto {85}
+	084 Move rax, [rdx+0x462E0]
+	085 Nop 
+	086 JumpIfNotEqual {77}
+	087 Move r8, stack:0x30
+	088 Compare r8, 0
+	089 JumpIfEqual {107}
+	090 Compare r9, [r8+24]
+	091 JumpIfGreaterOrEqual {109}
+	092 Move rcx, r9
+	093 Move rdx, rbx
+	094 Add rcx, rcx, 1
+	095 ShiftLeft rcx, 5
+	096 Add rcx, rcx, r8
+	097 Move r8, 0
+	098 Call XPathNode.GetSibling, rcx, rdx
+	099 Move rbx, stack:0x38
+	100 Move rsi, stack:0x40
+	101 Move [rdi], rax
+	102 Move rax, 1
+	103 ShiftStack 32
+	104 Move rdi, stack:0x0
+	105 ShiftStack 8
+	106 Return rax
+	107 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	108 Interrupt 
+	109 Call 0x1804BA9D0, rcx, rdx, r8, r9
+

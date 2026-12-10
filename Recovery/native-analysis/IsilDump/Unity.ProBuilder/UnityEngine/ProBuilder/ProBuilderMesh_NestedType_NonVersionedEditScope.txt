@@ -1,0 +1,103 @@
+Type: UnityEngine.ProBuilder.ProBuilderMesh+NonVersionedEditScope
+
+Method: System.Void .ctor(UnityEngine.ProBuilder.ProBuilderMesh mesh)
+
+Disassembly:
+	sub rsp,28h
+	cmp dword ptr [184F26B80h],0
+	mov r9,rdx
+	mov r10,rcx
+	mov [rcx],rdx
+	je short 00000001833166A1h
+	mov r8,rcx
+	lea rcx,[184F85C40h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000183316690h
+	test r9,r9
+	je short 00000001833166B8h
+	movzx eax,word ptr [r9+0C8h]
+	mov [r10+8],ax
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F26B80], 0
+	003 Move r9, rdx
+	004 Move r10, rcx
+	005 Move [rcx], rdx
+	006 JumpIfEqual {27}
+	007 Move r8, rcx
+	008 LoadAddress rcx, [0x184F85C40]
+	009 ShiftRight r8, 12
+	010 And r8, r8, 0x1FFFFF
+	011 Move rax, r8
+	012 ShiftRight rax, 6
+	013 And r8, r8, 63
+	014 LoadAddress rdx, [rcx+rax*8]
+	015 Nop 
+	016 Nop 
+	017 Move rax, [rdx]
+	018 Move rcx, rax
+	019 NotImplemented "bts rcx,r8"
+	020 Compare rax, [rdx]
+	021 JumpIfNotEqual {24}
+	022 Move [rdx], rcx
+	023 Goto {25}
+	024 Move rax, [rdx]
+	025 Nop 
+	026 JumpIfNotEqual {17}
+	027 Compare r9, 0
+	028 JumpIfEqual {33}
+	029 Move rax, [r9+200]
+	030 Move [r10+8], rax
+	031 ShiftStack 40
+	032 Return 
+	033 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void Dispose()
+
+Disassembly:
+	sub rsp,28h
+	mov rdx,[rcx]
+	test rdx,rdx
+	je short 00000001833166EFh
+	movzx eax,word ptr [rcx+8]
+	mov [rdx+0C8h],ax
+	mov rdx,[rcx]
+	test rdx,rdx
+	je short 00000001833166EFh
+	movzx eax,word ptr [rcx+8]
+	mov [rdx+0CAh],ax
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rdx, [rcx]
+	003 Compare rdx, 0
+	004 JumpIfEqual {14}
+	005 Move rax, [rcx+8]
+	006 Move [rdx+200], rax
+	007 Move rdx, [rcx]
+	008 Compare rdx, 0
+	009 JumpIfEqual {14}
+	010 Move rax, [rcx+8]
+	011 Move [rdx+202], rax
+	012 ShiftStack 40
+	013 Return 
+	014 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

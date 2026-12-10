@@ -1,0 +1,171 @@
+Type: System.PointerSpec
+
+Method: System.Void .ctor(System.Int32 pointer_level)
+
+Disassembly:
+	mov [rcx+10h],edx
+	ret
+
+ISIL:
+	001 Move [rcx+16], rdx
+	002 Return 
+
+Method: System.Type Resolve(System.Type type)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	xor ebx,ebx
+	mov rax,rdx
+	mov rdi,rcx
+	cmp [rcx+10h],ebx
+	jle short 0000000182A6E7EAh
+	test rax,rax
+	je short 0000000182A6E7F5h
+	mov rdx,[rax]
+	mov rcx,rax
+	mov r8,[rdx+928h]
+	mov rdx,[rdx+930h]
+	call r8
+	inc ebx
+	cmp ebx,[rdi+10h]
+	jl short 0000000182A6E7C7h
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Move rbx, 0
+	006 Move rax, rdx
+	007 Move rdi, rcx
+	008 Compare [rcx+16], rbx
+	009 JumpIfLessOrEqual {20}
+	010 Compare rax, 0
+	011 JumpIfEqual {25}
+	012 Move rdx, [rax]
+	013 Move rcx, rax
+	014 Move r8, [rdx+2344]
+	015 Move rdx, [rdx+2352]
+	016 Call r8
+	017 Add rbx, rbx, 1
+	018 Compare rbx, [rdi+16]
+	019 JumpIfLess {10}
+	020 Move rbx, stack:0x30
+	021 ShiftStack 32
+	022 Move rdi, stack:0x0
+	023 ShiftStack 8
+	024 Return rax
+	025 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Text.StringBuilder Append(System.Text.StringBuilder sb)
+
+Disassembly:
+	sub rsp,28h
+	mov rax,rdx
+	test rdx,rdx
+	je short 0000000182A6E824h
+	mov r8d,[rcx+10h]
+	mov edx,2Ah
+	mov rcx,rax
+	xor r9d,r9d
+	add rsp,28h
+	jmp near ptr 0000000182819510h
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, rdx
+	003 Compare rdx, 0
+	004 JumpIfEqual {12}
+	005 Move r8, [rcx+16]
+	006 Move rdx, 42
+	007 Move rcx, rax
+	008 Move r9, 0
+	009 ShiftStack 40
+	010 Call StringBuilder.Append, rcx, rdx, r8
+	011 Return rax
+	012 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.String ToString()
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F30F40h],0
+	mov rdi,rcx
+	jne short 0000000182A6E85Eh
+	lea rcx,[184D4C178h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F30F40h],1
+	mov rcx,[184D4C178h]
+	call 000000018050C220h
+	xor edx,edx
+	mov rcx,rax
+	mov rbx,rax
+	call 0000000182817EA0h
+	test rbx,rbx
+	je short 0000000182A6E8B6h
+	mov r8d,[rdi+10h]
+	mov edx,2Ah
+	xor r9d,r9d
+	mov rcx,rbx
+	call 0000000182819510h
+	test rax,rax
+	je short 0000000182A6E8B6h
+	mov rdx,[rax]
+	mov rcx,rax
+	mov r8,[rdx+168h]
+	mov rdx,[rdx+170h]
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	jmp r8
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F30F40], 0
+	006 Move rdi, rcx
+	007 JumpIfNotEqual {12}
+	008 LoadAddress rcx, [0x184D4C178]
+	009 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	010 Or stack:0x0, stack:0x0, 0
+	011 Move [0x184F30F40], 1
+	012 Move rcx, typeof(System.Text.StringBuilder)
+	013 Call 0x18050C220, rcx, rdx, r8, r9
+	014 Move rdx, 0
+	015 Move rcx, rax
+	016 Move rbx, rax
+	017 Call StringBuilder..ctor, rcx, rdx
+	018 Compare rbx, 0
+	019 JumpIfEqual {36}
+	020 Move r8, [rdi+16]
+	021 Move rdx, 42
+	022 Move r9, 0
+	023 Move rcx, rbx
+	024 Call StringBuilder.Append, rcx, rdx, r8
+	025 Compare rax, 0
+	026 JumpIfEqual {36}
+	027 Move rdx, [rax]
+	028 Move rcx, rax
+	029 Move r8, [rdx+360]
+	030 Move rdx, [rdx+368]
+	031 Move rbx, stack:0x30
+	032 ShiftStack 32
+	033 Move rdi, stack:0x0
+	034 ShiftStack 8
+	035 CallNoReturn r8
+	036 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

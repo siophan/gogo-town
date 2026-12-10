@@ -1,0 +1,142 @@
+Type: Newtonsoft.Json.Utilities.StringReference
+
+Method: System.Char get_Item(System.Int32 i)
+
+Disassembly:
+	sub rsp,28h
+	mov r8,[rcx]
+	test r8,r8
+	je short 0000000182AE92A0h
+	cmp edx,[r8+18h]
+	jae short 0000000182AE92A6h
+	movsxd rax,edx
+	movzx eax,word ptr [r8+rax*2+20h]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move r8, [rcx]
+	003 Compare r8, 0
+	004 JumpIfEqual {11}
+	005 Compare rdx, [r8+24]
+	006 JumpIfGreaterOrEqual {13}
+	007 Move rax, rdx
+	008 Move rax, [r8+32+rax*2]
+	009 ShiftStack 40
+	010 Return rax
+	011 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	012 Interrupt 
+	013 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: System.Char[] get_Chars()
+
+Disassembly:
+	mov rax,[rcx]
+	ret
+
+ISIL:
+	001 Move rax, [rcx]
+	002 Return rax
+
+Method: System.Int32 get_StartIndex()
+
+Disassembly:
+	mov eax,[rcx+8]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+8]
+	002 Return rax
+
+Method: System.Int32 get_Length()
+
+Disassembly:
+	mov eax,[rcx+0Ch]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+12]
+	002 Return rax
+
+Method: System.Void .ctor(System.Char[] chars, System.Int32 startIndex, System.Int32 length)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r10,rcx
+	mov [rcx],rdx
+	je short 0000000181B5E39Ah
+	mov r11,rcx
+	lea rcx,[184F85C40h]
+	shr r11,0Ch
+	and r11d,1FFFFFh
+	mov eax,r11d
+	shr rax,6
+	and r11d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r11
+	lock cmpxchg [rdx],rcx
+	jne short 0000000181B5E380h
+	mov [r10+8],r8d
+	mov [r10+0Ch],r9d
+	ret
+	mov [rcx+8],r8d
+	mov [rcx+0Ch],r9d
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r10, rcx
+	003 Move [rcx], rdx
+	004 JumpIfEqual {28}
+	005 Move r11, rcx
+	006 LoadAddress rcx, [0x184F85C40]
+	007 ShiftRight r11, 12
+	008 And r11, r11, 0x1FFFFF
+	009 Move rax, r11
+	010 ShiftRight rax, 6
+	011 And r11, r11, 63
+	012 LoadAddress rdx, [rcx+rax*8]
+	013 Nop 
+	014 Nop 
+	015 Move rax, [rdx]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r11"
+	018 Compare rax, [rdx]
+	019 JumpIfNotEqual {22}
+	020 Move [rdx], rcx
+	021 Goto {23}
+	022 Move rax, [rdx]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Move [r10+8], r8
+	026 Move [r10+12], r9
+	027 Return 
+	028 Move [rcx+8], r8
+	029 Move [rcx+12], r9
+	030 Return 
+
+Method: System.String ToString()
+
+Disassembly:
+	mov r8d,[rcx+0Ch]
+	xor r9d,r9d
+	mov edx,[rcx+8]
+	mov rcx,[rcx]
+	jmp near ptr 0000000182809750h
+
+ISIL:
+	001 Move r8, [rcx+12]
+	002 Move r9, 0
+	003 Move rdx, [rcx+8]
+	004 Move rcx, [rcx]
+	005 Call String.Ctor, rcx, rdx, r8, r9
+	006 Return rax
+

@@ -1,0 +1,266 @@
+Type: Mono.Security.Interface.Alert
+
+Method: Mono.Security.Interface.AlertLevel get_Level()
+
+Disassembly:
+	movzx eax,byte ptr [rcx+10h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+16]
+	002 Return rax
+
+Method: Mono.Security.Interface.AlertDescription get_Description()
+
+Disassembly:
+	movzx eax,byte ptr [rcx+11h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+17]
+	002 Return rax
+
+Method: System.Void .ctor(Mono.Security.Interface.AlertDescription description)
+
+Disassembly:
+	mov [rcx+11h],dl
+	mov r8,rcx
+	cmp dl,3Ch
+	jbe short 00000001827C822Bh
+	cmp dl,5Ah
+	je short 00000001827C826Eh
+	cmp dl,64h
+	je short 00000001827C826Eh
+	mov byte ptr [r8+10h],2
+	ret
+	cmp dl,0Ah
+	jbe short 00000001827C826Ah
+	movzx eax,dl
+	sub eax,14h
+	cmp eax,2
+	jbe short 00000001827C8225h
+	movzx eax,dl
+	sub eax,1Eh
+	cmp eax,15h
+	ja short 00000001827C8225h
+	movzx eax,dl
+	lea rdx,[180000000h]
+	sub eax,1Eh
+	movsxd rcx,eax
+	movzx eax,byte ptr [rdx+rcx+27C8278h]
+	mov ecx,[rdx+rax*4+27C8274h]
+	add rcx,rdx
+	jmp rcx
+	test dl,dl
+	jne short 00000001827C8225h
+	mov byte ptr [rcx+10h],1
+	ret
+	nop
+
+ISIL:
+	001 Move [rcx+17], rdx
+	002 Move r8, rcx
+	003 Compare rdx, 60
+	004 JumpIfLessOrEqual {11}
+	005 Compare rdx, 90
+	006 JumpIfEqual {31}
+	007 Compare rdx, 100
+	008 JumpIfEqual {31}
+	009 Move [r8+16], 2
+	010 Return 
+	011 Compare rdx, 10
+	012 JumpIfLessOrEqual {29}
+	013 Move rax, rdx
+	014 Subtract rax, rax, 20
+	015 Compare rax, 2
+	016 JumpIfLessOrEqual {9}
+	017 Move rax, rdx
+	018 Subtract rax, rax, 30
+	019 Compare rax, 21
+	020 JumpIfGreater {9}
+	021 Move rax, rdx
+	022 LoadAddress rdx, [0x180000000]
+	023 Subtract rax, rax, 30
+	024 Move rcx, rax
+	025 Move rax, [rdx+0x27C8278+rcx]
+	026 Move rcx, [rdx+0x27C8274+rax*4]
+	027 Add rcx, rcx, rdx
+	028 CallNoReturn rcx
+	029 Compare rdx, 0
+	030 JumpIfNotEqual {9}
+	031 Move [rcx+16], 1
+	032 Return 
+	033 Nop 
+
+Method: System.Void inferAlertLevel()
+
+Disassembly:
+	movzx edx,byte ptr [rcx+11h]
+	mov r8,rcx
+	cmp dl,3Ch
+	jbe short 00000001827C82ACh
+	cmp dl,5Ah
+	je short 00000001827C82E6h
+	cmp dl,64h
+	je short 00000001827C82E6h
+	mov byte ptr [r8+10h],2
+	ret
+	cmp dl,0Ah
+	jbe short 00000001827C82E2h
+	lea eax,[rdx-14h]
+	cmp eax,2
+	jbe short 00000001827C82A6h
+	lea eax,[rdx-1Eh]
+	cmp eax,15h
+	ja short 00000001827C82A6h
+	lea eax,[rdx-1Eh]
+	lea rdx,[180000000h]
+	movsxd rcx,eax
+	movzx eax,byte ptr [rdx+rcx+27C82F0h]
+	mov ecx,[rdx+rax*4+27C82ECh]
+	add rcx,rdx
+	jmp rcx
+	test dl,dl
+	jne short 00000001827C82A6h
+	mov byte ptr [rcx+10h],1
+	ret
+	nop
+
+ISIL:
+	001 Move rdx, [rcx+17]
+	002 Move r8, rcx
+	003 Compare rdx, 60
+	004 JumpIfLessOrEqual {11}
+	005 Compare rdx, 90
+	006 JumpIfEqual {28}
+	007 Compare rdx, 100
+	008 JumpIfEqual {28}
+	009 Move [r8+16], 2
+	010 Return 
+	011 Compare rdx, 10
+	012 JumpIfLessOrEqual {26}
+	013 LoadAddress rax, [rdx-20]
+	014 Compare rax, 2
+	015 JumpIfLessOrEqual {9}
+	016 LoadAddress rax, [rdx-30]
+	017 Compare rax, 21
+	018 JumpIfGreater {9}
+	019 LoadAddress rax, [rdx-30]
+	020 LoadAddress rdx, [0x180000000]
+	021 Move rcx, rax
+	022 Move rax, [rdx+0x27C82F0+rcx]
+	023 Move rcx, [rdx+0x27C82EC+rax*4]
+	024 Add rcx, rcx, rdx
+	025 CallNoReturn rcx
+	026 Compare rdx, 0
+	027 JumpIfNotEqual {9}
+	028 Move [rcx+16], 1
+	029 Return 
+	030 Nop 
+
+Method: System.String ToString()
+
+Disassembly:
+	mov [rsp+10h],rbx
+	push rdi
+	sub rsp,60h
+	cmp byte ptr [184F2FCC7h],0
+	mov rbx,rcx
+	jne short 00000001827C8360h
+	lea rcx,[184CFBEE8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184CFBF00h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184CFBEF0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F2FCC7h],1
+	movzx eax,byte ptr [rbx+10h]
+	lea rdx,[rsp+70h]
+	mov rcx,[184CFBF00h]
+	mov [rsp+70h],al
+	call 000000018050BE70h
+	movzx ecx,byte ptr [rbx+11h]
+	lea rdx,[rsp+70h]
+	mov [rsp+70h],cl
+	mov rdi,rax
+	mov rcx,[184CFBEE8h]
+	call 000000018050BE70h
+	mov rbx,[184CFBEF0h]
+	lea rcx,[rsp+20h]
+	xorps xmm0,xmm0
+	xor r9d,r9d
+	mov r8,rax
+	mov rdx,rdi
+	movups [rsp+20h],xmm0
+	movups [rsp+30h],xmm0
+	call 0000000182A0E2C0h
+	movups xmm0,[rsp+20h]
+	xor r9d,r9d
+	lea r8,[rsp+40h]
+	movups xmm1,[rsp+30h]
+	mov rdx,rbx
+	xor ecx,ecx
+	movaps [rsp+40h],xmm0
+	movaps [rsp+50h],xmm1
+	call 000000018280C890h
+	mov rbx,[rsp+78h]
+	add rsp,60h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x10, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -96
+	005 Compare [0x184F2FCC7], 0
+	006 Move rbx, rcx
+	007 JumpIfNotEqual {18}
+	008 LoadAddress rcx, [0x184CFBEE8]
+	009 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	010 Or stack:0x0, stack:0x0, 0
+	011 LoadAddress rcx, [0x184CFBF00]
+	012 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	013 Or stack:0x0, stack:0x0, 0
+	014 LoadAddress rcx, [0x184CFBEF0]
+	015 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	016 Or stack:0x0, stack:0x0, 0
+	017 Move [0x184F2FCC7], 1
+	018 Move rax, [rbx+16]
+	019 LoadAddress rdx, stack:0x70
+	020 Move rcx, typeof(Mono.Security.Interface.AlertLevel)
+	021 Move stack:0x70, rax
+	022 Call "il2cpp_vm_object_box", rcx, rdx, r8, r9
+	023 Move rcx, [rbx+17]
+	024 LoadAddress rdx, stack:0x70
+	025 Move stack:0x70, rcx
+	026 Move rdi, rax
+	027 Move rcx, typeof(Mono.Security.Interface.AlertDescription)
+	028 Call "il2cpp_vm_object_box", rcx, rdx, r8, r9
+	029 Move rbx, "[Alert: {0}:{1}]"
+	030 LoadAddress rcx, stack:0x20
+	031 Move xmm0, 0
+	032 Move r9, 0
+	033 Move r8, rax
+	034 Move rdx, rdi
+	035 Move stack:0x20, xmm0
+	036 Move stack:0x30, xmm0
+	037 Call ParamsArray..ctor, rcx, rdx, r8
+	038 Move xmm0, stack:0x20
+	039 Move r9, 0
+	040 LoadAddress r8, stack:0x40
+	041 Move xmm1, stack:0x30
+	042 Move rdx, rbx
+	043 Move rcx, 0
+	044 Move stack:0x40, xmm0
+	045 Move stack:0x50, xmm1
+	046 Call String.FormatHelper, rcx, rdx, r8, r9
+	047 Move rbx, stack:0x78
+	048 ShiftStack 96
+	049 Move rdi, stack:0x0
+	050 ShiftStack 8
+	051 Return rax
+

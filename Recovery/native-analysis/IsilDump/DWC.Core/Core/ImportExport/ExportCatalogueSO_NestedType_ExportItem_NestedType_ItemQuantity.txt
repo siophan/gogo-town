@@ -1,0 +1,69 @@
+Type: Core.ImportExport.ExportCatalogueSO+ExportItem+ItemQuantity
+
+Method: System.Int32 GetQuantity()
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	cmp byte ptr [184F28E31h],0
+	mov rbx,rcx
+	jne short 0000000180A1D29Ah
+	lea rcx,[184D5A2F8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F28E31h],1
+	mov r9,[184D5A2F8h]
+	lea rcx,[rbx+8]
+	mov r8b,1
+	mov qword ptr [rsp+30h],0
+	lea rdx,[rsp+30h]
+	call 0000000181E23070h
+	test al,al
+	jne short 0000000180A1D2C7h
+	xor eax,eax
+	add rsp,20h
+	pop rbx
+	ret
+	mov rax,[rsp+30h]
+	test rax,rax
+	je short 0000000180A1D2DAh
+	mov eax,[rax+18h]
+	add rsp,20h
+	pop rbx
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare [0x184F28E31], 0
+	005 Move rbx, rcx
+	006 JumpIfNotEqual {11}
+	007 LoadAddress rcx, [0x184D5A2F8]
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 Move [0x184F28E31], 1
+	011 Move r9, [0x184D5A2F8]
+	012 LoadAddress rcx, [rbx+8]
+	013 Move r8, 1
+	014 Move stack:0x30, 0
+	015 LoadAddress rdx, stack:0x30
+	016 Call 0x181E23070, rcx, rdx, r8
+	017 Compare rax, 0
+	018 JumpIfNotEqual {24}
+	019 Move rax, 0
+	020 ShiftStack 32
+	021 Move rbx, stack:0x0
+	022 ShiftStack 8
+	023 Return rax
+	024 Move rax, stack:0x30
+	025 Compare rax, 0
+	026 JumpIfEqual {32}
+	027 Move rax, [rax+24]
+	028 ShiftStack 32
+	029 Move rbx, stack:0x0
+	030 ShiftStack 8
+	031 Return rax
+	032 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

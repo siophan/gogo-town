@@ -1,0 +1,628 @@
+Type: System.Xml.Schema.SchemaNamespaceManager
+
+Method: System.Void .ctor(System.Xml.Schema.XmlSchemaObject node)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov [rcx+50h],rdx
+	je short 00000001805B82A1h
+	lea r8,[rcx+50h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001805B8290h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move [rcx+80], rdx
+	003 JumpIfEqual {24}
+	004 LoadAddress r8, [rcx+80]
+	005 ShiftRight r8, 12
+	006 LoadAddress rcx, [0x184F85C40]
+	007 And r8, r8, 0x1FFFFF
+	008 Move rax, r8
+	009 ShiftRight rax, 6
+	010 And r8, r8, 63
+	011 LoadAddress rdx, [rcx+rax*8]
+	012 Nop 
+	013 Nop 
+	014 Move rax, [rdx]
+	015 Move rcx, rax
+	016 NotImplemented "bts rcx,r8"
+	017 Compare rax, [rdx]
+	018 JumpIfNotEqual {21}
+	019 Move [rdx], rcx
+	020 Goto {22}
+	021 Move rax, [rdx]
+	022 Nop 
+	023 JumpIfNotEqual {14}
+	024 Return 
+
+Method: System.String LookupNamespace(System.String prefix)
+
+Disassembly:
+	mov [rsp+10h],rbx
+	push rsi
+	sub rsp,20h
+	cmp byte ptr [184F32731h],0
+	mov rsi,rdx
+	mov rbx,rcx
+	jne short 0000000182E0B0F2h
+	lea rcx,[184D4BC98h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D07EF0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F32731h],1
+	mov rdx,[184D07EF0h]
+	cmp rsi,rdx
+	je near ptr 0000000182E0B212h
+	test rsi,rsi
+	je short 0000000182E0B133h
+	test rdx,rdx
+	je short 0000000182E0B133h
+	mov eax,[rdx+10h]
+	cmp [rsi+10h],eax
+	jne short 0000000182E0B133h
+	movsxd r8,dword ptr [rsi+10h]
+	lea rcx,[rsi+14h]
+	add r8,r8
+	add rdx,14h
+	xor r9d,r9d
+	call 0000000182A13850h
+	test al,al
+	jne near ptr 0000000182E0B212h
+	mov [rsp+30h],rdi
+	mov rbx,[rbx+50h]
+	test rbx,rbx
+	je short 0000000182E0B1A8h
+	xor edx,edx
+	mov rcx,rbx
+	call 0000000182E40720h
+	test rax,rax
+	je near ptr 0000000182E0B22Dh
+	xor edx,edx
+	mov rcx,rax
+	call 0000000182F29BE0h
+	mov rdi,rax
+	test rax,rax
+	je short 0000000182E0B19Fh
+	mov rdx,[rax]
+	mov rcx,rax
+	mov r8,[rdx+3A8h]
+	mov rdx,[rdx+3B0h]
+	call r8
+	test eax,eax
+	jle short 0000000182E0B19Fh
+	mov r8,[rdi]
+	mov rdx,rsi
+	mov rcx,rdi
+	mov rax,[r8+2F8h]
+	mov r8,[r8+300h]
+	call rax
+	test rax,rax
+	jne short 0000000182E0B1D8h
+	mov rbx,[rbx+28h]
+	test rbx,rbx
+	jne short 0000000182E0B141h
+	test rsi,rsi
+	je near ptr 0000000182E0B22Dh
+	cmp dword ptr [rsi+10h],0
+	jne short 0000000182E0B200h
+	mov rax,[184F25100h]
+	mov rdi,[rsp+30h]
+	mov rax,[rax+0B8h]
+	mov rax,[rax]
+	mov rbx,[rsp+38h]
+	add rsp,20h
+	pop rsi
+	ret
+	mov rdx,[184F25100h]
+	xor ecx,ecx
+	cmp [rax],rdx
+	cmove rcx,rax
+	test rcx,rcx
+	je short 0000000182E0B224h
+	mov rdi,[rsp+30h]
+	mov rax,rcx
+	mov rbx,[rsp+38h]
+	add rsp,20h
+	pop rsi
+	ret
+	mov rdi,[rsp+30h]
+	xor eax,eax
+	mov rbx,[rsp+38h]
+	add rsp,20h
+	pop rsi
+	ret
+	mov rax,[184D4BC98h]
+	mov rbx,[rsp+38h]
+	add rsp,20h
+	pop rsi
+	ret
+	mov rcx,rax
+	call 00000001804BB150h
+	int 3
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x10, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rsi
+	004 ShiftStack -32
+	005 Compare [0x184F32731], 0
+	006 Move rsi, rdx
+	007 Move rbx, rcx
+	008 JumpIfNotEqual {16}
+	009 LoadAddress rcx, [0x184D4BC98]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 LoadAddress rcx, [0x184D07EF0]
+	013 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	014 Or stack:0x0, stack:0x0, 0
+	015 Move [0x184F32731], 1
+	016 Move rdx, "xml"
+	017 Compare rsi, rdx
+	018 JumpIfEqual {102}
+	019 Compare rsi, 0
+	020 JumpIfEqual {34}
+	021 Compare rdx, 0
+	022 JumpIfEqual {34}
+	023 Move rax, [rdx+16]
+	024 Compare [rsi+16], rax
+	025 JumpIfNotEqual {34}
+	026 Move r8, [rsi+16]
+	027 LoadAddress rcx, [rsi+20]
+	028 Add r8, r8, r8
+	029 Add rdx, rdx, 20
+	030 Move r9, 0
+	031 Call SpanHelpers.SequenceEqual, rcx, rdx, r8, r9
+	032 Compare rax, 0
+	033 JumpIfNotEqual {102}
+	034 Move stack:0x30, rdi
+	035 Move rbx, [rbx+80]
+	036 Compare rbx, 0
+	037 JumpIfEqual {67}
+	038 Move rdx, 0
+	039 Move rcx, rbx
+	040 Call XmlSchemaObject.get_Namespaces, rcx, rdx
+	041 Compare rax, 0
+	042 JumpIfEqual {111}
+	043 Move rdx, 0
+	044 Move rcx, rax
+	045 Call XmlSerializerNamespaces.get_Namespaces, rcx, rdx
+	046 Move rdi, rax
+	047 Compare rax, 0
+	048 JumpIfEqual {64}
+	049 Move rdx, [rax]
+	050 Move rcx, rax
+	051 Move r8, [rdx+936]
+	052 Move rdx, [rdx+944]
+	053 Call r8
+	054 Compare rax, 0
+	055 JumpIfLessOrEqual {64}
+	056 Move r8, [rdi]
+	057 Move rdx, rsi
+	058 Move rcx, rdi
+	059 Move rax, [r8+760]
+	060 Move r8, [r8+768]
+	061 Call rax
+	062 Compare rax, 0
+	063 JumpIfNotEqual {80}
+	064 Move rbx, [rbx+40]
+	065 Compare rbx, 0
+	066 JumpIfNotEqual {38}
+	067 Compare rsi, 0
+	068 JumpIfEqual {111}
+	069 Compare [rsi+16], 0
+	070 JumpIfNotEqual {95}
+	071 Move rax, [0x184F25100]
+	072 Move rdi, stack:0x30
+	073 Move rax, [rax+184]
+	074 Move rax, [rax]
+	075 Move rbx, stack:0x38
+	076 ShiftStack 32
+	077 Move rsi, stack:0x0
+	078 ShiftStack 8
+	079 Return rax
+	080 Move rdx, [0x184F25100]
+	081 Move rcx, 0
+	082 Compare [rax], rdx
+	083 JumpIfNotEqual {85}
+	084 Move rcx, rax
+	085 Nop 
+	086 Compare rcx, 0
+	087 JumpIfEqual {108}
+	088 Move rdi, stack:0x30
+	089 Move rax, rcx
+	090 Move rbx, stack:0x38
+	091 ShiftStack 32
+	092 Move rsi, stack:0x0
+	093 ShiftStack 8
+	094 Return rax
+	095 Move rdi, stack:0x30
+	096 Move rax, 0
+	097 Move rbx, stack:0x38
+	098 ShiftStack 32
+	099 Move rsi, stack:0x0
+	100 ShiftStack 8
+	101 Return rax
+	102 Move rax, "http://www.w3.org/XML/1998/namespace"
+	103 Move rbx, stack:0x38
+	104 ShiftStack 32
+	105 Move rsi, stack:0x0
+	106 ShiftStack 8
+	107 Return rax
+	108 Move rcx, rax
+	109 Call 0x1804BB150, rcx, rdx, r8, r9
+	110 Interrupt 
+	111 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.String LookupPrefix(System.String ns)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rdx
+	push rsi
+	push rdi
+	push r14
+	sub rsp,50h
+	mov r14,rdx
+	mov rsi,rcx
+	cmp byte ptr [184F32732h],0
+	jne short 0000000182E0B2BDh
+	lea rcx,[184D155C0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D47428h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D479F8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D4BC98h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D07EF0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F32732h],1
+	xor edi,edi
+	mov [rsp+88h],rdi
+	mov [rsp+28h],rdi
+	mov rdx,[184D4BC98h]
+	cmp r14,rdx
+	je near ptr 0000000182E0B4B3h
+	test r14,r14
+	je short 0000000182E0B30Eh
+	test rdx,rdx
+	je short 0000000182E0B30Eh
+	mov eax,[rdx+10h]
+	cmp [r14+10h],eax
+	jne short 0000000182E0B30Eh
+	movsxd r8,dword ptr [r14+10h]
+	add r8,r8
+	add rdx,14h
+	lea rcx,[r14+14h]
+	xor r9d,r9d
+	call 0000000182A13850h
+	test al,al
+	jne near ptr 0000000182E0B4B3h
+	mov rsi,[rsi+50h]
+	mov [rsp+20h],rsi
+	test rsi,rsi
+	je near ptr 0000000182E0B4A3h
+	xor edx,edx
+	mov rcx,rsi
+	call 0000000182E40720h
+	test rax,rax
+	je near ptr 0000000182E0B4F6h
+	xor edx,edx
+	mov rcx,rax
+	call 0000000182F29BE0h
+	mov rbx,rax
+	test rax,rax
+	je near ptr 0000000182E0B49Ah
+	mov rdx,[rax]
+	mov r8,[rdx+3A8h]
+	mov rdx,[rdx+3B0h]
+	mov rcx,rax
+	call r8
+	test eax,eax
+	jle near ptr 0000000182E0B49Ah
+	mov rdx,[rbx]
+	mov rax,[rdx+318h]
+	mov rdx,[rdx+320h]
+	mov rcx,rbx
+	call rax
+	mov [rsp+88h],rax
+	mov [rsp+38h],rdi
+	lea rax,[rsp+88h]
+	mov [rsp+40h],rax
+	lea rax,[rsp+28h]
+	mov [rsp+48h],rax
+	mov r8,[rsp+88h]
+	test r8,r8
+	je near ptr 0000000182E0B4EAh
+	xor ecx,ecx
+	mov rdx,[184D479F8h]
+	call 0000000180002240h
+	test al,al
+	je near ptr 0000000182E0B46Eh
+	mov r8,[rsp+88h]
+	test r8,r8
+	je near ptr 0000000182E0B4E5h
+	mov ecx,1
+	mov rdx,[184D479F8h]
+	call 0000000180002240h
+	mov r8,[184D155C0h]
+	test rax,rax
+	je near ptr 0000000182E0B4E0h
+	mov rdx,[rax]
+	mov rcx,[r8+40h]
+	cmp [rdx+40h],rcx
+	jne near ptr 0000000182E0B4D5h
+	mov rbx,[rax+10h]
+	mov rcx,[rax+18h]
+	test rcx,rcx
+	je near ptr 0000000182E0B4D0h
+	mov r8,[rcx]
+	mov rax,[r8+138h]
+	mov r8,[r8+140h]
+	mov rdx,r14
+	call rax
+	test al,al
+	je near ptr 0000000182E0B3A2h
+	mov rdx,[184F25100h]
+	test rbx,rbx
+	je short 0000000182E0B453h
+	cmp [rbx],rdx
+	cmove rdi,rbx
+	test rdi,rdi
+	je short 0000000182E0B4C8h
+	lea rcx,[rsp+40h]
+	call 0000000180598520h
+	mov rax,rdi
+	mov rbx,[rsp+70h]
+	add rsp,50h
+	pop r14
+	pop rdi
+	pop rsi
+	ret
+	lea rcx,[rsp+40h]
+	call 0000000180598520h
+	jmp short 0000000182E0B49Ah
+	lea rcx,[rsp+40h]
+	call 0000000180598520h
+	mov rcx,[rsp+38h]
+	test rcx,rcx
+	jne short 0000000182E0B4F0h
+	xor edi,edi
+	mov r14,[rsp+78h]
+	mov rsi,[rsp+20h]
+	mov rsi,[rsi+28h]
+	jmp near ptr 0000000182E0B312h
+	xor eax,eax
+	mov rbx,[rsp+70h]
+	add rsp,50h
+	pop r14
+	pop rdi
+	pop rsi
+	ret
+	mov rax,[184D07EF0h]
+	mov rbx,[rsp+70h]
+	add rsp,50h
+	pop r14
+	pop rdi
+	pop rsi
+	ret
+	mov rcx,rbx
+	call 00000001804BB150h
+	call 00000001804BA9C0h
+	mov rdx,r8
+	mov rcx,rax
+	call 00000001804BB150h
+	call 00000001804BA9C0h
+	call 00000001804BA9C0h
+	call 00000001804BA9C0h
+	nop
+	call 00000001804BA9B0h
+	int 3
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rdx
+	003 ShiftStack -8
+	004 Move stack:0x0, rsi
+	005 ShiftStack -8
+	006 Move stack:0x0, rdi
+	007 ShiftStack -8
+	008 Move stack:0x0, r14
+	009 ShiftStack -80
+	010 Move r14, rdx
+	011 Move rsi, rcx
+	012 Compare [0x184F32732], 0
+	013 JumpIfNotEqual {30}
+	014 LoadAddress rcx, [0x184D155C0]
+	015 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	016 Or stack:0x0, stack:0x0, 0
+	017 LoadAddress rcx, [0x184D47428]
+	018 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	019 Or stack:0x0, stack:0x0, 0
+	020 LoadAddress rcx, [0x184D479F8]
+	021 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	022 Or stack:0x0, stack:0x0, 0
+	023 LoadAddress rcx, [0x184D4BC98]
+	024 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	025 Or stack:0x0, stack:0x0, 0
+	026 LoadAddress rcx, [0x184D07EF0]
+	027 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	028 Or stack:0x0, stack:0x0, 0
+	029 Move [0x184F32732], 1
+	030 Move rdi, 0
+	031 Move stack:0x88, rdi
+	032 Move stack:0x28, rdi
+	033 Move rdx, "http://www.w3.org/XML/1998/namespace"
+	034 Compare r14, rdx
+	035 JumpIfEqual {160}
+	036 Compare r14, 0
+	037 JumpIfEqual {51}
+	038 Compare rdx, 0
+	039 JumpIfEqual {51}
+	040 Move rax, [rdx+16]
+	041 Compare [r14+16], rax
+	042 JumpIfNotEqual {51}
+	043 Move r8, [r14+16]
+	044 Add r8, r8, r8
+	045 Add rdx, rdx, 20
+	046 LoadAddress rcx, [r14+20]
+	047 Move r9, 0
+	048 Call SpanHelpers.SequenceEqual, rcx, rdx, r8, r9
+	049 Compare rax, 0
+	050 JumpIfNotEqual {160}
+	051 Move rsi, [rsi+80]
+	052 Move stack:0x20, rsi
+	053 Compare rsi, 0
+	054 JumpIfEqual {150}
+	055 Move rdx, 0
+	056 Move rcx, rsi
+	057 Call XmlSchemaObject.get_Namespaces, rcx, rdx
+	058 Compare rax, 0
+	059 JumpIfEqual {182}
+	060 Move rdx, 0
+	061 Move rcx, rax
+	062 Call XmlSerializerNamespaces.get_Namespaces, rcx, rdx
+	063 Move rbx, rax
+	064 Compare rax, 0
+	065 JumpIfEqual {148}
+	066 Move rdx, [rax]
+	067 Move r8, [rdx+936]
+	068 Move rdx, [rdx+944]
+	069 Move rcx, rax
+	070 Call r8
+	071 Compare rax, 0
+	072 JumpIfLessOrEqual {148}
+	073 Move rdx, [rbx]
+	074 Move rax, [rdx+792]
+	075 Move rdx, [rdx+800]
+	076 Move rcx, rbx
+	077 Call rax
+	078 Move stack:0x88, rax
+	079 Move stack:0x38, rdi
+	080 LoadAddress rax, stack:0x88
+	081 Move stack:0x40, rax
+	082 LoadAddress rax, stack:0x28
+	083 Move stack:0x48, rax
+	084 Move r8, stack:0x88
+	085 Compare r8, 0
+	086 JumpIfEqual {178}
+	087 Move rcx, 0
+	088 Move rdx, typeof(System.Collections.IEnumerator)
+	089 Call 0x180002240, rcx, rdx, r8, r9
+	090 Compare rax, 0
+	091 JumpIfEqual {137}
+	092 Move r8, stack:0x88
+	093 Compare r8, 0
+	094 JumpIfEqual {177}
+	095 Move rcx, 1
+	096 Move rdx, typeof(System.Collections.IEnumerator)
+	097 Call 0x180002240, rcx, rdx, r8, r9
+	098 Move r8, typeof(System.Collections.DictionaryEntry)
+	099 Compare rax, 0
+	100 JumpIfEqual {176}
+	101 Move rdx, [rax]
+	102 Move rcx, [r8+64]
+	103 Compare [rdx+64], rcx
+	104 JumpIfNotEqual {173}
+	105 Move rbx, [rax+16]
+	106 Move rcx, [rax+24]
+	107 Compare rcx, 0
+	108 JumpIfEqual {172}
+	109 Move r8, [rcx]
+	110 Move rax, [r8+312]
+	111 Move r8, [r8+320]
+	112 Move rdx, r14
+	113 Call rax
+	114 Compare rax, 0
+	115 JumpIfEqual {84}
+	116 Move rdx, [0x184F25100]
+	117 Compare rbx, 0
+	118 JumpIfEqual {125}
+	119 Compare [rbx], rdx
+	120 JumpIfNotEqual {122}
+	121 Move rdi, rbx
+	122 Nop 
+	123 Compare rdi, 0
+	124 JumpIfEqual {170}
+	125 LoadAddress rcx, stack:0x40
+	126 Call 0x180598520, rcx, rdx, r8, r9
+	127 Move rax, rdi
+	128 Move rbx, stack:0x70
+	129 ShiftStack 80
+	130 Move r14, stack:0x0
+	131 ShiftStack 8
+	132 Move rdi, stack:0x0
+	133 ShiftStack 8
+	134 Move rsi, stack:0x0
+	135 ShiftStack 8
+	136 Return rax
+	137 LoadAddress rcx, stack:0x40
+	138 Call 0x180598520, rcx, rdx, r8, r9
+	139 Goto {148}
+	140 LoadAddress rcx, stack:0x40
+	141 Call 0x180598520, rcx, rdx, r8, r9
+	142 Move rcx, stack:0x38
+	143 Compare rcx, 0
+	144 JumpIfNotEqual {180}
+	145 Move rdi, 0
+	146 Move r14, stack:0x78
+	147 Move rsi, stack:0x20
+	148 Move rsi, [rsi+40]
+	149 Goto {52}
+	150 Move rax, 0
+	151 Move rbx, stack:0x70
+	152 ShiftStack 80
+	153 Move r14, stack:0x0
+	154 ShiftStack 8
+	155 Move rdi, stack:0x0
+	156 ShiftStack 8
+	157 Move rsi, stack:0x0
+	158 ShiftStack 8
+	159 Return rax
+	160 Move rax, "xml"
+	161 Move rbx, stack:0x70
+	162 ShiftStack 80
+	163 Move r14, stack:0x0
+	164 ShiftStack 8
+	165 Move rdi, stack:0x0
+	166 ShiftStack 8
+	167 Move rsi, stack:0x0
+	168 ShiftStack 8
+	169 Return rax
+	170 Move rcx, rbx
+	171 Call 0x1804BB150, rcx, rdx, r8, r9
+	172 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	173 Move rdx, r8
+	174 Move rcx, rax
+	175 Call 0x1804BB150, rcx, rdx, r8, r9
+	176 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	177 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	178 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	179 Nop 
+	180 Call 0x1804BA9B0, rcx, rdx, r8, r9
+	181 Interrupt 
+	182 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

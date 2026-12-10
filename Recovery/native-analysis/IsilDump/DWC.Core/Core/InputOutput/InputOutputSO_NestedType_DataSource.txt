@@ -1,0 +1,208 @@
+Type: Core.InputOutput.InputOutputSO+DataSource
+
+Method: Core.InputOutput.InputOutputSO+Instance get_Parent()
+
+Disassembly:
+	mov rax,[rcx+10h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+16]
+	002 Return rax
+
+Method: System.Boolean get_HasUpdate()
+
+Disassembly:
+	movzx eax,byte ptr [rcx+18h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+24]
+	002 Return rax
+
+Method: System.Single get_TimeUntilUpdate()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+1Ch]
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+28]
+	002 Return xmm0
+
+Method: System.Void set_TimeUntilUpdate(System.Single value)
+
+Disassembly:
+	movss dword ptr [rcx+1Ch],xmm1
+	ret
+
+ISIL:
+	001 Move [rcx+28], xmm1
+	002 Return 
+
+Method: System.Single get_TimeBetweenUpdates()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+20h]
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+32]
+	002 Return xmm0
+
+Method: System.Void .ctor(Core.InputOutput.InputOutputSO+Instance a_parent)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov dword ptr [rcx+20h],3F800000h
+	mov [rcx+10h],rdx
+	je short 00000001809FD633h
+	lea r8,[rcx+10h]
+	shr r8,0Ch
+	lea r9,[184F85C40h]
+	and r8d,1FFFFFh
+	mov edx,r8d
+	shr rdx,6
+	and r8d,3Fh
+	prefetchw [r9+rdx*8]
+	nop word ptr [rax+rax]
+	mov rax,[r9+rdx*8]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [r9+rdx*8],rcx
+	jne short 00000001809FD620h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move [rcx+32], 0x3F800000
+	003 Move [rcx+16], rdx
+	004 JumpIfEqual {24}
+	005 LoadAddress r8, [rcx+16]
+	006 ShiftRight r8, 12
+	007 LoadAddress r9, [0x184F85C40]
+	008 And r8, r8, 0x1FFFFF
+	009 Move rdx, r8
+	010 ShiftRight rdx, 6
+	011 And r8, r8, 63
+	012 Nop 
+	013 Nop 
+	014 Move rax, [r9+rdx*8]
+	015 Move rcx, rax
+	016 NotImplemented "bts rcx,r8"
+	017 Compare rax, [r9+rdx*8]
+	018 JumpIfNotEqual {21}
+	019 Move [r9+rdx*8], rcx
+	020 Goto {22}
+	021 Move rax, [r9+rdx*8]
+	022 Nop 
+	023 JumpIfNotEqual {14}
+	024 Return 
+
+Method: System.Void BuildAll(System.Boolean a_clear = False)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void Dispose()
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void RegisterEvents()
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void DeregisterEvents()
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void OnActorCreated(System.Int32 a_actorId)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void OnActorDestroyed(System.Int32 a_actorId)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void DoLateUpdate(System.Single a_deltaTime)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	movss xmm2,dword ptr [rcx+1Ch]
+	xorps xmm0,xmm0
+	subss xmm2,xmm1
+	mov rbx,rcx
+	comiss xmm0,xmm2
+	movss dword ptr [rcx+1Ch],xmm2
+	jb short 00000001809FD693h
+	mov rdx,[rcx]
+	mov rax,[rdx+188h]
+	mov rdx,[rdx+190h]
+	call rax
+	mov rdx,[rbx]
+	mov rcx,rbx
+	movss dword ptr [rbx+1Ch],xmm0
+	mov rax,[rdx+1F8h]
+	mov rdx,[rdx+200h]
+	add rsp,20h
+	pop rbx
+	jmp rax
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move xmm2, [rcx+28]
+	005 Move xmm0, 0
+	006 Subtract xmm2, xmm2, xmm1
+	007 Move rbx, rcx
+	008 Compare xmm0, xmm2
+	009 Move [rcx+28], xmm2
+	010 JumpIfLess {24}
+	011 Move rdx, [rcx]
+	012 Move rax, [rdx+392]
+	013 Move rdx, [rdx+400]
+	014 Call rax
+	015 Move rdx, [rbx]
+	016 Move rcx, rbx
+	017 Move [rbx+28], xmm0
+	018 Move rax, [rdx+504]
+	019 Move rdx, [rdx+512]
+	020 ShiftStack 32
+	021 Move rbx, stack:0x0
+	022 ShiftStack 8
+	023 CallNoReturn rax
+	024 ShiftStack 32
+	025 Move rbx, stack:0x0
+	026 ShiftStack 8
+	027 Return 
+
+Method: System.Void DoLateUpdateInternal()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

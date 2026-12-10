@@ -1,0 +1,184 @@
+Type: System.Linq.Expressions.Interpreter.StoreLocalBoxedInstruction
+
+Method: System.Void .ctor(System.Int32 index)
+
+Disassembly:
+	mov [rcx+10h],edx
+	ret
+
+ISIL:
+	001 Move [rcx+16], rdx
+	002 Return 
+
+Method: System.Int32 get_ConsumedStack()
+
+Disassembly:
+	mov eax,1
+	ret
+
+ISIL:
+	001 Move rax, 1
+	002 Return rax
+
+Method: System.String get_InstructionName()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F3193Fh],0
+	jne short 0000000182BD2425h
+	lea rcx,[184CF60F0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3193Fh],1
+	mov rax,[184CF60F0h]
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F3193F], 0
+	003 JumpIfNotEqual {8}
+	004 LoadAddress rcx, [0x184CF60F0]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 Move [0x184F3193F], 1
+	008 Move rax, "StoreLocalBox"
+	009 ShiftStack 40
+	010 Return rax
+
+Method: System.Int32 Run(System.Linq.Expressions.Interpreter.InterpretedFrame frame)
+
+Disassembly:
+	mov [rsp+10h],rsi
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F31940h],0
+	mov rdi,rdx
+	mov rsi,rcx
+	jne short 0000000182BD2471h
+	lea rcx,[184CF6240h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F31940h],1
+	mov [rsp+30h],rbx
+	test rdi,rdi
+	je near ptr 0000000182BD2519h
+	mov rbx,[rdi+38h]
+	test rbx,rbx
+	je near ptr 0000000182BD2519h
+	movsxd rax,dword ptr [rsi+10h]
+	cmp eax,[rbx+18h]
+	jae near ptr 0000000182BD2534h
+	movsxd rcx,dword ptr [rdi+48h]
+	mov rbx,[rbx+rax*8+20h]
+	mov rdx,[rdi+38h]
+	lea eax,[rcx-1]
+	mov [rdi+48h],eax
+	lea rax,[rcx-1]
+	cmp eax,[rdx+18h]
+	jae short 0000000182BD2534h
+	mov rsi,[rdx+rax*8+20h]
+	mov rdi,[184CF6240h]
+	test rbx,rbx
+	je short 0000000182BD2519h
+	mov rdx,rdi
+	mov rcx,rbx
+	call 000000018050C160h
+	mov rcx,rbx
+	test rax,rax
+	je short 0000000182BD252Bh
+	mov rdi,[184CF6240h]
+	mov rdx,rdi
+	call 000000018050C160h
+	test rax,rax
+	je short 0000000182BD251Fh
+	mov rdx,[184CF6240h]
+	mov ecx,1
+	mov r9,rsi
+	mov r8,rax
+	call 0000000180004FE0h
+	mov rbx,[rsp+30h]
+	mov eax,1
+	mov rsi,[rsp+38h]
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+	int 3
+	mov rdx,rdi
+	mov rcx,rbx
+	call 00000001804BB150h
+	int 3
+	mov rdx,rdi
+	call 00000001804BB150h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 Move stack:0x10, rsi
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F31940], 0
+	006 Move rdi, rdx
+	007 Move rsi, rcx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184CF6240]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F31940], 1
+	013 Move stack:0x30, rbx
+	014 Compare rdi, 0
+	015 JumpIfEqual {57}
+	016 Move rbx, [rdi+56]
+	017 Compare rbx, 0
+	018 JumpIfEqual {57}
+	019 Move rax, [rsi+16]
+	020 Compare rax, [rbx+24]
+	021 JumpIfGreaterOrEqual {66}
+	022 Move rcx, [rdi+72]
+	023 Move rbx, [rbx+32+rax*8]
+	024 Move rdx, [rdi+56]
+	025 LoadAddress rax, [rcx-1]
+	026 Move [rdi+72], rax
+	027 LoadAddress rax, [rcx-1]
+	028 Compare rax, [rdx+24]
+	029 JumpIfGreaterOrEqual {66}
+	030 Move rsi, [rdx+32+rax*8]
+	031 Move rdi, typeof(System.Runtime.CompilerServices.IStrongBox)
+	032 Compare rbx, 0
+	033 JumpIfEqual {57}
+	034 Move rdx, rdi
+	035 Move rcx, rbx
+	036 Call 0x18050C160, rcx, rdx, r8, r9
+	037 Move rcx, rbx
+	038 Compare rax, 0
+	039 JumpIfEqual {63}
+	040 Move rdi, typeof(System.Runtime.CompilerServices.IStrongBox)
+	041 Move rdx, rdi
+	042 Call 0x18050C160, rcx, rdx, r8, r9
+	043 Compare rax, 0
+	044 JumpIfEqual {59}
+	045 Move rdx, typeof(System.Runtime.CompilerServices.IStrongBox)
+	046 Move rcx, 1
+	047 Move r9, rsi
+	048 Move r8, rax
+	049 Call 0x180004FE0, rcx, rdx, r8, r9
+	050 Move rbx, stack:0x30
+	051 Move rax, 1
+	052 Move rsi, stack:0x38
+	053 ShiftStack 32
+	054 Move rdi, stack:0x0
+	055 ShiftStack 8
+	056 Return rax
+	057 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	058 Interrupt 
+	059 Move rdx, rdi
+	060 Move rcx, rbx
+	061 Call 0x1804BB150, rcx, rdx, r8, r9
+	062 Interrupt 
+	063 Move rdx, rdi
+	064 Call 0x1804BB150, rcx, rdx, r8, r9
+	065 Interrupt 
+	066 Call 0x1804BA9D0, rcx, rdx, r8, r9
+

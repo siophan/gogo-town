@@ -1,0 +1,102 @@
+Type: UnityEngine.AndroidJNI+JStringBinding
+
+Method: System.String ToString()
+
+Disassembly:
+	sub rsp,28h
+	cmp dword ptr [rcx+10h],0
+	mov rax,[rcx+8]
+	je short 00000001836DD894h
+	mov r8d,[rcx+10h]
+	xor r9d,r9d
+	mov rcx,rax
+	xor edx,edx
+	call 0000000182809A60h
+	add rsp,28h
+	ret
+	test rax,rax
+	jne short 00000001836DD89Eh
+	add rsp,28h
+	ret
+	mov rax,[184F25100h]
+	mov rcx,[rax+0B8h]
+	mov rax,[rcx]
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [rcx+16], 0
+	003 Move rax, [rcx+8]
+	004 JumpIfEqual {12}
+	005 Move r8, [rcx+16]
+	006 Move r9, 0
+	007 Move rcx, rax
+	008 Move rdx, 0
+	009 Call String.Ctor, rcx, rdx, r8, r9
+	010 ShiftStack 40
+	011 Return rax
+	012 Compare rax, 0
+	013 JumpIfNotEqual {16}
+	014 ShiftStack 40
+	015 Return rax
+	016 Move rax, [0x184F25100]
+	017 Move rcx, [rax+184]
+	018 Move rax, [rcx]
+	019 ShiftStack 40
+	020 Return rax
+
+Method: System.Void Dispose()
+
+Disassembly:
+	sub rsp,48h
+	cmp dword ptr [rcx+10h],0
+	jle short 00000001836DD908h
+	movups xmm0,[rcx]
+	mov rax,[184F35F30h]
+	movsd xmm1,qword ptr [rcx+10h]
+	movaps [rsp+20h],xmm0
+	movsd qword ptr [rsp+30h],xmm1
+	test rax,rax
+	jne short 00000001836DD901h
+	lea rcx,[183DB0390h]
+	call 00000001804C9E80h
+	test rax,rax
+	je short 00000001836DD90Dh
+	mov [184F35F30h],rax
+	lea rcx,[rsp+20h]
+	call rax
+	add rsp,48h
+	ret
+	lea rcx,[183DB0390h]
+	call 00000001804C9B20h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001804C78B0h
+
+ISIL:
+	001 ShiftStack -72
+	002 Compare [rcx+16], 0
+	003 JumpIfLessOrEqual {18}
+	004 Move xmm0, [rcx]
+	005 Move rax, [0x184F35F30]
+	006 Move xmm1, [rcx+16]
+	007 Move stack:0x20, xmm0
+	008 Move stack:0x30, xmm1
+	009 Compare rax, 0
+	010 JumpIfNotEqual {16}
+	011 LoadAddress rcx, [0x183DB0390]
+	012 Call "InternalCalls_Resolve", rcx, rdx, r8, r9
+	013 Compare rax, 0
+	014 JumpIfEqual {20}
+	015 Move [0x184F35F30], rax
+	016 LoadAddress rcx, stack:0x20
+	017 Call rax
+	018 ShiftStack 72
+	019 Return 
+	020 LoadAddress rcx, [0x183DB0390]
+	021 Call 0x1804C9B20, rcx, rdx, r8, r9
+	022 Move rcx, rax
+	023 Move rdx, 0
+	024 Call "il2cpp_vm_exception_raise", rcx, rdx, r8, r9
+

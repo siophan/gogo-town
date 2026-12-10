@@ -1,0 +1,90 @@
+Type: Core.UI.Inventory.Modes.InventoryMode_Paint+Item`1
+
+Method: T get_Value()
+
+Disassembly:
+	mov eax,[rdx+40h]
+	movsd xmm0,qword ptr [rdx+38h]
+	movsd qword ptr [rcx],xmm0
+	mov [rcx+8],eax
+	mov rax,rcx
+	ret
+
+ISIL:
+	001 Move rax, [rdx+64]
+	002 Move xmm0, [rdx+56]
+	003 Move [rcx], xmm0
+	004 Move [rcx+8], rax
+	005 Move rax, rcx
+	006 Return rax
+
+Method: System.Void Set(Core.UI.Inventory.Modes.InventoryMode_Paint a_mode, T a_value)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r10,rcx
+	mov [rcx+48h],rdx
+	je short 000000018185C571h
+	lea r9,[rcx+48h]
+	shr r9,0Ch
+	lea rcx,[184F85C40h]
+	and r9d,1FFFFFh
+	mov eax,r9d
+	shr rax,6
+	and r9d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [rdx],rcx
+	jne short 000000018185C560h
+	movsd xmm0,qword ptr [r8]
+	mov eax,[r8+8]
+	movsd qword ptr [r10+38h],xmm0
+	mov [r10+40h],eax
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r10, rcx
+	003 Move [rcx+72], rdx
+	004 JumpIfEqual {25}
+	005 LoadAddress r9, [rcx+72]
+	006 ShiftRight r9, 12
+	007 LoadAddress rcx, [0x184F85C40]
+	008 And r9, r9, 0x1FFFFF
+	009 Move rax, r9
+	010 ShiftRight rax, 6
+	011 And r9, r9, 63
+	012 LoadAddress rdx, [rcx+rax*8]
+	013 Nop 
+	014 Nop 
+	015 Move rax, [rdx]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r9"
+	018 Compare rax, [rdx]
+	019 JumpIfNotEqual {22}
+	020 Move [rdx], rcx
+	021 Goto {23}
+	022 Move rax, [rdx]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Move xmm0, [r8]
+	026 Move rax, [r8+8]
+	027 Move [r10+56], xmm0
+	028 Move [r10+64], rax
+	029 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	xor edx,edx
+	jmp near ptr 000000018079E9F0h
+
+ISIL:
+	001 Move rdx, 0
+	002 Call Item..ctor, rcx, rdx
+	003 Return 
+

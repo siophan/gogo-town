@@ -1,0 +1,28 @@
+Type: Core.Tools.Extensions.FloatExtensions
+
+Method: System.Single Clamp01(System.Single a_value)
+
+Disassembly:
+	xorps xmm1,xmm1
+	comiss xmm1,xmm0
+	ja short 00000001808500E9h
+	movss xmm1,dword ptr [184808048h]
+	comiss xmm0,xmm1
+	jbe short 00000001808500ECh
+	movaps xmm0,xmm1
+	ret
+	xorps xmm0,xmm0
+	ret
+
+ISIL:
+	001 Move xmm1, 0
+	002 Compare xmm1, xmm0
+	003 JumpIfGreater {9}
+	004 Move xmm1, [0x184808048]
+	005 Compare xmm0, xmm1
+	006 JumpIfLessOrEqual {10}
+	007 Move xmm0, xmm1
+	008 Return xmm0
+	009 Move xmm0, 0
+	010 Return xmm0
+

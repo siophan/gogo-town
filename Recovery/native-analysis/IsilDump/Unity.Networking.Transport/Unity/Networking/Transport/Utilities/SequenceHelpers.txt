@@ -1,0 +1,110 @@
+Type: Unity.Networking.Transport.Utilities.SequenceHelpers
+
+Method: System.Int32 AbsDistance(System.UInt16 lhs, System.UInt16 rhs)
+
+Disassembly:
+	movzx r9d,cx
+	cmp r9w,dx
+	jbe short 00000001832FDEC5h
+	mov r8d,r9d
+	movzx eax,dx
+	sub r8d,eax
+	cmp r8d,7FFFh
+	jg short 00000001832FDEC7h
+	movzx ecx,dx
+	mov eax,r9d
+	sub eax,ecx
+	ret
+	jb short 00000001832FDED0h
+	movzx r10d,dx
+	mov r8d,r9d
+	jmp short 00000001832FDEE5h
+	movzx ecx,dx
+	mov r8d,r9d
+	sub ecx,r9d
+	movzx r10d,dx
+	cmp ecx,7FFFh
+	jg short 00000001832FDEF8h
+	sub r10d,r8d
+	cmp dx,r9w
+	lea eax,[r10+10000h]
+	cmovae eax,r10d
+	ret
+	sub r8d,r10d
+	lea eax,[r8+10000h]
+	ret
+
+ISIL:
+	001 Move r9, rcx
+	002 Compare r9, rdx
+	003 JumpIfLessOrEqual {13}
+	004 Move r8, r9
+	005 Move rax, rdx
+	006 Subtract r8, r8, rax
+	007 Compare r8, 0x7FFF
+	008 JumpIfGreater {14}
+	009 Move rcx, rdx
+	010 Move rax, r9
+	011 Subtract rax, rax, rcx
+	012 Return rax
+	013 JumpIfLess {17}
+	014 Move r10, rdx
+	015 Move r8, r9
+	016 Goto {23}
+	017 Move rcx, rdx
+	018 Move r8, r9
+	019 Subtract rcx, rcx, r9
+	020 Move r10, rdx
+	021 Compare rcx, 0x7FFF
+	022 JumpIfGreater {30}
+	023 Subtract r10, r10, r8
+	024 Compare rdx, r9
+	025 LoadAddress rax, [r10+65536]
+	026 JumpIfLess {28}
+	027 Move rax, r10
+	028 Nop 
+	029 Return rax
+	030 Subtract r8, r8, r10
+	031 LoadAddress rax, [r8+65536]
+	032 Return rax
+
+Method: System.Boolean GreaterThan16(System.UInt16 lhs, System.UInt16 rhs)
+
+Disassembly:
+	cmp cx,dx
+	jbe short 00000001832FDF27h
+	movzx eax,dx
+	movzx ecx,cx
+	sub ecx,eax
+	cmp ecx,7FFFh
+	setle al
+	ret
+	jb short 00000001832FDF2Ch
+	xor al,al
+	ret
+	movzx eax,cx
+	movzx ecx,dx
+	sub ecx,eax
+	cmp ecx,7FFFh
+	setg al
+	ret
+
+ISIL:
+	001 Compare rcx, rdx
+	002 JumpIfLessOrEqual {9}
+	003 Move rax, rdx
+	004 Move rcx, rcx
+	005 Subtract rcx, rcx, rax
+	006 Compare rcx, 0x7FFF
+	007 NotImplemented "setle al"
+	008 Return rax
+	009 JumpIfLess {12}
+	010 Move rax, 0
+	011 Return rax
+	012 Move rax, rcx
+	013 Move rcx, rdx
+	014 Subtract rcx, rcx, rax
+	015 Compare rcx, 0x7FFF
+	016 NotImplemented "setg al"
+	017 Return rax
+

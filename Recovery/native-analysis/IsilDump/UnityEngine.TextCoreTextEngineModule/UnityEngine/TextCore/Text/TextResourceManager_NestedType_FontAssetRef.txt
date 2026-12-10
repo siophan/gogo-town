@@ -1,0 +1,75 @@
+Type: UnityEngine.TextCore.Text.TextResourceManager+FontAssetRef
+
+Method: System.Void .ctor(System.Int32 nameHashCode, System.Int32 familyNameHashCode, System.Int32 styleNameHashCode, UnityEngine.TextCore.Text.FontAsset fontAsset)
+
+Disassembly:
+	xchg ax,ax
+	test edx,edx
+	mov eax,r8d
+	cmove edx,r8d
+	mov [rcx],edx
+	movsxd rdx,r9d
+	shl rdx,20h
+	or rdx,rax
+	mov [rcx+4],r8d
+	cmp dword ptr [184F26B80h],0
+	mov rax,[rsp+28h]
+	mov [rcx+18h],rax
+	mov [rcx+8],r9d
+	mov [rcx+10h],rdx
+	je short 00000001836AE483h
+	lea r8,[rcx+18h]
+	shr r8,0Ch
+	lea r9,[184F85C40h]
+	and r8d,1FFFFFh
+	mov ecx,r8d
+	shr rcx,6
+	and r8d,3Fh
+	prefetchw [r9+rcx*8]
+	nop dword ptr [rax+rax]
+	mov rax,[r9+rcx*8]
+	mov rdx,rax
+	bts rdx,r8
+	lock cmpxchg [r9+rcx*8],rdx
+	jne short 00000001836AE470h
+	ret
+
+ISIL:
+	001 Nop 
+	002 Compare rdx, 0
+	003 Move rax, r8
+	004 JumpIfNotEqual {6}
+	005 Move rdx, r8
+	006 Nop 
+	007 Move [rcx], rdx
+	008 Move rdx, r9
+	009 ShiftLeft rdx, 32
+	010 Or rdx, rdx, rax
+	011 Move [rcx+4], r8
+	012 Compare [0x184F26B80], 0
+	013 Move rax, stack:0x28
+	014 Move [rcx+24], rax
+	015 Move [rcx+8], r9
+	016 Move [rcx+16], rdx
+	017 JumpIfEqual {37}
+	018 LoadAddress r8, [rcx+24]
+	019 ShiftRight r8, 12
+	020 LoadAddress r9, [0x184F85C40]
+	021 And r8, r8, 0x1FFFFF
+	022 Move rcx, r8
+	023 ShiftRight rcx, 6
+	024 And r8, r8, 63
+	025 Nop 
+	026 Nop 
+	027 Move rax, [r9+rcx*8]
+	028 Move rdx, rax
+	029 NotImplemented "bts rdx,r8"
+	030 Compare rax, [r9+rcx*8]
+	031 JumpIfNotEqual {34}
+	032 Move [r9+rcx*8], rdx
+	033 Goto {35}
+	034 Move rax, [r9+rcx*8]
+	035 Nop 
+	036 JumpIfNotEqual {27}
+	037 Return 
+

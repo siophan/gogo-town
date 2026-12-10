@@ -1,0 +1,9 @@
+using Core.Cameras.Solvers;using Core.Level;using UnityEngine;
+namespace GGT.Recovery.States {public static class RestoredLookAtInputResetCodex {
+ [Restores("Core.Cameras.Solvers.LookAtCameraSolver","ProcessInput")]
+ public static void Input(LookAtCameraSolver self,float delta){if(!CameraSolver<LookAtCameraPreferences>.__bf_Preferences(self).AllowInput){LookAtCameraSolver.__f_m_inputOffset(self)=Vector3.zero;return;}if(CameraSolver<LookAtCameraPreferences>.__bf_Preferences(self).MoveAction.IsPressed()){var move=CameraSolver<LookAtCameraPreferences>.__bf_Preferences(self).MoveAction.ReadValue<Vector2>();var prefs=CameraSolver<LookAtCameraPreferences>.__bf_Preferences(self);LookAtCameraSolver.__f_m_inputOffset(self).x+=move.x*prefs.MoveSpeed*delta;LookAtCameraSolver.__f_m_inputOffset(self).z+=move.y*prefs.MoveSpeed*delta;}if(CameraSolver<LookAtCameraPreferences>.__bf_Preferences(self).ZoomAction.IsPressed()){float zoom=CameraSolver<LookAtCameraPreferences>.__bf_Preferences(self).ZoomAction.ReadValue<float>();LookAtCameraSolver.__f_m_inputOffset(self).y+=zoom*CameraSolver<LookAtCameraPreferences>.__bf_Preferences(self).ZoomSpeed*delta;}}
+ [Restores("Core.Cameras.Solvers.LookAtCameraSolver","ResetInternal")]
+ public static void Reset(LookAtCameraSolver self){LookAtCameraSolver.__f_m_orbit(self)=CameraSolver<LookAtCameraPreferences>.__bf_Preferences(self).Orbit;self.CameraTarget.Reset();}
+ [Restores("Core.Cameras.Solvers.LookAtCameraSolver","OnLevelChanged")]
+ public static void Level(LookAtCameraSolver self,LevelData.Level level){LookAtCameraSolver.__f_m_inputOffset(self)=Vector3.zero;var target=self.GetTargetPosition();LookAtCameraSolver.__f_m_worldTarget(self)=target;LookAtCameraSolver.__f_m_prevTargetPos(self)=target;LookAtCameraSolver.__f_m_smoothedTargetPos(self)=target;}
+}}

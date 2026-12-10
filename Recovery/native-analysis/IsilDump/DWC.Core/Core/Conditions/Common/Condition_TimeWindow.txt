@@ -1,0 +1,136 @@
+Type: Core.Conditions.Common.Condition_TimeWindow
+
+Method: System.Boolean EvaluateInternal(Core.Calendar.CalendarTime a_time, Core.Calendar.CalendarData a_data)
+
+Disassembly:
+	sub rsp,78h
+	mov r9,[rcx+20h]
+	test r9,r9
+	je short 0000000180BF37BBh
+	test r8,r8
+	je short 0000000180BF37BBh
+	mov eax,[r9+68h]
+	imul eax,[r8+4Ch]
+	add eax,[r9+6Ch]
+	imul eax,[r8+50h]
+	add eax,[r9+70h]
+	movd xmm3,eax
+	mov eax,[r9+48h]
+	imul eax,[r8+4Ch]
+	cvtdq2ps xmm3,xmm3
+	add eax,[r9+4Ch]
+	imul eax,[r8+50h]
+	add eax,[r9+50h]
+	movd xmm4,eax
+	mov eax,[r9+30h]
+	cvtdq2ps xmm4,xmm4
+	test eax,eax
+	jne short 0000000180BF379Dh
+	movups xmm2,[rdx+10h]
+	comiss xmm2,xmm4
+	jae short 0000000180BF3792h
+	add rsp,78h
+	ret
+	comiss xmm3,xmm2
+	setae al
+	add rsp,78h
+	ret
+	cmp eax,1
+	jne short 0000000180BF37C1h
+	movups xmm2,[rdx+10h]
+	comiss xmm3,xmm2
+	jbe short 0000000180BF37B0h
+	add rsp,78h
+	ret
+	comiss xmm2,xmm4
+	seta al
+	add rsp,78h
+	ret
+	call 00000001804BA9C0h
+	int 3
+	lea rcx,[184D47A58h]
+	mov [rsp+70h],rbx
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	xor edx,edx
+	mov rcx,rax
+	mov rbx,rax
+	call 0000000182959D30h
+	lea rcx,[184D4D9F0h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+	mov rbx,[rsp+70h]
+
+ISIL:
+	001 ShiftStack -120
+	002 Move r9, [rcx+32]
+	003 Compare r9, 0
+	004 JumpIfEqual {44}
+	005 Compare r8, 0
+	006 JumpIfEqual {44}
+	007 Move rax, [r9+104]
+	008 Multiply rax, rax, [r8+76]
+	009 Add rax, rax, [r9+108]
+	010 Multiply rax, rax, [r8+80]
+	011 Add rax, rax, [r9+112]
+	012 Move xmm3, rax
+	013 Move rax, [r9+72]
+	014 Multiply rax, rax, [r8+76]
+	015 Move xmm3, xmm3
+	016 Add rax, rax, [r9+76]
+	017 Multiply rax, rax, [r8+80]
+	018 Add rax, rax, [r9+80]
+	019 Move xmm4, rax
+	020 Move rax, [r9+48]
+	021 Move xmm4, xmm4
+	022 Compare rax, 0
+	023 JumpIfNotEqual {33}
+	024 Move xmm2, [rdx+16]
+	025 Compare xmm2, xmm4
+	026 JumpIfGreaterOrEqual {29}
+	027 ShiftStack 120
+	028 Return rax
+	029 Compare xmm3, xmm2
+	030 NotImplemented "setae al"
+	031 ShiftStack 120
+	032 Return rax
+	033 Compare rax, 1
+	034 JumpIfNotEqual {46}
+	035 Move xmm2, [rdx+16]
+	036 Compare xmm3, xmm2
+	037 JumpIfLessOrEqual {40}
+	038 ShiftStack 120
+	039 Return rax
+	040 Compare xmm2, xmm4
+	041 NotImplemented "seta al"
+	042 ShiftStack 120
+	043 Return rax
+	044 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	045 Interrupt 
+	046 LoadAddress rcx, [0x184D47A58]
+	047 Move stack:0x70, rbx
+	048 Call 0x1804BA560, rcx, rdx, r8, r9
+	049 Move rcx, rax
+	050 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	051 Move rdx, 0
+	052 Move rcx, rax
+	053 Move rbx, rax
+	054 Call ArgumentOutOfRangeException..ctor, rcx, rdx
+	055 LoadAddress rcx, [0x184D4D9F0]
+	056 Call 0x1804BA560, rcx, rdx, r8, r9
+	057 Move rdx, rax
+	058 Move rcx, rbx
+	059 Call 0x1804BA980, rcx, rdx, r8, r9
+	060 Move rbx, stack:0x70
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

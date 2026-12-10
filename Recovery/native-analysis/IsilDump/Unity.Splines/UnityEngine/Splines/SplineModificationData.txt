@@ -1,0 +1,71 @@
+Type: UnityEngine.Splines.SplineModificationData
+
+Method: System.Void .ctor(UnityEngine.Splines.Spline spline, UnityEngine.Splines.SplineModification modification, System.Int32 knotIndex, System.Single prevCurveLength, System.Single nextCurveLength)
+
+Disassembly:
+	sub rsp,8
+	cmp dword ptr [184F26B80h],0
+	mov r10,rcx
+	mov [rcx],rdx
+	je short 00000001836001C7h
+	mov r11,rcx
+	mov [rsp],rbx
+	shr r11,0Ch
+	lea rbx,[184F85C40h]
+	and r11d,1FFFFFh
+	mov edx,r11d
+	shr rdx,6
+	and r11d,3Fh
+	prefetchw [rbx+rdx*8]
+	nop dword ptr [rax+rax]
+	mov rax,[rbx+rdx*8]
+	mov rcx,rax
+	bts rcx,r11
+	lock cmpxchg [rbx+rdx*8],rcx
+	jne short 00000001836001B0h
+	mov rbx,[rsp]
+	movss xmm0,dword ptr [rsp+30h]
+	movss xmm1,dword ptr [rsp+38h]
+	movss dword ptr [r10+10h],xmm0
+	movss dword ptr [r10+14h],xmm1
+	mov [r10+8],r8d
+	mov [r10+0Ch],r9d
+	add rsp,8
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Compare [0x184F26B80], 0
+	003 Move r10, rcx
+	004 Move [rcx], rdx
+	005 JumpIfEqual {27}
+	006 Move r11, rcx
+	007 Move stack:0x0, rbx
+	008 ShiftRight r11, 12
+	009 LoadAddress rbx, [0x184F85C40]
+	010 And r11, r11, 0x1FFFFF
+	011 Move rdx, r11
+	012 ShiftRight rdx, 6
+	013 And r11, r11, 63
+	014 Nop 
+	015 Nop 
+	016 Move rax, [rbx+rdx*8]
+	017 Move rcx, rax
+	018 NotImplemented "bts rcx,r11"
+	019 Compare rax, [rbx+rdx*8]
+	020 JumpIfNotEqual {23}
+	021 Move [rbx+rdx*8], rcx
+	022 Goto {24}
+	023 Move rax, [rbx+rdx*8]
+	024 Nop 
+	025 JumpIfNotEqual {16}
+	026 Move rbx, stack:0x0
+	027 Move xmm0, stack:0x30
+	028 Move xmm1, stack:0x38
+	029 Move [r10+16], xmm0
+	030 Move [r10+20], xmm1
+	031 Move [r10+8], r8
+	032 Move [r10+12], r9
+	033 ShiftStack 8
+	034 Return 
+

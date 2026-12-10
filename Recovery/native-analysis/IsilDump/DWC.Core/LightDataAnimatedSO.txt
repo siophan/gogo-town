@@ -1,0 +1,251 @@
+Type: LightDataAnimatedSO
+
+Method: System.Boolean RequiresUpdatePerCamera()
+
+Disassembly:
+	xor al,al
+	ret
+
+ISIL:
+	001 Move rax, 0
+	002 Return rax
+
+Method: System.Void Tick(LightMod a_lightMod, System.Single a_timeDelta, System.Single a_instanceRandVal)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,50h
+	cmp byte ptr [184F27497h],0
+	mov rdi,rdx
+	movaps [rsp+30h],xmm7
+	mov rbx,rcx
+	movaps xmm7,xmm3
+	jne short 000000018068D06Ah
+	lea rcx,[184D58A78h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D587D0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F27497h],1
+	movaps [rsp+40h],xmm6
+	call 00000001800103A0h
+	test rax,rax
+	je near ptr 000000018068D181h
+	cmp byte ptr [rbx+24h],0
+	movss xmm6,dword ptr [rax+64h]
+	mulss xmm6,dword ptr [rbx+20h]
+	je short 000000018068D091h
+	addss xmm6,xmm7
+	mov rcx,[184D58A78h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018068D0A6h
+	call 00000001804C1100h
+	mov rcx,[rbx+18h]
+	test rcx,rcx
+	je near ptr 000000018068D181h
+	mov rbx,[rcx+10h]
+	xorps xmm0,xmm0
+	movups [rsp+20h],xmm0
+	test rbx,rbx
+	je near ptr 000000018068D19Eh
+	movaps xmm0,xmm6
+	call 0000000180571BB0h
+	mov rax,[184F39F40h]
+	subss xmm6,xmm0
+	test rax,rax
+	jne short 000000018068D0FCh
+	lea rcx,[183DD9BB0h]
+	call 00000001804C9E80h
+	test rax,rax
+	je near ptr 000000018068D187h
+	mov [184F39F40h],rax
+	lea r8,[rsp+20h]
+	movaps xmm1,xmm6
+	mov rcx,rbx
+	call rax
+	test rdi,rdi
+	je short 000000018068D181h
+	movups xmm2,[rdi+70h]
+	movss xmm5,dword ptr [rsp+20h]
+	movss xmm3,dword ptr [rsp+24h]
+	movaps xmm0,xmm2
+	movss xmm4,dword ptr [rsp+28h]
+	movaps xmm1,xmm2
+	shufps xmm0,xmm2,55h
+	mulss xmm3,xmm0
+	movss xmm0,dword ptr [rsp+2Ch]
+	shufps xmm1,xmm2,0AAh
+	mulss xmm5,xmm2
+	shufps xmm2,xmm2,0FFh
+	mulss xmm0,xmm2
+	mulss xmm4,xmm1
+	movaps xmm6,[rsp+40h]
+	mov rbx,[rsp+60h]
+	movaps xmm7,[rsp+30h]
+	shufps xmm5,xmm5,0E1h
+	movss xmm5,xmm3
+	shufps xmm5,xmm5,0C6h
+	movss xmm5,xmm4
+	shufps xmm5,xmm5,27h
+	movss xmm5,xmm0
+	shufps xmm5,xmm5,39h
+	movups [rdi+70h],xmm5
+	add rsp,50h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+	int 3
+	lea rcx,[183DD9BB0h]
+	call 00000001804C9B20h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001804C78B0h
+	int 3
+	xor edx,edx
+	call 00000001837E3450h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -80
+	005 Compare [0x184F27497], 0
+	006 Move rdi, rdx
+	007 Move stack:0x30, xmm7
+	008 Move rbx, rcx
+	009 Move xmm7, xmm3
+	010 JumpIfNotEqual {18}
+	011 LoadAddress rcx, [0x184D58A78]
+	012 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	013 Or stack:0x0, stack:0x0, 0
+	014 LoadAddress rcx, [0x184D587D0]
+	015 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	016 Or stack:0x0, stack:0x0, 0
+	017 Move [0x184F27497], 1
+	018 Move stack:0x40, xmm6
+	019 Call 0x1800103A0, rcx, rdx, r8, r9
+	020 Compare rax, 0
+	021 JumpIfEqual {113}
+	022 Compare [rbx+36], 0
+	023 Move xmm6, [rax+100]
+	024 Multiply xmm6, xmm6, [rbx+32]
+	025 JumpIfEqual {27}
+	026 Add xmm6, xmm6, xmm7
+	027 Move rcx, typeof(Core.Utils.BaseExtensions)
+	028 Compare [rcx+228], 0
+	029 JumpIfNotEqual {31}
+	030 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	031 Move rcx, [rbx+24]
+	032 Compare rcx, 0
+	033 JumpIfEqual {113}
+	034 Move rbx, [rcx+16]
+	035 Move xmm0, 0
+	036 Move stack:0x20, xmm0
+	037 Compare rbx, 0
+	038 JumpIfEqual {121}
+	039 Move xmm0, xmm6
+	040 Call 0x180571BB0, rcx, rdx, r8, r9
+	041 Move rax, [0x184F39F40]
+	042 Subtract xmm6, xmm6, xmm0
+	043 Compare rax, 0
+	044 JumpIfNotEqual {50}
+	045 LoadAddress rcx, [0x183DD9BB0]
+	046 Call "InternalCalls_Resolve", rcx, rdx, r8, r9
+	047 Compare rax, 0
+	048 JumpIfEqual {115}
+	049 Move [0x184F39F40], rax
+	050 LoadAddress r8, stack:0x20
+	051 Move xmm1, xmm6
+	052 Move rcx, rbx
+	053 Call rax
+	054 Compare rdi, 0
+	055 JumpIfEqual {113}
+	056 Move xmm2, [rdi+112]
+	057 Move xmm5, stack:0x20
+	058 Move xmm3, stack:0x24
+	059 Move xmm0, xmm2
+	060 Move xmm4, stack:0x28
+	061 Move xmm1, xmm2
+	062 Move XMM_TEMP.S[0], xmm0.S[1]
+	063 Move XMM_TEMP.S[1], xmm0.S[1]
+	064 Move XMM_TEMP.S[2], xmm2.S[1]
+	065 Move XMM_TEMP.S[3], xmm2.S[1]
+	066 Move xmm0, XMM_TEMP
+	067 Multiply xmm3, xmm3, xmm0
+	068 Move xmm0, stack:0x2C
+	069 Move XMM_TEMP.S[0], xmm1.S[2]
+	070 Move XMM_TEMP.S[1], xmm1.S[2]
+	071 Move XMM_TEMP.S[2], xmm2.S[2]
+	072 Move XMM_TEMP.S[3], xmm2.S[2]
+	073 Move xmm1, XMM_TEMP
+	074 Multiply xmm5, xmm5, xmm2
+	075 Move XMM_TEMP.S[0], xmm2.S[3]
+	076 Move XMM_TEMP.S[1], xmm2.S[3]
+	077 Move XMM_TEMP.S[2], xmm2.S[3]
+	078 Move XMM_TEMP.S[3], xmm2.S[3]
+	079 Move xmm2, XMM_TEMP
+	080 Multiply xmm0, xmm0, xmm2
+	081 Multiply xmm4, xmm4, xmm1
+	082 Move xmm6, stack:0x40
+	083 Move rbx, stack:0x60
+	084 Move xmm7, stack:0x30
+	085 Move XMM_TEMP.S[0], xmm5.S[1]
+	086 Move XMM_TEMP.S[1], xmm5.S[0]
+	087 Move XMM_TEMP.S[2], xmm5.S[2]
+	088 Move XMM_TEMP.S[3], xmm5.S[3]
+	089 Move xmm5, XMM_TEMP
+	090 Move xmm5, xmm3
+	091 Move XMM_TEMP.S[0], xmm5.S[2]
+	092 Move XMM_TEMP.S[1], xmm5.S[1]
+	093 Move XMM_TEMP.S[2], xmm5.S[0]
+	094 Move XMM_TEMP.S[3], xmm5.S[3]
+	095 Move xmm5, XMM_TEMP
+	096 Move xmm5, xmm4
+	097 Move XMM_TEMP.S[0], xmm5.S[3]
+	098 Move XMM_TEMP.S[1], xmm5.S[1]
+	099 Move XMM_TEMP.S[2], xmm5.S[2]
+	100 Move XMM_TEMP.S[3], xmm5.S[0]
+	101 Move xmm5, XMM_TEMP
+	102 Move xmm5, xmm0
+	103 Move XMM_TEMP.S[0], xmm5.S[1]
+	104 Move XMM_TEMP.S[1], xmm5.S[2]
+	105 Move XMM_TEMP.S[2], xmm5.S[3]
+	106 Move XMM_TEMP.S[3], xmm5.S[0]
+	107 Move xmm5, XMM_TEMP
+	108 Move [rdi+112], xmm5
+	109 ShiftStack 80
+	110 Move rdi, stack:0x0
+	111 ShiftStack 8
+	112 Return 
+	113 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	114 Interrupt 
+	115 LoadAddress rcx, [0x183DD9BB0]
+	116 Call 0x1804C9B20, rcx, rdx, r8, r9
+	117 Move rcx, rax
+	118 Move rdx, 0
+	119 Call "il2cpp_vm_exception_raise", rcx, rdx, r8, r9
+	120 Interrupt 
+	121 Move rdx, 0
+	122 Call ThrowHelper.ThrowNullReferenceException, rcx, rdx
+
+Method: System.Void PostTick(LightMod a_lightMod, System.Single a_timeDelta, System.Single a_instanceRandVal)
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	xor edx,edx
+	jmp near ptr 00000001837BEC10h
+
+ISIL:
+	001 Move rdx, 0
+	002 Call ScriptableObject..ctor, rcx, rdx
+	003 Return 
+

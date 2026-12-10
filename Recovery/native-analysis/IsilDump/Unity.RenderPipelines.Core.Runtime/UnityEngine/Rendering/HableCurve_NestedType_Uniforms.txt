@@ -1,0 +1,545 @@
+Type: UnityEngine.Rendering.HableCurve+Uniforms
+
+Method: System.Void .ctor(UnityEngine.Rendering.HableCurve parent)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov [rcx+10h],rdx
+	je short 00000001805A7D21h
+	lea r8,[rcx+10h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001805A7D10h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move [rcx+16], rdx
+	003 JumpIfEqual {24}
+	004 LoadAddress r8, [rcx+16]
+	005 ShiftRight r8, 12
+	006 LoadAddress rcx, [0x184F85C40]
+	007 And r8, r8, 0x1FFFFF
+	008 Move rax, r8
+	009 ShiftRight rax, 6
+	010 And r8, r8, 63
+	011 LoadAddress rdx, [rcx+rax*8]
+	012 Nop 
+	013 Nop 
+	014 Move rax, [rdx]
+	015 Move rcx, rax
+	016 NotImplemented "bts rcx,r8"
+	017 Compare rax, [rdx]
+	018 JumpIfNotEqual {21}
+	019 Move [rdx], rcx
+	020 Goto {22}
+	021 Move rax, [rdx]
+	022 Nop 
+	023 JumpIfNotEqual {14}
+	024 Return 
+
+Method: UnityEngine.Vector4 get_curve()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rdx+10h]
+	test rax,rax
+	je short 00000001833E7982h
+	mov r8,rax
+	mov dword ptr [rcx+0Ch],0
+	mov eax,[rax+14h]
+	mov [rcx],eax
+	mov eax,[r8+18h]
+	mov edx,[r8+1Ch]
+	mov [rcx+4],eax
+	mov rax,rcx
+	mov [rcx+8],edx
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rdx+16]
+	003 Compare rax, 0
+	004 JumpIfEqual {16}
+	005 Move r8, rax
+	006 Move [rcx+12], 0
+	007 Move rax, [rax+20]
+	008 Move [rcx], rax
+	009 Move rax, [r8+24]
+	010 Move rdx, [r8+28]
+	011 Move [rcx+4], rax
+	012 Move rax, rcx
+	013 Move [rcx+8], rdx
+	014 ShiftStack 40
+	015 Return rax
+	016 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: UnityEngine.Vector4 get_toeSegmentA()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rdx+10h]
+	mov r8,rcx
+	test rax,rax
+	je short 00000001833E7A15h
+	mov rax,[rax+20h]
+	test rax,rax
+	je short 00000001833E7A15h
+	cmp dword ptr [rax+18h],0
+	jbe short 00000001833E7A1Bh
+	mov rcx,[rax+20h]
+	test rcx,rcx
+	je short 00000001833E7A15h
+	mov rax,[rdx+10h]
+	movss xmm1,dword ptr [rcx+10h]
+	mov rcx,[rax+20h]
+	mov rax,[rcx+20h]
+	movss xmm2,dword ptr [rax+14h]
+	mov rax,[rdx+10h]
+	mov rcx,[rax+20h]
+	mov rax,[rcx+20h]
+	test rax,rax
+	je short 00000001833E7A15h
+	movss xmm0,dword ptr [rax+18h]
+	mov rax,[rdx+10h]
+	mov rcx,[rax+20h]
+	mov rax,[rcx+20h]
+	test rax,rax
+	je short 00000001833E7A15h
+	mov eax,[rax+1Ch]
+	mov [r8+0Ch],eax
+	mov rax,r8
+	movss dword ptr [r8],xmm1
+	movss dword ptr [r8+4],xmm2
+	movss dword ptr [r8+8],xmm0
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rdx+16]
+	003 Move r8, rcx
+	004 Compare rax, 0
+	005 JumpIfEqual {38}
+	006 Move rax, [rax+32]
+	007 Compare rax, 0
+	008 JumpIfEqual {38}
+	009 Compare [rax+24], 0
+	010 JumpIfLessOrEqual {40}
+	011 Move rcx, [rax+32]
+	012 Compare rcx, 0
+	013 JumpIfEqual {38}
+	014 Move rax, [rdx+16]
+	015 Move xmm1, [rcx+16]
+	016 Move rcx, [rax+32]
+	017 Move rax, [rcx+32]
+	018 Move xmm2, [rax+20]
+	019 Move rax, [rdx+16]
+	020 Move rcx, [rax+32]
+	021 Move rax, [rcx+32]
+	022 Compare rax, 0
+	023 JumpIfEqual {38}
+	024 Move xmm0, [rax+24]
+	025 Move rax, [rdx+16]
+	026 Move rcx, [rax+32]
+	027 Move rax, [rcx+32]
+	028 Compare rax, 0
+	029 JumpIfEqual {38}
+	030 Move rax, [rax+28]
+	031 Move [r8+12], rax
+	032 Move rax, r8
+	033 Move [r8], xmm1
+	034 Move [r8+4], xmm2
+	035 Move [r8+8], xmm0
+	036 ShiftStack 40
+	037 Return rax
+	038 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	039 Interrupt 
+	040 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: UnityEngine.Vector4 get_toeSegmentB()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rdx+10h]
+	mov r8,rcx
+	test rax,rax
+	je short 00000001833E7A88h
+	mov rax,[rax+20h]
+	test rax,rax
+	je short 00000001833E7A88h
+	cmp dword ptr [rax+18h],0
+	jbe short 00000001833E7A8Eh
+	mov rcx,[rax+20h]
+	test rcx,rcx
+	je short 00000001833E7A88h
+	mov rax,[rdx+10h]
+	movss xmm0,dword ptr [rcx+20h]
+	mov rcx,[rax+20h]
+	mov rax,[rcx+20h]
+	test rax,rax
+	je short 00000001833E7A88h
+	mov eax,[rax+24h]
+	mov [r8+4],eax
+	xor eax,eax
+	mov [r8+8],rax
+	mov rax,r8
+	movss dword ptr [r8],xmm0
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rdx+16]
+	003 Move r8, rcx
+	004 Compare rax, 0
+	005 JumpIfEqual {28}
+	006 Move rax, [rax+32]
+	007 Compare rax, 0
+	008 JumpIfEqual {28}
+	009 Compare [rax+24], 0
+	010 JumpIfLessOrEqual {30}
+	011 Move rcx, [rax+32]
+	012 Compare rcx, 0
+	013 JumpIfEqual {28}
+	014 Move rax, [rdx+16]
+	015 Move xmm0, [rcx+32]
+	016 Move rcx, [rax+32]
+	017 Move rax, [rcx+32]
+	018 Compare rax, 0
+	019 JumpIfEqual {28}
+	020 Move rax, [rax+36]
+	021 Move [r8+4], rax
+	022 Move rax, 0
+	023 Move [r8+8], rax
+	024 Move rax, r8
+	025 Move [r8], xmm0
+	026 ShiftStack 40
+	027 Return rax
+	028 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	029 Interrupt 
+	030 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: UnityEngine.Vector4 get_midSegmentA()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rdx+10h]
+	mov r8,rcx
+	test rax,rax
+	je short 00000001833E7B25h
+	mov rax,[rax+20h]
+	test rax,rax
+	je short 00000001833E7B25h
+	cmp dword ptr [rax+18h],1
+	jbe short 00000001833E7B2Bh
+	mov rcx,[rax+28h]
+	test rcx,rcx
+	je short 00000001833E7B25h
+	mov rax,[rdx+10h]
+	movss xmm1,dword ptr [rcx+10h]
+	mov rcx,[rax+20h]
+	mov rax,[rcx+28h]
+	movss xmm2,dword ptr [rax+14h]
+	mov rax,[rdx+10h]
+	mov rcx,[rax+20h]
+	mov rax,[rcx+28h]
+	test rax,rax
+	je short 00000001833E7B25h
+	movss xmm0,dword ptr [rax+18h]
+	mov rax,[rdx+10h]
+	mov rcx,[rax+20h]
+	mov rax,[rcx+28h]
+	test rax,rax
+	je short 00000001833E7B25h
+	mov eax,[rax+1Ch]
+	mov [r8+0Ch],eax
+	mov rax,r8
+	movss dword ptr [r8],xmm1
+	movss dword ptr [r8+4],xmm2
+	movss dword ptr [r8+8],xmm0
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rdx+16]
+	003 Move r8, rcx
+	004 Compare rax, 0
+	005 JumpIfEqual {38}
+	006 Move rax, [rax+32]
+	007 Compare rax, 0
+	008 JumpIfEqual {38}
+	009 Compare [rax+24], 1
+	010 JumpIfLessOrEqual {40}
+	011 Move rcx, [rax+40]
+	012 Compare rcx, 0
+	013 JumpIfEqual {38}
+	014 Move rax, [rdx+16]
+	015 Move xmm1, [rcx+16]
+	016 Move rcx, [rax+32]
+	017 Move rax, [rcx+40]
+	018 Move xmm2, [rax+20]
+	019 Move rax, [rdx+16]
+	020 Move rcx, [rax+32]
+	021 Move rax, [rcx+40]
+	022 Compare rax, 0
+	023 JumpIfEqual {38}
+	024 Move xmm0, [rax+24]
+	025 Move rax, [rdx+16]
+	026 Move rcx, [rax+32]
+	027 Move rax, [rcx+40]
+	028 Compare rax, 0
+	029 JumpIfEqual {38}
+	030 Move rax, [rax+28]
+	031 Move [r8+12], rax
+	032 Move rax, r8
+	033 Move [r8], xmm1
+	034 Move [r8+4], xmm2
+	035 Move [r8+8], xmm0
+	036 ShiftStack 40
+	037 Return rax
+	038 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	039 Interrupt 
+	040 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: UnityEngine.Vector4 get_midSegmentB()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rdx+10h]
+	mov r8,rcx
+	test rax,rax
+	je short 00000001833E7B98h
+	mov rax,[rax+20h]
+	test rax,rax
+	je short 00000001833E7B98h
+	cmp dword ptr [rax+18h],1
+	jbe short 00000001833E7B9Eh
+	mov rcx,[rax+28h]
+	test rcx,rcx
+	je short 00000001833E7B98h
+	mov rax,[rdx+10h]
+	movss xmm0,dword ptr [rcx+20h]
+	mov rcx,[rax+20h]
+	mov rax,[rcx+28h]
+	test rax,rax
+	je short 00000001833E7B98h
+	mov eax,[rax+24h]
+	mov [r8+4],eax
+	xor eax,eax
+	mov [r8+8],rax
+	mov rax,r8
+	movss dword ptr [r8],xmm0
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rdx+16]
+	003 Move r8, rcx
+	004 Compare rax, 0
+	005 JumpIfEqual {28}
+	006 Move rax, [rax+32]
+	007 Compare rax, 0
+	008 JumpIfEqual {28}
+	009 Compare [rax+24], 1
+	010 JumpIfLessOrEqual {30}
+	011 Move rcx, [rax+40]
+	012 Compare rcx, 0
+	013 JumpIfEqual {28}
+	014 Move rax, [rdx+16]
+	015 Move xmm0, [rcx+32]
+	016 Move rcx, [rax+32]
+	017 Move rax, [rcx+40]
+	018 Compare rax, 0
+	019 JumpIfEqual {28}
+	020 Move rax, [rax+36]
+	021 Move [r8+4], rax
+	022 Move rax, 0
+	023 Move [r8+8], rax
+	024 Move rax, r8
+	025 Move [r8], xmm0
+	026 ShiftStack 40
+	027 Return rax
+	028 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	029 Interrupt 
+	030 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: UnityEngine.Vector4 get_shoSegmentA()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rdx+10h]
+	mov r8,rcx
+	test rax,rax
+	je short 00000001833E7C35h
+	mov rax,[rax+20h]
+	test rax,rax
+	je short 00000001833E7C35h
+	cmp dword ptr [rax+18h],2
+	jbe short 00000001833E7C3Bh
+	mov rcx,[rax+30h]
+	test rcx,rcx
+	je short 00000001833E7C35h
+	mov rax,[rdx+10h]
+	movss xmm1,dword ptr [rcx+10h]
+	mov rcx,[rax+20h]
+	mov rax,[rcx+30h]
+	movss xmm2,dword ptr [rax+14h]
+	mov rax,[rdx+10h]
+	mov rcx,[rax+20h]
+	mov rax,[rcx+30h]
+	test rax,rax
+	je short 00000001833E7C35h
+	movss xmm0,dword ptr [rax+18h]
+	mov rax,[rdx+10h]
+	mov rcx,[rax+20h]
+	mov rax,[rcx+30h]
+	test rax,rax
+	je short 00000001833E7C35h
+	mov eax,[rax+1Ch]
+	mov [r8+0Ch],eax
+	mov rax,r8
+	movss dword ptr [r8],xmm1
+	movss dword ptr [r8+4],xmm2
+	movss dword ptr [r8+8],xmm0
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rdx+16]
+	003 Move r8, rcx
+	004 Compare rax, 0
+	005 JumpIfEqual {38}
+	006 Move rax, [rax+32]
+	007 Compare rax, 0
+	008 JumpIfEqual {38}
+	009 Compare [rax+24], 2
+	010 JumpIfLessOrEqual {40}
+	011 Move rcx, [rax+48]
+	012 Compare rcx, 0
+	013 JumpIfEqual {38}
+	014 Move rax, [rdx+16]
+	015 Move xmm1, [rcx+16]
+	016 Move rcx, [rax+32]
+	017 Move rax, [rcx+48]
+	018 Move xmm2, [rax+20]
+	019 Move rax, [rdx+16]
+	020 Move rcx, [rax+32]
+	021 Move rax, [rcx+48]
+	022 Compare rax, 0
+	023 JumpIfEqual {38}
+	024 Move xmm0, [rax+24]
+	025 Move rax, [rdx+16]
+	026 Move rcx, [rax+32]
+	027 Move rax, [rcx+48]
+	028 Compare rax, 0
+	029 JumpIfEqual {38}
+	030 Move rax, [rax+28]
+	031 Move [r8+12], rax
+	032 Move rax, r8
+	033 Move [r8], xmm1
+	034 Move [r8+4], xmm2
+	035 Move [r8+8], xmm0
+	036 ShiftStack 40
+	037 Return rax
+	038 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	039 Interrupt 
+	040 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: UnityEngine.Vector4 get_shoSegmentB()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rdx+10h]
+	mov r8,rcx
+	test rax,rax
+	je short 00000001833E7CA8h
+	mov rax,[rax+20h]
+	test rax,rax
+	je short 00000001833E7CA8h
+	cmp dword ptr [rax+18h],2
+	jbe short 00000001833E7CAEh
+	mov rcx,[rax+30h]
+	test rcx,rcx
+	je short 00000001833E7CA8h
+	mov rax,[rdx+10h]
+	movss xmm0,dword ptr [rcx+20h]
+	mov rcx,[rax+20h]
+	mov rax,[rcx+30h]
+	test rax,rax
+	je short 00000001833E7CA8h
+	mov eax,[rax+24h]
+	mov [r8+4],eax
+	xor eax,eax
+	mov [r8+8],rax
+	mov rax,r8
+	movss dword ptr [r8],xmm0
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rdx+16]
+	003 Move r8, rcx
+	004 Compare rax, 0
+	005 JumpIfEqual {28}
+	006 Move rax, [rax+32]
+	007 Compare rax, 0
+	008 JumpIfEqual {28}
+	009 Compare [rax+24], 2
+	010 JumpIfLessOrEqual {30}
+	011 Move rcx, [rax+48]
+	012 Compare rcx, 0
+	013 JumpIfEqual {28}
+	014 Move rax, [rdx+16]
+	015 Move xmm0, [rcx+32]
+	016 Move rcx, [rax+32]
+	017 Move rax, [rcx+48]
+	018 Compare rax, 0
+	019 JumpIfEqual {28}
+	020 Move rax, [rax+36]
+	021 Move [r8+4], rax
+	022 Move rax, 0
+	023 Move [r8+8], rax
+	024 Move rax, r8
+	025 Move [r8], xmm0
+	026 ShiftStack 40
+	027 Return rax
+	028 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	029 Interrupt 
+	030 Call 0x1804BA9D0, rcx, rdx, r8, r9
+

@@ -1,0 +1,64 @@
+Type: Core.Stats.StatMod+Runtime
+
+Method: System.Boolean get_Modified()
+
+Disassembly:
+	movzx eax,byte ptr [rcx+4]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+4]
+	002 Return rax
+
+Method: Core.Types.DecimalInt get_Value()
+
+Disassembly:
+	mov eax,[rcx]
+	ret
+
+ISIL:
+	001 Move rax, [rcx]
+	002 Return rax
+
+Method: System.Void SetRawValue(System.Int32 a_rawValue)
+
+Disassembly:
+	mov [rcx],edx
+	mov byte ptr [rcx+4],1
+	ret
+
+ISIL:
+	001 Move [rcx], rdx
+	002 Move [rcx+4], 1
+	003 Return 
+
+Method: System.Void SetValue(System.Single a_value)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mulss xmm1,dword ptr [184808530h]
+	mov rbx,rcx
+	movaps xmm0,xmm1
+	call 00000001805A68A0h
+	mov [rbx],eax
+	mov byte ptr [rbx+4],1
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Multiply xmm1, xmm1, [0x184808530]
+	005 Move rbx, rcx
+	006 Move xmm0, xmm1
+	007 Call 0x1805A68A0, rcx, rdx, r8, r9
+	008 Move [rbx], rax
+	009 Move [rbx+4], 1
+	010 ShiftStack 32
+	011 Move rbx, stack:0x0
+	012 ShiftStack 8
+	013 Return 
+

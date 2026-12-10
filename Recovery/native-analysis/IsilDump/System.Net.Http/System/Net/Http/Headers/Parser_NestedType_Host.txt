@@ -1,0 +1,123 @@
+Type: System.Net.Http.Headers.Parser+Host
+
+Method: System.Boolean TryParse(System.String input, out System.String result)
+
+Disassembly:
+	mov [rsp+10h],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F32470h],0
+	mov rbx,rdx
+	mov rdi,rcx
+	jne short 0000000182D67F33h
+	lea rcx,[184D30158h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D52850h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D535D0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F32470h],1
+	cmp dword ptr [184F26B80h],0
+	mov qword ptr [rsp+30h],0
+	mov [rbx],rdi
+	je short 0000000182D67F81h
+	shr rbx,0Ch
+	lea rcx,[184F85C40h]
+	and ebx,1FFFFFh
+	mov eax,ebx
+	shr rax,6
+	and ebx,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,rbx
+	lock cmpxchg [rdx],rcx
+	jne short 0000000182D67F70h
+	mov r8,[184D535D0h]
+	xor r9d,r9d
+	mov rcx,[184D52850h]
+	mov rdx,rdi
+	call 000000018280BF10h
+	mov rcx,[184D30158h]
+	mov rbx,rax
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000182D67FB2h
+	call 00000001804C1100h
+	xor r9d,r9d
+	lea r8,[rsp+30h]
+	mov edx,1
+	mov rcx,rbx
+	call 0000000182FAB0B0h
+	mov rbx,[rsp+38h]
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x10, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F32470], 0
+	006 Move rbx, rdx
+	007 Move rdi, rcx
+	008 JumpIfNotEqual {19}
+	009 LoadAddress rcx, [0x184D30158]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 LoadAddress rcx, [0x184D52850]
+	013 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	014 Or stack:0x0, stack:0x0, 0
+	015 LoadAddress rcx, [0x184D535D0]
+	016 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	017 Or stack:0x0, stack:0x0, 0
+	018 Move [0x184F32470], 1
+	019 Compare [0x184F26B80], 0
+	020 Move stack:0x30, 0
+	021 Move [rbx], rdi
+	022 JumpIfEqual {42}
+	023 ShiftRight rbx, 12
+	024 LoadAddress rcx, [0x184F85C40]
+	025 And rbx, rbx, 0x1FFFFF
+	026 Move rax, rbx
+	027 ShiftRight rax, 6
+	028 And rbx, rbx, 63
+	029 LoadAddress rdx, [rcx+rax*8]
+	030 Nop 
+	031 Nop 
+	032 Move rax, [rdx]
+	033 Move rcx, rax
+	034 NotImplemented "bts rcx,rbx"
+	035 Compare rax, [rdx]
+	036 JumpIfNotEqual {39}
+	037 Move [rdx], rcx
+	038 Goto {40}
+	039 Move rax, [rdx]
+	040 Nop 
+	041 JumpIfNotEqual {32}
+	042 Move r8, "/"
+	043 Move r9, 0
+	044 Move rcx, "http://u@"
+	045 Move rdx, rdi
+	046 Call String.Concat, rcx, rdx, r8, r9
+	047 Move rcx, typeof(System.Uri)
+	048 Move rbx, rax
+	049 Compare [rcx+228], 0
+	050 JumpIfNotEqual {52}
+	051 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	052 Move r9, 0
+	053 LoadAddress r8, stack:0x30
+	054 Move rdx, 1
+	055 Move rcx, rbx
+	056 Call Uri.TryCreate, rcx, rdx, r8, r9
+	057 Move rbx, stack:0x38
+	058 ShiftStack 32
+	059 Move rdi, stack:0x0
+	060 ShiftStack 8
+	061 Return rax
+

@@ -1,0 +1,42 @@
+// Recovered from original MapDrawCS.asset DXBC, not a validation contract shader.
+// CSMapDraw SHA256 a7d8c8db3d6d92f2f552b33481a86444b1a1f4aecb5f70b5ba6a6355c95ef141
+// CSOverlayDraw SHA256 804671da44fea0f204f51d39785301c784d75df7b34c5dd074b0ea1209da9368
+#pragma kernel CSMapDraw
+#pragma kernel CSOverlayDraw
+struct MapDrawData { float4 cellCol; int destIndex; };
+StructuredBuffer<MapDrawData> mapDrawBuffer;
+StructuredBuffer<MapDrawData> overlayDrawBuffer;
+RWTexture2D<float4> WriteMapTexture;
+RWTexture2D<float4> WriteOverlayTexture;
+uint gridWidth;
+uint gridHeight;
+uint drawBufferNum;
+
+// The native bytecode converts the signed index to float, divides by unsigned
+// width converted to float, floors, then converts to uint. Preserve that order.
+uint2 Destination(int index) {
+    uint row = (uint)floor((float)index / (float)gridWidth);
+    uint column = (uint)index - row * gridWidth;
+    return uint2(column, row);
+}
+
+[numthreads(64, 1, 1)]
+void CSMapDraw(uint3 threadID : SV_DispatchThreadID) {
+    if (threadID.x >= drawBufferNum) return;
+    MapDrawData entry = mapDrawBuffer[threadID.x];
+    uint2 position = Destination(entry.destIndex);
+    if (position.x < gridWidth && position.y < gridHeight) {
+        float4 colour = entry.cellCol;
+        colour.a = saturate((colour.a + 1.0f) * 0.5f);
+        WriteMapTexture[position] = colour;
+    }
+}
+
+[numthreads(64, 1, 1)]
+void CSOverlayDraw(uint3 threadID : SV_DispatchThreadID) {
+    if (threadID.x >= drawBufferNum) return;
+    MapDrawData entry = overlayDrawBuffer[threadID.x];
+    uint2 position = Destination(entry.destIndex);
+    if (position.x < gridWidth && position.y < gridHeight)
+        WriteOverlayTexture[position] = entry.cellCol;
+}

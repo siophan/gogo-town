@@ -1,0 +1,67 @@
+Type: DG.Tweening.Plugins.Options.StringOptions
+
+Method: System.Void Reset()
+
+Disassembly:
+	xor r10d,r10d
+	mov byte ptr [rcx],0
+	cmp [184F26B80h],r10d
+	mov rdx,rcx
+	mov [rcx+4],r10d
+	mov [rcx+8],r10
+	je short 000000018062B686h
+	lea r9,[rcx+8]
+	shr r9,0Ch
+	lea rcx,[184F85C40h]
+	and r9d,1FFFFFh
+	mov eax,r9d
+	shr rax,6
+	and r9d,3Fh
+	lea r8,[rcx+rax*8]
+	prefetchw [r8]
+	nop dword ptr [rax]
+	nop word ptr [rax+rax]
+	mov rax,[r8]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [r8],rcx
+	jne short 000000018062B670h
+	mov [rdx+10h],r10
+	ret
+	mov [rcx+10h],r10
+	ret
+
+ISIL:
+	001 Move r10, 0
+	002 Move [rcx], 0
+	003 Compare [0x184F26B80], r10
+	004 Move rdx, rcx
+	005 Move [rcx+4], r10
+	006 Move [rcx+8], r10
+	007 JumpIfEqual {31}
+	008 LoadAddress r9, [rcx+8]
+	009 ShiftRight r9, 12
+	010 LoadAddress rcx, [0x184F85C40]
+	011 And r9, r9, 0x1FFFFF
+	012 Move rax, r9
+	013 ShiftRight rax, 6
+	014 And r9, r9, 63
+	015 LoadAddress r8, [rcx+rax*8]
+	016 Nop 
+	017 Nop 
+	018 Nop 
+	019 Move rax, [r8]
+	020 Move rcx, rax
+	021 NotImplemented "bts rcx,r9"
+	022 Compare rax, [r8]
+	023 JumpIfNotEqual {26}
+	024 Move [r8], rcx
+	025 Goto {27}
+	026 Move rax, [r8]
+	027 Nop 
+	028 JumpIfNotEqual {19}
+	029 Move [rdx+16], r10
+	030 Return 
+	031 Move [rcx+16], r10
+	032 Return 
+

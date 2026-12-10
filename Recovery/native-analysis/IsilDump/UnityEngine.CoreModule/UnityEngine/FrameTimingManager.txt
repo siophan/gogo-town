@@ -1,0 +1,212 @@
+Type: UnityEngine.FrameTimingManager
+
+Method: System.Void CaptureFrameTimings()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[184F38280h]
+	test rax,rax
+	jne short 0000000183743088h
+	lea rcx,[183DC7A10h]
+	call 00000001804C9E80h
+	test rax,rax
+	je short 000000018374308Fh
+	mov [184F38280h],rax
+	add rsp,28h
+	jmp rax
+	lea rcx,[183DC7A10h]
+	call 00000001804C9B20h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001804C78B0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [0x184F38280]
+	003 Compare rax, 0
+	004 JumpIfNotEqual {10}
+	005 LoadAddress rcx, [0x183DC7A10]
+	006 Call "InternalCalls_Resolve", rcx, rdx, r8, r9
+	007 Compare rax, 0
+	008 JumpIfEqual {12}
+	009 Move [0x184F38280], rax
+	010 ShiftStack 40
+	011 CallNoReturn rax
+	012 LoadAddress rcx, [0x183DC7A10]
+	013 Call 0x1804C9B20, rcx, rdx, r8, r9
+	014 Move rcx, rax
+	015 Move rdx, 0
+	016 Call "il2cpp_vm_exception_raise", rcx, rdx, r8, r9
+
+Method: System.UInt32 GetLatestTimings(System.UInt32 numFrames, UnityEngine.FrameTiming[] timings)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,40h
+	cmp byte ptr [184F38288h],0
+	mov rbx,rdx
+	mov edi,ecx
+	jne short 0000000183743102h
+	lea rcx,[184D60CD0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D60CC8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D60CC0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F38288h],1
+	xor ecx,ecx
+	mov [rsp+2Ch],ecx
+	test rbx,rbx
+	je short 0000000183743116h
+	mov edx,[rbx+18h]
+	lea rax,[rbx+20h]
+	jmp short 000000018374312Ch
+	xorps xmm0,xmm0
+	movups [rsp+30h],xmm0
+	mov rax,[rsp+30h]
+	psrldq xmm0,8
+	movd edx,xmm0
+	test edx,edx
+	mov [rsp+28h],edx
+	cmovne rcx,rax
+	mov rax,[184F38290h]
+	mov [rsp+20h],rcx
+	test rax,rax
+	jne short 000000018374315Fh
+	lea rcx,[183DC7A50h]
+	call 00000001804C9E80h
+	test rax,rax
+	je short 0000000183743173h
+	mov [184F38290h],rax
+	lea rdx,[rsp+20h]
+	mov ecx,edi
+	call rax
+	mov rbx,[rsp+50h]
+	add rsp,40h
+	pop rdi
+	ret
+	lea rcx,[183DC7A50h]
+	call 00000001804C9B20h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001804C78B0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -64
+	005 Compare [0x184F38288], 0
+	006 Move rbx, rdx
+	007 Move rdi, rcx
+	008 JumpIfNotEqual {19}
+	009 LoadAddress rcx, [0x184D60CD0]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 LoadAddress rcx, [0x184D60CC8]
+	013 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	014 Or stack:0x0, stack:0x0, 0
+	015 LoadAddress rcx, [0x184D60CC0]
+	016 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	017 Or stack:0x0, stack:0x0, 0
+	018 Move [0x184F38288], 1
+	019 Move rcx, 0
+	020 Move stack:0x2C, rcx
+	021 Compare rbx, 0
+	022 JumpIfEqual {26}
+	023 Move rdx, [rbx+24]
+	024 LoadAddress rax, [rbx+32]
+	025 Goto {31}
+	026 Move xmm0, 0
+	027 Move stack:0x30, xmm0
+	028 Move rax, stack:0x30
+	029 NotImplemented "psrldq xmm0,8"
+	030 Move rdx, xmm0
+	031 Compare rdx, 0
+	032 Move stack:0x28, rdx
+	033 JumpIfEqual {35}
+	034 Move rcx, rax
+	035 Nop 
+	036 Move rax, [0x184F38290]
+	037 Move stack:0x20, rcx
+	038 Compare rax, 0
+	039 JumpIfNotEqual {45}
+	040 LoadAddress rcx, [0x183DC7A50]
+	041 Call "InternalCalls_Resolve", rcx, rdx, r8, r9
+	042 Compare rax, 0
+	043 JumpIfEqual {53}
+	044 Move [0x184F38290], rax
+	045 LoadAddress rdx, stack:0x20
+	046 Move rcx, rdi
+	047 Call rax
+	048 Move rbx, stack:0x50
+	049 ShiftStack 64
+	050 Move rdi, stack:0x0
+	051 ShiftStack 8
+	052 Return rax
+	053 LoadAddress rcx, [0x183DC7A50]
+	054 Call 0x1804C9B20, rcx, rdx, r8, r9
+	055 Move rcx, rax
+	056 Move rdx, 0
+	057 Call "il2cpp_vm_exception_raise", rcx, rdx, r8, r9
+
+Method: System.UInt32 GetLatestTimings_Injected(System.UInt32 numFrames, ref UnityEngine.Bindings.ManagedSpanWrapper timings)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	mov rax,[184F38290h]
+	mov rbx,rdx
+	mov edi,ecx
+	test rax,rax
+	jne short 00000001837431C3h
+	lea rcx,[183DC7A50h]
+	call 00000001804C9E80h
+	test rax,rax
+	je short 00000001837431D5h
+	mov [184F38290h],rax
+	mov rdx,rbx
+	mov ecx,edi
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	jmp rax
+	lea rcx,[183DC7A50h]
+	call 00000001804C9B20h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001804C78B0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Move rax, [0x184F38290]
+	006 Move rbx, rdx
+	007 Move rdi, rcx
+	008 Compare rax, 0
+	009 JumpIfNotEqual {15}
+	010 LoadAddress rcx, [0x183DC7A50]
+	011 Call "InternalCalls_Resolve", rcx, rdx, r8, r9
+	012 Compare rax, 0
+	013 JumpIfEqual {22}
+	014 Move [0x184F38290], rax
+	015 Move rdx, rbx
+	016 Move rcx, rdi
+	017 Move rbx, stack:0x30
+	018 ShiftStack 32
+	019 Move rdi, stack:0x0
+	020 ShiftStack 8
+	021 CallNoReturn rax
+	022 LoadAddress rcx, [0x183DC7A50]
+	023 Call 0x1804C9B20, rcx, rdx, r8, r9
+	024 Move rcx, rax
+	025 Move rdx, 0
+	026 Call "il2cpp_vm_exception_raise", rcx, rdx, r8, r9
+

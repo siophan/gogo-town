@@ -1,0 +1,203 @@
+Type: Core.Networking.Chat.ChatHistory+Entry
+  FIELD +0x10 (16) Entry.Player : int
+  FIELD +0x18 (24) Entry.Message : string
+
+Method: System.String PlayerDisplayName(System.Int32 a_viewingPlayerId)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F28A98h],0
+	mov edi,edx
+	mov rbx,rcx
+	jne short 000000018099A660h
+	lea rcx,[184D541B0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F28A98h],1
+	call 000000018000BEB0h
+	test rax,rax
+	je short 000000018099A685h
+	mov edx,[rbx+10h]
+	xor r9d,r9d
+	mov r8d,edi
+	mov rcx,rax
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	jmp near ptr 0000000180914460h    ; TAILCALL Core.Player.PlayerManager::GetPlayerName(System.Int32,System.Int32)
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F28A98], 0
+	006 Move rdi, rdx
+	007 Move rbx, rcx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184D541B0]    ; [184D541B0]=MethodRef:T Core.Managers.SingletonManager`1<Core.Player.PlayerManager>.get_Instance
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F28A98], 1
+	013 Call 0x18000BEB0, rcx, rdx, r8, r9
+	014 Compare rax, 0
+	015 JumpIfEqual {26}
+	016 Move rdx, [rbx+16]
+	017 Move r9, 0
+	018 Move r8, rdi
+	019 Move rcx, rax
+	020 Move rbx, stack:0x30
+	021 ShiftStack 32
+	022 Move rdi, stack:0x0
+	023 ShiftStack 8
+	024 Call PlayerManager.GetPlayerName, rcx, rdx, r8
+	025 Return rax
+	026 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.String PrintMessage(System.Int32 a_viewingPlayerId)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F28A99h],0
+	mov edi,edx
+	mov rbx,rcx
+	jne short 000000018099A6C0h
+	lea rcx,[184D470E0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F28A99h],1
+	cmp byte ptr [184F28A98h],0
+	jne short 000000018099A6E1h
+	lea rcx,[184D541B0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F28A98h],1
+	call 000000018000BEB0h
+	test rax,rax
+	je short 000000018099A71Ch
+	mov edx,[rbx+10h]
+	xor r9d,r9d
+	mov r8d,edi
+	mov rcx,rax
+	call 0000000180914460h
+	mov r8,[rbx+18h]
+	xor r9d,r9d
+	mov rdx,[184D470E0h]
+	mov rcx,rax
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	jmp near ptr 000000018280BF10h    ; TAILCALL System.String::Concat(System.String,System.String,System.String)
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F28A99], 0
+	006 Move rdi, rdx
+	007 Move rbx, rcx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184D470E0]    ; [184D470E0]=StringLiteral:: 
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F28A99], 1
+	013 Compare [0x184F28A98], 0
+	014 JumpIfNotEqual {19}
+	015 LoadAddress rcx, [0x184D541B0]    ; [184D541B0]=MethodRef:T Core.Managers.SingletonManager`1<Core.Player.PlayerManager>.get_Instance
+	016 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	017 Or stack:0x0, stack:0x0, 0
+	018 Move [0x184F28A98], 1
+	019 Call 0x18000BEB0, rcx, rdx, r8, r9
+	020 Compare rax, 0
+	021 JumpIfEqual {37}
+	022 Move rdx, [rbx+16]
+	023 Move r9, 0
+	024 Move r8, rdi
+	025 Move rcx, rax
+	026 Call PlayerManager.GetPlayerName, rcx, rdx, r8
+	027 Move r8, [rbx+24]
+	028 Move r9, 0
+	029 Move rdx, ": "
+	030 Move rcx, rax
+	031 Move rbx, stack:0x30
+	032 ShiftStack 32
+	033 Move rdi, stack:0x0
+	034 ShiftStack 8
+	035 Call String.Concat, rcx, rdx, r8, r9
+	036 Return rax
+	037 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void FromMessage(System.Int32 a_playerId, System.String a_message)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r10d,edx
+	mov r9,rcx
+	mov [rcx+18h],r8
+	je short 000000018099A786h
+	lea r8,[rcx+18h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 000000018099A770h
+	mov [r9+10h],r10d
+	ret
+	mov [rcx+10h],r10d
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r10, rdx
+	003 Move r9, rcx
+	004 Move [rcx+24], r8
+	005 JumpIfEqual {28}
+	006 LoadAddress r8, [rcx+24]
+	007 ShiftRight r8, 12
+	008 LoadAddress rcx, [0x184F85C40]
+	009 And r8, r8, 0x1FFFFF
+	010 Move rax, r8
+	011 ShiftRight rax, 6
+	012 And r8, r8, 63
+	013 LoadAddress rdx, [rcx+rax*8]
+	014 Nop 
+	015 Nop 
+	016 Move rax, [rdx]
+	017 Move rcx, rax
+	018 NotImplemented "bts rcx,r8"
+	019 Compare rax, [rdx]
+	020 JumpIfNotEqual {23}
+	021 Move [rdx], rcx
+	022 Goto {24}
+	023 Move rax, [rdx]
+	024 Nop 
+	025 JumpIfNotEqual {16}
+	026 Move [r9+16], r10
+	027 Return 
+	028 Move [rcx+16], r10
+	029 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

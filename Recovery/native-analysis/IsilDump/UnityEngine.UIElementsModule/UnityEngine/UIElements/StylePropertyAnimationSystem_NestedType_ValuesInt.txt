@@ -1,0 +1,491 @@
+Type: UnityEngine.UIElements.StylePropertyAnimationSystem+ValuesInt
+
+Method: System.Func`3<System.Int32, System.Int32, System.Boolean> get_SameFunc()
+
+Disassembly:
+	mov rax,[rcx+88h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+136]
+	002 Return rax
+
+Method: System.Boolean IsSame(System.Int32 a, System.Int32 b)
+
+Disassembly:
+	cmp ecx,edx
+	sete al
+	ret
+
+ISIL:
+	001 Compare rcx, rdx
+	002 NotImplemented "sete al"
+	003 Return rax
+
+Method: System.Int32 Lerp(System.Int32 a, System.Int32 b, System.Single t)
+
+Disassembly:
+	movd xmm1,ecx
+	cvtdq2ps xmm1,xmm1
+	movd xmm0,edx
+	cvtdq2ps xmm0,xmm0
+	subss xmm0,xmm1
+	mulss xmm0,xmm2
+	addss xmm0,xmm1
+	jmp near ptr 00000001805BFD50h
+
+ISIL:
+	001 Move xmm1, rcx
+	002 Move xmm1, xmm1
+	003 Move xmm0, rdx
+	004 Move xmm0, xmm0
+	005 Subtract xmm0, xmm0, xmm1
+	006 Multiply xmm0, xmm0, xmm2
+	007 Add xmm0, xmm0, xmm1
+	008 Call 0x1805BFD50, rcx, rdx, r8, r9
+	009 Return rax
+
+Method: System.Void UpdateValues()
+
+Disassembly:
+	push rbx
+	push rsi
+	push r12
+	sub rsp,20h
+	movsxd r12,dword ptr [rcx+48h]
+	xor ebx,ebx
+	mov rsi,rcx
+	test r12,r12
+	jle near ptr 00000001839E3F73h
+	mov [rsp+40h],rbp
+	mov ebp,ebx
+	mov [rsp+50h],r14
+	mov r14d,ebx
+	mov [rsp+58h],r15
+	mov r15d,ebx
+	mov [rsp+48h],rdi
+	mov rax,[rsi+38h]
+	test rax,rax
+	je short 00000001839E3F7Ch
+	cmp ebx,[rax+18h]
+	jae short 00000001839E3F82h
+	mov rdi,[rsi+40h]
+	test rdi,rdi
+	je short 00000001839E3F7Ch
+	cmp ebx,[rdi+18h]
+	jae short 00000001839E3F82h
+	movd xmm1,dword ptr [rdi+rbp+20h]
+	cvtdq2ps xmm1,xmm1
+	movd xmm0,dword ptr [rdi+rbp+24h]
+	cvtdq2ps xmm0,xmm0
+	subss xmm0,xmm1
+	mulss xmm0,dword ptr [r15+rax+38h]
+	addss xmm0,xmm1
+	call 00000001805BFD50h
+	mov [rdi+rbp+2Ch],eax
+	inc ebx
+	add rbp,10h
+	inc r14
+	add r15,28h
+	cmp r14,r12
+	jl short 00000001839E3F07h
+	mov rdi,[rsp+48h]
+	mov r14,[rsp+50h]
+	mov rbp,[rsp+40h]
+	mov r15,[rsp+58h]
+	add rsp,20h
+	pop r12
+	pop rsi
+	pop rbx
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -8
+	004 Move stack:0x0, rsi
+	005 ShiftStack -8
+	006 Move stack:0x0, r12
+	007 ShiftStack -32
+	008 Move r12, [rcx+72]
+	009 Move rbx, 0
+	010 Move rsi, rcx
+	011 Compare r12, 0
+	012 JumpIfLessOrEqual {49}
+	013 Move stack:0x40, rbp
+	014 Move rbp, rbx
+	015 Move stack:0x50, r14
+	016 Move r14, rbx
+	017 Move stack:0x58, r15
+	018 Move r15, rbx
+	019 Move stack:0x48, rdi
+	020 Move rax, [rsi+56]
+	021 Compare rax, 0
+	022 JumpIfEqual {57}
+	023 Compare rbx, [rax+24]
+	024 JumpIfGreaterOrEqual {59}
+	025 Move rdi, [rsi+64]
+	026 Compare rdi, 0
+	027 JumpIfEqual {57}
+	028 Compare rbx, [rdi+24]
+	029 JumpIfGreaterOrEqual {59}
+	030 Move xmm1, [rdi+32+rbp]
+	031 Move xmm1, xmm1
+	032 Move xmm0, [rdi+36+rbp]
+	033 Move xmm0, xmm0
+	034 Subtract xmm0, xmm0, xmm1
+	035 Multiply xmm0, xmm0, [r15+56+rax]
+	036 Add xmm0, xmm0, xmm1
+	037 Call 0x1805BFD50, rcx, rdx, r8, r9
+	038 Move [rdi+44+rbp], rax
+	039 Add rbx, rbx, 1
+	040 Add rbp, rbp, 16
+	041 Add r14, r14, 1
+	042 Add r15, r15, 40
+	043 Compare r14, r12
+	044 JumpIfLess {20}
+	045 Move rdi, stack:0x48
+	046 Move r14, stack:0x50
+	047 Move rbp, stack:0x40
+	048 Move r15, stack:0x58
+	049 ShiftStack 32
+	050 Move r12, stack:0x0
+	051 ShiftStack 8
+	052 Move rsi, stack:0x0
+	053 ShiftStack 8
+	054 Move rbx, stack:0x0
+	055 ShiftStack 8
+	056 Return 
+	057 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	058 Interrupt 
+	059 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: System.Void UpdateComputedStyle()
+
+Disassembly:
+	push rbx
+	push rdi
+	push r12
+	push r13
+	sub rsp,38h
+	movsxd r12,dword ptr [rcx+48h]
+	xor r13d,r13d
+	mov rdi,rcx
+	mov ebx,r13d
+	test r12,r12
+	jle near ptr 00000001839E4058h
+	mov [rsp+60h],rbp
+	mov ebp,r13d
+	mov [rsp+68h],rsi
+	mov esi,20h
+	mov [rsp+70h],r14
+	mov r14d,r13d
+	mov [rsp+30h],r15
+	mov r15d,esi
+	mov rax,[rdi+28h]
+	test rax,rax
+	je near ptr 00000001839E4063h
+	cmp ebx,[rax+18h]
+	jae near ptr 00000001839E4069h
+	mov rcx,[rsi+rax]
+	test rcx,rcx
+	je short 00000001839E4063h
+	mov r8,[rdi+30h]
+	test r8,r8
+	je short 00000001839E4063h
+	cmp ebx,[r8+18h]
+	jae short 00000001839E4069h
+	mov r9,[rdi+40h]
+	test r9,r9
+	je short 00000001839E4063h
+	cmp ebx,[r9+18h]
+	jae short 00000001839E4069h
+	mov r9d,[r14+r9+2Ch]
+	add rcx,2E0h
+	mov r8d,[r15+r8]
+	mov rdx,[rsi+rax]
+	mov [rsp+20h],r13
+	call 0000000183B946C0h
+	inc ebx
+	inc rbp
+	add r15,4
+	add rsi,8
+	add r14,10h
+	cmp rbp,r12
+	jl short 00000001839E3FD3h
+	mov r14,[rsp+70h]
+	mov rsi,[rsp+68h]
+	mov rbp,[rsp+60h]
+	mov r15,[rsp+30h]
+	add rsp,38h
+	pop r13
+	pop r12
+	pop rdi
+	pop rbx
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -8
+	006 Move stack:0x0, r12
+	007 ShiftStack -8
+	008 Move stack:0x0, r13
+	009 ShiftStack -56
+	010 Move r12, [rcx+72]
+	011 Move r13, 0
+	012 Move rdi, rcx
+	013 Move rbx, r13
+	014 Compare r12, 0
+	015 JumpIfLessOrEqual {59}
+	016 Move stack:0x60, rbp
+	017 Move rbp, r13
+	018 Move stack:0x68, rsi
+	019 Move rsi, 32
+	020 Move stack:0x70, r14
+	021 Move r14, r13
+	022 Move stack:0x30, r15
+	023 Move r15, rsi
+	024 Move rax, [rdi+40]
+	025 Compare rax, 0
+	026 JumpIfEqual {69}
+	027 Compare rbx, [rax+24]
+	028 JumpIfGreaterOrEqual {71}
+	029 Move rcx, [rsi+rax]
+	030 Compare rcx, 0
+	031 JumpIfEqual {69}
+	032 Move r8, [rdi+48]
+	033 Compare r8, 0
+	034 JumpIfEqual {69}
+	035 Compare rbx, [r8+24]
+	036 JumpIfGreaterOrEqual {71}
+	037 Move r9, [rdi+64]
+	038 Compare r9, 0
+	039 JumpIfEqual {69}
+	040 Compare rbx, [r9+24]
+	041 JumpIfGreaterOrEqual {71}
+	042 Move r9, [r14+44+r9]
+	043 Add rcx, rcx, 736
+	044 Move r8, [r15+r8]
+	045 Move rdx, [rsi+rax]
+	046 Move stack:0x20, r13
+	047 Call ComputedStyle.ApplyPropertyAnimation, rcx, rdx, r8, r9
+	048 Add rbx, rbx, 1
+	049 Add rbp, rbp, 1
+	050 Add r15, r15, 4
+	051 Add rsi, rsi, 8
+	052 Add r14, r14, 16
+	053 Compare rbp, r12
+	054 JumpIfLess {24}
+	055 Move r14, stack:0x70
+	056 Move rsi, stack:0x68
+	057 Move rbp, stack:0x60
+	058 Move r15, stack:0x30
+	059 ShiftStack 56
+	060 Move r13, stack:0x0
+	061 ShiftStack 8
+	062 Move r12, stack:0x0
+	063 ShiftStack 8
+	064 Move rdi, stack:0x0
+	065 ShiftStack 8
+	066 Move rbx, stack:0x0
+	067 ShiftStack 8
+	068 Return 
+	069 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	070 Interrupt 
+	071 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: System.Void UpdateComputedStyle(System.Int32 i)
+
+Disassembly:
+	sub rsp,38h
+	mov r8,[rcx+28h]
+	mov r9,rcx
+	test r8,r8
+	je short 00000001839E40E7h
+	cmp edx,[r8+18h]
+	jae short 00000001839E40EDh
+	movsxd rax,edx
+	mov r10,[r8+rax*8+20h]
+	test r10,r10
+	je short 00000001839E40E7h
+	mov rcx,[rcx+30h]
+	movsxd rax,edx
+	mov r11,[r8+rax*8+20h]
+	test rcx,rcx
+	je short 00000001839E40E7h
+	cmp edx,[rcx+18h]
+	jae short 00000001839E40EDh
+	movsxd rax,edx
+	mov r8d,[rcx+rax*4+20h]
+	mov rax,[r9+40h]
+	test rax,rax
+	je short 00000001839E40E7h
+	cmp edx,[rax+18h]
+	jae short 00000001839E40EDh
+	movsxd r9,edx
+	lea rcx,[r10+2E0h]
+	add r9,r9
+	mov qword ptr [rsp+20h],0
+	mov rdx,r11
+	mov r9d,[rax+r9*8+2Ch]
+	call 0000000183B946C0h
+	add rsp,38h
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -56
+	002 Move r8, [rcx+40]
+	003 Move r9, rcx
+	004 Compare r8, 0
+	005 JumpIfEqual {35}
+	006 Compare rdx, [r8+24]
+	007 JumpIfGreaterOrEqual {37}
+	008 Move rax, rdx
+	009 Move r10, [r8+32+rax*8]
+	010 Compare r10, 0
+	011 JumpIfEqual {35}
+	012 Move rcx, [rcx+48]
+	013 Move rax, rdx
+	014 Move r11, [r8+32+rax*8]
+	015 Compare rcx, 0
+	016 JumpIfEqual {35}
+	017 Compare rdx, [rcx+24]
+	018 JumpIfGreaterOrEqual {37}
+	019 Move rax, rdx
+	020 Move r8, [rcx+32+rax*4]
+	021 Move rax, [r9+64]
+	022 Compare rax, 0
+	023 JumpIfEqual {35}
+	024 Compare rdx, [rax+24]
+	025 JumpIfGreaterOrEqual {37}
+	026 Move r9, rdx
+	027 LoadAddress rcx, [r10+736]
+	028 Add r9, r9, r9
+	029 Move stack:0x20, 0
+	030 Move rdx, r11
+	031 Move r9, [rax+44+r9*8]
+	032 Call ComputedStyle.ApplyPropertyAnimation, rcx, rdx, r8, r9
+	033 ShiftStack 56
+	034 Return 
+	035 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	036 Interrupt 
+	037 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F3DD49h],0
+	mov rdi,rcx
+	jne short 00000001839E4150h
+	lea rcx,[184D0AAA0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D0AA90h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D0AA88h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3DD49h],1
+	mov rcx,[184D0AAA0h]
+	call 000000018050C220h
+	mov r8,[184D0AA90h]
+	mov rcx,rax
+	mov rbx,rax
+	call 0000000180287760h
+	cmp dword ptr [184F26B80h],0
+	mov [rdi+88h],rbx
+	je short 00000001839E41C1h
+	lea r8,[rdi+88h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001839E41B0h
+	mov rdx,[184D0AA88h]
+	mov rcx,rdi
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	jmp near ptr 00000001821789E0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F3DD49], 0
+	006 Move rdi, rcx
+	007 JumpIfNotEqual {18}
+	008 LoadAddress rcx, [0x184D0AAA0]
+	009 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	010 Or stack:0x0, stack:0x0, 0
+	011 LoadAddress rcx, [0x184D0AA90]
+	012 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	013 Or stack:0x0, stack:0x0, 0
+	014 LoadAddress rcx, [0x184D0AA88]
+	015 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	016 Or stack:0x0, stack:0x0, 0
+	017 Move [0x184F3DD49], 1
+	018 Move rcx, typeof(System.Func`3<Int32, Int32, Boolean>)
+	019 Call 0x18050C220, rcx, rdx, r8, r9
+	020 Move r8, [0x184D0AA90]
+	021 Move rcx, rax
+	022 Move rbx, rax
+	023 Call 0x180287760, rcx, rdx, r8, r9
+	024 Compare [0x184F26B80], 0
+	025 Move [rdi+136], rbx
+	026 JumpIfEqual {47}
+	027 LoadAddress r8, [rdi+136]
+	028 ShiftRight r8, 12
+	029 LoadAddress rcx, [0x184F85C40]
+	030 And r8, r8, 0x1FFFFF
+	031 Move rax, r8
+	032 ShiftRight rax, 6
+	033 And r8, r8, 63
+	034 LoadAddress rdx, [rcx+rax*8]
+	035 Nop 
+	036 Nop 
+	037 Move rax, [rdx]
+	038 Move rcx, rax
+	039 NotImplemented "bts rcx,r8"
+	040 Compare rax, [rdx]
+	041 JumpIfNotEqual {44}
+	042 Move [rdx], rcx
+	043 Goto {45}
+	044 Move rax, [rdx]
+	045 Nop 
+	046 JumpIfNotEqual {37}
+	047 Move rdx, [0x184D0AA88]
+	048 Move rcx, rdi
+	049 Move rbx, stack:0x30
+	050 ShiftStack 32
+	051 Move rdi, stack:0x0
+	052 ShiftStack 8
+	053 Call Values`1<Int32>..ctor, rcx, rdx
+	054 Return 
+

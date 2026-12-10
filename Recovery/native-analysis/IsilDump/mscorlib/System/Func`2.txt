@@ -1,0 +1,167 @@
+Type: System.Func`2
+
+Method: System.Void .ctor(System.Object object, System.IntPtr method)
+
+Disassembly:
+	sub rsp,28h
+	cmp dword ptr [184F26B80h],0
+	mov r11,rdx
+	mov rax,[r8+8]
+	mov r9,rcx
+	mov [rcx+10h],rax
+	mov [rcx+28h],r8
+	mov [rcx+20h],rdx
+	je short 0000000181748431h
+	lea r10,[rcx+20h]
+	shr r10,0Ch
+	lea rcx,[184F85C40h]
+	and r10d,1FFFFFh
+	mov eax,r10d
+	shr rax,6
+	and r10d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r10
+	lock cmpxchg [rdx],rcx
+	jne short 0000000181748420h
+	movzx eax,byte ptr [r8+52h]
+	mov [r9+40h],r9
+	test byte ptr [r8+4Ch],10h
+	je short 0000000181748460h
+	cmp al,1
+	jne short 0000000181748465h
+	lea rax,[180114A80h]
+	mov [r9+18h],rax
+	lea rax,[1801149D0h]
+	mov [r9+38h],rax
+	add rsp,28h
+	ret
+	test r11,r11
+	je short 0000000181748485h
+	mov rax,[r9+20h]
+	mov [r9+40h],rax
+	mov rax,[r9+10h]
+	mov [r9+18h],rax
+	lea rax,[1801149D0h]
+	mov [r9+38h],rax
+	add rsp,28h
+	ret
+	lea rdx,[183CB62E0h]
+	xor ecx,ecx
+	call 00000001804BA9E0h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001804BA980h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F26B80], 0
+	003 Move r11, rdx
+	004 Move rax, [r8+8]
+	005 Move r9, rcx
+	006 Move [rcx+16], rax
+	007 Move [rcx+40], r8
+	008 Move [rcx+32], rdx
+	009 JumpIfEqual {30}
+	010 LoadAddress r10, [rcx+32]
+	011 ShiftRight r10, 12
+	012 LoadAddress rcx, [0x184F85C40]
+	013 And r10, r10, 0x1FFFFF
+	014 Move rax, r10
+	015 ShiftRight rax, 6
+	016 And r10, r10, 63
+	017 LoadAddress rdx, [rcx+rax*8]
+	018 Nop 
+	019 Nop 
+	020 Move rax, [rdx]
+	021 Move rcx, rax
+	022 NotImplemented "bts rcx,r10"
+	023 Compare rax, [rdx]
+	024 JumpIfNotEqual {27}
+	025 Move [rdx], rcx
+	026 Goto {28}
+	027 Move rax, [rdx]
+	028 Nop 
+	029 JumpIfNotEqual {20}
+	030 Move rax, [r8+82]
+	031 Move [r9+64], r9
+	032 Compare [r8+76], 16
+	033 JumpIfEqual {42}
+	034 Compare rax, 1
+	035 JumpIfNotEqual {44}
+	036 LoadAddress rax, [0x180114A80]
+	037 Move [r9+24], rax
+	038 LoadAddress rax, [0x1801149D0]
+	039 Move [r9+56], rax
+	040 ShiftStack 40
+	041 Return 
+	042 Compare r11, 0
+	043 JumpIfEqual {52}
+	044 Move rax, [r9+32]
+	045 Move [r9+64], rax
+	046 Move rax, [r9+16]
+	047 Move [r9+24], rax
+	048 LoadAddress rax, [0x1801149D0]
+	049 Move [r9+56], rax
+	050 ShiftStack 40
+	051 Return 
+	052 LoadAddress rdx, [0x183CB62E0]
+	053 Move rcx, 0
+	054 Call 0x1804BA9E0, rcx, rdx, r8, r9
+	055 Move rcx, rax
+	056 Move rdx, 0
+	057 Call 0x1804BA980, rcx, rdx, r8, r9
+
+Method: TResult Invoke(T arg)
+
+Disassembly:
+	push rbx
+	sub rsp,60h
+	movups xmm0,[r8]
+	mov rbx,rcx
+	mov rax,[rdx+18h]
+	movsd xmm1,qword ptr [r8+10h]
+	lea rcx,[rsp+40h]
+	mov r9,[rdx+28h]
+	lea r8,[rsp+20h]
+	mov rdx,[rdx+40h]
+	movaps [rsp+20h],xmm0
+	movsd qword ptr [rsp+30h],xmm1
+	call rax
+	movups xmm0,[rax]
+	movsd xmm1,qword ptr [rax+10h]
+	mov rax,rbx
+	movups [rbx],xmm0
+	movsd qword ptr [rbx+10h],xmm1
+	add rsp,60h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -96
+	004 Move xmm0, [r8]
+	005 Move rbx, rcx
+	006 Move rax, [rdx+24]
+	007 Move xmm1, [r8+16]
+	008 LoadAddress rcx, stack:0x40
+	009 Move r9, [rdx+40]
+	010 LoadAddress r8, stack:0x20
+	011 Move rdx, [rdx+64]
+	012 Move stack:0x20, xmm0
+	013 Move stack:0x30, xmm1
+	014 Call rax
+	015 Move xmm0, [rax]
+	016 Move xmm1, [rax+16]
+	017 Move rax, rbx
+	018 Move [rbx], xmm0
+	019 Move [rbx+16], xmm1
+	020 ShiftStack 96
+	021 Move rbx, stack:0x0
+	022 ShiftStack 8
+	023 Return rax
+

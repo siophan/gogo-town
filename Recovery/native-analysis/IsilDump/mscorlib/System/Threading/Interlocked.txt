@@ -1,0 +1,550 @@
+Type: System.Threading.Interlocked
+
+Method: System.Int32 CompareExchange(ref System.Int32 location1, System.Int32 value, System.Int32 comparand)
+
+Disassembly:
+	mov eax,r8d
+	lock cmpxchg [rcx],edx
+	cmovne r8d,eax
+	mov eax,r8d
+	ret
+
+ISIL:
+	001 Move rax, r8
+	002 Compare rax, [rcx]
+	003 JumpIfNotEqual {6}
+	004 Move [rcx], rdx
+	005 Goto {7}
+	006 Move rax, [rcx]
+	007 Nop 
+	008 JumpIfEqual {10}
+	009 Move r8, rax
+	010 Nop 
+	011 Move rax, r8
+	012 Return rax
+
+Method: System.Int32 CompareExchange(ref System.Int32 location1, System.Int32 value, System.Int32 comparand, ref System.Boolean succeeded)
+
+Disassembly:
+	mov eax,r8d
+	lock cmpxchg [rcx],edx
+	mov edx,r8d
+	cmovne edx,eax
+	cmp edx,r8d
+	mov eax,edx
+	sete cl
+	mov [r9],cl
+	ret
+
+ISIL:
+	001 Move rax, r8
+	002 Compare rax, [rcx]
+	003 JumpIfNotEqual {6}
+	004 Move [rcx], rdx
+	005 Goto {7}
+	006 Move rax, [rcx]
+	007 Nop 
+	008 Move rdx, r8
+	009 JumpIfEqual {11}
+	010 Move rdx, rax
+	011 Nop 
+	012 Compare rdx, r8
+	013 Move rax, rdx
+	014 NotImplemented "sete cl"
+	015 Move [r9], rcx
+	016 Return rax
+
+Method: System.Void CompareExchange(ref System.Object location1, ref System.Object value, ref System.Object comparand, ref System.Object result)
+
+Disassembly:
+	mov r10,[r8]
+	mov r11,rcx
+	mov rdx,[rdx]
+	mov rax,r10
+	lock cmpxchg [rcx],rdx
+	cmovne r10,rax
+	cmp dword ptr [184F26B80h],0
+	mov [r9],r10
+	je short 0000000182A90206h
+	shr r11,0Ch
+	lea r8,[184F85C40h]
+	and r11d,1FFFFFh
+	mov ecx,r11d
+	shr rcx,6
+	and r11d,3Fh
+	prefetchw [r8+rcx*8]
+	mov rax,[r8+rcx*8]
+	mov rdx,rax
+	bts rdx,r11
+	lock cmpxchg [r8+rcx*8],rdx
+	jne short 0000000182A901F3h
+	ret
+
+ISIL:
+	001 Move r10, [r8]
+	002 Move r11, rcx
+	003 Move rdx, [rdx]
+	004 Move rax, r10
+	005 Compare rax, [rcx]
+	006 JumpIfNotEqual {9}
+	007 Move [rcx], rdx
+	008 Goto {10}
+	009 Move rax, [rcx]
+	010 Nop 
+	011 JumpIfEqual {13}
+	012 Move r10, rax
+	013 Nop 
+	014 Compare [0x184F26B80], 0
+	015 Move [r9], r10
+	016 JumpIfEqual {34}
+	017 ShiftRight r11, 12
+	018 LoadAddress r8, [0x184F85C40]
+	019 And r11, r11, 0x1FFFFF
+	020 Move rcx, r11
+	021 ShiftRight rcx, 6
+	022 And r11, r11, 63
+	023 Nop 
+	024 Move rax, [r8+rcx*8]
+	025 Move rdx, rax
+	026 NotImplemented "bts rdx,r11"
+	027 Compare rax, [r8+rcx*8]
+	028 JumpIfNotEqual {31}
+	029 Move [r8+rcx*8], rdx
+	030 Goto {32}
+	031 Move rax, [r8+rcx*8]
+	032 Nop 
+	033 JumpIfNotEqual {24}
+	034 Return 
+
+Method: System.Object CompareExchange(ref System.Object location1, System.Object value, System.Object comparand)
+
+Disassembly:
+	mov r9,r8
+	mov r8,rcx
+	mov rax,r9
+	lock cmpxchg [rcx],rdx
+	cmovne r9,rax
+	cmp dword ptr [184F26B80h],0
+	je short 0000000182A90263h
+	shr r8,0Ch
+	lea r10,[184F85C40h]
+	and r8d,1FFFFFh
+	mov ecx,r8d
+	shr rcx,6
+	and r8d,3Fh
+	prefetchw [r10+rcx*8]
+	nop dword ptr [rax]
+	mov rax,[r10+rcx*8]
+	mov rdx,rax
+	bts rdx,r8
+	lock cmpxchg [r10+rcx*8],rdx
+	jne short 0000000182A90250h
+	mov rax,r9
+	ret
+
+ISIL:
+	001 Move r9, r8
+	002 Move r8, rcx
+	003 Move rax, r9
+	004 Compare rax, [rcx]
+	005 JumpIfNotEqual {8}
+	006 Move [rcx], rdx
+	007 Goto {9}
+	008 Move rax, [rcx]
+	009 Nop 
+	010 JumpIfEqual {12}
+	011 Move r9, rax
+	012 Nop 
+	013 Compare [0x184F26B80], 0
+	014 JumpIfEqual {33}
+	015 ShiftRight r8, 12
+	016 LoadAddress r10, [0x184F85C40]
+	017 And r8, r8, 0x1FFFFF
+	018 Move rcx, r8
+	019 ShiftRight rcx, 6
+	020 And r8, r8, 63
+	021 Nop 
+	022 Nop 
+	023 Move rax, [r10+rcx*8]
+	024 Move rdx, rax
+	025 NotImplemented "bts rdx,r8"
+	026 Compare rax, [r10+rcx*8]
+	027 JumpIfNotEqual {30}
+	028 Move [r10+rcx*8], rdx
+	029 Goto {31}
+	030 Move rax, [r10+rcx*8]
+	031 Nop 
+	032 JumpIfNotEqual {23}
+	033 Move rax, r9
+	034 Return rax
+
+Method: System.Single CompareExchange(ref System.Single location1, System.Single value, System.Single comparand)
+
+Disassembly:
+	movss dword ptr [rsp+10h],xmm2
+	mov r8d,[rsp+10h]
+	mov eax,r8d
+	movss dword ptr [rsp+18h],xmm1
+	mov edx,[rsp+18h]
+	lock cmpxchg [rcx],edx
+	cmovne r8d,eax
+	movd xmm0,r8d
+	ret
+
+ISIL:
+	001 Move stack:0x10, xmm2
+	002 Move r8, stack:0x10
+	003 Move rax, r8
+	004 Move stack:0x18, xmm1
+	005 Move rdx, stack:0x18
+	006 Compare rax, [rcx]
+	007 JumpIfNotEqual {10}
+	008 Move [rcx], rdx
+	009 Goto {11}
+	010 Move rax, [rcx]
+	011 Nop 
+	012 JumpIfEqual {14}
+	013 Move r8, rax
+	014 Nop 
+	015 Move xmm0, r8
+	016 Return xmm0
+
+Method: System.Int32 Decrement(ref System.Int32 location)
+
+Disassembly:
+	mov eax,0FFFFFFFFh
+	lock xadd [rcx],eax
+	dec eax
+	ret
+
+ISIL:
+	001 Move rax, 0xFFFFFFFF
+	002 NotImplemented "lock xadd [rcx],eax"
+	003 Subtract rax, rax, 1
+	004 Return rax
+
+Method: System.Int32 Increment(ref System.Int32 location)
+
+Disassembly:
+	mov eax,1
+	lock xadd [rcx],eax
+	inc eax
+	ret
+
+ISIL:
+	001 Move rax, 1
+	002 NotImplemented "lock xadd [rcx],eax"
+	003 Add rax, rax, 1
+	004 Return rax
+
+Method: System.Int64 Increment(ref System.Int64 location)
+
+Disassembly:
+	mov eax,1
+	lock xadd [rcx],rax
+	inc rax
+	ret
+
+ISIL:
+	001 Move rax, 1
+	002 NotImplemented "lock xadd [rcx],rax"
+	003 Add rax, rax, 1
+	004 Return rax
+
+Method: System.Int32 Exchange(ref System.Int32 location1, System.Int32 value)
+
+Disassembly:
+	xchg edx,[rcx]
+	mov eax,edx
+	ret
+
+ISIL:
+	001 Exchange [rcx], rdx
+	002 Move rax, rdx
+	003 Return rax
+
+Method: System.Void Exchange(ref System.Object location1, ref System.Object value, ref System.Object result)
+
+Disassembly:
+	mov rax,[rdx]
+	mov r9,rcx
+	xchg rax,[rcx]
+	cmp dword ptr [184F26B80h],0
+	mov [r8],rax
+	je short 0000000182A90331h
+	shr r9,0Ch
+	lea rcx,[184F85C40h]
+	and r9d,1FFFFFh
+	mov eax,r9d
+	shr rax,6
+	and r9d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [rdx],rcx
+	jne short 0000000182A90320h
+	ret
+
+ISIL:
+	001 Move rax, [rdx]
+	002 Move r9, rcx
+	003 Exchange [rcx], rax
+	004 Compare [0x184F26B80], 0
+	005 Move [r8], rax
+	006 JumpIfEqual {26}
+	007 ShiftRight r9, 12
+	008 LoadAddress rcx, [0x184F85C40]
+	009 And r9, r9, 0x1FFFFF
+	010 Move rax, r9
+	011 ShiftRight rax, 6
+	012 And r9, r9, 63
+	013 LoadAddress rdx, [rcx+rax*8]
+	014 Nop 
+	015 Nop 
+	016 Move rax, [rdx]
+	017 Move rcx, rax
+	018 NotImplemented "bts rcx,r9"
+	019 Compare rax, [rdx]
+	020 JumpIfNotEqual {23}
+	021 Move [rdx], rcx
+	022 Goto {24}
+	023 Move rax, [rdx]
+	024 Nop 
+	025 JumpIfNotEqual {16}
+	026 Return 
+
+Method: System.Object Exchange(ref System.Object location1, System.Object value)
+
+Disassembly:
+	mov r9,rdx
+	mov r8,rcx
+	xchg r9,[rcx]
+	cmp dword ptr [184F26B80h],0
+	je short 0000000182A90391h
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000182A90380h
+	mov rax,r9
+	ret
+
+ISIL:
+	001 Move r9, rdx
+	002 Move r8, rcx
+	003 Exchange [rcx], r9
+	004 Compare [0x184F26B80], 0
+	005 JumpIfEqual {25}
+	006 ShiftRight r8, 12
+	007 LoadAddress rcx, [0x184F85C40]
+	008 And r8, r8, 0x1FFFFF
+	009 Move rax, r8
+	010 ShiftRight rax, 6
+	011 And r8, r8, 63
+	012 LoadAddress rdx, [rcx+rax*8]
+	013 Nop 
+	014 Nop 
+	015 Move rax, [rdx]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r8"
+	018 Compare rax, [rdx]
+	019 JumpIfNotEqual {22}
+	020 Move [rdx], rcx
+	021 Goto {23}
+	022 Move rax, [rdx]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Move rax, r9
+	026 Return rax
+
+Method: System.Single Exchange(ref System.Single location1, System.Single value)
+
+Disassembly:
+	movd eax,xmm1
+	xchg eax,[rcx]
+	movd xmm0,eax
+	ret
+
+ISIL:
+	001 Move rax, xmm1
+	002 Exchange [rcx], rax
+	003 Move xmm0, rax
+	004 Return xmm0
+
+Method: System.Int64 CompareExchange(ref System.Int64 location1, System.Int64 value, System.Int64 comparand)
+
+Disassembly:
+	mov rax,r8
+	lock cmpxchg [rcx],rdx
+	cmovne r8,rax
+	mov rax,r8
+	ret
+
+ISIL:
+	001 Move rax, r8
+	002 Compare rax, [rcx]
+	003 JumpIfNotEqual {6}
+	004 Move [rcx], rdx
+	005 Goto {7}
+	006 Move rax, [rcx]
+	007 Nop 
+	008 JumpIfEqual {10}
+	009 Move r8, rax
+	010 Nop 
+	011 Move rax, r8
+	012 Return rax
+
+Method: System.IntPtr CompareExchange(ref System.IntPtr location1, System.IntPtr value, System.IntPtr comparand)
+
+Disassembly:
+	mov rax,r8
+	lock cmpxchg [rcx],rdx
+	cmovne r8,rax
+	mov rax,r8
+	ret
+
+ISIL:
+	001 Move rax, r8
+	002 Compare rax, [rcx]
+	003 JumpIfNotEqual {6}
+	004 Move [rcx], rdx
+	005 Goto {7}
+	006 Move rax, [rcx]
+	007 Nop 
+	008 JumpIfEqual {10}
+	009 Move r8, rax
+	010 Nop 
+	011 Move rax, r8
+	012 Return rax
+
+Method: System.Double CompareExchange(ref System.Double location1, System.Double value, System.Double comparand)
+
+Disassembly:
+	movsd qword ptr [rsp+10h],xmm2
+	mov r8,[rsp+10h]
+	movsd qword ptr [rsp+18h],xmm1
+	mov rax,r8
+	mov rdx,[rsp+18h]
+	lock cmpxchg [rcx],rdx
+	cmovne r8,rax
+	movq xmm0,r8
+	ret
+
+ISIL:
+	001 Move stack:0x10, xmm2
+	002 Move r8, stack:0x10
+	003 Move stack:0x18, xmm1
+	004 Move rax, r8
+	005 Move rdx, stack:0x18
+	006 Compare rax, [rcx]
+	007 JumpIfNotEqual {10}
+	008 Move [rcx], rdx
+	009 Goto {11}
+	010 Move rax, [rcx]
+	011 Nop 
+	012 JumpIfEqual {14}
+	013 Move r8, rax
+	014 Nop 
+	015 Move xmm0, r8
+	016 Return xmm0
+
+Method: T CompareExchange(ref T location1, T value, T comparand)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Int64 Exchange(ref System.Int64 location1, System.Int64 value)
+
+Disassembly:
+	xchg rdx,[rcx]
+	mov rax,rdx
+	ret
+
+ISIL:
+	001 Exchange [rcx], rdx
+	002 Move rax, rdx
+	003 Return rax
+
+Method: System.IntPtr Exchange(ref System.IntPtr location1, System.IntPtr value)
+
+Disassembly:
+	xchg rdx,[rcx]
+	mov rax,rdx
+	ret
+
+ISIL:
+	001 Exchange [rcx], rdx
+	002 Move rax, rdx
+	003 Return rax
+
+Method: System.Double Exchange(ref System.Double location1, System.Double value)
+
+Disassembly:
+	movq rax,xmm1
+	xchg rax,[rcx]
+	movq xmm0,rax
+	ret
+
+ISIL:
+	001 Move rax, xmm1
+	002 Exchange [rcx], rax
+	003 Move xmm0, rax
+	004 Return xmm0
+
+Method: T Exchange(ref T location1, T value)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Int64 Read(ref System.Int64 location)
+
+Disassembly:
+	xor eax,eax
+	lock xadd [rcx],rax
+	ret
+
+ISIL:
+	001 Move rax, 0
+	002 NotImplemented "lock xadd [rcx],rax"
+	003 Return rax
+
+Method: System.Int32 Add(ref System.Int32 location1, System.Int32 value)
+
+Disassembly:
+	mov eax,edx
+	lock xadd [rcx],eax
+	add eax,edx
+	ret
+
+ISIL:
+	001 Move rax, rdx
+	002 NotImplemented "lock xadd [rcx],eax"
+	003 Add rax, rax, rdx
+	004 Return rax
+
+Method: System.Void MemoryBarrier()
+
+Disassembly:
+	lock or dword ptr [rsp],0
+	ret
+
+ISIL:
+	001 Or stack:0x0, stack:0x0, 0
+	002 Return 
+

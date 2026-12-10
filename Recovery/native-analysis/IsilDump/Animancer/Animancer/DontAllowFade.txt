@@ -1,0 +1,286 @@
+Type: Animancer.DontAllowFade
+
+Method: System.Void Assert(Animancer.AnimancerPlayable animancer)
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+
+Method: System.Void Validate(Animancer.AnimancerNode node)
+
+Disassembly:
+	test rcx,rcx
+	je short 00000001805B22A7h
+	push rbx
+	sub rsp,30h
+	movss xmm1,dword ptr [rcx+40h]
+	xorps xmm0,xmm0
+	ucomiss xmm1,xmm0
+	mov rbx,rcx
+	jp short 00000001805B227Ch
+	je short 00000001805B22A2h
+	movaps [rsp+20h],xmm6
+	xor r8d,r8d
+	movss xmm6,dword ptr [rcx+3Ch]
+	movaps xmm1,xmm6
+	call 0000000180593300h
+	movss dword ptr [rbx+3Ch],xmm6
+	movaps xmm6,[rsp+20h]
+	mov dword ptr [rbx+40h],0
+	add rsp,30h
+	pop rbx
+	ret
+
+ISIL:
+	001 Compare rcx, 0
+	002 JumpIfEqual {23}
+	003 ShiftStack -8
+	004 Move stack:0x0, rbx
+	005 ShiftStack -48
+	006 Move xmm1, [rcx+64]
+	007 Move xmm0, 0
+	008 Compare xmm1, xmm0
+	009 Move rbx, rcx
+	010 NotImplemented "jp short 00000001805B227Ch"
+	011 JumpIfEqual {20}
+	012 Move stack:0x20, xmm6
+	013 Move r8, 0
+	014 Move xmm6, [rcx+60]
+	015 Move xmm1, xmm6
+	016 Call AnimancerNode.SetWeight, rcx, rdx
+	017 Move [rbx+60], xmm6
+	018 Move xmm6, stack:0x20
+	019 Move [rbx+64], 0
+	020 ShiftStack 48
+	021 Move rbx, stack:0x0
+	022 ShiftStack 8
+	023 Return 
+
+Method: System.Void Animancer.IUpdatable.Update()
+
+Disassembly:
+	push rbp
+	sub rsp,50h
+	cmp byte ptr [184F26D8Bh],0
+	jne short 00000001805B22D7h
+	lea rcx,[184D47A28h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F26D8Bh],1
+	mov rcx,[184D47A28h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 00000001805B22ECh
+	call 00000001804C1100h
+	cmp byte ptr [184F24F06h],0
+	jne short 00000001805B230Dh
+	lea rcx,[184D47A28h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F24F06h],1
+	mov rcx,[184D47A28h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 00000001805B2322h
+	call 00000001804C1100h
+	mov rax,[184D47A28h]
+	mov [rsp+60h],rbx
+	mov [rsp+68h],rsi
+	mov [rsp+70h],rdi
+	mov rcx,[rax+0B8h]
+	mov [rsp+78h],r12
+	mov [rsp+48h],r14
+	mov [rsp+40h],r15
+	mov rbp,[rcx+10h]
+	movaps [rsp+30h],xmm6
+	movaps [rsp+20h],xmm7
+	test rbp,rbp
+	je near ptr 00000001805B2460h
+	mov rbp,[rbp+40h]
+	test rbp,rbp
+	je near ptr 00000001805B2460h
+	mov edi,[rbp+30h]
+	sub edi,1
+	js near ptr 00000001805B2432h
+	movsxd r14,edi
+	lea esi,[rdi+1]
+	xor r12d,r12d
+	xorps xmm7,xmm7
+	lea r15,[r14*8+20h]
+	cmp [rbp+30h],esi
+	jge short 00000001805B23A4h
+	xor r8d,r8d
+	mov edx,esi
+	mov rcx,rbp
+	call 0000000180599DA0h
+	mov rbx,[rbp+18h]
+	test rbx,rbx
+	je near ptr 00000001805B2460h
+	cmp edi,[rbx+18h]
+	jae near ptr 00000001805B2466h
+	mov rbx,[r15+rbx]
+	test rbx,rbx
+	je near ptr 00000001805B2460h
+	movss xmm0,dword ptr [rbx+40h]
+	ucomiss xmm0,xmm7
+	jp short 00000001805B23D3h
+	je short 00000001805B23EFh
+	movss xmm6,dword ptr [rbx+3Ch]
+	xor r8d,r8d
+	movaps xmm1,xmm6
+	mov rcx,rbx
+	call 0000000180593300h
+	movss dword ptr [rbx+3Ch],xmm6
+	mov [rbx+40h],r12d
+	mov rbx,[rbx+50h]
+	test rbx,rbx
+	je short 00000001805B2420h
+	movss xmm0,dword ptr [rbx+40h]
+	ucomiss xmm0,xmm7
+	jp short 00000001805B2404h
+	je short 00000001805B2420h
+	movss xmm6,dword ptr [rbx+3Ch]
+	xor r8d,r8d
+	movaps xmm1,xmm6
+	mov rcx,rbx
+	call 0000000180593300h
+	movss dword ptr [rbx+3Ch],xmm6
+	mov [rbx+40h],r12d
+	dec edi
+	dec esi
+	sub r15,8
+	sub r14,1
+	jns near ptr 00000001805B2392h
+	movaps xmm7,[rsp+20h]
+	movaps xmm6,[rsp+30h]
+	mov r15,[rsp+40h]
+	mov r14,[rsp+48h]
+	mov r12,[rsp+78h]
+	mov rdi,[rsp+70h]
+	mov rsi,[rsp+68h]
+	mov rbx,[rsp+60h]
+	add rsp,50h
+	pop rbp
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbp
+	003 ShiftStack -80
+	004 Compare [0x184F26D8B], 0
+	005 JumpIfNotEqual {10}
+	006 LoadAddress rcx, [0x184D47A28]
+	007 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	008 Or stack:0x0, stack:0x0, 0
+	009 Move [0x184F26D8B], 1
+	010 Move rcx, typeof(Animancer.AnimancerPlayable)
+	011 Compare [rcx+228], 0
+	012 JumpIfNotEqual {14}
+	013 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	014 Compare [0x184F24F06], 0
+	015 JumpIfNotEqual {20}
+	016 LoadAddress rcx, [0x184D47A28]
+	017 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	018 Or stack:0x0, stack:0x0, 0
+	019 Move [0x184F24F06], 1
+	020 Move rcx, typeof(Animancer.AnimancerPlayable)
+	021 Compare [rcx+228], 0
+	022 JumpIfNotEqual {24}
+	023 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	024 Move rax, typeof(Animancer.AnimancerPlayable)
+	025 Move stack:0x60, rbx
+	026 Move stack:0x68, rsi
+	027 Move stack:0x70, rdi
+	028 Move rcx, [rax+184]
+	029 Move stack:0x78, r12
+	030 Move stack:0x48, r14
+	031 Move stack:0x40, r15
+	032 Move rbp, [rcx+16]
+	033 Move stack:0x30, xmm6
+	034 Move stack:0x20, xmm7
+	035 Compare rbp, 0
+	036 JumpIfEqual {104}
+	037 Move rbp, [rbp+64]
+	038 Compare rbp, 0
+	039 JumpIfEqual {104}
+	040 Move rdi, [rbp+48]
+	041 Subtract rdi, rdi, 1
+	042 JumpIfSign {92}
+	043 Move r14, rdi
+	044 LoadAddress rsi, [rdi+1]
+	045 Move r12, 0
+	046 Move xmm7, 0
+	047 LoadAddress r15, [32]
+	048 Compare [rbp+48], rsi
+	049 JumpIfGreaterOrEqual {54}
+	050 Move r8, 0
+	051 Move rdx, rsi
+	052 Move rcx, rbp
+	053 Call LayerList.set_Count, rcx, rdx
+	054 Move rbx, [rbp+24]
+	055 Compare rbx, 0
+	056 JumpIfEqual {104}
+	057 Compare rdi, [rbx+24]
+	058 JumpIfGreaterOrEqual {106}
+	059 Move rbx, [r15+rbx]
+	060 Compare rbx, 0
+	061 JumpIfEqual {104}
+	062 Move xmm0, [rbx+64]
+	063 Compare xmm0, xmm7
+	064 NotImplemented "jp short 00000001805B23D3h"
+	065 JumpIfEqual {73}
+	066 Move xmm6, [rbx+60]
+	067 Move r8, 0
+	068 Move xmm1, xmm6
+	069 Move rcx, rbx
+	070 Call AnimancerNode.SetWeight, rcx, rdx
+	071 Move [rbx+60], xmm6
+	072 Move [rbx+64], r12
+	073 Move rbx, [rbx+80]
+	074 Compare rbx, 0
+	075 JumpIfEqual {87}
+	076 Move xmm0, [rbx+64]
+	077 Compare xmm0, xmm7
+	078 NotImplemented "jp short 00000001805B2404h"
+	079 JumpIfEqual {87}
+	080 Move xmm6, [rbx+60]
+	081 Move r8, 0
+	082 Move xmm1, xmm6
+	083 Move rcx, rbx
+	084 Call AnimancerNode.SetWeight, rcx, rdx
+	085 Move [rbx+60], xmm6
+	086 Move [rbx+64], r12
+	087 Subtract rdi, rdi, 1
+	088 Subtract rsi, rsi, 1
+	089 Subtract r15, r15, 8
+	090 Subtract r14, r14, 1
+	091 JumpIfNotSign {48}
+	092 Move xmm7, stack:0x20
+	093 Move xmm6, stack:0x30
+	094 Move r15, stack:0x40
+	095 Move r14, stack:0x48
+	096 Move r12, stack:0x78
+	097 Move rdi, stack:0x70
+	098 Move rsi, stack:0x68
+	099 Move rbx, stack:0x60
+	100 ShiftStack 80
+	101 Move rbp, stack:0x0
+	102 ShiftStack 8
+	103 Return 
+	104 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	105 Interrupt 
+	106 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	mov dword ptr [rcx+10h],0FFFFFFFFh
+	ret
+
+ISIL:
+	001 Move [rcx+16], 0xFFFFFFFF
+	002 Return 
+

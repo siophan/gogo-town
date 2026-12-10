@@ -1,0 +1,56 @@
+Type: System.Net.TimerThread+InfiniteTimerQueue
+
+Method: System.Void .ctor()
+
+Disassembly:
+	mov dword ptr [rcx+10h],0FFFFFFFFh
+	ret
+
+ISIL:
+	001 Move [rcx+16], 0xFFFFFFFF
+	002 Return 
+
+Method: System.Net.TimerThread+Timer CreateTimer(System.Net.TimerThread+Callback callback, System.Object context)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	cmp byte ptr [184F339C2h],0
+	jne short 00000001830D8567h
+	lea rcx,[184D3A2E8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F339C2h],1
+	mov rcx,[184D3A2E8h]
+	call 000000018050C220h
+	mov rbx,rax
+	mov dword ptr [rax+14h],0FFFFFFFFh
+	call 0000000180524560h
+	mov [rbx+10h],eax
+	mov rax,rbx
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare [0x184F339C2], 0
+	005 JumpIfNotEqual {10}
+	006 LoadAddress rcx, [0x184D3A2E8]
+	007 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	008 Or stack:0x0, stack:0x0, 0
+	009 Move [0x184F339C2], 1
+	010 Move rcx, typeof(System.Net.TimerThread+InfiniteTimer)
+	011 Call 0x18050C220, rcx, rdx, r8, r9
+	012 Move rbx, rax
+	013 Move [rax+20], 0xFFFFFFFF
+	014 Call 0x180524560, rcx, rdx, r8, r9
+	015 Move [rbx+16], rax
+	016 Move rax, rbx
+	017 ShiftStack 32
+	018 Move rbx, stack:0x0
+	019 ShiftStack 8
+	020 Return rax
+

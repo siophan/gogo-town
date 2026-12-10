@@ -1,0 +1,96 @@
+Type: System.Data.ConstraintTable
+
+Method: System.Void .ctor(System.Data.DataTable t, System.Xml.Schema.XmlSchemaIdentityConstraint c)
+
+Disassembly:
+	mov eax,[184F26B80h]
+	lea r11,[184F3F960h]
+	mov [rcx+10h],rdx
+	mov r10,r8
+	mov r8,rcx
+	test eax,eax
+	je short 000000018067A63Fh
+	lea r9,[rcx+10h]
+	shr r9,0Ch
+	and r9d,1FFFFFh
+	mov eax,r9d
+	shr rax,6
+	and r9d,3Fh
+	lea rdx,[r11+rax*8]
+	prefetchw [rdx+462E0h]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 000000018067A620h
+	mov eax,[184F26B80h]
+	mov [r8+18h],r10
+	test eax,eax
+	je short 000000018067A689h
+	add r8,18h
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[r11+rax*8]
+	prefetchw [rdx+462E0h]
+	nop dword ptr [rax]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 000000018067A670h
+	ret
+
+ISIL:
+	001 Move rax, [0x184F26B80]
+	002 LoadAddress r11, [0x184F3F960]
+	003 Move [rcx+16], rdx
+	004 Move r10, r8
+	005 Move r8, rcx
+	006 Compare rax, 0
+	007 JumpIfEqual {27}
+	008 LoadAddress r9, [rcx+16]
+	009 ShiftRight r9, 12
+	010 And r9, r9, 0x1FFFFF
+	011 Move rax, r9
+	012 ShiftRight rax, 6
+	013 And r9, r9, 63
+	014 LoadAddress rdx, [r11+rax*8]
+	015 Nop 
+	016 Move rax, [rdx+0x462E0]
+	017 Move rcx, rax
+	018 NotImplemented "bts rcx,r9"
+	019 Compare rax, [rdx+0x462E0]
+	020 JumpIfNotEqual {23}
+	021 Move [rdx+0x462E0], rcx
+	022 Goto {24}
+	023 Move rax, [rdx+0x462E0]
+	024 Nop 
+	025 JumpIfNotEqual {16}
+	026 Move rax, [0x184F26B80]
+	027 Move [r8+24], r10
+	028 Compare rax, 0
+	029 JumpIfEqual {49}
+	030 Add r8, r8, 24
+	031 ShiftRight r8, 12
+	032 And r8, r8, 0x1FFFFF
+	033 Move rax, r8
+	034 ShiftRight rax, 6
+	035 And r8, r8, 63
+	036 LoadAddress rdx, [r11+rax*8]
+	037 Nop 
+	038 Nop 
+	039 Move rax, [rdx+0x462E0]
+	040 Move rcx, rax
+	041 NotImplemented "bts rcx,r8"
+	042 Compare rax, [rdx+0x462E0]
+	043 JumpIfNotEqual {46}
+	044 Move [rdx+0x462E0], rcx
+	045 Goto {47}
+	046 Move rax, [rdx+0x462E0]
+	047 Nop 
+	048 JumpIfNotEqual {39}
+	049 Return 
+

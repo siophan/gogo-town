@@ -1,0 +1,194 @@
+Type: Core.Cameras.CameraTransition
+
+Method: System.Boolean ResetsExposure()
+
+Disassembly:
+	cmp dword ptr [rcx],1
+	sete al
+	ret
+
+ISIL:
+	001 Compare [rcx], 1
+	002 NotImplemented "sete al"
+	003 Return rax
+
+Method: System.Single GetTime()
+
+Disassembly:
+	cmp dword ptr [rcx],0
+	je short 0000000180CB5390h
+	cmp dword ptr [rcx],1
+	je short 0000000180CB5390h
+	movss xmm0,dword ptr [rcx+4]
+	ret
+	xorps xmm0,xmm0
+	ret
+
+ISIL:
+	001 Compare [rcx], 0
+	002 JumpIfEqual {7}
+	003 Compare [rcx], 1
+	004 JumpIfEqual {7}
+	005 Move xmm0, [rcx+4]
+	006 Return xmm0
+	007 Move xmm0, 0
+	008 Return xmm0
+
+Method: System.Single Evaluate(System.Single value)
+
+Disassembly:
+	sub rsp,48h
+	mov eax,[rcx]
+	add eax,0FFFFFFFEh
+	movaps [rsp+30h],xmm6
+	movaps [rsp+20h],xmm7
+	movaps xmm7,xmm1
+	cmp eax,5
+	ja near ptr 0000000180CB551Ah
+	lea r8,[180000000h]
+	cdqe
+
+ISIL:
+	001 ShiftStack -72
+	002 Move rax, [rcx]
+	003 Add rax, rax, 18446744073709551614
+	004 Move stack:0x30, xmm6
+	005 Move stack:0x20, xmm7
+	006 Move xmm7, xmm1
+	007 Compare rax, 5
+	008 Invalid "Jump target not found in method."
+	009 LoadAddress r8, [0x180000000]
+	010 Move rax, rax
+
+Method: System.Void .cctor()
+
+Disassembly:
+	sub rsp,38h
+	cmp byte ptr [184F2A038h],0
+	jne short 0000000180CB5575h
+	lea rcx,[184D5A718h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F2A038h],1
+	mov rax,[184D5A718h]
+	lea r9,[184F3F960h]
+	xorps xmm0,xmm0
+	movups [rsp+20h],xmm0
+	mov dword ptr [rsp+20h],1
+	mov rcx,[rax+0B8h]
+	movups xmm0,[rsp+20h]
+	movups [rcx],xmm0
+	cmp dword ptr [184F26B80h],0
+	je short 0000000180CB55FBh
+	mov rax,[184D5A718h]
+	mov r8,[rax+0B8h]
+	add r8,8
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov edx,r8d
+	shr rdx,6
+	and r8d,3Fh
+	prefetchw [r9+rdx*8+462E0h]
+	nop dword ptr [rax]
+	mov rax,[r9+rdx*8+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [r9+rdx*8+462E0h],rcx
+	jne short 0000000180CB55E0h
+	mov rax,[184D5A718h]
+	mov qword ptr [rsp+28h],0
+	mov dword ptr [rsp+20h],3
+	mov dword ptr [rsp+24h],3F800000h
+	mov rcx,[rax+0B8h]
+	movups xmm0,[rsp+20h]
+	movups [rcx+10h],xmm0
+	cmp dword ptr [184F26B80h],0
+	je short 0000000180CB568Bh
+	mov rax,[184D5A718h]
+	mov r8,[rax+0B8h]
+	add r8,18h
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov edx,r8d
+	shr rdx,6
+	and r8d,3Fh
+	prefetchw [r9+rdx*8+462E0h]
+	nop word ptr [rax+rax]
+	mov rax,[r9+rdx*8+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [r9+rdx*8+462E0h],rcx
+	jne short 0000000180CB5670h
+	add rsp,38h
+	ret
+
+ISIL:
+	001 ShiftStack -56
+	002 Compare [0x184F2A038], 0
+	003 JumpIfNotEqual {8}
+	004 LoadAddress rcx, [0x184D5A718]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 Move [0x184F2A038], 1
+	008 Move rax, typeof(Core.Cameras.CameraTransition)
+	009 LoadAddress r9, [0x184F3F960]
+	010 Move xmm0, 0
+	011 Move stack:0x20, xmm0
+	012 Move stack:0x20, 1
+	013 Move rcx, [rax+184]
+	014 Move xmm0, stack:0x20
+	015 Move [rcx], xmm0
+	016 Compare [0x184F26B80], 0
+	017 JumpIfEqual {38}
+	018 Move rax, typeof(Core.Cameras.CameraTransition)
+	019 Move r8, [rax+184]
+	020 Add r8, r8, 8
+	021 ShiftRight r8, 12
+	022 And r8, r8, 0x1FFFFF
+	023 Move rdx, r8
+	024 ShiftRight rdx, 6
+	025 And r8, r8, 63
+	026 Nop 
+	027 Nop 
+	028 Move rax, [r9+0x462E0+rdx*8]
+	029 Move rcx, rax
+	030 NotImplemented "bts rcx,r8"
+	031 Compare rax, [r9+0x462E0+rdx*8]
+	032 JumpIfNotEqual {35}
+	033 Move [r9+0x462E0+rdx*8], rcx
+	034 Goto {36}
+	035 Move rax, [r9+0x462E0+rdx*8]
+	036 Nop 
+	037 JumpIfNotEqual {28}
+	038 Move rax, typeof(Core.Cameras.CameraTransition)
+	039 Move stack:0x28, 0
+	040 Move stack:0x20, 3
+	041 Move stack:0x24, 0x3F800000
+	042 Move rcx, [rax+184]
+	043 Move xmm0, stack:0x20
+	044 Move [rcx+16], xmm0
+	045 Compare [0x184F26B80], 0
+	046 JumpIfEqual {67}
+	047 Move rax, typeof(Core.Cameras.CameraTransition)
+	048 Move r8, [rax+184]
+	049 Add r8, r8, 24
+	050 ShiftRight r8, 12
+	051 And r8, r8, 0x1FFFFF
+	052 Move rdx, r8
+	053 ShiftRight rdx, 6
+	054 And r8, r8, 63
+	055 Nop 
+	056 Nop 
+	057 Move rax, [r9+0x462E0+rdx*8]
+	058 Move rcx, rax
+	059 NotImplemented "bts rcx,r8"
+	060 Compare rax, [r9+0x462E0+rdx*8]
+	061 JumpIfNotEqual {64}
+	062 Move [r9+0x462E0+rdx*8], rcx
+	063 Goto {65}
+	064 Move rax, [r9+0x462E0+rdx*8]
+	065 Nop 
+	066 JumpIfNotEqual {57}
+	067 ShiftStack 56
+	068 Return 
+

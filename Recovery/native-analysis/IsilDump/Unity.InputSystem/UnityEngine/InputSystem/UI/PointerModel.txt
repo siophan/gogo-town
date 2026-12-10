@@ -1,0 +1,843 @@
+Type: UnityEngine.InputSystem.UI.PointerModel
+
+Method: UnityEngine.InputSystem.UI.UIPointerType get_pointerType()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx+1D0h]
+	test rax,rax
+	je short 000000018327209Bh
+	mov eax,[rax+194h]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx+464]
+	003 Compare rax, 0
+	004 JumpIfEqual {8}
+	005 Move rax, [rax+404]
+	006 ShiftStack 40
+	007 Return rax
+	008 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: UnityEngine.Vector2 get_screenPosition()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+1DCh]
+	movss xmm1,dword ptr [rcx+1D8h]
+	unpcklps xmm1,xmm0
+	movq rax,xmm1
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+476]
+	002 Move xmm1, [rcx+472]
+	003 Move XMM_TEMP.S[0], xmm1.S[0]
+	004 Move XMM_TEMP.S[1], xmm0.S[0]
+	005 Move XMM_TEMP.S[2], xmm1.S[1]
+	006 Move XMM_TEMP.S[3], xmm0.S[1]
+	007 Move xmm1, XMM_TEMP
+	008 Move rax, xmm1
+	009 Return rax
+
+Method: System.Void set_screenPosition(UnityEngine.Vector2 value)
+
+Disassembly:
+	movss xmm1,dword ptr [rcx+1D8h]
+	movq xmm3,rdx
+	movss xmm2,dword ptr [rcx+1DCh]
+	subss xmm1,xmm3
+	movaps xmm0,xmm3
+	shufps xmm0,xmm0,55h
+	subss xmm2,xmm0
+	movss xmm0,dword ptr [184807D38h]
+	xor eax,eax
+	mulss xmm2,xmm2
+	mulss xmm1,xmm1
+	addss xmm2,xmm1
+	comiss xmm0,xmm2
+	seta al
+	test eax,eax
+	jne short 000000018327211Fh
+	movsd qword ptr [rcx+1D8h],xmm3
+	mov byte ptr [rcx],1
+	ret
+
+ISIL:
+	001 Move xmm1, [rcx+472]
+	002 Move xmm3, rdx
+	003 Move xmm2, [rcx+476]
+	004 Subtract xmm1, xmm1, xmm3
+	005 Move xmm0, xmm3
+	006 Move XMM_TEMP.S[0], xmm0.S[1]
+	007 Move XMM_TEMP.S[1], xmm0.S[1]
+	008 Move XMM_TEMP.S[2], xmm0.S[1]
+	009 Move XMM_TEMP.S[3], xmm0.S[1]
+	010 Move xmm0, XMM_TEMP
+	011 Subtract xmm2, xmm2, xmm0
+	012 Move xmm0, [0x184807D38]
+	013 Move rax, 0
+	014 Multiply xmm2, xmm2, xmm2
+	015 Multiply xmm1, xmm1, xmm1
+	016 Add xmm2, xmm2, xmm1
+	017 Compare xmm0, xmm2
+	018 NotImplemented "seta al"
+	019 Compare rax, 0
+	020 JumpIfNotEqual {23}
+	021 Move [rcx+472], xmm3
+	022 Move [rcx], 1
+	023 Return 
+
+Method: UnityEngine.Vector3 get_worldPosition()
+
+Disassembly:
+	mov eax,[rdx+1F0h]
+	movsd xmm0,qword ptr [rdx+1E8h]
+	movsd qword ptr [rcx],xmm0
+	mov [rcx+8],eax
+	mov rax,rcx
+	ret
+
+ISIL:
+	001 Move rax, [rdx+496]
+	002 Move xmm0, [rdx+488]
+	003 Move [rcx], xmm0
+	004 Move [rcx+8], rax
+	005 Move rax, rcx
+	006 Return rax
+
+Method: System.Void set_worldPosition(UnityEngine.Vector3 value)
+
+Disassembly:
+	sub rsp,18h
+	movsd xmm0,qword ptr [rcx+1E8h]
+	movsd xmm1,qword ptr [rdx]
+	movaps xmm2,xmm0
+	movaps xmm3,xmm0
+	subss xmm2,xmm1
+	movaps xmm0,xmm1
+	shufps xmm3,xmm3,55h
+	movss xmm1,dword ptr [rcx+1F0h]
+	subss xmm1,dword ptr [rdx+8]
+	shufps xmm0,xmm0,55h
+	subss xmm3,xmm0
+	movss xmm0,dword ptr [184807D38h]
+	xor eax,eax
+	mulss xmm3,xmm3
+	mulss xmm2,xmm2
+	mulss xmm1,xmm1
+	addss xmm3,xmm2
+	addss xmm3,xmm1
+	comiss xmm0,xmm3
+	seta al
+	test eax,eax
+	jne short 00000001832721B6h
+	movsd xmm0,qword ptr [rdx]
+	mov eax,[rdx+8]
+	movsd qword ptr [rcx+1E8h],xmm0
+	mov [rcx+1F0h],eax
+	mov byte ptr [rcx],1
+	add rsp,18h
+	ret
+
+ISIL:
+	001 ShiftStack -24
+	002 Move xmm0, [rcx+488]
+	003 Move xmm1, [rdx]
+	004 Move xmm2, xmm0
+	005 Move xmm3, xmm0
+	006 Subtract xmm2, xmm2, xmm1
+	007 Move xmm0, xmm1
+	008 Move XMM_TEMP.S[0], xmm3.S[1]
+	009 Move XMM_TEMP.S[1], xmm3.S[1]
+	010 Move XMM_TEMP.S[2], xmm3.S[1]
+	011 Move XMM_TEMP.S[3], xmm3.S[1]
+	012 Move xmm3, XMM_TEMP
+	013 Move xmm1, [rcx+496]
+	014 Subtract xmm1, xmm1, [rdx+8]
+	015 Move XMM_TEMP.S[0], xmm0.S[1]
+	016 Move XMM_TEMP.S[1], xmm0.S[1]
+	017 Move XMM_TEMP.S[2], xmm0.S[1]
+	018 Move XMM_TEMP.S[3], xmm0.S[1]
+	019 Move xmm0, XMM_TEMP
+	020 Subtract xmm3, xmm3, xmm0
+	021 Move xmm0, [0x184807D38]
+	022 Move rax, 0
+	023 Multiply xmm3, xmm3, xmm3
+	024 Multiply xmm2, xmm2, xmm2
+	025 Multiply xmm1, xmm1, xmm1
+	026 Add xmm3, xmm3, xmm2
+	027 Add xmm3, xmm3, xmm1
+	028 Compare xmm0, xmm3
+	029 NotImplemented "seta al"
+	030 Compare rax, 0
+	031 JumpIfNotEqual {37}
+	032 Move xmm0, [rdx]
+	033 Move rax, [rdx+8]
+	034 Move [rcx+488], xmm0
+	035 Move [rcx+496], rax
+	036 Move [rcx], 1
+	037 ShiftStack 24
+	038 Return 
+
+Method: UnityEngine.Quaternion get_worldOrientation()
+
+Disassembly:
+	movups xmm0,[rdx+1F4h]
+	mov rax,rcx
+	movups [rcx],xmm0
+	ret
+
+ISIL:
+	001 Move xmm0, [rdx+500]
+	002 Move rax, rcx
+	003 Move [rcx], xmm0
+	004 Return rax
+
+Method: System.Void set_worldOrientation(UnityEngine.Quaternion value)
+
+Disassembly:
+	movups xmm4,[rdx]
+	movups xmm3,[rcx+1F4h]
+	movaps xmm2,xmm4
+	movaps xmm1,xmm4
+	shufps xmm2,xmm4,55h
+	movaps xmm0,xmm3
+	shufps xmm0,xmm3,55h
+	xor eax,eax
+	mulss xmm2,xmm0
+	movaps xmm0,xmm4
+	mulss xmm0,xmm3
+	shufps xmm1,xmm4,0AAh
+	shufps xmm4,xmm4,0FFh
+	addss xmm2,xmm0
+	movaps xmm0,xmm3
+	shufps xmm0,xmm3,0AAh
+	mulss xmm1,xmm0
+	shufps xmm3,xmm3,0FFh
+	mulss xmm4,xmm3
+	addss xmm2,xmm1
+	addss xmm2,xmm4
+	comiss xmm2,dword ptr [184808044h]
+	seta al
+	test eax,eax
+	jne short 000000018327223Ah
+	movups xmm0,[rdx]
+	mov byte ptr [rcx],1
+	movups [rcx+1F4h],xmm0
+	ret
+
+ISIL:
+	001 Move xmm4, [rdx]
+	002 Move xmm3, [rcx+500]
+	003 Move xmm2, xmm4
+	004 Move xmm1, xmm4
+	005 Move XMM_TEMP.S[0], xmm2.S[1]
+	006 Move XMM_TEMP.S[1], xmm2.S[1]
+	007 Move XMM_TEMP.S[2], xmm4.S[1]
+	008 Move XMM_TEMP.S[3], xmm4.S[1]
+	009 Move xmm2, XMM_TEMP
+	010 Move xmm0, xmm3
+	011 Move XMM_TEMP.S[0], xmm0.S[1]
+	012 Move XMM_TEMP.S[1], xmm0.S[1]
+	013 Move XMM_TEMP.S[2], xmm3.S[1]
+	014 Move XMM_TEMP.S[3], xmm3.S[1]
+	015 Move xmm0, XMM_TEMP
+	016 Move rax, 0
+	017 Multiply xmm2, xmm2, xmm0
+	018 Move xmm0, xmm4
+	019 Multiply xmm0, xmm0, xmm3
+	020 Move XMM_TEMP.S[0], xmm1.S[2]
+	021 Move XMM_TEMP.S[1], xmm1.S[2]
+	022 Move XMM_TEMP.S[2], xmm4.S[2]
+	023 Move XMM_TEMP.S[3], xmm4.S[2]
+	024 Move xmm1, XMM_TEMP
+	025 Move XMM_TEMP.S[0], xmm4.S[3]
+	026 Move XMM_TEMP.S[1], xmm4.S[3]
+	027 Move XMM_TEMP.S[2], xmm4.S[3]
+	028 Move XMM_TEMP.S[3], xmm4.S[3]
+	029 Move xmm4, XMM_TEMP
+	030 Add xmm2, xmm2, xmm0
+	031 Move xmm0, xmm3
+	032 Move XMM_TEMP.S[0], xmm0.S[2]
+	033 Move XMM_TEMP.S[1], xmm0.S[2]
+	034 Move XMM_TEMP.S[2], xmm3.S[2]
+	035 Move XMM_TEMP.S[3], xmm3.S[2]
+	036 Move xmm0, XMM_TEMP
+	037 Multiply xmm1, xmm1, xmm0
+	038 Move XMM_TEMP.S[0], xmm3.S[3]
+	039 Move XMM_TEMP.S[1], xmm3.S[3]
+	040 Move XMM_TEMP.S[2], xmm3.S[3]
+	041 Move XMM_TEMP.S[3], xmm3.S[3]
+	042 Move xmm3, XMM_TEMP
+	043 Multiply xmm4, xmm4, xmm3
+	044 Add xmm2, xmm2, xmm1
+	045 Add xmm2, xmm2, xmm4
+	046 Compare xmm2, [0x184808044]
+	047 NotImplemented "seta al"
+	048 Compare rax, 0
+	049 JumpIfNotEqual {53}
+	050 Move xmm0, [rdx]
+	051 Move [rcx], 1
+	052 Move [rcx+500], xmm0
+	053 Return 
+
+Method: UnityEngine.Vector2 get_scrollDelta()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+1E4h]
+	movss xmm1,dword ptr [rcx+1E0h]
+	unpcklps xmm1,xmm0
+	movq rax,xmm1
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+484]
+	002 Move xmm1, [rcx+480]
+	003 Move XMM_TEMP.S[0], xmm1.S[0]
+	004 Move XMM_TEMP.S[1], xmm0.S[0]
+	005 Move XMM_TEMP.S[2], xmm1.S[1]
+	006 Move XMM_TEMP.S[3], xmm0.S[1]
+	007 Move xmm1, XMM_TEMP
+	008 Move rax, xmm1
+	009 Return rax
+
+Method: System.Void set_scrollDelta(UnityEngine.Vector2 value)
+
+Disassembly:
+	movss xmm1,dword ptr [rcx+1E0h]
+	movq xmm3,rdx
+	movss xmm2,dword ptr [rcx+1E4h]
+	subss xmm1,xmm3
+	movaps xmm0,xmm3
+	shufps xmm0,xmm0,55h
+	subss xmm2,xmm0
+	movss xmm0,dword ptr [184807D38h]
+	xor eax,eax
+	mulss xmm2,xmm2
+	mulss xmm1,xmm1
+	addss xmm2,xmm1
+	comiss xmm0,xmm2
+	seta al
+	test eax,eax
+	jne short 00000001832722AFh
+	mov byte ptr [rcx],1
+	movsd qword ptr [rcx+1E0h],xmm3
+	ret
+
+ISIL:
+	001 Move xmm1, [rcx+480]
+	002 Move xmm3, rdx
+	003 Move xmm2, [rcx+484]
+	004 Subtract xmm1, xmm1, xmm3
+	005 Move xmm0, xmm3
+	006 Move XMM_TEMP.S[0], xmm0.S[1]
+	007 Move XMM_TEMP.S[1], xmm0.S[1]
+	008 Move XMM_TEMP.S[2], xmm0.S[1]
+	009 Move XMM_TEMP.S[3], xmm0.S[1]
+	010 Move xmm0, XMM_TEMP
+	011 Subtract xmm2, xmm2, xmm0
+	012 Move xmm0, [0x184807D38]
+	013 Move rax, 0
+	014 Multiply xmm2, xmm2, xmm2
+	015 Multiply xmm1, xmm1, xmm1
+	016 Add xmm2, xmm2, xmm1
+	017 Compare xmm0, xmm2
+	018 NotImplemented "seta al"
+	019 Compare rax, 0
+	020 JumpIfNotEqual {23}
+	021 Move [rcx], 1
+	022 Move [rcx+480], xmm3
+	023 Return 
+
+Method: System.Single get_pressure()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+204h]
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+516]
+	002 Return xmm0
+
+Method: System.Void set_pressure(System.Single value)
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+204h]
+	ucomiss xmm0,xmm1
+	jp short 00000001832722CFh
+	je short 00000001832722DAh
+	movss dword ptr [rcx+204h],xmm1
+	mov byte ptr [rcx],1
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+516]
+	002 Compare xmm0, xmm1
+	003 NotImplemented "jp short 00000001832722CFh"
+	004 JumpIfEqual {7}
+	005 Move [rcx+516], xmm1
+	006 Move [rcx], 1
+	007 Return 
+
+Method: System.Single get_azimuthAngle()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+208h]
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+520]
+	002 Return xmm0
+
+Method: System.Void set_azimuthAngle(System.Single value)
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+208h]
+	ucomiss xmm0,xmm1
+	jp short 00000001832722FFh
+	je short 000000018327230Ah
+	movss dword ptr [rcx+208h],xmm1
+	mov byte ptr [rcx],1
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+520]
+	002 Compare xmm0, xmm1
+	003 NotImplemented "jp short 00000001832722FFh"
+	004 JumpIfEqual {7}
+	005 Move [rcx+520], xmm1
+	006 Move [rcx], 1
+	007 Return 
+
+Method: System.Single get_altitudeAngle()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+20Ch]
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+524]
+	002 Return xmm0
+
+Method: System.Void set_altitudeAngle(System.Single value)
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+20Ch]
+	ucomiss xmm0,xmm1
+	jp short 000000018327232Fh
+	je short 000000018327233Ah
+	movss dword ptr [rcx+20Ch],xmm1
+	mov byte ptr [rcx],1
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+524]
+	002 Compare xmm0, xmm1
+	003 NotImplemented "jp short 000000018327232Fh"
+	004 JumpIfEqual {7}
+	005 Move [rcx+524], xmm1
+	006 Move [rcx], 1
+	007 Return 
+
+Method: System.Single get_twist()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+210h]
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+528]
+	002 Return xmm0
+
+Method: System.Void set_twist(System.Single value)
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+210h]
+	ucomiss xmm0,xmm1
+	jp short 000000018327235Fh
+	je short 000000018327236Ah
+	movss dword ptr [rcx+210h],xmm1
+	mov byte ptr [rcx],1
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+528]
+	002 Compare xmm0, xmm1
+	003 NotImplemented "jp short 000000018327235Fh"
+	004 JumpIfEqual {7}
+	005 Move [rcx+528], xmm1
+	006 Move [rcx], 1
+	007 Return 
+
+Method: UnityEngine.Vector2 get_radius()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+218h]
+	movss xmm1,dword ptr [rcx+214h]
+	unpcklps xmm1,xmm0
+	movq rax,xmm1
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+536]
+	002 Move xmm1, [rcx+532]
+	003 Move XMM_TEMP.S[0], xmm1.S[0]
+	004 Move XMM_TEMP.S[1], xmm0.S[0]
+	005 Move XMM_TEMP.S[2], xmm1.S[1]
+	006 Move XMM_TEMP.S[3], xmm0.S[1]
+	007 Move xmm1, XMM_TEMP
+	008 Move rax, xmm1
+	009 Return rax
+
+Method: System.Void set_radius(UnityEngine.Vector2 value)
+
+Disassembly:
+	movss xmm1,dword ptr [rcx+214h]
+	movq xmm3,rdx
+	movss xmm2,dword ptr [rcx+218h]
+	subss xmm1,xmm3
+	movaps xmm0,xmm3
+	shufps xmm0,xmm0,55h
+	subss xmm2,xmm0
+	movss xmm0,dword ptr [184807D38h]
+	xor eax,eax
+	mulss xmm2,xmm2
+	mulss xmm1,xmm1
+	addss xmm2,xmm1
+	comiss xmm0,xmm2
+	seta al
+	test eax,eax
+	jne short 00000001832723DFh
+	mov byte ptr [rcx],1
+	movsd qword ptr [rcx+214h],xmm3
+	ret
+
+ISIL:
+	001 Move xmm1, [rcx+532]
+	002 Move xmm3, rdx
+	003 Move xmm2, [rcx+536]
+	004 Subtract xmm1, xmm1, xmm3
+	005 Move xmm0, xmm3
+	006 Move XMM_TEMP.S[0], xmm0.S[1]
+	007 Move XMM_TEMP.S[1], xmm0.S[1]
+	008 Move XMM_TEMP.S[2], xmm0.S[1]
+	009 Move XMM_TEMP.S[3], xmm0.S[1]
+	010 Move xmm0, XMM_TEMP
+	011 Subtract xmm2, xmm2, xmm0
+	012 Move xmm0, [0x184807D38]
+	013 Move rax, 0
+	014 Multiply xmm2, xmm2, xmm2
+	015 Multiply xmm1, xmm1, xmm1
+	016 Add xmm2, xmm2, xmm1
+	017 Compare xmm0, xmm2
+	018 NotImplemented "seta al"
+	019 Compare rax, 0
+	020 JumpIfNotEqual {23}
+	021 Move [rcx], 1
+	022 Move [rcx+532], xmm3
+	023 Return 
+
+Method: System.Void .ctor(UnityEngine.InputSystem.UI.ExtendedPointerEventData eventData)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r8,rcx
+	mov [rcx+1D0h],rdx
+	je short 0000000183272433h
+	lea r9,[rcx+1D0h]
+	shr r9,0Ch
+	lea r10,[184F85C40h]
+	and r9d,1FFFFFh
+	mov edx,r9d
+	shr rdx,6
+	and r9d,3Fh
+	prefetchw [r10+rdx*8]
+	nop dword ptr [rax]
+	mov rax,[r10+rdx*8]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [r10+rdx*8],rcx
+	jne short 0000000183272420h
+	mov byte ptr [r8],0
+	xorps xmm0,xmm0
+	movups [r8+8],xmm0
+	xor eax,eax
+	movups [r8+18h],xmm0
+	movups [r8+28h],xmm0
+	movups [r8+38h],xmm0
+	movups [r8+48h],xmm0
+	movups [r8+58h],xmm0
+	movups [r8+68h],xmm0
+	movups [r8+78h],xmm0
+	movups [r8+88h],xmm0
+	mov [r8+98h],rax
+	mov dword ptr [r8+0Ch],3
+	movups [r8+0A0h],xmm0
+	movups [r8+0B0h],xmm0
+	movups [r8+0C0h],xmm0
+	movups [r8+0D0h],xmm0
+	movups [r8+0E0h],xmm0
+	movups [r8+0F0h],xmm0
+	movups [r8+100h],xmm0
+	movups [r8+110h],xmm0
+	movups [r8+120h],xmm0
+	mov [r8+130h],rax
+	mov dword ptr [r8+0A4h],3
+	movups [r8+138h],xmm0
+	movups [r8+148h],xmm0
+	movups [r8+158h],xmm0
+	movups [r8+168h],xmm0
+	movups [r8+178h],xmm0
+	movups [r8+188h],xmm0
+	movups [r8+198h],xmm0
+	movups [r8+1A8h],xmm0
+	movups [r8+1B8h],xmm0
+	mov [r8+1C8h],rax
+	mov dword ptr [r8+13Ch],3
+	mov [r8+1D8h],rax
+	mov [r8+1E0h],rax
+	movups [r8+1F4h],xmm0
+	mov [r8+1E8h],rax
+	mov [r8+1F0h],eax
+	mov [r8+204h],rax
+	mov [r8+20Ch],rax
+	mov [r8+214h],rax
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r8, rcx
+	003 Move [rcx+464], rdx
+	004 JumpIfEqual {24}
+	005 LoadAddress r9, [rcx+464]
+	006 ShiftRight r9, 12
+	007 LoadAddress r10, [0x184F85C40]
+	008 And r9, r9, 0x1FFFFF
+	009 Move rdx, r9
+	010 ShiftRight rdx, 6
+	011 And r9, r9, 63
+	012 Nop 
+	013 Nop 
+	014 Move rax, [r10+rdx*8]
+	015 Move rcx, rax
+	016 NotImplemented "bts rcx,r9"
+	017 Compare rax, [r10+rdx*8]
+	018 JumpIfNotEqual {21}
+	019 Move [r10+rdx*8], rcx
+	020 Goto {22}
+	021 Move rax, [r10+rdx*8]
+	022 Nop 
+	023 JumpIfNotEqual {14}
+	024 Move [r8], 0
+	025 Move xmm0, 0
+	026 Move [r8+8], xmm0
+	027 Move rax, 0
+	028 Move [r8+24], xmm0
+	029 Move [r8+40], xmm0
+	030 Move [r8+56], xmm0
+	031 Move [r8+72], xmm0
+	032 Move [r8+88], xmm0
+	033 Move [r8+104], xmm0
+	034 Move [r8+120], xmm0
+	035 Move [r8+136], xmm0
+	036 Move [r8+152], rax
+	037 Move [r8+12], 3
+	038 Move [r8+160], xmm0
+	039 Move [r8+176], xmm0
+	040 Move [r8+192], xmm0
+	041 Move [r8+208], xmm0
+	042 Move [r8+224], xmm0
+	043 Move [r8+240], xmm0
+	044 Move [r8+256], xmm0
+	045 Move [r8+272], xmm0
+	046 Move [r8+288], xmm0
+	047 Move [r8+304], rax
+	048 Move [r8+164], 3
+	049 Move [r8+312], xmm0
+	050 Move [r8+328], xmm0
+	051 Move [r8+344], xmm0
+	052 Move [r8+360], xmm0
+	053 Move [r8+376], xmm0
+	054 Move [r8+392], xmm0
+	055 Move [r8+408], xmm0
+	056 Move [r8+424], xmm0
+	057 Move [r8+440], xmm0
+	058 Move [r8+456], rax
+	059 Move [r8+316], 3
+	060 Move [r8+472], rax
+	061 Move [r8+480], rax
+	062 Move [r8+500], xmm0
+	063 Move [r8+488], rax
+	064 Move [r8+496], rax
+	065 Move [r8+516], rax
+	066 Move [r8+524], rax
+	067 Move [r8+532], rax
+	068 Return 
+
+Method: System.Void OnFrameFinished()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+1E0h]
+	xor eax,eax
+	movss xmm1,dword ptr [rcx+1E4h]
+	mov [rsp+8],rax
+	movss xmm3,dword ptr [rsp+0Ch]
+	movd xmm2,eax
+	subss xmm1,xmm3
+	subss xmm0,xmm2
+	mov byte ptr [rcx],0
+	mulss xmm0,xmm0
+	mulss xmm1,xmm1
+	addss xmm1,xmm0
+	movss xmm0,dword ptr [184807D38h]
+	comiss xmm0,xmm1
+	seta al
+	test eax,eax
+	jne short 00000001832725CDh
+	movss dword ptr [rcx+1E0h],xmm2
+	movss dword ptr [rcx+1E4h],xmm3
+	mov byte ptr [rcx],1
+	mov dword ptr [rcx+0Ch],3
+	mov dword ptr [rcx+0A4h],3
+	mov dword ptr [rcx+13Ch],3
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+480]
+	002 Move rax, 0
+	003 Move xmm1, [rcx+484]
+	004 Move stack:0x8, rax
+	005 Move xmm3, stack:0xC
+	006 Move xmm2, rax
+	007 Subtract xmm1, xmm1, xmm3
+	008 Subtract xmm0, xmm0, xmm2
+	009 Move [rcx], 0
+	010 Multiply xmm0, xmm0, xmm0
+	011 Multiply xmm1, xmm1, xmm1
+	012 Add xmm1, xmm1, xmm0
+	013 Move xmm0, [0x184807D38]
+	014 Compare xmm0, xmm1
+	015 NotImplemented "seta al"
+	016 Compare rax, 0
+	017 JumpIfNotEqual {21}
+	018 Move [rcx+480], xmm2
+	019 Move [rcx+484], xmm3
+	020 Move [rcx], 1
+	021 Move [rcx+12], 3
+	022 Move [rcx+164], 3
+	023 Move [rcx+316], 3
+	024 Return 
+
+Method: System.Void CopyTouchOrPenStateFrom(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	sub rsp,28h
+	test rdx,rdx
+	je near ptr 00000001832726E5h
+	movss xmm1,dword ptr [rdx+14Ch]
+	movss xmm0,dword ptr [rcx+204h]
+	ucomiss xmm0,xmm1
+	jp short 0000000183272614h
+	je short 000000018327261Fh
+	movss dword ptr [rcx+204h],xmm1
+	mov byte ptr [rcx],1
+	movss xmm1,dword ptr [rdx+158h]
+	movss xmm0,dword ptr [rcx+208h]
+	ucomiss xmm0,xmm1
+	jp short 0000000183272636h
+	je short 0000000183272641h
+	movss dword ptr [rcx+208h],xmm1
+	mov byte ptr [rcx],1
+	movss xmm1,dword ptr [rdx+154h]
+	movss xmm0,dword ptr [rcx+20Ch]
+	ucomiss xmm0,xmm1
+	jp short 0000000183272658h
+	je short 0000000183272663h
+	movss dword ptr [rcx+20Ch],xmm1
+	mov byte ptr [rcx],1
+	movss xmm1,dword ptr [rdx+15Ch]
+	movss xmm0,dword ptr [rcx+210h]
+	ucomiss xmm0,xmm1
+	jp short 000000018327267Ah
+	je short 0000000183272685h
+	movss dword ptr [rcx+210h],xmm1
+	mov byte ptr [rcx],1
+	movss xmm2,dword ptr [rdx+16Ch]
+	movss xmm3,dword ptr [rdx+170h]
+	movss xmm0,dword ptr [rcx+214h]
+	movss xmm1,dword ptr [rcx+218h]
+	subss xmm0,xmm2
+	subss xmm1,xmm3
+	xor eax,eax
+	mulss xmm0,xmm0
+	mulss xmm1,xmm1
+	addss xmm1,xmm0
+	movss xmm0,dword ptr [184807D38h]
+	comiss xmm0,xmm1
+	seta al
+	test eax,eax
+	jne short 00000001832726E0h
+	movss dword ptr [rcx+214h],xmm2
+	movss dword ptr [rcx+218h],xmm3
+	mov byte ptr [rcx],1
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare rdx, 0
+	003 JumpIfEqual {52}
+	004 Move xmm1, [rdx+332]
+	005 Move xmm0, [rcx+516]
+	006 Compare xmm0, xmm1
+	007 NotImplemented "jp short 0000000183272614h"
+	008 JumpIfEqual {11}
+	009 Move [rcx+516], xmm1
+	010 Move [rcx], 1
+	011 Move xmm1, [rdx+344]
+	012 Move xmm0, [rcx+520]
+	013 Compare xmm0, xmm1
+	014 NotImplemented "jp short 0000000183272636h"
+	015 JumpIfEqual {18}
+	016 Move [rcx+520], xmm1
+	017 Move [rcx], 1
+	018 Move xmm1, [rdx+340]
+	019 Move xmm0, [rcx+524]
+	020 Compare xmm0, xmm1
+	021 NotImplemented "jp short 0000000183272658h"
+	022 JumpIfEqual {25}
+	023 Move [rcx+524], xmm1
+	024 Move [rcx], 1
+	025 Move xmm1, [rdx+348]
+	026 Move xmm0, [rcx+528]
+	027 Compare xmm0, xmm1
+	028 NotImplemented "jp short 000000018327267Ah"
+	029 JumpIfEqual {32}
+	030 Move [rcx+528], xmm1
+	031 Move [rcx], 1
+	032 Move xmm2, [rdx+364]
+	033 Move xmm3, [rdx+368]
+	034 Move xmm0, [rcx+532]
+	035 Move xmm1, [rcx+536]
+	036 Subtract xmm0, xmm0, xmm2
+	037 Subtract xmm1, xmm1, xmm3
+	038 Move rax, 0
+	039 Multiply xmm0, xmm0, xmm0
+	040 Multiply xmm1, xmm1, xmm1
+	041 Add xmm1, xmm1, xmm0
+	042 Move xmm0, [0x184807D38]
+	043 Compare xmm0, xmm1
+	044 NotImplemented "seta al"
+	045 Compare rax, 0
+	046 JumpIfNotEqual {50}
+	047 Move [rcx+532], xmm2
+	048 Move [rcx+536], xmm3
+	049 Move [rcx], 1
+	050 ShiftStack 40
+	051 Return 
+	052 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

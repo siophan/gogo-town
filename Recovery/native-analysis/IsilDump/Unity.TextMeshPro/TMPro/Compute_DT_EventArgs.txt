@@ -1,0 +1,65 @@
+Type: TMPro.Compute_DT_EventArgs
+
+Method: System.Void .ctor(TMPro.Compute_DistanceTransform_EventTypes type, System.Single progress)
+
+Disassembly:
+	movss dword ptr [rcx+14h],xmm2
+	mov [rcx+10h],edx
+	ret
+
+ISIL:
+	001 Move [rcx+20], xmm2
+	002 Move [rcx+16], rdx
+	003 Return 
+
+Method: System.Void .ctor(TMPro.Compute_DistanceTransform_EventTypes type, UnityEngine.Color[] colors)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov [rcx+10h],edx
+	mov [rcx+18h],r8
+	je short 0000000181E30931h
+	lea r8,[rcx+18h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000181E30920h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move [rcx+16], rdx
+	003 Move [rcx+24], r8
+	004 JumpIfEqual {25}
+	005 LoadAddress r8, [rcx+24]
+	006 ShiftRight r8, 12
+	007 LoadAddress rcx, [0x184F85C40]
+	008 And r8, r8, 0x1FFFFF
+	009 Move rax, r8
+	010 ShiftRight rax, 6
+	011 And r8, r8, 63
+	012 LoadAddress rdx, [rcx+rax*8]
+	013 Nop 
+	014 Nop 
+	015 Move rax, [rdx]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r8"
+	018 Compare rax, [rdx]
+	019 JumpIfNotEqual {22}
+	020 Move [rdx], rcx
+	021 Goto {23}
+	022 Move rax, [rdx]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Return 
+

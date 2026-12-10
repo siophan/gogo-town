@@ -1,0 +1,110 @@
+Type: System.Linq.Expressions.Interpreter.NegateInstruction+NegateInt16
+
+Method: System.Int32 Run(System.Linq.Expressions.Interpreter.InterpretedFrame frame)
+
+Disassembly:
+	sub rsp,28h
+	mov r9,rdx
+	test rdx,rdx
+	je short 0000000182BD747Ah
+	movsxd rax,dword ptr [rdx+48h]
+	mov r8,[rdx+38h]
+	lea ecx,[rax-1]
+	mov [rdx+48h],ecx
+	test r8,r8
+	je short 0000000182BD747Ah
+	dec rax
+	cmp eax,[r8+18h]
+	jae short 0000000182BD7480h
+	mov r8,[r8+rax*8+20h]
+	test r8,r8
+	je short 0000000182BD7453h
+	mov rdx,[184F250A8h]
+	mov rcx,[r8]
+	mov rax,[rdx+40h]
+	cmp [rcx+40h],rax
+	jne short 0000000182BD7486h
+	movzx edx,word ptr [r8+10h]
+	mov rcx,r9
+	neg dx
+	xor r8d,r8d
+	call 0000000182BB1CB0h
+	mov eax,1
+	add rsp,28h
+	ret
+	mov r10,[rdx+38h]
+	lea eax,[rcx+1]
+	mov [rdx+48h],eax
+	test r10,r10
+	je short 0000000182BD747Ah
+	movsxd rdx,ecx
+	xor r8d,r8d
+	mov rcx,r10
+	call 00000001800022F0h
+	mov eax,1
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+	int 3
+	mov rcx,r8
+	call 00000001804BB150h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move r9, rdx
+	003 Compare rdx, 0
+	004 JumpIfEqual {42}
+	005 Move rax, [rdx+72]
+	006 Move r8, [rdx+56]
+	007 LoadAddress rcx, [rax-1]
+	008 Move [rdx+72], rcx
+	009 Compare r8, 0
+	010 JumpIfEqual {42}
+	011 Subtract rax, rax, 1
+	012 Compare rax, [r8+24]
+	013 JumpIfGreaterOrEqual {44}
+	014 Move r8, [r8+32+rax*8]
+	015 Compare r8, 0
+	016 JumpIfEqual {30}
+	017 Move rdx, [0x184F250A8]
+	018 Move rcx, [r8]
+	019 Move rax, [rdx+64]
+	020 Compare [rcx+64], rax
+	021 JumpIfNotEqual {46}
+	022 Move rdx, [r8+16]
+	023 Move rcx, r9
+	024 Neg rdx
+	025 Move r8, 0
+	026 Call InterpretedFrame.Push, rcx, rdx
+	027 Move rax, 1
+	028 ShiftStack 40
+	029 Return rax
+	030 Move r10, [rdx+56]
+	031 LoadAddress rax, [rcx+1]
+	032 Move [rdx+72], rax
+	033 Compare r10, 0
+	034 JumpIfEqual {42}
+	035 Move rdx, rcx
+	036 Move r8, 0
+	037 Move rcx, r10
+	038 Call 0x1800022F0, rcx, rdx, r8, r9
+	039 Move rax, 1
+	040 ShiftStack 40
+	041 Return rax
+	042 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	043 Interrupt 
+	044 Call 0x1804BA9D0, rcx, rdx, r8, r9
+	045 Interrupt 
+	046 Move rcx, r8
+	047 Call 0x1804BB150, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

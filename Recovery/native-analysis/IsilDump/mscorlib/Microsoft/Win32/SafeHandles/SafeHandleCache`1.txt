@@ -1,0 +1,54 @@
+Type: Microsoft.Win32.SafeHandles.SafeHandleCache`1
+
+Method: System.Boolean IsCachedInvalidHandle(System.Runtime.InteropServices.SafeHandle handle)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mov rax,[rdx+20h]
+	mov rbx,rcx
+	test byte ptr [rax+135h],1
+	jne short 0000000181E3342Eh
+	mov rcx,rax
+	call 00000001804B7750h
+	mov rax,[rax+0C0h]
+	mov rax,[rax+10h]
+	test byte ptr [rax+135h],1
+	jne short 0000000181E3344Ah
+	mov rcx,rax
+	call 00000001804B7750h
+	mov rax,[rax+0B8h]
+	mov rcx,[rax]
+	lock or dword ptr [rsp],0
+	cmp rbx,rcx
+	sete al
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rax, [rdx+32]
+	005 Move rbx, rcx
+	006 Compare [rax+309], 1
+	007 JumpIfNotEqual {10}
+	008 Move rcx, rax
+	009 Call 0x1804B7750, rcx, rdx, r8, r9
+	010 Move rax, [rax+192]
+	011 Move rax, [rax+16]
+	012 Compare [rax+309], 1
+	013 JumpIfNotEqual {16}
+	014 Move rcx, rax
+	015 Call 0x1804B7750, rcx, rdx, r8, r9
+	016 Move rax, [rax+184]
+	017 Move rcx, [rax]
+	018 Or stack:0x0, stack:0x0, 0
+	019 Compare rbx, rcx
+	020 NotImplemented "sete al"
+	021 ShiftStack 32
+	022 Move rbx, stack:0x0
+	023 ShiftStack 8
+	024 Return rax
+

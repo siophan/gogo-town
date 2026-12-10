@@ -1,0 +1,134 @@
+Type: System.Threading.LockHolder
+
+Method: System.Threading.LockHolder Hold(System.Threading.Lock l)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mov rbx,rcx
+	test rcx,rcx
+	je short 0000000182A8025Fh
+	mov rcx,[rcx+10h]
+	test rcx,rcx
+	je short 0000000182A80265h
+	mov edx,0FFFFFFFFh
+	call 00000001804D7540h
+	cmp dword ptr [184F26B80h],0
+	mov [rsp+30h],rbx
+	je short 0000000182A80256h
+	lea r8,[rsp+30h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000182A80240h
+	mov rbx,[rsp+30h]
+	mov rax,rbx
+	add rsp,20h
+	pop rbx
+	ret
+	call 00000001804BA9C0h
+	int 3
+	lea rcx,[1847FD3E8h]
+	call 00000001804C8740h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001804C78B0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rbx, rcx
+	005 Compare rcx, 0
+	006 JumpIfEqual {41}
+	007 Move rcx, [rcx+16]
+	008 Compare rcx, 0
+	009 JumpIfEqual {43}
+	010 Move rdx, 0xFFFFFFFF
+	011 Call 0x1804D7540, rcx, rdx, r8, r9
+	012 Compare [0x184F26B80], 0
+	013 Move stack:0x30, rbx
+	014 JumpIfEqual {36}
+	015 LoadAddress r8, stack:0x30
+	016 ShiftRight r8, 12
+	017 LoadAddress rcx, [0x184F85C40]
+	018 And r8, r8, 0x1FFFFF
+	019 Move rax, r8
+	020 ShiftRight rax, 6
+	021 And r8, r8, 63
+	022 LoadAddress rdx, [rcx+rax*8]
+	023 Nop 
+	024 Nop 
+	025 Move rax, [rdx]
+	026 Move rcx, rax
+	027 NotImplemented "bts rcx,r8"
+	028 Compare rax, [rdx]
+	029 JumpIfNotEqual {32}
+	030 Move [rdx], rcx
+	031 Goto {33}
+	032 Move rax, [rdx]
+	033 Nop 
+	034 JumpIfNotEqual {25}
+	035 Move rbx, stack:0x30
+	036 Move rax, rbx
+	037 ShiftStack 32
+	038 Move rbx, stack:0x0
+	039 ShiftStack 8
+	040 Return rax
+	041 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	042 Interrupt 
+	043 LoadAddress rcx, [0x1847FD3E8]
+	044 Call 0x1804C8740, rcx, rdx, r8, r9
+	045 Move rcx, rax
+	046 Move rdx, 0
+	047 Call "il2cpp_vm_exception_raise", rcx, rdx, r8, r9
+
+Method: System.Void Dispose()
+
+Disassembly:
+	sub rsp,28h
+	mov rcx,[rcx]
+	test rcx,rcx
+	je short 0000000182A8029Eh
+	mov rcx,[rcx+10h]
+	test rcx,rcx
+	je short 0000000182A802A4h
+	add rsp,28h
+	jmp near ptr 00000001804D7820h
+	call 00000001804BA9C0h
+	int 3
+	lea rcx,[1847FD3E8h]
+	call 00000001804C8740h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001804C78B0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rcx, [rcx]
+	003 Compare rcx, 0
+	004 JumpIfEqual {11}
+	005 Move rcx, [rcx+16]
+	006 Compare rcx, 0
+	007 JumpIfEqual {13}
+	008 ShiftStack 40
+	009 Call 0x1804D7820, rcx, rdx, r8, r9
+	010 Return 
+	011 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	012 Interrupt 
+	013 LoadAddress rcx, [0x1847FD3E8]
+	014 Call 0x1804C8740, rcx, rdx, r8, r9
+	015 Move rcx, rax
+	016 Move rdx, 0
+	017 Call "il2cpp_vm_exception_raise", rcx, rdx, r8, r9
+

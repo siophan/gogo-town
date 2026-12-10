@@ -1,0 +1,68 @@
+Type: Core.Types.FloatModifier
+  FIELD +0x0 (0) FloatModifier.Mode : FloatModifier.EMode
+  FIELD +0x4 (4) FloatModifier.Value : float
+
+Method: System.Single Modify(System.Single a_value)
+
+Disassembly:
+	sub rsp,28h
+	mov eax,[rcx]
+	test eax,eax
+	jne short 00000001807D31F7h
+	movss xmm1,dword ptr [rcx+4]
+	movaps xmm0,xmm1
+	add rsp,28h
+	ret
+	cmp eax,1
+	jne short 00000001807D3209h
+	mulss xmm1,dword ptr [rcx+4]
+	movaps xmm0,xmm1
+	add rsp,28h
+	ret
+	lea rcx,[184D47A58h]
+	mov [rsp+20h],rbx
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	xor edx,edx
+	mov rcx,rax
+	mov rbx,rax
+	call 0000000182959D30h
+	lea rcx,[184D2CA28h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+	mov rbx,[rsp+20h]
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx]
+	003 Compare rax, 0
+	004 JumpIfNotEqual {9}
+	005 Move xmm1, [rcx+4]
+	006 Move xmm0, xmm1
+	007 ShiftStack 40
+	008 Return xmm0
+	009 Compare rax, 1
+	010 JumpIfNotEqual {15}
+	011 Multiply xmm1, xmm1, [rcx+4]
+	012 Move xmm0, xmm1
+	013 ShiftStack 40
+	014 Return xmm0
+	015 LoadAddress rcx, [0x184D47A58]    ; [184D47A58]=TypeInfo:System.ArgumentOutOfRangeException
+	016 Move stack:0x20, rbx
+	017 Call 0x1804BA560, rcx, rdx, r8, r9
+	018 Move rcx, rax
+	019 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	020 Move rdx, 0
+	021 Move rcx, rax
+	022 Move rbx, rax
+	023 Call ArgumentOutOfRangeException..ctor, rcx, rdx
+	024 LoadAddress rcx, [0x184D2CA28]    ; [184D2CA28]=MethodDef:Core.Types.FloatModifier::Modify(System.Single)
+	025 Call 0x1804BA560, rcx, rdx, r8, r9
+	026 Move rdx, rax
+	027 Move rcx, rbx
+	028 Call 0x1804BA980, rcx, rdx, r8, r9
+	029 Move rbx, stack:0x20
+

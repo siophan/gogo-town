@@ -1,0 +1,334 @@
+Type: SerializationVersion
+  FIELD static +0x0 (0) SerializationVersion.ValidBetaVersions : SerializationVersion.MasterVersion[]
+  FIELD static +0x8 (8) SerializationVersion.LatestMasterVersion : SerializationVersion.MasterVersion
+  FIELD static +0x10 (16) SerializationVersion.MagicSignature : string
+
+Method: SerializationVersion+ReleaseMode get_CompiledReleaseMode()
+
+Disassembly:
+	xor eax,eax
+	ret
+
+ISIL:
+	001 Move rax, 0
+	002 Return rax
+
+Method: SerializationVersion+MasterVersion get_MinMasterVersion()
+
+Disassembly:
+	mov eax,5Dh
+	ret
+
+ISIL:
+	001 Move rax, 93
+	002 Return rax
+
+Method: System.Boolean IsValidVersion(System.Int32 a_version, System.Int32 a_releaseMode)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F28C8Dh],0
+	mov edi,edx
+	mov ebx,ecx
+	jne short 00000001809DF20Fh
+	lea rcx,[184D589F0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F28C8Dh],1
+	mov rcx,[184D589F0h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 00000001809DF22Bh
+	call 00000001804C1100h
+	mov rcx,[184D589F0h]
+	cmp ebx,5Dh
+	jl near ptr 00000001809DF2C5h
+	cmp dword ptr [rcx+0E4h],0
+	jne short 00000001809DF249h
+	call 00000001804C1100h
+	mov rcx,[184D589F0h]
+	mov rax,[rcx+0B8h]
+	cmp ebx,[rax+8]
+	jg short 00000001809DF2C5h
+	cmp dword ptr [rcx+0E4h],0
+	jne short 00000001809DF26Ah
+	call 00000001804C1100h
+	mov rcx,[184D589F0h]
+	cmp edi,1
+	jne short 00000001809DF2B8h
+	cmp dword ptr [rcx+0E4h],0
+	jne short 00000001809DF284h
+	call 00000001804C1100h
+	mov rcx,[184D589F0h]
+	mov rax,[rcx+0B8h]
+	mov r8,[rax]
+	xor eax,eax
+	mov edx,eax
+	test r8,r8
+	je short 00000001809DF2D8h
+	mov r9d,[r8+18h]
+	lea rcx,[r8+20h]
+	nop
+	cmp edx,r9d
+	jge short 00000001809DF2C5h
+	cmp eax,r9d
+	jae short 00000001809DF2D2h
+	cmp [rcx],ebx
+	je short 00000001809DF2B8h
+	inc eax
+	add rcx,4
+	mov edx,eax
+	jmp short 00000001809DF2A0h
+	mov al,1
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	mov rbx,[rsp+30h]
+	xor al,al
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9D0h
+	int 3
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F28C8D], 0
+	006 Move rdi, rdx
+	007 Move rbx, rcx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184D589F0]    ; [184D589F0]=TypeInfo:SerializationVersion
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F28C8D], 1
+	013 Move rcx, typeof(SerializationVersion)
+	014 Compare [rcx+228], 0
+	015 JumpIfNotEqual {18}
+	016 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	017 Move rcx, typeof(SerializationVersion)
+	018 Compare rbx, 93
+	019 JumpIfLess {62}
+	020 Compare [rcx+228], 0
+	021 JumpIfNotEqual {24}
+	022 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	023 Move rcx, typeof(SerializationVersion)
+	024 Move rax, [rcx+184]
+	025 Compare rbx, [rax+8]
+	026 JumpIfGreater {62}
+	027 Compare [rcx+228], 0
+	028 JumpIfNotEqual {31}
+	029 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	030 Move rcx, typeof(SerializationVersion)
+	031 Compare rdi, 1
+	032 JumpIfNotEqual {56}
+	033 Compare [rcx+228], 0
+	034 JumpIfNotEqual {37}
+	035 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	036 Move rcx, typeof(SerializationVersion)
+	037 Move rax, [rcx+184]
+	038 Move r8, [rax]
+	039 Move rax, 0
+	040 Move rdx, rax
+	041 Compare r8, 0
+	042 JumpIfEqual {70}
+	043 Move r9, [r8+24]
+	044 LoadAddress rcx, [r8+32]
+	045 Nop 
+	046 Compare rdx, r9
+	047 JumpIfGreaterOrEqual {62}
+	048 Compare rax, r9
+	049 JumpIfGreaterOrEqual {68}
+	050 Compare [rcx], rbx
+	051 JumpIfEqual {56}
+	052 Add rax, rax, 1
+	053 Add rcx, rcx, 4
+	054 Move rdx, rax
+	055 Goto {46}
+	056 Move rax, 1
+	057 Move rbx, stack:0x30
+	058 ShiftStack 32
+	059 Move rdi, stack:0x0
+	060 ShiftStack 8
+	061 Return rax
+	062 Move rbx, stack:0x30
+	063 Move rax, 0
+	064 ShiftStack 32
+	065 Move rdi, stack:0x0
+	066 ShiftStack 8
+	067 Return rax
+	068 Call 0x1804BA9D0, rcx, rdx, r8, r9
+	069 Interrupt 
+	070 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void .cctor()
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	cmp byte ptr [184F28C8Eh],0
+	jne short 00000001809DF33Ah
+	lea rcx,[184D139E0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D589F0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D139D8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D139D0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F28C8Eh],1
+	mov rcx,[184D139E0h]
+	mov edx,2Ah
+	call 000000018050B540h
+	mov rdx,[184D139D8h]
+	xor r8d,r8d
+	mov rcx,rax
+	mov rbx,rax
+	call 00000001828F0120h
+	cmp dword ptr [184F26B80h],0
+	lea r9,[184F3F960h]
+	mov rcx,[184D589F0h]
+	mov rdx,[rcx+0B8h]
+	mov [rdx],rbx
+	je short 00000001809DF3C9h
+	mov rax,[184D589F0h]
+	mov r8,[rax+0B8h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[r9+rax*8]
+	prefetchw [rdx+462E0h]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 00000001809DF3B0h
+	mov rax,[184D589F0h]
+	mov rcx,[rax+0B8h]
+	mov dword ptr [rcx+8],67h
+	mov rax,[184D589F0h]
+	mov rcx,[rax+0B8h]
+	mov rax,[184D139D0h]
+	mov [rcx+10h],rax
+	cmp dword ptr [184F26B80h],0
+	je short 00000001809DF459h
+	mov rax,[184D589F0h]
+	mov r8,[rax+0B8h]
+	add r8,10h
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[r9+rax*8]
+	prefetchw [rdx+462E0h]
+	nop dword ptr [rax]
+	nop word ptr [rax+rax]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 00000001809DF440h
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare [0x184F28C8E], 0
+	005 JumpIfNotEqual {19}
+	006 LoadAddress rcx, [0x184D139E0]    ; [184D139E0]=TypeInfo:SerializationVersion.MasterVersion[]
+	007 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	008 Or stack:0x0, stack:0x0, 0
+	009 LoadAddress rcx, [0x184D589F0]    ; [184D589F0]=TypeInfo:SerializationVersion
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 LoadAddress rcx, [0x184D139D8]    ; [184D139D8]=FieldInfo:Il2CppFieldDefinition[Name=BFFE1EACFF0C940C1089FF7F93551E1D98E48E589F29213302B2B7A49209B4D6, FieldType=<PrivateImplementationDetails>+__StaticArrayInitTypeSize=168]
+	013 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	014 Or stack:0x0, stack:0x0, 0
+	015 LoadAddress rcx, [0x184D139D0]    ; [184D139D0]=StringLiteral:GGT
+	016 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	017 Or stack:0x0, stack:0x0, 0
+	018 Move [0x184F28C8E], 1
+	019 Move rcx, typeof(MasterVersion[1])
+	020 Move rdx, 42
+	021 Call "il2cpp_vm_array_new_specific", rcx, rdx, r8, r9
+	022 Move rdx, [0x184D139D8]    ; [184D139D8]=FieldInfo:Il2CppFieldDefinition[Name=BFFE1EACFF0C940C1089FF7F93551E1D98E48E589F29213302B2B7A49209B4D6, FieldType=<PrivateImplementationDetails>+__StaticArrayInitTypeSize=168]
+	023 Move r8, 0
+	024 Move rcx, rax
+	025 Move rbx, rax
+	026 Call RuntimeHelpers.InitializeArray, rcx, rdx, r8
+	027 Compare [0x184F26B80], 0
+	028 LoadAddress r9, [0x184F3F960]
+	029 Move rcx, typeof(SerializationVersion)
+	030 Move rdx, [rcx+184]
+	031 Move [rdx], rbx
+	032 JumpIfEqual {52}
+	033 Move rax, typeof(SerializationVersion)
+	034 Move r8, [rax+184]
+	035 ShiftRight r8, 12
+	036 And r8, r8, 0x1FFFFF
+	037 Move rax, r8
+	038 ShiftRight rax, 6
+	039 And r8, r8, 63
+	040 LoadAddress rdx, [r9+rax*8]
+	041 Nop 
+	042 Move rax, [rdx+0x462E0]
+	043 Move rcx, rax
+	044 NotImplemented "bts rcx,r8"
+	045 Compare rax, [rdx+0x462E0]
+	046 JumpIfNotEqual {49}
+	047 Move [rdx+0x462E0], rcx
+	048 Goto {50}
+	049 Move rax, [rdx+0x462E0]
+	050 Nop 
+	051 JumpIfNotEqual {42}
+	052 Move rax, typeof(SerializationVersion)
+	053 Move rcx, [rax+184]
+	054 Move [rcx+8], 103
+	055 Move rax, typeof(SerializationVersion)
+	056 Move rcx, [rax+184]
+	057 Move rax, "GGT"
+	058 Move [rcx+16], rax
+	059 Compare [0x184F26B80], 0
+	060 JumpIfEqual {83}
+	061 Move rax, typeof(SerializationVersion)
+	062 Move r8, [rax+184]
+	063 Add r8, r8, 16
+	064 ShiftRight r8, 12
+	065 And r8, r8, 0x1FFFFF
+	066 Move rax, r8
+	067 ShiftRight rax, 6
+	068 And r8, r8, 63
+	069 LoadAddress rdx, [r9+rax*8]
+	070 Nop 
+	071 Nop 
+	072 Nop 
+	073 Move rax, [rdx+0x462E0]
+	074 Move rcx, rax
+	075 NotImplemented "bts rcx,r8"
+	076 Compare rax, [rdx+0x462E0]
+	077 JumpIfNotEqual {80}
+	078 Move [rdx+0x462E0], rcx
+	079 Goto {81}
+	080 Move rax, [rdx+0x462E0]
+	081 Nop 
+	082 JumpIfNotEqual {73}
+	083 ShiftStack 32
+	084 Move rbx, stack:0x0
+	085 ShiftStack 8
+	086 Return 
+

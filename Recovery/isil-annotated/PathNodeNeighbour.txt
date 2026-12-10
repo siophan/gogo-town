@@ -1,0 +1,144 @@
+Type: Core.Grids.Pathing.PathNodeNeighbour
+  FIELD +0x0 (0) PathNodeNeighbour.PathNode : Core.Grids.Pathing.PathNode
+  FIELD +0x8 (8) PathNodeNeighbour.CostToNeighbour : int
+  FIELD +0xC (12) PathNodeNeighbour.Collision : bool
+
+Method: System.Boolean CanPath(Core.Grids.Pathing.PathFilter pathingAgent)
+
+Disassembly:
+	sub rsp,28h
+	mov rcx,[rcx]
+	test rcx,rcx
+	je short 0000000180A7619Eh
+	xor r8d,r8d
+	call 0000000180A76C90h
+	test al,al
+	setne al
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rcx, [rcx]
+	003 Compare rcx, 0
+	004 JumpIfEqual {11}
+	005 Move r8, 0
+	006 Call PathNode.IsPathableType, rcx, rdx
+	007 Compare rax, 0
+	008 NotImplemented "setne al"
+	009 ShiftStack 40
+	010 Return rax
+	011 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Int32 get_Cost()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx]
+	test rax,rax
+	je short 0000000180A761CAh
+	mov eax,[rax+98h]
+	add eax,[rcx+8]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx]
+	003 Compare rax, 0
+	004 JumpIfEqual {9}
+	005 Move rax, [rax+152]
+	006 Add rax, rax, [rcx+8]
+	007 ShiftStack 40
+	008 Return rax
+	009 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Int32 get_CostWithPotentialRandomRange()
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mov rbx,[rcx]
+	test rbx,rbx
+	je short 0000000180A7623Eh
+	mov rdx,[rcx]
+	mov ebx,[rbx+98h]
+	add ebx,[rcx+8]
+	cmp dword ptr [rdx+9Ch],0
+	jg short 0000000180A761FBh
+	mov eax,ebx
+	add rsp,20h
+	pop rbx
+	ret
+	mov rax,[184F3A1D8h]
+	mov [rsp+30h],rdi
+	mov edi,[rdx+9Ch]
+	test rax,rax
+	jne short 0000000180A7622Ah
+	lea rcx,[183DDB350h]
+	call 00000001804C9E80h
+	test rax,rax
+	je short 0000000180A76244h
+	mov [184F3A1D8h],rax
+	lea edx,[rdi+1]
+	xor ecx,ecx
+	call rax
+	mov rdi,[rsp+30h]
+	add eax,ebx
+	add rsp,20h
+	pop rbx
+	ret
+	call 00000001804BA9C0h
+	int 3
+	lea rcx,[183DDB350h]
+	call 00000001804C9B20h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001804C78B0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rbx, [rcx]
+	005 Compare rbx, 0
+	006 JumpIfEqual {36}
+	007 Move rdx, [rcx]
+	008 Move rbx, [rbx+152]
+	009 Add rbx, rbx, [rcx+8]
+	010 Compare [rdx+156], 0
+	011 JumpIfGreater {17}
+	012 Move rax, rbx
+	013 ShiftStack 32
+	014 Move rbx, stack:0x0
+	015 ShiftStack 8
+	016 Return rax
+	017 Move rax, [0x184F3A1D8]
+	018 Move stack:0x30, rdi
+	019 Move rdi, [rdx+156]
+	020 Compare rax, 0
+	021 JumpIfNotEqual {27}
+	022 LoadAddress rcx, [0x183DDB350]
+	023 Call "InternalCalls_Resolve", rcx, rdx, r8, r9
+	024 Compare rax, 0
+	025 JumpIfEqual {38}
+	026 Move [0x184F3A1D8], rax
+	027 LoadAddress rdx, [rdi+1]
+	028 Move rcx, 0
+	029 Call rax
+	030 Move rdi, stack:0x30
+	031 Add rax, rax, rbx
+	032 ShiftStack 32
+	033 Move rbx, stack:0x0
+	034 ShiftStack 8
+	035 Return rax
+	036 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	037 Interrupt 
+	038 LoadAddress rcx, [0x183DDB350]
+	039 Call 0x1804C9B20, rcx, rdx, r8, r9
+	040 Move rcx, rax
+	041 Move rdx, 0
+	042 Call "il2cpp_vm_exception_raise", rcx, rdx, r8, r9
+

@@ -1,0 +1,58 @@
+Type: UnityEngine.HashUtilities
+
+Method: System.Void AppendHash(ref UnityEngine.Hash128 inHash, ref UnityEngine.Hash128 outHash)
+
+Disassembly:
+	push rbx
+	sub rsp,40h
+	mov rbx,rdx
+	test rdx,rdx
+	je short 000000018379BF6Eh
+	mov rax,[rdx]
+	lea r9,[rsp+58h]
+	mov [rsp+50h],rax
+	lea r8,[rsp+50h]
+	mov rax,[rdx+8]
+	mov edx,10h
+	mov [rsp+58h],rax
+	mov qword ptr [rsp+20h],0
+	call 000000018379BFF0h
+	mov rax,[rsp+50h]
+	mov [rsp+30h],rax
+	mov rax,[rsp+58h]
+	mov [rsp+38h],rax
+	movups xmm0,[rsp+30h]
+	movups [rbx],xmm0
+	add rsp,40h
+	pop rbx
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -64
+	004 Move rbx, rdx
+	005 Compare rdx, 0
+	006 JumpIfEqual {26}
+	007 Move rax, [rdx]
+	008 LoadAddress r9, stack:0x58
+	009 Move stack:0x50, rax
+	010 LoadAddress r8, stack:0x50
+	011 Move rax, [rdx+8]
+	012 Move rdx, 16
+	013 Move stack:0x58, rax
+	014 Move stack:0x20, 0
+	015 Call SpookyHash.Hash, rcx, rdx, r8, r9, stack:0x0
+	016 Move rax, stack:0x50
+	017 Move stack:0x30, rax
+	018 Move rax, stack:0x58
+	019 Move stack:0x38, rax
+	020 Move xmm0, stack:0x30
+	021 Move [rbx], xmm0
+	022 ShiftStack 64
+	023 Move rbx, stack:0x0
+	024 ShiftStack 8
+	025 Return 
+	026 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

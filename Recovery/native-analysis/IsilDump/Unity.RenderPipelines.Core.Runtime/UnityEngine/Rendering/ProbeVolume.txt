@@ -1,0 +1,93 @@
+Type: UnityEngine.Rendering.ProbeVolume
+
+Method: System.Void Awake()
+
+Disassembly:
+	cmp dword ptr [rcx+90h],3
+	je short 0000000183396C78h
+	cmp dword ptr [rcx+90h],0
+	jne short 0000000183396C69h
+	movzx eax,byte ptr [rcx+94h]
+	neg al
+	sbb edx,edx
+	add edx,2
+	mov [rcx+20h],edx
+	inc dword ptr [rcx+90h]
+	cmp dword ptr [rcx+90h],1
+	jne short 0000000183396C78h
+	inc dword ptr [rcx+90h]
+	ret
+
+ISIL:
+	001 Compare [rcx+144], 3
+	002 JumpIfEqual {14}
+	003 Compare [rcx+144], 0
+	004 JumpIfNotEqual {11}
+	005 Move rax, [rcx+148]
+	006 Neg rax
+	007 NotImplemented "sbb edx,edx"
+	008 Add rdx, rdx, 2
+	009 Move [rcx+32], rdx
+	010 Add [rcx+144], [rcx+144], 1
+	011 Compare [rcx+144], 1
+	012 JumpIfNotEqual {14}
+	013 Add [rcx+144], [rcx+144], 1
+	014 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	sub rsp,28h
+	movss xmm2,dword ptr [184808318h]
+	movaps xmm0,xmm2
+	mov dword ptr [rcx+20h],2
+	unpcklps xmm0,xmm2
+	movsd qword ptr [rcx+24h],xmm0
+	movss dword ptr [rcx+2Ch],xmm2
+	mov dword ptr [rcx+34h],3DCCCCCDh
+	cmp byte ptr [184F3A354h],0
+	mov dword ptr [rcx+38h],0FFFFFFFFh
+	mov dword ptr [rcx+40h],7
+	jne short 0000000183396CD9h
+	lea rcx,[184D47A18h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3A354h],1
+	mov rcx,[184D47A18h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000183396CF2h
+	add rsp,28h
+	jmp near ptr 00000001804C1100h
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Move xmm2, [0x184808318]
+	003 Move xmm0, xmm2
+	004 Move [rcx+32], 2
+	005 Move XMM_TEMP.S[0], xmm0.S[0]
+	006 Move XMM_TEMP.S[1], xmm2.S[0]
+	007 Move XMM_TEMP.S[2], xmm0.S[1]
+	008 Move XMM_TEMP.S[3], xmm2.S[1]
+	009 Move xmm0, XMM_TEMP
+	010 Move [rcx+36], xmm0
+	011 Move [rcx+44], xmm2
+	012 Move [rcx+52], 0x3DCCCCCD
+	013 Compare [0x184F3A354], 0
+	014 Move [rcx+56], 0xFFFFFFFF
+	015 Move [rcx+64], 7
+	016 JumpIfNotEqual {21}
+	017 LoadAddress rcx, [0x184D47A18]
+	018 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	019 Or stack:0x0, stack:0x0, 0
+	020 Move [0x184F3A354], 1
+	021 Move rcx, typeof(UnityEngine.Object)
+	022 Compare [rcx+228], 0
+	023 JumpIfNotEqual {27}
+	024 ShiftStack 40
+	025 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	026 Return 
+	027 ShiftStack 40
+	028 Return 
+

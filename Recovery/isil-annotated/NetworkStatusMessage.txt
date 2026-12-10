@@ -1,0 +1,58 @@
+Type: Core.Networking.NetworkStatusMessage
+
+Method: System.Boolean CanSend(Core.Networking.NetworkStatusMessage`1<T> a_msg)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp qword ptr [rdx+38h],0
+	mov rbx,rdx
+	mov rdi,rcx
+	jne short 00000001812ABAFFh
+	mov rcx,rdx
+	call 00000001804B77D0h
+	test rdi,rdi
+	je short 00000001812ABB1Eh
+	mov rdx,[rbx+38h]
+	mov rcx,rdi
+	mov rdx,[rdx+8]
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	jmp near ptr 0000000181C0D310h    ; TAILCALL Core.Networking.NetworkStatusMessage`1::get_CanSend()
+	mov rbx,[rsp+30h]
+	xor al,al
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [rdx+56], 0
+	006 Move rbx, rdx
+	007 Move rdi, rcx
+	008 JumpIfNotEqual {11}
+	009 Move rcx, rdx
+	010 Call 0x1804B77D0, rcx, rdx, r8, r9
+	011 Compare rdi, 0
+	012 JumpIfEqual {22}
+	013 Move rdx, [rbx+56]
+	014 Move rcx, rdi
+	015 Move rdx, [rdx+8]
+	016 Move rbx, stack:0x30
+	017 ShiftStack 32
+	018 Move rdi, stack:0x0
+	019 ShiftStack 8
+	020 Call 0x181C0D310, rcx, rdx    ; Core.Networking.NetworkStatusMessage`1::get_CanSend()
+	021 Return rax
+	022 Move rbx, stack:0x30
+	023 Move rax, 0
+	024 ShiftStack 32
+	025 Move rdi, stack:0x0
+	026 ShiftStack 8
+	027 Return rax
+

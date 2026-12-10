@@ -1,0 +1,82 @@
+Type: Core.Stats.StatMod
+  FIELD +0x0 (0) StatMod.Mode : StatMod.EMode
+  FIELD +0x4 (4) StatMod.Value : float
+
+Method: System.Void Apply(System.Int32 a_startingValue, ref Core.Stats.StatMod+Runtime a_runtime)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mov r9d,[rcx]
+	mov rbx,r8
+	test r9d,r9d
+	je short 00000001808A64F3h
+	sub r9d,1
+	je short 00000001808A64D4h
+	cmp r9d,1
+	jne short 00000001808A64F9h
+	movss xmm0,dword ptr [rcx+4]
+	jmp short 00000001808A64E0h
+	movd xmm0,edx
+	cvtdq2ps xmm0,xmm0
+	mulss xmm0,dword ptr [rcx+4]
+	mulss xmm0,dword ptr [184808530h]
+	call 00000001805A68A0h
+	mov [rbx],eax
+	mov byte ptr [rbx+4],1
+	add rsp,20h
+	pop rbx
+	ret
+	lea rcx,[184D47A58h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	xor edx,edx
+	mov rcx,rax
+	mov rbx,rax
+	call 0000000182959D30h
+	lea rcx,[184D420A0h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move r9, [rcx]
+	005 Move rbx, r8
+	006 Compare r9, 0
+	007 JumpIfEqual {21}
+	008 Subtract r9, r9, 1
+	009 JumpIfEqual {14}
+	010 Compare r9, 1
+	011 JumpIfNotEqual {25}
+	012 Move xmm0, [rcx+4]
+	013 Goto {17}
+	014 Move xmm0, rdx
+	015 Move xmm0, xmm0
+	016 Multiply xmm0, xmm0, [rcx+4]
+	017 Multiply xmm0, xmm0, [0x184808530]
+	018 Call 0x1805A68A0, rcx, rdx, r8, r9
+	019 Move [rbx], rax
+	020 Move [rbx+4], 1
+	021 ShiftStack 32
+	022 Move rbx, stack:0x0
+	023 ShiftStack 8
+	024 Return 
+	025 LoadAddress rcx, [0x184D47A58]    ; [184D47A58]=TypeInfo:System.ArgumentOutOfRangeException
+	026 Call 0x1804BA560, rcx, rdx, r8, r9
+	027 Move rcx, rax
+	028 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	029 Move rdx, 0
+	030 Move rcx, rax
+	031 Move rbx, rax
+	032 Call ArgumentOutOfRangeException..ctor, rcx, rdx
+	033 LoadAddress rcx, [0x184D420A0]    ; [184D420A0]=MethodDef:Core.Stats.StatMod::Apply(System.Int32,Core.Stats.StatMod+Runtime)
+	034 Call 0x1804BA560, rcx, rdx, r8, r9
+	035 Move rdx, rax
+	036 Move rcx, rbx
+	037 Call 0x1804BA980, rcx, rdx, r8, r9
+

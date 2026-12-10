@@ -1,0 +1,292 @@
+Type: System.Collections.Generic.BitHelper
+
+Method: System.Void .ctor(System.Int32* bitArrayPtr, System.Int32 length)
+
+Disassembly:
+	mov [rcx+18h],rdx
+	mov [rcx+10h],r8d
+	mov byte ptr [rcx+28h],1
+	ret
+
+ISIL:
+	001 Move [rcx+24], rdx
+	002 Move [rcx+16], r8
+	003 Move [rcx+40], 1
+	004 Return 
+
+Method: System.Void .ctor(System.Int32[] bitArray, System.Int32 length)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r10,rcx
+	mov [rcx+20h],rdx
+	je short 0000000182BF8E86h
+	lea r9,[rcx+20h]
+	shr r9,0Ch
+	lea rcx,[184F85C40h]
+	and r9d,1FFFFFh
+	mov eax,r9d
+	shr rax,6
+	and r9d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [rdx],rcx
+	jne short 0000000182BF8E70h
+	mov [r10+10h],r8d
+	ret
+	mov [rcx+10h],r8d
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r10, rcx
+	003 Move [rcx+32], rdx
+	004 JumpIfEqual {27}
+	005 LoadAddress r9, [rcx+32]
+	006 ShiftRight r9, 12
+	007 LoadAddress rcx, [0x184F85C40]
+	008 And r9, r9, 0x1FFFFF
+	009 Move rax, r9
+	010 ShiftRight rax, 6
+	011 And r9, r9, 63
+	012 LoadAddress rdx, [rcx+rax*8]
+	013 Nop 
+	014 Nop 
+	015 Move rax, [rdx]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r9"
+	018 Compare rax, [rdx]
+	019 JumpIfNotEqual {22}
+	020 Move [rdx], rcx
+	021 Goto {23}
+	022 Move rax, [rdx]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Move [r10+16], r8
+	026 Return 
+	027 Move [rcx+16], r8
+	028 Return 
+
+Method: System.Void MarkBit(System.Int32 bitPosition)
+
+Disassembly:
+	sub rsp,28h
+	mov eax,edx
+	mov r9,rcx
+	cdq
+	and edx,1Fh
+	add eax,edx
+	mov r8d,eax
+	and eax,1Fh
+	sub eax,edx
+	sar r8d,5
+	cmp r8d,[rcx+10h]
+	jge short 0000000182BF8EEFh
+	test r8d,r8d
+	js short 0000000182BF8EEFh
+	and eax,1Fh
+	mov edx,1
+	movzx ecx,al
+	shl edx,cl
+	cmp byte ptr [r9+28h],0
+	jne short 0000000182BF8EE5h
+	mov rcx,[r9+20h]
+	test rcx,rcx
+	je short 0000000182BF8EFAh
+	cmp r8d,[rcx+18h]
+	jae short 0000000182BF8EF4h
+	movsxd rax,r8d
+	or [rcx+rax*4+20h],edx
+	add rsp,28h
+	ret
+	mov rax,[r9+18h]
+	movsxd rcx,r8d
+	or [rax+rcx*4],edx
+	add rsp,28h
+	ret
+	call 00000001804BA9D0h
+	int 3
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, rdx
+	003 Move r9, rcx
+	004 Move TEMP, rax
+	005 ShiftRight TEMP, 31
+	006 Compare TEMP, 1
+	007 JumpIfNotEqual {10}
+	008 Move rdx, 0xFFFFFFFF
+	009 Goto {11}
+	010 Move rdx, 0
+	011 Nop 
+	012 And rdx, rdx, 31
+	013 Add rax, rax, rdx
+	014 Move r8, rax
+	015 And rax, rax, 31
+	016 Subtract rax, rax, rdx
+	017 ShiftRight r8, 5
+	018 Compare r8, [rcx+16]
+	019 JumpIfGreaterOrEqual {40}
+	020 Compare r8, 0
+	021 JumpIfSign {40}
+	022 And rax, rax, 31
+	023 Move rdx, 1
+	024 Move rcx, rax
+	025 ShiftLeft rdx, rcx
+	026 Compare [r9+40], 0
+	027 JumpIfNotEqual {37}
+	028 Move rcx, [r9+32]
+	029 Compare rcx, 0
+	030 JumpIfEqual {44}
+	031 Compare r8, [rcx+24]
+	032 JumpIfGreaterOrEqual {42}
+	033 Move rax, r8
+	034 Or [rcx+32+rax*4], [rcx+32+rax*4], rdx
+	035 ShiftStack 40
+	036 Return 
+	037 Move rax, [r9+24]
+	038 Move rcx, r8
+	039 Or [rax+rcx*4], [rax+rcx*4], rdx
+	040 ShiftStack 40
+	041 Return 
+	042 Call 0x1804BA9D0, rcx, rdx, r8, r9
+	043 Interrupt 
+	044 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Boolean IsMarked(System.Int32 bitPosition)
+
+Disassembly:
+	sub rsp,28h
+	mov eax,edx
+	mov r9,rcx
+	cdq
+	and edx,1Fh
+	add eax,edx
+	mov r8d,eax
+	and eax,1Fh
+	sub eax,edx
+	sar r8d,5
+	cmp r8d,[rcx+10h]
+	jge short 0000000182BF8F6Ah
+	test r8d,r8d
+	js short 0000000182BF8F6Ah
+	and eax,1Fh
+	mov edx,1
+	movzx ecx,al
+	shl edx,cl
+	cmp byte ptr [r9+28h],0
+	jne short 0000000182BF8F58h
+	mov rcx,[r9+20h]
+	test rcx,rcx
+	je short 0000000182BF8F77h
+	cmp r8d,[rcx+18h]
+	jae short 0000000182BF8F71h
+	movsxd rax,r8d
+	test [rcx+rax*4+20h],edx
+	seta al
+	add rsp,28h
+	ret
+	mov rax,[r9+18h]
+	movsxd rcx,r8d
+	test [rax+rcx*4],edx
+	seta al
+	add rsp,28h
+	ret
+	xor al,al
+	add rsp,28h
+	ret
+	call 00000001804BA9D0h
+	int 3
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, rdx
+	003 Move r9, rcx
+	004 Move TEMP, rax
+	005 ShiftRight TEMP, 31
+	006 Compare TEMP, 1
+	007 JumpIfNotEqual {10}
+	008 Move rdx, 0xFFFFFFFF
+	009 Goto {11}
+	010 Move rdx, 0
+	011 Nop 
+	012 And rdx, rdx, 31
+	013 Add rax, rax, rdx
+	014 Move r8, rax
+	015 And rax, rax, 31
+	016 Subtract rax, rax, rdx
+	017 ShiftRight r8, 5
+	018 Compare r8, [rcx+16]
+	019 JumpIfGreaterOrEqual {44}
+	020 Compare r8, 0
+	021 JumpIfSign {44}
+	022 And rax, rax, 31
+	023 Move rdx, 1
+	024 Move rcx, rax
+	025 ShiftLeft rdx, rcx
+	026 Compare [r9+40], 0
+	027 JumpIfNotEqual {38}
+	028 Move rcx, [r9+32]
+	029 Compare rcx, 0
+	030 JumpIfEqual {49}
+	031 Compare r8, [rcx+24]
+	032 JumpIfGreaterOrEqual {47}
+	033 Move rax, r8
+	034 Compare [rcx+32+rax*4], rdx
+	035 NotImplemented "seta al"
+	036 ShiftStack 40
+	037 Return rax
+	038 Move rax, [r9+24]
+	039 Move rcx, r8
+	040 Compare [rax+rcx*4], rdx
+	041 NotImplemented "seta al"
+	042 ShiftStack 40
+	043 Return rax
+	044 Move rax, 0
+	045 ShiftStack 40
+	046 Return rax
+	047 Call 0x1804BA9D0, rcx, rdx, r8, r9
+	048 Interrupt 
+	049 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Int32 ToIntArrayLength(System.Int32 n)
+
+Disassembly:
+	test ecx,ecx
+	jle short 0000000182BF8F93h
+	lea eax,[rcx-1]
+	cdq
+	and edx,1Fh
+	add eax,edx
+	sar eax,5
+	inc eax
+	ret
+	xor eax,eax
+	ret
+
+ISIL:
+	001 Compare rcx, 0
+	002 JumpIfLessOrEqual {17}
+	003 LoadAddress rax, [rcx-1]
+	004 Move TEMP, rax
+	005 ShiftRight TEMP, 31
+	006 Compare TEMP, 1
+	007 JumpIfNotEqual {10}
+	008 Move rdx, 0xFFFFFFFF
+	009 Goto {11}
+	010 Move rdx, 0
+	011 Nop 
+	012 And rdx, rdx, 31
+	013 Add rax, rax, rdx
+	014 ShiftRight rax, 5
+	015 Add rax, rax, 1
+	016 Return rax
+	017 Move rax, 0
+	018 Return rax
+

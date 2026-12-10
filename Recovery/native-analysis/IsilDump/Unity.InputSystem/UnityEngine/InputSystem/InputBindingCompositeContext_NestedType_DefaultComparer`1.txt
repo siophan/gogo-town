@@ -1,0 +1,98 @@
+Type: UnityEngine.InputSystem.InputBindingCompositeContext+DefaultComparer`1
+
+Method: System.Int32 Compare(TValue x, TValue y)
+
+Disassembly:
+	sub rsp,48h
+	mov rcx,[r9+20h]
+	movaps [rsp+30h],xmm6
+	movaps xmm6,xmm1
+	movaps [rsp+20h],xmm7
+	movaps xmm7,xmm2
+	test byte ptr [rcx+135h],1
+	jne short 00000001823AB126h
+	call 00000001804B7750h
+	comiss xmm7,xmm6
+	ja short 00000001823AB18Fh
+	comiss xmm6,xmm7
+	ja short 00000001823AB17Bh
+	ucomiss xmm6,xmm7
+	jp short 00000001823AB148h
+	jne short 00000001823AB148h
+	xor eax,eax
+	movaps xmm6,[rsp+30h]
+	movaps xmm7,[rsp+20h]
+	add rsp,48h
+	ret
+	movd eax,xmm6
+	btr eax,1Fh
+	cmp eax,7F800000h
+	jbe short 00000001823AB17Bh
+	xor eax,eax
+	movd ecx,xmm7
+	btr ecx,1Fh
+	cmp ecx,7F800000h
+	seta al
+	dec eax
+	movaps xmm6,[rsp+30h]
+	movaps xmm7,[rsp+20h]
+	add rsp,48h
+	ret
+	mov eax,1
+	movaps xmm6,[rsp+30h]
+	movaps xmm7,[rsp+20h]
+	add rsp,48h
+	ret
+	movaps xmm6,[rsp+30h]
+	mov eax,0FFFFFFFFh
+	movaps xmm7,[rsp+20h]
+	add rsp,48h
+	ret
+
+ISIL:
+	001 ShiftStack -72
+	002 Move rcx, [r9+32]
+	003 Move stack:0x30, xmm6
+	004 Move xmm6, xmm1
+	005 Move stack:0x20, xmm7
+	006 Move xmm7, xmm2
+	007 Compare [rcx+309], 1
+	008 JumpIfNotEqual {10}
+	009 Call 0x1804B7750, rcx, rdx, r8, r9
+	010 Compare xmm7, xmm6
+	011 JumpIfGreater {41}
+	012 Compare xmm6, xmm7
+	013 JumpIfGreater {36}
+	014 Compare xmm6, xmm7
+	015 NotImplemented "jp short 00000001823AB148h"
+	016 JumpIfNotEqual {22}
+	017 Move rax, 0
+	018 Move xmm6, stack:0x30
+	019 Move xmm7, stack:0x20
+	020 ShiftStack 72
+	021 Return rax
+	022 Move rax, xmm6
+	023 NotImplemented "btr eax,1Fh"
+	024 Compare rax, 0x7F800000
+	025 JumpIfLessOrEqual {36}
+	026 Move rax, 0
+	027 Move rcx, xmm7
+	028 NotImplemented "btr ecx,1Fh"
+	029 Compare rcx, 0x7F800000
+	030 NotImplemented "seta al"
+	031 Subtract rax, rax, 1
+	032 Move xmm6, stack:0x30
+	033 Move xmm7, stack:0x20
+	034 ShiftStack 72
+	035 Return rax
+	036 Move rax, 1
+	037 Move xmm6, stack:0x30
+	038 Move xmm7, stack:0x20
+	039 ShiftStack 72
+	040 Return rax
+	041 Move xmm6, stack:0x30
+	042 Move rax, 0xFFFFFFFF
+	043 Move xmm7, stack:0x20
+	044 ShiftStack 72
+	045 Return rax
+

@@ -1,0 +1,118 @@
+Type: Unity.Collections.LowLevel.Unsafe.KeyValue`2
+
+Method: TKey get_Key()
+
+Disassembly:
+	sub rsp,28h
+	cmp dword ptr [rcx+8],0FFFFFFFFh
+	jne short 00000001818EC431h
+	xor eax,eax
+	add rsp,28h
+	ret
+	mov rax,[rcx]
+	test rax,rax
+	je short 00000001818EC470h
+	mov [rsp+30h],rbx
+	mov rbx,[rax+8]
+	mov [rsp+20h],rdi
+	movsxd rdi,dword ptr [rcx+8]
+	mov rcx,[rdx+20h]
+	test byte ptr [rcx+135h],1
+	jne short 00000001818EC45Dh
+	call 00000001804B7750h
+	mov rax,[rbx+rdi*8]
+	mov rdi,[rsp+20h]
+	mov rbx,[rsp+30h]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [rcx+8], 18446744073709551615
+	003 JumpIfNotEqual {7}
+	004 Move rax, 0
+	005 ShiftStack 40
+	006 Return rax
+	007 Move rax, [rcx]
+	008 Compare rax, 0
+	009 JumpIfEqual {23}
+	010 Move stack:0x30, rbx
+	011 Move rbx, [rax+8]
+	012 Move stack:0x20, rdi
+	013 Move rdi, [rcx+8]
+	014 Move rcx, [rdx+32]
+	015 Compare [rcx+309], 1
+	016 JumpIfNotEqual {18}
+	017 Call 0x1804B7750, rcx, rdx, r8, r9
+	018 Move rax, [rbx+rdi*8]
+	019 Move rdi, stack:0x20
+	020 Move rbx, stack:0x30
+	021 ShiftStack 40
+	022 Return rax
+	023 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: TValue get_Value()
+
+Disassembly:
+	mov [rsp+10h],rbx
+	push rdi
+	sub rsp,20h
+	mov rax,[rcx]
+	mov rdi,rdx
+	mov rbx,rcx
+	test rax,rax
+	je short 00000001818EC4E3h
+	mov rcx,[rdx+20h]
+	mov [rsp+30h],rsi
+	mov rsi,[rax]
+	test byte ptr [rcx+135h],1
+	jne short 00000001818EC4B2h
+	call 00000001804B7750h
+	mov rcx,[rdi+20h]
+	mov ebx,[rbx+8]
+	test byte ptr [rcx+135h],1
+	jne short 00000001818EC4C7h
+	call 00000001804B7750h
+	lea eax,[rbx*8]
+	mov rbx,[rsp+38h]
+	cdqe
+	add rax,rsi
+	mov rsi,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x10, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Move rax, [rcx]
+	006 Move rdi, rdx
+	007 Move rbx, rcx
+	008 Compare rax, 0
+	009 JumpIfEqual {30}
+	010 Move rcx, [rdx+32]
+	011 Move stack:0x30, rsi
+	012 Move rsi, [rax]
+	013 Compare [rcx+309], 1
+	014 JumpIfNotEqual {16}
+	015 Call 0x1804B7750, rcx, rdx, r8, r9
+	016 Move rcx, [rdi+32]
+	017 Move rbx, [rbx+8]
+	018 Compare [rcx+309], 1
+	019 JumpIfNotEqual {21}
+	020 Call 0x1804B7750, rcx, rdx, r8, r9
+	021 LoadAddress rax, []
+	022 Move rbx, stack:0x38
+	023 Move rax, rax
+	024 Add rax, rax, rsi
+	025 Move rsi, stack:0x30
+	026 ShiftStack 32
+	027 Move rdi, stack:0x0
+	028 ShiftStack 8
+	029 Return rax
+	030 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

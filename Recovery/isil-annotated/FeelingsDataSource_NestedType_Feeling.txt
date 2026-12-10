@@ -1,0 +1,59 @@
+Type: Core.Feelings.FeelingsDataSource+Feeling
+  FIELD +0x10 (16) Feeling.Description : Core.Localization.LocalizedString
+  FIELD +0x28 (40) Feeling.TotalLimit : int
+  FIELD +0x2C (44) Feeling.LimitPerOwner : int
+  FIELD +0x30 (48) Feeling.m_defaultFeeling : FeelingsDataSource.EFeeling
+  FIELD +0x38 (56) Feeling.CustomMoodValue : OverrideValue<FeelingsDataSource.Mood>
+  FIELD +0x60 (96) Feeling.ApplyOnFeeling : List<StatValueCollection.ApplyValue>
+  FIELD +0x68 (104) Feeling.m_expressionMode : FeelingsDataSource.EExpressionMode
+  FIELD +0x70 (112) Feeling.m_expressString : LocalizedString[]
+
+Method: Core.Localization.LocalizedString[] get_ExpressStrings()
+
+Disassembly:
+	mov rax,[rcx+70h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+112]
+	002 Return rax
+
+Method: Core.Feelings.FeelingsDataSource+EExpressionMode get_ExpressionMode()
+
+Disassembly:
+	mov eax,[rcx+68h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+104]
+	002 Return rax
+
+Method: System.Void ApplyStats(System.Int32 a_actorId)
+
+Disassembly:
+	mov eax,edx
+	xor r9d,r9d
+	mov rdx,[rcx+60h]
+	mov r8b,1
+	mov ecx,eax
+	jmp near ptr 00000001808A91B0h    ; TAILCALL Core.Stats.StatValueCollection::Apply(System.Int32,System.Collections.Generic.List`1<Core.Stats.StatValueCollection+ApplyValue>,System.Boolean)
+
+ISIL:
+	001 Move rax, rdx
+	002 Move r9, 0
+	003 Move rdx, [rcx+96]
+	004 Move r8, 1
+	005 Move rcx, rax
+	006 Call StatValueCollection.Apply, rcx, rdx, r8, r9
+	007 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	mov qword ptr [rcx+28h],0FFFFFFFFFFFFFFFFh
+	ret
+
+ISIL:
+	001 Move [rcx+40], 18446744073709551615
+	002 Return 
+

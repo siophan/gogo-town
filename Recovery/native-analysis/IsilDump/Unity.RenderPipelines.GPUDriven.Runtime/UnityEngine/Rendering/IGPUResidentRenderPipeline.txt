@@ -1,0 +1,102 @@
+Type: UnityEngine.Rendering.IGPUResidentRenderPipeline
+
+Method: UnityEngine.Rendering.GPUResidentDrawerSettings get_gpuResidentDrawerSettings()
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void ReinitializeGPUResidentDrawer()
+
+Disassembly:
+	sub rsp,68h
+	xor edx,edx
+	lea rcx,[rsp+40h]
+	call 000000018345AB90h
+	xor edx,edx
+	lea rcx,[rsp+20h]
+	movups xmm0,[rax]
+	movsd xmm1,qword ptr [rax+10h]
+	movaps [rsp+20h],xmm0
+	movsd qword ptr [rsp+30h],xmm1
+	call 000000018345ADD0h
+	add rsp,68h
+	ret
+
+ISIL:
+	001 ShiftStack -104
+	002 Move rdx, 0
+	003 LoadAddress rcx, stack:0x40
+	004 Call GPUResidentDrawer.GetGlobalSettingsFromRPAsset, rcx
+	005 Move rdx, 0
+	006 LoadAddress rcx, stack:0x20
+	007 Move xmm0, [rax]
+	008 Move xmm1, [rax+16]
+	009 Move stack:0x20, xmm0
+	010 Move stack:0x30, xmm1
+	011 Call GPUResidentDrawer.Recreate, rcx, rdx
+	012 ShiftStack 104
+	013 Return 
+
+Method: System.Boolean IsGPUResidentDrawerSupportedBySRP(out System.String message, out UnityEngine.LogType severity)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r9,rdx
+	mov rax,[184F25100h]
+	mov rcx,[rax+0B8h]
+	mov rax,[rcx]
+	mov [rdx],rax
+	je short 0000000183463811h
+	shr r9,0Ch
+	lea rcx,[184F85C40h]
+	and r9d,1FFFFFh
+	mov eax,r9d
+	shr rax,6
+	and r9d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	nop dword ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [rdx],rcx
+	jne short 0000000183463800h
+	mov al,1
+	mov dword ptr [r8],3
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r9, rdx
+	003 Move rax, [0x184F25100]
+	004 Move rcx, [rax+184]
+	005 Move rax, [rcx]
+	006 Move [rdx], rax
+	007 JumpIfEqual {28}
+	008 ShiftRight r9, 12
+	009 LoadAddress rcx, [0x184F85C40]
+	010 And r9, r9, 0x1FFFFF
+	011 Move rax, r9
+	012 ShiftRight rax, 6
+	013 And r9, r9, 63
+	014 LoadAddress rdx, [rcx+rax*8]
+	015 Nop 
+	016 Nop 
+	017 Nop 
+	018 Move rax, [rdx]
+	019 Move rcx, rax
+	020 NotImplemented "bts rcx,r9"
+	021 Compare rax, [rdx]
+	022 JumpIfNotEqual {25}
+	023 Move [rdx], rcx
+	024 Goto {26}
+	025 Move rax, [rdx]
+	026 Nop 
+	027 JumpIfNotEqual {18}
+	028 Move rax, 1
+	029 Move [r8], 3
+	030 Return rax
+

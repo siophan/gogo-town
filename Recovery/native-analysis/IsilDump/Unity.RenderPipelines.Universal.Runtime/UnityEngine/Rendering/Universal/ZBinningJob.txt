@@ -1,0 +1,500 @@
+Type: UnityEngine.Rendering.Universal.ZBinningJob
+
+Method: System.UInt32 EncodeHeader(System.UInt32 min, System.UInt32 max)
+
+Disassembly:
+	shl edx,10h
+	movzx eax,cx
+	or eax,edx
+	ret
+
+ISIL:
+	001 ShiftLeft rdx, 16
+	002 Move rax, rcx
+	003 Or rax, rax, rdx
+	004 Return rax
+
+Method: System.ValueTuple`2<System.UInt32, System.UInt32> DecodeHeader(System.UInt32 zBin)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	cmp byte ptr [184F35557h],0
+	mov ebx,ecx
+	jne short 000000018356A049h
+	lea rcx,[184CF9398h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F35557h],1
+	movzx eax,bx
+	shr ebx,10h
+	mov [rsp+44h],ebx
+	mov [rsp+40h],eax
+	mov rax,[rsp+40h]
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare [0x184F35557], 0
+	005 Move rbx, rcx
+	006 JumpIfNotEqual {11}
+	007 LoadAddress rcx, [0x184CF9398]
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 Move [0x184F35557], 1
+	011 Move rax, rbx
+	012 ShiftRight rbx, 16
+	013 Move stack:0x44, rbx
+	014 Move stack:0x40, rax
+	015 Move rax, stack:0x40
+	016 ShiftStack 32
+	017 Move rbx, stack:0x0
+	018 ShiftStack 8
+	019 Return rax
+
+Method: System.Void Execute(System.Int32 jobIndex)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rbp
+	mov [rsp+18h],rsi
+	mov [rsp+20h],rdi
+	push r14
+	sub rsp,50h
+	mov r8d,[rcx+28h]
+	mov eax,edx
+	cdq
+	mov rbx,rcx
+	idiv dword ptr [rcx+38h]
+	mov edi,edx
+	mov esi,eax
+	shl edi,7
+	lea edx,[rdi+80h]
+	cmp edx,r8d
+	mov r14d,eax
+	mov ecx,0FFFFh
+	cmovge edx,r8d
+	imul r14d,r8d
+	xor r8d,r8d
+	lea ebp,[rdx-1]
+	xor edx,edx
+	call 000000018356A010h
+	cmp edi,ebp
+	jg short 000000018356A100h
+	mov r8d,[rbx+2Ch]
+	lea edx,[r14+rdi]
+	lea ecx,[r8+2]
+	movsxd r10,ecx
+	lea ecx,[r8+2]
+	imul edx,ecx
+	mov rcx,[rbx]
+	shl r10,2
+	movsxd rdx,edx
+	lea rcx,[rcx+rdx*4]
+	mov edx,ebp
+	sub edx,edi
+	inc edx
+	mov [rcx],eax
+	mov [rcx+4],eax
+	add rcx,r10
+	sub rdx,1
+	jne short 000000018356A0F2h
+	mov qword ptr [rsp+40h],0
+	mov eax,esi
+	imul eax,[rbx+30h]
+	xor r9d,r9d
+	mov [rsp+38h],r14d
+	mov r8d,ebp
+	mov edx,edi
+	mov rcx,rbx
+	mov [rsp+30h],eax
+	mov eax,[rbx+30h]
+	mov dword ptr [rsp+28h],0
+	mov [rsp+20h],eax
+	call 000000018356A1A0h
+	mov ecx,[rbx+3Ch]
+	mov r8d,ebp
+	imul esi,[rbx+34h]
+	dec ecx
+	imul ecx,[rbx+30h]
+	mov edx,edi
+	mov eax,[rbx+34h]
+	add eax,[rbx+30h]
+	mov r9d,[rbx+30h]
+	mov qword ptr [rsp+40h],0
+	add ecx,esi
+	mov [rsp+38h],r14d
+	mov [rsp+30h],ecx
+	mov rcx,rbx
+	mov dword ptr [rsp+28h],1
+	mov [rsp+20h],eax
+	call 000000018356A1A0h
+	mov rbx,[rsp+60h]
+	mov rbp,[rsp+68h]
+	mov rsi,[rsp+70h]
+	mov rdi,[rsp+78h]
+	add rsp,50h
+	pop r14
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rbp
+	003 Move stack:0x18, rsi
+	004 Move stack:0x20, rdi
+	005 ShiftStack -8
+	006 Move stack:0x0, r14
+	007 ShiftStack -80
+	008 Move r8, [rcx+40]
+	009 Move rax, rdx
+	010 Move TEMP, rax
+	011 ShiftRight TEMP, 31
+	012 Compare TEMP, 1
+	013 JumpIfNotEqual {16}
+	014 Move rdx, 0xFFFFFFFF
+	015 Goto {17}
+	016 Move rdx, 0
+	017 Nop 
+	018 Move rbx, rcx
+	019 NotImplemented "idiv dword ptr [rcx+38h]"
+	020 Move rdi, rdx
+	021 Move rsi, rax
+	022 ShiftLeft rdi, 7
+	023 LoadAddress rdx, [rdi+128]
+	024 Compare rdx, r8
+	025 Move r14, rax
+	026 Move rcx, 0xFFFF
+	027 JumpIfLess {29}
+	028 Move rdx, r8
+	029 Nop 
+	030 Multiply r14, r14, r8
+	031 Move r8, 0
+	032 LoadAddress rbp, [rdx-1]
+	033 Move rdx, 0
+	034 Call ZBinningJob.EncodeHeader, rcx, rdx, r8
+	035 Compare rdi, rbp
+	036 JumpIfGreater {55}
+	037 Move r8, [rbx+44]
+	038 LoadAddress rdx, [r14+rdi]
+	039 LoadAddress rcx, [r8+2]
+	040 Move r10, rcx
+	041 LoadAddress rcx, [r8+2]
+	042 Multiply rdx, rdx, rcx
+	043 Move rcx, [rbx]
+	044 ShiftLeft r10, 2
+	045 Move rdx, rdx
+	046 LoadAddress rcx, [rcx+rdx*4]
+	047 Move rdx, rbp
+	048 Subtract rdx, rdx, rdi
+	049 Add rdx, rdx, 1
+	050 Move [rcx], rax
+	051 Move [rcx+4], rax
+	052 Add rcx, rcx, r10
+	053 Subtract rdx, rdx, 1
+	054 JumpIfNotEqual {50}
+	055 Move stack:0x40, 0
+	056 Move rax, rsi
+	057 Multiply rax, rax, [rbx+48]
+	058 Move r9, 0
+	059 Move stack:0x38, r14
+	060 Move r8, rbp
+	061 Move rdx, rdi
+	062 Move rcx, rbx
+	063 Move stack:0x30, rax
+	064 Move rax, [rbx+48]
+	065 Move stack:0x28, 0
+	066 Move stack:0x20, rax
+	067 Call ZBinningJob.FillZBins, rcx, rdx, r8, r9, stack:0x0, stack:0x8, stack:0x10, stack:0x18
+	068 Move rcx, [rbx+60]
+	069 Move r8, rbp
+	070 Multiply rsi, rsi, [rbx+52]
+	071 Subtract rcx, rcx, 1
+	072 Multiply rcx, rcx, [rbx+48]
+	073 Move rdx, rdi
+	074 Move rax, [rbx+52]
+	075 Add rax, rax, [rbx+48]
+	076 Move r9, [rbx+48]
+	077 Move stack:0x40, 0
+	078 Add rcx, rcx, rsi
+	079 Move stack:0x38, r14
+	080 Move stack:0x30, rcx
+	081 Move rcx, rbx
+	082 Move stack:0x28, 1
+	083 Move stack:0x20, rax
+	084 Call ZBinningJob.FillZBins, rcx, rdx, r8, r9, stack:0x0, stack:0x8, stack:0x10, stack:0x18
+	085 Move rbx, stack:0x60
+	086 Move rbp, stack:0x68
+	087 Move rsi, stack:0x70
+	088 Move rdi, stack:0x78
+	089 ShiftStack 80
+	090 Move r14, stack:0x0
+	091 ShiftStack 8
+	092 Return 
+
+Method: System.Void FillZBins(System.Int32 binStart, System.Int32 binEnd, System.Int32 itemStart, System.Int32 itemEnd, System.Int32 headerIndex, System.Int32 itemOffset, System.Int32 binOffset)
+
+Disassembly:
+	mov rax,rsp
+	mov [rax+18h],r8d
+	mov [rax+10h],edx
+	push rbx
+	push rsi
+	push rdi
+	push r12
+	sub rsp,58h
+	movsxd rsi,r9d
+	mov r12d,r8d
+	mov ebx,edx
+	mov rdi,rcx
+	cmp esi,[rsp+0A0h]
+	jge near ptr 000000018356A349h
+	mov [rax+8],rbp
+	movsxd rbp,dword ptr [rsp+0B0h]
+	mov [rax-28h],r13
+	add rbp,rsi
+	mov [rax-30h],r14
+	shl rbp,3
+	mov [rax-38h],r15
+	mov [rsp+20h],rbp
+	movaps [rax-48h],xmm6
+	cmp byte ptr [rdi+40h],0
+	mov rax,[rdi+10h]
+	movss xmm0,dword ptr [rax+rbp]
+	movss xmm6,dword ptr [rax+rbp+4]
+	jne short 000000018356A20Dh
+	call 0000000183430500h
+	mulss xmm0,dword ptr [rdi+20h]
+	mov r14d,ebx
+	addss xmm0,dword ptr [rdi+24h]
+	cvttss2si eax,xmm0
+	cmp eax,ebx
+	cmovg r14d,eax
+	cmp byte ptr [rdi+40h],0
+	jne short 000000018356A235h
+	movaps xmm0,xmm6
+	call 0000000183430500h
+	movaps xmm6,xmm0
+	mulss xmm6,dword ptr [rdi+20h]
+	mov r15d,r12d
+	mov r13d,1
+	addss xmm6,dword ptr [rdi+24h]
+	cvttss2si eax,xmm6
+	cmp eax,r12d
+	cmovl r15d,eax
+	mov eax,esi
+	cdq
+	and edx,1Fh
+	add eax,edx
+	mov r12d,eax
+	and eax,1Fh
+	sub eax,edx
+	sar r12d,5
+	and eax,1Fh
+	movzx ecx,al
+	shl r13d,cl
+	cmp r14d,r15d
+	jg near ptr 000000018356A30Dh
+	mov r8,[rdi]
+	mov ebp,[rsp+0A8h]
+	nop dword ptr [rax]
+	nop word ptr [rax+rax]
+	mov eax,[rdi+2Ch]
+	xor edx,edx
+	mov ebx,[rsp+0B8h]
+	add eax,2
+	add ebx,r14d
+	imul ebx,eax
+	lea eax,[rbx+rbp]
+	movsxd rcx,eax
+	mov ecx,[r8+rcx*4]
+	call 000000018356A020h
+	mov rdx,rax
+	shr rdx,20h
+	cmp edx,esi
+	cmovbe edx,esi
+	cmp eax,esi
+	cmovae eax,esi
+	xor r8d,r8d
+	mov ecx,eax
+	call 000000018356A010h
+	lea ecx,[rbx+rbp]
+	inc r14d
+	movsxd rdx,ecx
+	mov rcx,[rdi]
+	mov r8,rcx
+	mov [rcx+rdx*4],eax
+	lea eax,[rbx+r12]
+	movsxd rcx,eax
+	mov edx,r13d
+	lea eax,[rbx+r12]
+	or edx,[r8+rcx*4+8]
+	movsxd rcx,eax
+	mov [r8+rcx*4+8],edx
+	cmp r14d,r15d
+	jle short 000000018356A290h
+	mov rbp,[rsp+20h]
+	mov ebx,[rsp+88h]
+	mov r12d,[rsp+90h]
+	add rbp,8
+	inc esi
+	mov [rsp+20h],rbp
+	cmp esi,[rsp+0A0h]
+	jl near ptr 000000018356A1F3h
+	movaps xmm6,[rsp+30h]
+	mov r15,[rsp+40h]
+	mov r14,[rsp+48h]
+	mov r13,[rsp+50h]
+	mov rbp,[rsp+80h]
+	add rsp,58h
+	pop r12
+	pop rdi
+	pop rsi
+	pop rbx
+	ret
+
+ISIL:
+	001 Move rax, rsp
+	002 Move [rax+24], r8
+	003 Move [rax+16], rdx
+	004 ShiftStack -8
+	005 Move stack:0x0, rbx
+	006 ShiftStack -8
+	007 Move stack:0x0, rsi
+	008 ShiftStack -8
+	009 Move stack:0x0, rdi
+	010 ShiftStack -8
+	011 Move stack:0x0, r12
+	012 ShiftStack -88
+	013 Move rsi, r9
+	014 Move r12, r8
+	015 Move rbx, rdx
+	016 Move rdi, rcx
+	017 Compare rsi, stack:0xA0
+	018 JumpIfGreaterOrEqual {131}
+	019 Move [rax+8], rbp
+	020 Move rbp, stack:0xB0
+	021 Move [rax-40], r13
+	022 Add rbp, rbp, rsi
+	023 Move [rax-48], r14
+	024 ShiftLeft rbp, 3
+	025 Move [rax-56], r15
+	026 Move stack:0x20, rbp
+	027 Move [rax-72], xmm6
+	028 Compare [rdi+64], 0
+	029 Move rax, [rdi+16]
+	030 Move xmm0, [rax+rbp]
+	031 Move xmm6, [rax+4+rbp]
+	032 JumpIfNotEqual {34}
+	033 Call 0x183430500, rcx, rdx, r8, r9
+	034 Multiply xmm0, xmm0, [rdi+32]
+	035 Move r14, rbx
+	036 Add xmm0, xmm0, [rdi+36]
+	037 NotImplemented "cvttss2si eax,xmm0"
+	038 Compare rax, rbx
+	039 JumpIfLessOrEqual {41}
+	040 Move r14, rax
+	041 Nop 
+	042 Compare [rdi+64], 0
+	043 JumpIfNotEqual {47}
+	044 Move xmm0, xmm6
+	045 Call 0x183430500, rcx, rdx, r8, r9
+	046 Move xmm6, xmm0
+	047 Multiply xmm6, xmm6, [rdi+32]
+	048 Move r15, r12
+	049 Move r13, 1
+	050 Add xmm6, xmm6, [rdi+36]
+	051 NotImplemented "cvttss2si eax,xmm6"
+	052 Compare rax, r12
+	053 JumpIfGreaterOrEqual {55}
+	054 Move r15, rax
+	055 Nop 
+	056 Move rax, rsi
+	057 Move TEMP, rax
+	058 ShiftRight TEMP, 31
+	059 Compare TEMP, 1
+	060 JumpIfNotEqual {63}
+	061 Move rdx, 0xFFFFFFFF
+	062 Goto {64}
+	063 Move rdx, 0
+	064 Nop 
+	065 And rdx, rdx, 31
+	066 Add rax, rax, rdx
+	067 Move r12, rax
+	068 And rax, rax, 31
+	069 Subtract rax, rax, rdx
+	070 ShiftRight r12, 5
+	071 And rax, rax, 31
+	072 Move rcx, rax
+	073 ShiftLeft r13, rcx
+	074 Compare r14, r15
+	075 JumpIfGreater {120}
+	076 Move r8, [rdi]
+	077 Move rbp, stack:0xA8
+	078 Nop 
+	079 Nop 
+	080 Move rax, [rdi+44]
+	081 Move rdx, 0
+	082 Move rbx, stack:0xB8
+	083 Add rax, rax, 2
+	084 Add rbx, rbx, r14
+	085 Multiply rbx, rbx, rax
+	086 LoadAddress rax, [rbx+rbp]
+	087 Move rcx, rax
+	088 Move rcx, [r8+rcx*4]
+	089 Call ZBinningJob.DecodeHeader, rcx, rdx
+	090 Move rdx, rax
+	091 ShiftRight rdx, 32
+	092 Compare rdx, rsi
+	093 JumpIfGreater {95}
+	094 Move rdx, rsi
+	095 Nop 
+	096 Compare rax, rsi
+	097 JumpIfLess {99}
+	098 Move rax, rsi
+	099 Nop 
+	100 Move r8, 0
+	101 Move rcx, rax
+	102 Call ZBinningJob.EncodeHeader, rcx, rdx, r8
+	103 LoadAddress rcx, [rbx+rbp]
+	104 Add r14, r14, 1
+	105 Move rdx, rcx
+	106 Move rcx, [rdi]
+	107 Move r8, rcx
+	108 Move [rcx+rdx*4], rax
+	109 LoadAddress rax, [rbx+r12]
+	110 Move rcx, rax
+	111 Move rdx, r13
+	112 LoadAddress rax, [rbx+r12]
+	113 Or rdx, rdx, [r8+8+rcx*4]
+	114 Move rcx, rax
+	115 Move [r8+8+rcx*4], rdx
+	116 Compare r14, r15
+	117 JumpIfLessOrEqual {80}
+	118 Move rbp, stack:0x20
+	119 Move rbx, stack:0x88
+	120 Move r12, stack:0x90
+	121 Add rbp, rbp, 8
+	122 Add rsi, rsi, 1
+	123 Move stack:0x20, rbp
+	124 Compare rsi, stack:0xA0
+	125 JumpIfLess {28}
+	126 Move xmm6, stack:0x30
+	127 Move r15, stack:0x40
+	128 Move r14, stack:0x48
+	129 Move r13, stack:0x50
+	130 Move rbp, stack:0x80
+	131 ShiftStack 88
+	132 Move r12, stack:0x0
+	133 ShiftStack 8
+	134 Move rdi, stack:0x0
+	135 ShiftStack 8
+	136 Move rsi, stack:0x0
+	137 ShiftStack 8
+	138 Move rbx, stack:0x0
+	139 ShiftStack 8
+	140 Return 
+

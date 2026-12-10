@@ -1,0 +1,99 @@
+Type: UnityEngine.UIElements.ClickDetector+ButtonClickStatus
+
+Method: System.Void Reset()
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	xor r9d,r9d
+	mov rbx,rcx
+	cmp [184F26B80h],r9d
+	mov [rcx+10h],r9
+	je short 0000000183983EA2h
+	lea r8,[rcx+10h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000183983E91h
+	cmp [184F24F16h],r9b
+	mov [rbx+30h],r9d
+	mov [rbx+28h],r9
+	jne short 0000000183983ECBh
+	lea rcx,[184D4B2E8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F24F16h],1
+	mov rax,[184D4B2E8h]
+	mov rcx,[rax+0B8h]
+	movsd xmm0,qword ptr [rcx]
+	mov eax,[rcx+8]
+	movsd qword ptr [rbx+18h],xmm0
+	mov [rbx+20h],eax
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move r9, 0
+	005 Move rbx, rcx
+	006 Compare [0x184F26B80], r9
+	007 Move [rcx+16], r9
+	008 JumpIfEqual {28}
+	009 LoadAddress r8, [rcx+16]
+	010 ShiftRight r8, 12
+	011 LoadAddress rcx, [0x184F85C40]
+	012 And r8, r8, 0x1FFFFF
+	013 Move rax, r8
+	014 ShiftRight rax, 6
+	015 And r8, r8, 63
+	016 LoadAddress rdx, [rcx+rax*8]
+	017 Nop 
+	018 Move rax, [rdx]
+	019 Move rcx, rax
+	020 NotImplemented "bts rcx,r8"
+	021 Compare rax, [rdx]
+	022 JumpIfNotEqual {25}
+	023 Move [rdx], rcx
+	024 Goto {26}
+	025 Move rax, [rdx]
+	026 Nop 
+	027 JumpIfNotEqual {18}
+	028 Compare [0x184F24F16], r9
+	029 Move [rbx+48], r9
+	030 Move [rbx+40], r9
+	031 JumpIfNotEqual {36}
+	032 LoadAddress rcx, [0x184D4B2E8]
+	033 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	034 Or stack:0x0, stack:0x0, 0
+	035 Move [0x184F24F16], 1
+	036 Move rax, typeof(UnityEngine.Vector3)
+	037 Move rcx, [rax+184]
+	038 Move xmm0, [rcx]
+	039 Move rax, [rcx+8]
+	040 Move [rbx+24], xmm0
+	041 Move [rbx+32], rax
+	042 ShiftStack 32
+	043 Move rbx, stack:0x0
+	044 ShiftStack 8
+	045 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

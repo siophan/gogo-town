@@ -1,0 +1,11 @@
+using Core.Common;using Core.Sandbox;using Core.Guide;using Core.Localization;using Core.UI.Visuals.Notifications;using Core.Utils;
+namespace GGT.Recovery.States {public static class RestoredGuideUnlockCodex {
+ const string T="Core.Guide.GuideCollection", I=T+"/Instance";
+ [Restores(T+"/GuideEntry","get_DebugName")]public static string Keyword(ref GuideCollection.GuideEntry self)=>self.Keyword;
+ [Restores(I,"IsUnlocked")]public static bool InstanceUnlocked(GuideCollection.Instance self,UID a_id)=>SandboxModeHelper.IsSandboxMode||GuideCollection.Instance.__f_m_unlockedList(self).Contains(a_id);
+ [Restores(I,"AddUnlock")]public static bool Add(GuideCollection.Instance self,UID a_uid){var unlocked=GuideCollection.Instance.__f_m_unlockedList(self);if(unlocked.Contains(a_uid))return false;unlocked.Add(a_uid);GuideCollection.Instance.__f_m_unseen(self).Add(a_uid);return true;}
+ [Restores(T,"IsUnlocked")]public static bool Unlocked(GuideCollection self,UID a_uid,ref GuideCollection.Instance a_instance){if(a_instance.IsUnlocked(a_uid))return true;foreach(var item in self.m_defaultUnlocks)if(item.ItemId==a_uid)return true;return false;}
+ [Restores(T,"Unlock")]public static bool UnlockId(GuideCollection self,UID a_uid,ref GuideCollection.Instance a_instance,bool a_silent){if(!self.TryGetValue(a_uid,out var entry)||self.IsUnlocked(a_uid,ref a_instance))return false;bool added=a_instance.AddUnlock(a_uid);if(added&&!a_silent)self.TryTriggerNotification(entry);return added;}
+ [Restores(T,"Unlock")]public static bool UnlockKeyword(GuideCollection self,string a_keyWord,ref GuideCollection.Instance a_instance){for(int i=0;i<self.NumItems;i++){var item=self.GetItemAt(i);if(item.DebugName!=a_keyWord)continue;UID id=item.ID;if(self.IsUnlocked(id,ref a_instance))return false;bool added=a_instance.AddUnlock(id);if(added&&self.TryGetValue(id,out var entry))self.TryTriggerNotification(entry);return added;}return false;}
+ [Restores(T,"TryTriggerNotification")]public static void Notify(GuideCollection self,GuideCollection.GuideEntry a_entry){var message=new LocalizedString("Notifications/NewGuideEntry");message.AddParameter("0",a_entry.Title);if(self.m_notificationStyle)self.m_notificationStyle.Trigger(message);else NotificationData.Add(new NotificationStyleSO.TextNotification(message));}
+}}

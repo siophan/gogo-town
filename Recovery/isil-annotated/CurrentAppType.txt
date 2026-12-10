@@ -1,0 +1,33 @@
+Type: CurrentAppType
+  FIELD static +0x0 (0) CurrentAppType.AppType : AppTypeEnum
+
+Method: System.Void .cctor()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F28C7Ah],0
+	jne short 00000001809DE2C5h
+	lea rcx,[184D13A58h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F28C7Ah],1
+	mov rax,[184D13A58h]
+	mov rcx,[rax+0B8h]
+	mov dword ptr [rcx],1
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F28C7A], 0
+	003 JumpIfNotEqual {8}
+	004 LoadAddress rcx, [0x184D13A58]    ; [184D13A58]=TypeInfo:CurrentAppType
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 Move [0x184F28C7A], 1
+	008 Move rax, typeof(CurrentAppType)
+	009 Move rcx, [rax+184]
+	010 Move [rcx], 1
+	011 ShiftStack 40
+	012 Return 
+

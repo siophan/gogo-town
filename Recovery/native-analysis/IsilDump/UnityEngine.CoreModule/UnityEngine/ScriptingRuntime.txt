@@ -1,0 +1,40 @@
+Type: UnityEngine.ScriptingRuntime
+
+Method: System.String[] GetAllUserAssemblies()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[184F3A600h]
+	test rax,rax
+	jne short 00000001837BEE88h
+	lea rcx,[183DDD6D0h]
+	call 00000001804C9E80h
+	test rax,rax
+	je short 00000001837BEE8Fh
+	mov [184F3A600h],rax
+	add rsp,28h
+	jmp rax
+	lea rcx,[183DDD6D0h]
+	call 00000001804C9B20h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001804C78B0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [0x184F3A600]
+	003 Compare rax, 0
+	004 JumpIfNotEqual {10}
+	005 LoadAddress rcx, [0x183DDD6D0]
+	006 Call "InternalCalls_Resolve", rcx, rdx, r8, r9
+	007 Compare rax, 0
+	008 JumpIfEqual {12}
+	009 Move [0x184F3A600], rax
+	010 ShiftStack 40
+	011 CallNoReturn rax
+	012 LoadAddress rcx, [0x183DDD6D0]
+	013 Call 0x1804C9B20, rcx, rdx, r8, r9
+	014 Move rcx, rax
+	015 Move rdx, 0
+	016 Call "il2cpp_vm_exception_raise", rcx, rdx, r8, r9
+

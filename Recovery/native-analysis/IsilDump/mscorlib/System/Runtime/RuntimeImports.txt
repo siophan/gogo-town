@@ -1,0 +1,181 @@
+Type: System.Runtime.RuntimeImports
+
+Method: System.Void RhZeroMemory(ref System.Byte b, System.UInt64 byteLength)
+
+Disassembly:
+	mov r8d,edx
+	xor edx,edx
+	jmp near ptr 00000001805791C0h
+
+ISIL:
+	001 Move r8, rdx
+	002 Move rdx, 0
+	003 Call 0x1805791C0, rcx, rdx, r8, r9
+	004 Return 
+
+Method: System.Void ZeroMemory(System.Void* p, System.UInt32 byteLength)
+
+Disassembly:
+	mov r8d,edx
+	xor edx,edx
+	jmp near ptr 00000001805791C0h
+
+ISIL:
+	001 Move r8, rdx
+	002 Move rdx, 0
+	003 Call 0x1805791C0, rcx, rdx, r8, r9
+	004 Return 
+
+Method: System.Void Memmove(System.Byte* dest, System.Byte* src, System.UInt32 len)
+
+Disassembly:
+	mov r8d,r8d
+	jmp near ptr 0000000180578B20h
+
+ISIL:
+	001 Move r8, r8
+	002 Call 0x180578B20, rcx, rdx, r8, r9
+	003 Return 
+
+Method: System.Void Memmove_wbarrier(System.Byte* dest, System.Byte* src, System.UInt32 len, System.IntPtr type_handle)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rsi
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [r9+0Ah],0Eh
+	lea r10d,[r8*8]
+	mov edi,r8d
+	mov rsi,rdx
+	mov rbx,rcx
+	je short 00000001828772D5h
+	cmp byte ptr [r9+0Ah],1Dh
+	je short 00000001828772D5h
+	cmp byte ptr [r9+0Ah],12h
+	je short 00000001828772D5h
+	cmp byte ptr [r9+0Ah],1Ch
+	je short 00000001828772D5h
+	cmp byte ptr [r9+0Ah],14h
+	je short 00000001828772D5h
+	cmp byte ptr [r9+0Ah],15h
+	jne short 00000001828772BAh
+	mov rax,[r9]
+	mov rcx,[rax]
+	mov eax,[rcx+8]
+	shr eax,1Fh
+	test al,al
+	je short 00000001828772D5h
+	mov dl,1
+	mov rcx,r9
+	call 0000000180513790h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001805145A0h
+	mov r10d,eax
+	imul r10d,edi
+	mov r8d,r10d
+	mov rdx,rsi
+	mov rcx,rbx
+	call 0000000180578B20h
+	cmp dword ptr [184F26B80h],0
+	je short 0000000182877321h
+	shr rbx,0Ch
+	lea rcx,[184F85C40h]
+	and ebx,1FFFFFh
+	mov eax,ebx
+	shr rax,6
+	and ebx,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,rbx
+	lock cmpxchg [rdx],rcx
+	jne short 0000000182877310h
+	mov rbx,[rsp+30h]
+	mov rsi,[rsp+38h]
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -32
+	006 Compare [r9+10], 14
+	007 LoadAddress r10, []
+	008 Move rdi, r8
+	009 Move rsi, rdx
+	010 Move rbx, rcx
+	011 JumpIfEqual {36}
+	012 Compare [r9+10], 29
+	013 JumpIfEqual {36}
+	014 Compare [r9+10], 18
+	015 JumpIfEqual {36}
+	016 Compare [r9+10], 28
+	017 JumpIfEqual {36}
+	018 Compare [r9+10], 20
+	019 JumpIfEqual {36}
+	020 Compare [r9+10], 21
+	021 JumpIfNotEqual {28}
+	022 Move rax, [r9]
+	023 Move rcx, [rax]
+	024 Move rax, [rcx+8]
+	025 ShiftRight rax, 31
+	026 Compare rax, 0
+	027 JumpIfEqual {36}
+	028 Move rdx, 1
+	029 Move rcx, r9
+	030 Call 0x180513790, rcx, rdx, r8, r9
+	031 Move rcx, rax
+	032 Move rdx, 0
+	033 Call 0x1805145A0, rcx, rdx, r8, r9
+	034 Move r10, rax
+	035 Multiply r10, r10, rdi
+	036 Move r8, r10
+	037 Move rdx, rsi
+	038 Move rcx, rbx
+	039 Call 0x180578B20, rcx, rdx, r8, r9
+	040 Compare [0x184F26B80], 0
+	041 JumpIfEqual {61}
+	042 ShiftRight rbx, 12
+	043 LoadAddress rcx, [0x184F85C40]
+	044 And rbx, rbx, 0x1FFFFF
+	045 Move rax, rbx
+	046 ShiftRight rax, 6
+	047 And rbx, rbx, 63
+	048 LoadAddress rdx, [rcx+rax*8]
+	049 Nop 
+	050 Nop 
+	051 Move rax, [rdx]
+	052 Move rcx, rax
+	053 NotImplemented "bts rcx,rbx"
+	054 Compare rax, [rdx]
+	055 JumpIfNotEqual {58}
+	056 Move [rdx], rcx
+	057 Goto {59}
+	058 Move rax, [rdx]
+	059 Nop 
+	060 JumpIfNotEqual {51}
+	061 Move rbx, stack:0x30
+	062 Move rsi, stack:0x38
+	063 ShiftStack 32
+	064 Move rdi, stack:0x0
+	065 ShiftStack 8
+	066 Return 
+
+Method: System.Void _ecvt_s(System.Byte* buffer, System.Int32 sizeInBytes, System.Double value, System.Int32 count, System.Int32* dec, System.Int32* sign)
+
+Disassembly:
+	movsxd rdx,edx
+	jmp near ptr 0000000180553314h
+
+ISIL:
+	001 Move rdx, rdx
+	002 Call 0x180553314, rcx, rdx, r8, r9
+	003 Return 
+

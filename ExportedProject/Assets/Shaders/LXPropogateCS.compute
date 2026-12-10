@@ -1,0 +1,95 @@
+// Recovered from the original LXPropogateCS.asset DXBC (backup: Recovery/backups/shader_standins/lx/).
+// CSLXPropogate SHA256 445239666c50b6ba85f8fe1cf85ec97b0c3d673ae3712da71d610319a27c23a8
+//
+// One propagation step over the LX grid (texture = (readWidth + 2*lxBorder) x (readHeight + 2*lxBorder)).
+//   GI:     WriteLXTexture = lerp(average(centre + 4 neighbours of WriteLXTexture), ReadLXTexture, 0.025)
+//           where each neighbour's colour is attenuated by the height step towards it (.w = height)
+//           and by the sun direction, and the height relaxes towards the higher neighbour.
+//   Direct: WriteDirectLXTexture.rgb = lerp(average(centre + 4 neighbours * 0.995 * height occlusion),
+//           ReadDirectLXTexture.rgb, 0.1), alpha 0.
+// WriteLXTexture / WriteDirectLXTexture are read (neighbourhood) and written in the same dispatch, as in
+// the native kernel.
+#pragma kernel CSLXPropogate
+
+// $Globals (native offsets: readWidth 0, readHeight 4, lxBorder 8, _RealSunDir 16). _RealSunDir is not
+// set by LXDraw: it is the global set by SharedRenderParamsSO.
+uint readWidth;
+uint readHeight;
+int lxBorder;
+float3 _RealSunDir;
+
+Texture2D<float4> ReadLXTexture;
+Texture2D<float4> ReadDirectLXTexture;
+RWTexture2D<float4> WriteLXTexture;
+RWTexture2D<float4> WriteDirectLXTexture;
+
+// 8x8 group plus a one-texel apron = 10x10 tiles. Native: three groupshared arrays of 10 rows x 10
+// elements (16-byte stride); the direct tile only ever stores/loads .xyz, so it is float3 here.
+groupshared float4 gsLX[10][10];
+groupshared float3 gsDirect[10][10];
+groupshared float4 gsRead[10][10];
+
+void LoadTile(uint index, int2 tileOrigin) {
+    uint row = index / 10;
+    uint column = index % 10;
+    int2 p = tileOrigin + int2(column, row);
+    int2 lxMax = int2(readWidth, readHeight) - 1 + 2 * lxBorder;
+    int2 innerMin = int2(lxBorder, lxBorder);
+    int2 innerMax = int2(readWidth, readHeight) - 1 + lxBorder;
+    int2 lxTexel = min(max(p, int2(0, 0)), lxMax);
+    int2 innerTexel = min(max(p, innerMin), innerMax);
+    gsLX[row][column] = WriteLXTexture[lxTexel];
+    gsDirect[row][column] = WriteDirectLXTexture[innerTexel].xyz;
+    gsRead[row][column] = ReadLXTexture.Load(int3(innerTexel, 0));
+}
+
+// Neighbour contribution (the native kernel inlines this four times).
+void AddNeighbour(float4 centreLX, float centreReadHeight, float4 neighbourLX, float neighbourReadHeight,
+                  float3 neighbourDirect, float sunFactor, inout float4 sumLX, inout float3 sumDirect) {
+    float occlusion = saturate(centreLX.w - neighbourLX.w) * sunFactor;
+    float heightMax = max(centreLX.w, neighbourLX.w);
+    float4 contribution;
+    contribution.w = (centreLX.w - heightMax) * 0.85f + heightMax;
+    contribution.xyz = neighbourLX.xyz - occlusion * neighbourLX.xyz;
+    sumLX += contribution;
+    float directOcclusion = saturate((centreReadHeight - neighbourReadHeight - 0.5f) * 16.0f);
+    sumDirect += neighbourDirect * 0.995f * (1.0f - directOcclusion * 0.5f);
+}
+
+[numthreads(8, 8, 1)]
+void CSLXPropogate(uint3 groupID : SV_GroupID, uint3 groupThreadID : SV_GroupThreadID, uint3 threadID : SV_DispatchThreadID) {
+    int2 tileOrigin = int2(groupID.xy * 8) + lxBorder - 1;
+    uint flatIndex = groupThreadID.y * 8 + groupThreadID.x;
+    LoadTile(flatIndex, tileOrigin);
+    if (flatIndex + 64 < 100) LoadTile(flatIndex + 64, tileOrigin);
+    GroupMemoryBarrierWithGroupSync();
+
+    if (threadID.x >= readWidth || threadID.y >= readHeight) return;
+    int2 texel = int2(threadID.xy) + lxBorder;
+    uint cx = groupThreadID.x + 1;
+    uint cy = groupThreadID.y + 1;
+
+    float4 centreRead = gsRead[cy][cx];
+    float4 centreLX = gsLX[cy][cx];
+    float3 readDirect = ReadDirectLXTexture.Load(int3(texel, 0)).xyz;
+
+    float4 sumLX = centreLX;
+    float3 sumDirect = gsDirect[cy][cx];
+    // +x neighbour, attenuated by saturate(1 - sun.x)
+    AddNeighbour(centreLX, centreRead.w, gsLX[cy][cx + 1], gsRead[cy][cx + 1].w, gsDirect[cy][cx + 1],
+                 saturate(1.0f - _RealSunDir.x), sumLX, sumDirect);
+    // -y neighbour, saturate(1 + sun.z)
+    AddNeighbour(centreLX, centreRead.w, gsLX[cy - 1][cx], gsRead[cy - 1][cx].w, gsDirect[cy - 1][cx],
+                 saturate(1.0f + _RealSunDir.z), sumLX, sumDirect);
+    // -x neighbour, saturate(1 + sun.x)
+    AddNeighbour(centreLX, centreRead.w, gsLX[cy][cx - 1], gsRead[cy][cx - 1].w, gsDirect[cy][cx - 1],
+                 saturate(1.0f + _RealSunDir.x), sumLX, sumDirect);
+    // +y neighbour, saturate(1 - sun.z)
+    AddNeighbour(centreLX, centreRead.w, gsLX[cy + 1][cx], gsRead[cy + 1][cx].w, gsDirect[cy + 1][cx],
+                 saturate(1.0f - _RealSunDir.z), sumLX, sumDirect);
+
+    float4 averageLX = sumLX * 0.2f;
+    float3 averageDirect = sumDirect * 0.2f;
+    WriteLXTexture[texel] = averageLX + (centreRead - averageLX) * 0.025f;
+    WriteDirectLXTexture[texel] = float4(averageDirect + (readDirect - averageDirect) * 0.1f, 0.0f);
+}

@@ -1,0 +1,4533 @@
+Type: System.Char
+
+Method: System.Boolean IsLatin1(System.Char ch)
+
+Disassembly:
+	mov eax,0FFh
+	cmp cx,ax
+	setbe al
+	ret
+
+ISIL:
+	001 Move rax, 255
+	002 Compare rcx, rax
+	003 NotImplemented "setbe al"
+	004 Return rax
+
+Method: System.Boolean IsAscii(System.Char ch)
+
+Disassembly:
+	cmp cx,7Fh
+	setbe al
+	ret
+
+ISIL:
+	001 Compare rcx, 127
+	002 NotImplemented "setbe al"
+	003 Return rax
+
+Method: System.Globalization.UnicodeCategory GetLatin1UnicodeCategory(System.Char ch)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mov rax,[184F250F8h]
+	movzx ebx,cx
+	cmp dword ptr [rax+0E4h],0
+	jne short 000000018295DC28h
+	mov rcx,rax
+	call 00000001804C1100h
+	mov rax,[184F250F8h]
+	mov rax,[rax+0B8h]
+	mov rdx,[rax]
+	test rdx,rdx
+	je short 000000018295DC47h
+	cmp ebx,[rdx+18h]
+	jae short 000000018295DC4Dh
+	movzx eax,byte ptr [rbx+rdx+20h]
+	add rsp,20h
+	pop rbx
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rax, [0x184F250F8]
+	005 Move rbx, rcx
+	006 Compare [rax+228], 0
+	007 JumpIfNotEqual {11}
+	008 Move rcx, rax
+	009 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	010 Move rax, [0x184F250F8]
+	011 Move rax, [rax+184]
+	012 Move rdx, [rax]
+	013 Compare rdx, 0
+	014 JumpIfEqual {22}
+	015 Compare rbx, [rdx+24]
+	016 JumpIfGreaterOrEqual {24}
+	017 Move rax, [rbx+32+rdx]
+	018 ShiftStack 32
+	019 Move rbx, stack:0x0
+	020 ShiftStack 8
+	021 Return rax
+	022 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	023 Interrupt 
+	024 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	movzx eax,word ptr [rcx]
+	movzx ecx,word ptr [rcx]
+	shl eax,10h
+	or eax,ecx
+	ret
+
+ISIL:
+	001 Move rax, [rcx]
+	002 Move rcx, [rcx]
+	003 ShiftLeft rax, 16
+	004 Or rax, rax, rcx
+	005 Return rax
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	sub rsp,28h
+	mov r8,rdx
+	mov r9,rcx
+	test rdx,rdx
+	je short 000000018295DCB2h
+	mov rdx,[184F250F8h]
+	xor eax,eax
+	cmp [r8],rdx
+	cmove rax,r8
+	test rax,rax
+	je short 000000018295DCB2h
+	mov rcx,[r8]
+	mov rax,[rdx+40h]
+	cmp [rcx+40h],rax
+	jne short 000000018295DCB9h
+	movzx eax,word ptr [r8+10h]
+	cmp [r9],ax
+	sete al
+	add rsp,28h
+	ret
+	xor al,al
+	add rsp,28h
+	ret
+	mov rcx,r8
+	call 00000001804BB150h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move r8, rdx
+	003 Move r9, rcx
+	004 Compare rdx, 0
+	005 JumpIfEqual {23}
+	006 Move rdx, [0x184F250F8]
+	007 Move rax, 0
+	008 Compare [r8], rdx
+	009 JumpIfNotEqual {11}
+	010 Move rax, r8
+	011 Nop 
+	012 Compare rax, 0
+	013 JumpIfEqual {23}
+	014 Move rcx, [r8]
+	015 Move rax, [rdx+64]
+	016 Compare [rcx+64], rax
+	017 JumpIfNotEqual {26}
+	018 Move rax, [r8+16]
+	019 Compare [r9], rax
+	020 NotImplemented "sete al"
+	021 ShiftStack 40
+	022 Return rax
+	023 Move rax, 0
+	024 ShiftStack 40
+	025 Return rax
+	026 Move rcx, r8
+	027 Call 0x1804BB150, rcx, rdx, r8, r9
+
+Method: System.Boolean Equals(System.Char obj)
+
+Disassembly:
+	cmp [rcx],dx
+	sete al
+	ret
+
+ISIL:
+	001 Compare [rcx], rdx
+	002 NotImplemented "sete al"
+	003 Return rax
+
+Method: System.Int32 CompareTo(System.Object value)
+
+Disassembly:
+	sub rsp,28h
+	mov r8,rdx
+	mov r9,rcx
+	test rdx,rdx
+	je short 000000018295DD21h
+	mov rdx,[184F250F8h]
+	xor eax,eax
+	cmp [r8],rdx
+	cmove rax,r8
+	test rax,rax
+	je short 000000018295DD34h
+	mov rcx,[r8]
+	mov rax,[rdx+40h]
+	cmp [rcx+40h],rax
+	jne short 000000018295DD2Bh
+	movzx ecx,word ptr [r8+10h]
+	movzx eax,word ptr [r9]
+	sub eax,ecx
+	add rsp,28h
+	ret
+	mov eax,1
+	add rsp,28h
+	ret
+	mov rcx,r8
+	call 00000001804BB150h
+	int 3
+	lea rcx,[184D474D0h]
+	mov [rsp+20h],rbx
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D15BF8h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rdx,rax
+	xor r8d,r8d
+	mov rcx,rbx
+	call 00000001829597C0h
+	lea rcx,[184D15BC0h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+	mov rbx,[rsp+20h]
+
+ISIL:
+	001 ShiftStack -40
+	002 Move r8, rdx
+	003 Move r9, rcx
+	004 Compare rdx, 0
+	005 JumpIfEqual {23}
+	006 Move rdx, [0x184F250F8]
+	007 Move rax, 0
+	008 Compare [r8], rdx
+	009 JumpIfNotEqual {11}
+	010 Move rax, r8
+	011 Nop 
+	012 Compare rax, 0
+	013 JumpIfEqual {29}
+	014 Move rcx, [r8]
+	015 Move rax, [rdx+64]
+	016 Compare [rcx+64], rax
+	017 JumpIfNotEqual {26}
+	018 Move rcx, [r8+16]
+	019 Move rax, [r9]
+	020 Subtract rax, rax, rcx
+	021 ShiftStack 40
+	022 Return rax
+	023 Move rax, 1
+	024 ShiftStack 40
+	025 Return rax
+	026 Move rcx, r8
+	027 Call 0x1804BB150, rcx, rdx, r8, r9
+	028 Interrupt 
+	029 LoadAddress rcx, [0x184D474D0]
+	030 Move stack:0x20, rbx
+	031 Call 0x1804BA560, rcx, rdx, r8, r9
+	032 Move rcx, rax
+	033 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	034 LoadAddress rcx, [0x184D15BF8]
+	035 Move rbx, rax
+	036 Call 0x1804BA560, rcx, rdx, r8, r9
+	037 Move rdx, rax
+	038 Move r8, 0
+	039 Move rcx, rbx
+	040 Call 0x1829597C0, rcx, rdx
+	041 LoadAddress rcx, [0x184D15BC0]
+	042 Call 0x1804BA560, rcx, rdx, r8, r9
+	043 Move rdx, rax
+	044 Move rcx, rbx
+	045 Call 0x1804BA980, rcx, rdx, r8, r9
+	046 Move rbx, stack:0x20
+
+Method: System.Int32 CompareTo(System.Char value)
+
+Disassembly:
+	movzx eax,word ptr [rcx]
+	movzx ecx,dx
+	sub eax,ecx
+	ret
+
+ISIL:
+	001 Move rax, [rcx]
+	002 Move rcx, rdx
+	003 Subtract rax, rax, rcx
+	004 Return rax
+
+Method: System.String ToString()
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	movzx ebx,word ptr [rcx]
+	mov rcx,[184F250F8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295DDBEh
+	call 00000001804C1100h
+	xor edx,edx
+	movzx ecx,bx
+	add rsp,20h
+	pop rbx
+	jmp near ptr 000000018280AAA0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rbx, [rcx]
+	005 Move rcx, [0x184F250F8]
+	006 Compare [rcx+228], 0
+	007 JumpIfNotEqual {9}
+	008 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	009 Move rdx, 0
+	010 Move rcx, rbx
+	011 ShiftStack 32
+	012 Move rbx, stack:0x0
+	013 ShiftStack 8
+	014 Call 0x18280AAA0, rcx, rdx
+	015 Return rax
+
+Method: System.String ToString(System.IFormatProvider provider)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	movzx ebx,word ptr [rcx]
+	mov rcx,[184F250F8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295DDBEh
+	call 00000001804C1100h
+	xor edx,edx
+	movzx ecx,bx
+	add rsp,20h
+	pop rbx
+	jmp near ptr 000000018280AAA0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rbx, [rcx]
+	005 Move rcx, [0x184F250F8]
+	006 Compare [rcx+228], 0
+	007 JumpIfNotEqual {9}
+	008 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	009 Move rdx, 0
+	010 Move rcx, rbx
+	011 ShiftStack 32
+	012 Move rbx, stack:0x0
+	013 ShiftStack 8
+	014 Call 0x18280AAA0, rcx, rdx
+	015 Return rax
+
+Method: System.String ToString(System.Char c)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rsi
+	push rdi
+	sub rsp,20h
+	mov rbx,[184F25100h]
+	movzx esi,cx
+	mov ecx,1Ch
+	xor edx,edx
+	call 00000001805391C0h
+	mov rdi,rax
+	mov [rax],rbx
+	xor eax,eax
+	mov [rdi+8],rax
+	lock inc qword ptr [184F26270h]
+	test byte ptr [184F25370h],80h
+	mov dword ptr [rdi+10h],1
+	mov [rdi+16h],ax
+	je short 000000018280AAFCh
+	mov rdx,[184F25100h]
+	mov rcx,rdi
+	call 00000001804CAF40h
+	test rdi,rdi
+	je short 000000018280AB18h
+	mov rbx,[rsp+30h]
+	mov rax,rdi
+	mov [rdi+14h],si
+	mov rsi,[rsp+38h]
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -32
+	006 Move rbx, [0x184F25100]
+	007 Move rsi, rcx
+	008 Move rcx, 28
+	009 Move rdx, 0
+	010 Call 0x1805391C0, rcx, rdx, r8, r9
+	011 Move rdi, rax
+	012 Move [rax], rbx
+	013 Move rax, 0
+	014 Move [rdi+8], rax
+	015 Add [0x184F26270], [0x184F26270], 1
+	016 Compare [0x184F25370], 128
+	017 Move [rdi+16], 1
+	018 Move [rdi+22], rax
+	019 JumpIfEqual {23}
+	020 Move rdx, [0x184F25100]
+	021 Move rcx, rdi
+	022 Call 0x1804CAF40, rcx, rdx, r8, r9
+	023 Compare rdi, 0
+	024 JumpIfEqual {33}
+	025 Move rbx, stack:0x30
+	026 Move rax, rdi
+	027 Move [rdi+20], rsi
+	028 Move rsi, stack:0x38
+	029 ShiftStack 32
+	030 Move rdi, stack:0x0
+	031 ShiftStack 8
+	032 Return rax
+	033 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Char Parse(System.String s)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	test rcx,rcx
+	je short 000000018295DDEBh
+	cmp dword ptr [rcx+10h],1
+	jne short 000000018295DE34h
+	movzx eax,word ptr [rcx+14h]
+	add rsp,20h
+	pop rbx
+	ret
+	lea rcx,[184D47738h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D017F8h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rdx,rax
+	xor r8d,r8d
+	mov rcx,rbx
+	call 0000000182959CA0h
+	lea rcx,[184D15BB8h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+	int 3
+	lea rcx,[184CFB2F8h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D15BD8h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rdx,rax
+	xor r8d,r8d
+	mov rcx,rbx
+	call 00000001829E00D0h
+	lea rcx,[184D15BB8h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare rcx, 0
+	005 JumpIfEqual {13}
+	006 Compare [rcx+16], 1
+	007 JumpIfNotEqual {30}
+	008 Move rax, [rcx+20]
+	009 ShiftStack 32
+	010 Move rbx, stack:0x0
+	011 ShiftStack 8
+	012 Return rax
+	013 LoadAddress rcx, [0x184D47738]
+	014 Call 0x1804BA560, rcx, rdx, r8, r9
+	015 Move rcx, rax
+	016 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	017 LoadAddress rcx, [0x184D017F8]
+	018 Move rbx, rax
+	019 Call 0x1804BA560, rcx, rdx, r8, r9
+	020 Move rdx, rax
+	021 Move r8, 0
+	022 Move rcx, rbx
+	023 Call ArgumentNullException..ctor, rcx, rdx
+	024 LoadAddress rcx, [0x184D15BB8]
+	025 Call 0x1804BA560, rcx, rdx, r8, r9
+	026 Move rdx, rax
+	027 Move rcx, rbx
+	028 Call 0x1804BA980, rcx, rdx, r8, r9
+	029 Interrupt 
+	030 LoadAddress rcx, [0x184CFB2F8]
+	031 Call 0x1804BA560, rcx, rdx, r8, r9
+	032 Move rcx, rax
+	033 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	034 LoadAddress rcx, [0x184D15BD8]
+	035 Move rbx, rax
+	036 Call 0x1804BA560, rcx, rdx, r8, r9
+	037 Move rdx, rax
+	038 Move r8, 0
+	039 Move rcx, rbx
+	040 Call 0x1829E00D0, rcx, rdx
+	041 LoadAddress rcx, [0x184D15BB8]
+	042 Call 0x1804BA560, rcx, rdx, r8, r9
+	043 Move rdx, rax
+	044 Move rcx, rbx
+	045 Call 0x1804BA980, rcx, rdx, r8, r9
+
+Method: System.Boolean TryParse(System.String s, out System.Char result)
+
+Disassembly:
+	xor eax,eax
+	mov [rdx],ax
+	test rcx,rcx
+	je short 000000018295DE99h
+	cmp dword ptr [rcx+10h],1
+	jne short 000000018295DE99h
+	movzx eax,word ptr [rcx+14h]
+	mov [rdx],ax
+	mov al,1
+	ret
+
+ISIL:
+	001 Move rax, 0
+	002 Move [rdx], rax
+	003 Compare rcx, 0
+	004 JumpIfEqual {10}
+	005 Compare [rcx+16], 1
+	006 JumpIfNotEqual {10}
+	007 Move rax, [rcx+20]
+	008 Move [rdx], rax
+	009 Move rax, 1
+	010 Return rax
+
+Method: System.Boolean IsDigit(System.Char c)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	movzx ebx,cx
+	mov rcx,[184F250F8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295DEBEh
+	call 00000001804C1100h
+	mov eax,0FFh
+	cmp bx,ax
+	jbe short 000000018295DEDDh
+	mov ecx,ebx
+	xor edx,edx
+	call 00000001829178F0h
+	cmp eax,8
+	sete al
+	add rsp,20h
+	pop rbx
+	ret
+	cmp ebx,30h
+	jae short 000000018295DEEAh
+	xor al,al
+	add rsp,20h
+	pop rbx
+	ret
+	cmp ebx,39h
+	setbe al
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rbx, rcx
+	005 Move rcx, [0x184F250F8]
+	006 Compare [rcx+228], 0
+	007 JumpIfNotEqual {9}
+	008 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	009 Move rax, 255
+	010 Compare rbx, rax
+	011 JumpIfLessOrEqual {21}
+	012 Move rcx, rbx
+	013 Move rdx, 0
+	014 Call CharUnicodeInfo.GetUnicodeCategory, rcx, rdx
+	015 Compare rax, 8
+	016 NotImplemented "sete al"
+	017 ShiftStack 32
+	018 Move rbx, stack:0x0
+	019 ShiftStack 8
+	020 Return rax
+	021 Compare rbx, 48
+	022 JumpIfGreaterOrEqual {28}
+	023 Move rax, 0
+	024 ShiftStack 32
+	025 Move rbx, stack:0x0
+	026 ShiftStack 8
+	027 Return rax
+	028 Compare rbx, 57
+	029 NotImplemented "setbe al"
+	030 ShiftStack 32
+	031 Move rbx, stack:0x0
+	032 ShiftStack 8
+	033 Return rax
+
+Method: System.Boolean CheckLetter(System.Globalization.UnicodeCategory uc)
+
+Disassembly:
+	cmp ecx,4
+	setbe al
+	ret
+
+ISIL:
+	001 Compare rcx, 4
+	002 NotImplemented "setbe al"
+	003 Return rax
+
+Method: System.Boolean IsLetter(System.Char c)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	movzx ebx,cx
+	mov rcx,[184F250F8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295DF35h
+	call 00000001804C1100h
+	mov rcx,[184F250F8h]
+	mov eax,0FFh
+	cmp bx,ax
+	jbe short 000000018295DF6Bh
+	mov ecx,ebx
+	xor edx,edx
+	call 00000001829178F0h
+	mov rcx,[184F250F8h]
+	mov ebx,eax
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295DF5Fh
+	call 00000001804C1100h
+	cmp ebx,4
+	setbe al
+	add rsp,20h
+	pop rbx
+	ret
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295DF80h
+	call 00000001804C1100h
+	mov rcx,[184F250F8h]
+	cmp ebx,7Fh
+	jbe short 000000018295DFA9h
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295DF93h
+	call 00000001804C1100h
+	xor edx,edx
+	movzx ecx,bx
+	call 000000018295DC00h
+	cmp eax,4
+	setbe al
+	add rsp,20h
+	pop rbx
+	ret
+	or bx,20h
+	cmp bx,61h
+	jae short 000000018295DFBBh
+	xor al,al
+	add rsp,20h
+	pop rbx
+	ret
+	cmp bx,7Ah
+	setbe al
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rbx, rcx
+	005 Move rcx, [0x184F250F8]
+	006 Compare [rcx+228], 0
+	007 JumpIfNotEqual {10}
+	008 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	009 Move rcx, [0x184F250F8]
+	010 Move rax, 255
+	011 Compare rbx, rax
+	012 JumpIfLessOrEqual {27}
+	013 Move rcx, rbx
+	014 Move rdx, 0
+	015 Call CharUnicodeInfo.GetUnicodeCategory, rcx, rdx
+	016 Move rcx, [0x184F250F8]
+	017 Move rbx, rax
+	018 Compare [rcx+228], 0
+	019 JumpIfNotEqual {21}
+	020 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	021 Compare rbx, 4
+	022 NotImplemented "setbe al"
+	023 ShiftStack 32
+	024 Move rbx, stack:0x0
+	025 ShiftStack 8
+	026 Return rax
+	027 Compare [rcx+228], 0
+	028 JumpIfNotEqual {31}
+	029 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	030 Move rcx, [0x184F250F8]
+	031 Compare rbx, 127
+	032 JumpIfLessOrEqual {45}
+	033 Compare [rcx+228], 0
+	034 JumpIfNotEqual {36}
+	035 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	036 Move rdx, 0
+	037 Move rcx, rbx
+	038 Call Char.GetLatin1UnicodeCategory, rcx, rdx
+	039 Compare rax, 4
+	040 NotImplemented "setbe al"
+	041 ShiftStack 32
+	042 Move rbx, stack:0x0
+	043 ShiftStack 8
+	044 Return rax
+	045 Or rbx, rbx, 32
+	046 Compare rbx, 97
+	047 JumpIfGreaterOrEqual {53}
+	048 Move rax, 0
+	049 ShiftStack 32
+	050 Move rbx, stack:0x0
+	051 ShiftStack 8
+	052 Return rax
+	053 Compare rbx, 122
+	054 NotImplemented "setbe al"
+	055 ShiftStack 32
+	056 Move rbx, stack:0x0
+	057 ShiftStack 8
+	058 Return rax
+
+Method: System.Boolean IsWhiteSpaceLatin1(System.Char c)
+
+Disassembly:
+	cmp cx,20h
+	je short 000000018295DFF7h
+	movzx eax,cx
+	sub eax,9
+	cmp eax,4
+	jbe short 000000018295DFF7h
+	mov eax,0A0h
+	cmp cx,ax
+	je short 000000018295DFF7h
+	mov eax,85h
+	cmp cx,ax
+	sete al
+	ret
+	mov al,1
+	ret
+
+ISIL:
+	001 Compare rcx, 32
+	002 JumpIfEqual {14}
+	003 Move rax, rcx
+	004 Subtract rax, rax, 9
+	005 Compare rax, 4
+	006 JumpIfLessOrEqual {14}
+	007 Move rax, 160
+	008 Compare rcx, rax
+	009 JumpIfEqual {14}
+	010 Move rax, 133
+	011 Compare rcx, rax
+	012 NotImplemented "sete al"
+	013 Return rax
+	014 Move rax, 1
+	015 Return rax
+
+Method: System.Boolean IsWhiteSpace(System.Char c)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	movzx ebx,cx
+	mov rcx,[184F250F8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295E025h
+	call 00000001804C1100h
+	mov rcx,[184F250F8h]
+	mov eax,0FFh
+	cmp bx,ax
+	jbe short 000000018295E047h
+	mov ecx,ebx
+	xor edx,edx
+	call 00000001829178F0h
+	sub eax,0Bh
+	cmp eax,2
+	setbe al
+	add rsp,20h
+	pop rbx
+	ret
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295E055h
+	call 00000001804C1100h
+	cmp ebx,20h
+	je short 000000018295E07Dh
+	lea eax,[rbx-9]
+	cmp eax,4
+	jbe short 000000018295E07Dh
+	mov eax,0A0h
+	cmp bx,ax
+	je short 000000018295E07Dh
+	mov eax,85h
+	cmp bx,ax
+	sete al
+	add rsp,20h
+	pop rbx
+	ret
+	mov al,1
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rbx, rcx
+	005 Move rcx, [0x184F250F8]
+	006 Compare [rcx+228], 0
+	007 JumpIfNotEqual {10}
+	008 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	009 Move rcx, [0x184F250F8]
+	010 Move rax, 255
+	011 Compare rbx, rax
+	012 JumpIfLessOrEqual {23}
+	013 Move rcx, rbx
+	014 Move rdx, 0
+	015 Call CharUnicodeInfo.GetUnicodeCategory, rcx, rdx
+	016 Subtract rax, rax, 11
+	017 Compare rax, 2
+	018 NotImplemented "setbe al"
+	019 ShiftStack 32
+	020 Move rbx, stack:0x0
+	021 ShiftStack 8
+	022 Return rax
+	023 Compare [rcx+228], 0
+	024 JumpIfNotEqual {26}
+	025 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	026 Compare rbx, 32
+	027 JumpIfEqual {41}
+	028 LoadAddress rax, [rbx-9]
+	029 Compare rax, 4
+	030 JumpIfLessOrEqual {41}
+	031 Move rax, 160
+	032 Compare rbx, rax
+	033 JumpIfEqual {41}
+	034 Move rax, 133
+	035 Compare rbx, rax
+	036 NotImplemented "sete al"
+	037 ShiftStack 32
+	038 Move rbx, stack:0x0
+	039 ShiftStack 8
+	040 Return rax
+	041 Move rax, 1
+	042 ShiftStack 32
+	043 Move rbx, stack:0x0
+	044 ShiftStack 8
+	045 Return rax
+
+Method: System.Boolean IsUpper(System.Char c)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	movzx ebx,cx
+	mov rcx,[184F250F8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295E0B5h
+	call 00000001804C1100h
+	mov rcx,[184F250F8h]
+	mov eax,0FFh
+	cmp bx,ax
+	jbe short 000000018295E0D3h
+	mov ecx,ebx
+	xor edx,edx
+	call 00000001829178F0h
+	test eax,eax
+	sete al
+	add rsp,20h
+	pop rbx
+	ret
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295E0E8h
+	call 00000001804C1100h
+	mov rcx,[184F250F8h]
+	cmp ebx,7Fh
+	jbe short 000000018295E110h
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295E0FBh
+	call 00000001804C1100h
+	xor edx,edx
+	movzx ecx,bx
+	call 000000018295DC00h
+	test eax,eax
+	sete al
+	add rsp,20h
+	pop rbx
+	ret
+	cmp ebx,41h
+	jae short 000000018295E11Dh
+	xor al,al
+	add rsp,20h
+	pop rbx
+	ret
+	cmp ebx,5Ah
+	setbe al
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rbx, rcx
+	005 Move rcx, [0x184F250F8]
+	006 Compare [rcx+228], 0
+	007 JumpIfNotEqual {10}
+	008 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	009 Move rcx, [0x184F250F8]
+	010 Move rax, 255
+	011 Compare rbx, rax
+	012 JumpIfLessOrEqual {22}
+	013 Move rcx, rbx
+	014 Move rdx, 0
+	015 Call CharUnicodeInfo.GetUnicodeCategory, rcx, rdx
+	016 Compare rax, 0
+	017 NotImplemented "sete al"
+	018 ShiftStack 32
+	019 Move rbx, stack:0x0
+	020 ShiftStack 8
+	021 Return rax
+	022 Compare [rcx+228], 0
+	023 JumpIfNotEqual {26}
+	024 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	025 Move rcx, [0x184F250F8]
+	026 Compare rbx, 127
+	027 JumpIfLessOrEqual {40}
+	028 Compare [rcx+228], 0
+	029 JumpIfNotEqual {31}
+	030 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	031 Move rdx, 0
+	032 Move rcx, rbx
+	033 Call Char.GetLatin1UnicodeCategory, rcx, rdx
+	034 Compare rax, 0
+	035 NotImplemented "sete al"
+	036 ShiftStack 32
+	037 Move rbx, stack:0x0
+	038 ShiftStack 8
+	039 Return rax
+	040 Compare rbx, 65
+	041 JumpIfGreaterOrEqual {47}
+	042 Move rax, 0
+	043 ShiftStack 32
+	044 Move rbx, stack:0x0
+	045 ShiftStack 8
+	046 Return rax
+	047 Compare rbx, 90
+	048 NotImplemented "setbe al"
+	049 ShiftStack 32
+	050 Move rbx, stack:0x0
+	051 ShiftStack 8
+	052 Return rax
+
+Method: System.Boolean IsLower(System.Char c)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	movzx ebx,cx
+	mov rcx,[184F250F8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295E155h
+	call 00000001804C1100h
+	mov rcx,[184F250F8h]
+	mov eax,0FFh
+	cmp bx,ax
+	jbe short 000000018295E174h
+	mov ecx,ebx
+	xor edx,edx
+	call 00000001829178F0h
+	cmp eax,1
+	sete al
+	add rsp,20h
+	pop rbx
+	ret
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295E189h
+	call 00000001804C1100h
+	mov rcx,[184F250F8h]
+	cmp ebx,7Fh
+	jbe short 000000018295E1B2h
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295E19Ch
+	call 00000001804C1100h
+	xor edx,edx
+	movzx ecx,bx
+	call 000000018295DC00h
+	cmp eax,1
+	sete al
+	add rsp,20h
+	pop rbx
+	ret
+	cmp ebx,61h
+	jae short 000000018295E1BFh
+	xor al,al
+	add rsp,20h
+	pop rbx
+	ret
+	cmp ebx,7Ah
+	setbe al
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rbx, rcx
+	005 Move rcx, [0x184F250F8]
+	006 Compare [rcx+228], 0
+	007 JumpIfNotEqual {10}
+	008 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	009 Move rcx, [0x184F250F8]
+	010 Move rax, 255
+	011 Compare rbx, rax
+	012 JumpIfLessOrEqual {22}
+	013 Move rcx, rbx
+	014 Move rdx, 0
+	015 Call CharUnicodeInfo.GetUnicodeCategory, rcx, rdx
+	016 Compare rax, 1
+	017 NotImplemented "sete al"
+	018 ShiftStack 32
+	019 Move rbx, stack:0x0
+	020 ShiftStack 8
+	021 Return rax
+	022 Compare [rcx+228], 0
+	023 JumpIfNotEqual {26}
+	024 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	025 Move rcx, [0x184F250F8]
+	026 Compare rbx, 127
+	027 JumpIfLessOrEqual {40}
+	028 Compare [rcx+228], 0
+	029 JumpIfNotEqual {31}
+	030 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	031 Move rdx, 0
+	032 Move rcx, rbx
+	033 Call Char.GetLatin1UnicodeCategory, rcx, rdx
+	034 Compare rax, 1
+	035 NotImplemented "sete al"
+	036 ShiftStack 32
+	037 Move rbx, stack:0x0
+	038 ShiftStack 8
+	039 Return rax
+	040 Compare rbx, 97
+	041 JumpIfGreaterOrEqual {47}
+	042 Move rax, 0
+	043 ShiftStack 32
+	044 Move rbx, stack:0x0
+	045 ShiftStack 8
+	046 Return rax
+	047 Compare rbx, 122
+	048 NotImplemented "setbe al"
+	049 ShiftStack 32
+	050 Move rbx, stack:0x0
+	051 ShiftStack 8
+	052 Return rax
+
+Method: System.Boolean CheckPunctuation(System.Globalization.UnicodeCategory uc)
+
+Disassembly:
+	lea eax,[rcx-12h]
+	cmp eax,6
+	setbe al
+	ret
+
+ISIL:
+	001 LoadAddress rax, [rcx-18]
+	002 Compare rax, 6
+	003 NotImplemented "setbe al"
+	004 Return rax
+
+Method: System.Boolean IsPunctuation(System.Char c)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mov rax,[184F250F8h]
+	movzx ebx,cx
+	cmp dword ptr [rax+0E4h],0
+	jne short 000000018295E208h
+	mov rcx,rax
+	call 00000001804C1100h
+	mov rax,[184F250F8h]
+	mov ecx,0FFh
+	cmp bx,cx
+	jbe short 000000018295E241h
+	mov ecx,ebx
+	xor edx,edx
+	call 00000001829178F0h
+	mov rcx,[184F250F8h]
+	mov ebx,eax
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295E232h
+	call 00000001804C1100h
+	lea eax,[rbx-12h]
+	cmp eax,6
+	setbe al
+	add rsp,20h
+	pop rbx
+	ret
+	cmp dword ptr [rax+0E4h],0
+	jne short 000000018295E271h
+	mov rcx,rax
+	call 00000001804C1100h
+	mov rax,[184F250F8h]
+	cmp dword ptr [rax+0E4h],0
+	jne short 000000018295E271h
+	mov rcx,rax
+	call 00000001804C1100h
+	mov rax,[184F250F8h]
+	mov rax,[rax+0B8h]
+	mov rcx,[rax]
+	test rcx,rcx
+	je short 000000018295E299h
+	cmp ebx,[rcx+18h]
+	jae short 000000018295E29Fh
+	movzx ecx,byte ptr [rbx+rcx+20h]
+	sub ecx,12h
+	cmp ecx,6
+	setbe al
+	add rsp,20h
+	pop rbx
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rax, [0x184F250F8]
+	005 Move rbx, rcx
+	006 Compare [rax+228], 0
+	007 JumpIfNotEqual {11}
+	008 Move rcx, rax
+	009 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	010 Move rax, [0x184F250F8]
+	011 Move rcx, 255
+	012 Compare rbx, rcx
+	013 JumpIfLessOrEqual {29}
+	014 Move rcx, rbx
+	015 Move rdx, 0
+	016 Call CharUnicodeInfo.GetUnicodeCategory, rcx, rdx
+	017 Move rcx, [0x184F250F8]
+	018 Move rbx, rax
+	019 Compare [rcx+228], 0
+	020 JumpIfNotEqual {22}
+	021 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	022 LoadAddress rax, [rbx-18]
+	023 Compare rax, 6
+	024 NotImplemented "setbe al"
+	025 ShiftStack 32
+	026 Move rbx, stack:0x0
+	027 ShiftStack 8
+	028 Return rax
+	029 Compare [rax+228], 0
+	030 JumpIfNotEqual {39}
+	031 Move rcx, rax
+	032 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	033 Move rax, [0x184F250F8]
+	034 Compare [rax+228], 0
+	035 JumpIfNotEqual {39}
+	036 Move rcx, rax
+	037 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	038 Move rax, [0x184F250F8]
+	039 Move rax, [rax+184]
+	040 Move rcx, [rax]
+	041 Compare rcx, 0
+	042 JumpIfEqual {53}
+	043 Compare rbx, [rcx+24]
+	044 JumpIfGreaterOrEqual {55}
+	045 Move rcx, [rbx+32+rcx]
+	046 Subtract rcx, rcx, 18
+	047 Compare rcx, 6
+	048 NotImplemented "setbe al"
+	049 ShiftStack 32
+	050 Move rbx, stack:0x0
+	051 ShiftStack 8
+	052 Return rax
+	053 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	054 Interrupt 
+	055 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: System.Boolean CheckLetterOrDigit(System.Globalization.UnicodeCategory uc)
+
+Disassembly:
+	cmp ecx,4
+	jbe short 000000018295E2BCh
+	cmp ecx,8
+	sete al
+	ret
+	mov al,1
+	ret
+
+ISIL:
+	001 Compare rcx, 4
+	002 JumpIfLessOrEqual {6}
+	003 Compare rcx, 8
+	004 NotImplemented "sete al"
+	005 Return rax
+	006 Move rax, 1
+	007 Return rax
+
+Method: System.Boolean IsLetterOrDigit(System.Char c)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mov rax,[184F250F8h]
+	movzx ebx,cx
+	cmp dword ptr [rax+0E4h],0
+	jne short 000000018295E2E8h
+	mov rcx,rax
+	call 00000001804C1100h
+	mov rax,[184F250F8h]
+	mov ecx,0FFh
+	cmp bx,cx
+	jbe short 000000018295E324h
+	mov ecx,ebx
+	xor edx,edx
+	call 00000001829178F0h
+	mov rcx,[184F250F8h]
+	mov ebx,eax
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295E312h
+	call 00000001804C1100h
+	cmp ebx,4
+	jbe short 000000018295E377h
+	cmp ebx,8
+	je short 000000018295E377h
+	xor al,al
+	add rsp,20h
+	pop rbx
+	ret
+	cmp dword ptr [rax+0E4h],0
+	jne short 000000018295E354h
+	mov rcx,rax
+	call 00000001804C1100h
+	mov rax,[184F250F8h]
+	cmp dword ptr [rax+0E4h],0
+	jne short 000000018295E354h
+	mov rcx,rax
+	call 00000001804C1100h
+	mov rax,[184F250F8h]
+	mov rax,[rax+0B8h]
+	mov rcx,[rax]
+	test rcx,rcx
+	je short 000000018295E37Fh
+	cmp ebx,[rcx+18h]
+	jae short 000000018295E385h
+	movzx edx,byte ptr [rbx+rcx+20h]
+	cmp dl,4
+	jbe short 000000018295E377h
+	cmp dl,8
+	jmp short 000000018295E31Ah
+	mov al,1
+	add rsp,20h
+	pop rbx
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rax, [0x184F250F8]
+	005 Move rbx, rcx
+	006 Compare [rax+228], 0
+	007 JumpIfNotEqual {11}
+	008 Move rcx, rax
+	009 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	010 Move rax, [0x184F250F8]
+	011 Move rcx, 255
+	012 Compare rbx, rcx
+	013 JumpIfLessOrEqual {31}
+	014 Move rcx, rbx
+	015 Move rdx, 0
+	016 Call CharUnicodeInfo.GetUnicodeCategory, rcx, rdx
+	017 Move rcx, [0x184F250F8]
+	018 Move rbx, rax
+	019 Compare [rcx+228], 0
+	020 JumpIfNotEqual {22}
+	021 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	022 Compare rbx, 4
+	023 JumpIfLessOrEqual {52}
+	024 Compare rbx, 8
+	025 JumpIfEqual {52}
+	026 Move rax, 0
+	027 ShiftStack 32
+	028 Move rbx, stack:0x0
+	029 ShiftStack 8
+	030 Return rax
+	031 Compare [rax+228], 0
+	032 JumpIfNotEqual {41}
+	033 Move rcx, rax
+	034 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	035 Move rax, [0x184F250F8]
+	036 Compare [rax+228], 0
+	037 JumpIfNotEqual {41}
+	038 Move rcx, rax
+	039 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	040 Move rax, [0x184F250F8]
+	041 Move rax, [rax+184]
+	042 Move rcx, [rax]
+	043 Compare rcx, 0
+	044 JumpIfEqual {57}
+	045 Compare rbx, [rcx+24]
+	046 JumpIfGreaterOrEqual {59}
+	047 Move rdx, [rbx+32+rcx]
+	048 Compare rdx, 4
+	049 JumpIfLessOrEqual {52}
+	050 Compare rdx, 8
+	051 Goto {25}
+	052 Move rax, 1
+	053 ShiftStack 32
+	054 Move rbx, stack:0x0
+	055 ShiftStack 8
+	056 Return rax
+	057 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	058 Interrupt 
+	059 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: System.Char ToUpper(System.Char c, System.Globalization.CultureInfo culture)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mov r8,rdx
+	movzx ebx,cx
+	test rdx,rdx
+	je short 000000018295E3DBh
+	mov rdx,[rdx]
+	mov rcx,r8
+	mov rax,[rdx+1D8h]
+	mov rdx,[rdx+1E0h]
+	call rax
+	test rax,rax
+	je short 000000018295E424h
+	mov r8,[rax]
+	movzx edx,bx
+	mov rcx,rax
+	mov r9,[r8+1C8h]
+	mov r8,[r8+1D0h]
+	add rsp,20h
+	pop rbx
+	jmp r9
+	lea rcx,[184D47738h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D00948h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rdx,rax
+	xor r8d,r8d
+	mov rcx,rbx
+	call 0000000182959CA0h
+	lea rcx,[184D15BC8h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+	int 3
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move r8, rdx
+	005 Move rbx, rcx
+	006 Compare rdx, 0
+	007 JumpIfEqual {24}
+	008 Move rdx, [rdx]
+	009 Move rcx, r8
+	010 Move rax, [rdx+472]
+	011 Move rdx, [rdx+480]
+	012 Call rax
+	013 Compare rax, 0
+	014 JumpIfEqual {41}
+	015 Move r8, [rax]
+	016 Move rdx, rbx
+	017 Move rcx, rax
+	018 Move r9, [r8+456]
+	019 Move r8, [r8+464]
+	020 ShiftStack 32
+	021 Move rbx, stack:0x0
+	022 ShiftStack 8
+	023 CallNoReturn r9
+	024 LoadAddress rcx, [0x184D47738]
+	025 Call 0x1804BA560, rcx, rdx, r8, r9
+	026 Move rcx, rax
+	027 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	028 LoadAddress rcx, [0x184D00948]
+	029 Move rbx, rax
+	030 Call 0x1804BA560, rcx, rdx, r8, r9
+	031 Move rdx, rax
+	032 Move r8, 0
+	033 Move rcx, rbx
+	034 Call ArgumentNullException..ctor, rcx, rdx
+	035 LoadAddress rcx, [0x184D15BC8]
+	036 Call 0x1804BA560, rcx, rdx, r8, r9
+	037 Move rdx, rax
+	038 Move rcx, rbx
+	039 Call 0x1804BA980, rcx, rdx, r8, r9
+	040 Interrupt 
+	041 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Char ToUpper(System.Char c)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F3078Ch],0
+	movzx edi,cx
+	jne short 000000018295E45Eh
+	lea rcx,[184D51E68h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3078Ch],1
+	mov rcx,[184D51E68h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295E473h
+	call 00000001804C1100h
+	xor ecx,ecx
+	call 0000000182A89A10h
+	mov rbx,rax
+	test rax,rax
+	je short 000000018295E4F2h
+	cmp byte ptr [184F31056h],0
+	jne short 000000018295E4A3h
+	lea rcx,[184D51E68h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F31056h],1
+	xor edx,edx
+	mov rcx,rbx
+	call 0000000182A896E0h
+	test rax,rax
+	je short 000000018295E4F2h
+	mov rdx,[rax]
+	mov rcx,rax
+	mov r8,[rdx+1D8h]
+	mov rdx,[rdx+1E0h]
+	call r8
+	test rax,rax
+	je short 000000018295E4F2h
+	mov r8,[rax]
+	movzx edx,di
+	mov rcx,rax
+	mov r9,[r8+1C8h]
+	mov r8,[r8+1D0h]
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	jmp r9
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F3078C], 0
+	006 Move rdi, rcx
+	007 JumpIfNotEqual {12}
+	008 LoadAddress rcx, [0x184D51E68]
+	009 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	010 Or stack:0x0, stack:0x0, 0
+	011 Move [0x184F3078C], 1
+	012 Move rcx, typeof(System.Globalization.CultureInfo)
+	013 Compare [rcx+228], 0
+	014 JumpIfNotEqual {16}
+	015 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	016 Move rcx, 0
+	017 Call Thread.get_CurrentThread, rcx
+	018 Move rbx, rax
+	019 Compare rax, 0
+	020 JumpIfEqual {49}
+	021 Compare [0x184F31056], 0
+	022 JumpIfNotEqual {27}
+	023 LoadAddress rcx, [0x184D51E68]
+	024 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	025 Or stack:0x0, stack:0x0, 0
+	026 Move [0x184F31056], 1
+	027 Move rdx, 0
+	028 Move rcx, rbx
+	029 Call Thread.GetCurrentCultureNoAppX, rcx, rdx
+	030 Compare rax, 0
+	031 JumpIfEqual {49}
+	032 Move rdx, [rax]
+	033 Move rcx, rax
+	034 Move r8, [rdx+472]
+	035 Move rdx, [rdx+480]
+	036 Call r8
+	037 Compare rax, 0
+	038 JumpIfEqual {49}
+	039 Move r8, [rax]
+	040 Move rdx, rdi
+	041 Move rcx, rax
+	042 Move r9, [r8+456]
+	043 Move r8, [r8+464]
+	044 Move rbx, stack:0x30
+	045 ShiftStack 32
+	046 Move rdi, stack:0x0
+	047 ShiftStack 8
+	048 CallNoReturn r9
+	049 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Char ToUpperInvariant(System.Char c)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	cmp byte ptr [184F3078Dh],0
+	movzx ebx,cx
+	jne short 000000018295E52Ah
+	lea rcx,[184D51E68h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3078Dh],1
+	mov rcx,[184D51E68h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295E53Fh
+	call 00000001804C1100h
+	cmp byte ptr [184F30848h],0
+	jne short 000000018295E560h
+	lea rcx,[184D51E68h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F30848h],1
+	mov rcx,[184D51E68h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295E575h
+	call 00000001804C1100h
+	mov rax,[184D51E68h]
+	mov rcx,[rax+0B8h]
+	mov rcx,[rcx]
+	lock or dword ptr [rsp],0
+	test rcx,rcx
+	je short 000000018295E5C7h
+	mov rdx,[rcx]
+	mov rax,[rdx+1D8h]
+	mov rdx,[rdx+1E0h]
+	call rax
+	test rax,rax
+	je short 000000018295E5C7h
+	mov r8,[rax]
+	movzx edx,bx
+	mov rcx,rax
+	mov r9,[r8+1C8h]
+	mov r8,[r8+1D0h]
+	add rsp,20h
+	pop rbx
+	jmp r9
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare [0x184F3078D], 0
+	005 Move rbx, rcx
+	006 JumpIfNotEqual {11}
+	007 LoadAddress rcx, [0x184D51E68]
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 Move [0x184F3078D], 1
+	011 Move rcx, typeof(System.Globalization.CultureInfo)
+	012 Compare [rcx+228], 0
+	013 JumpIfNotEqual {15}
+	014 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	015 Compare [0x184F30848], 0
+	016 JumpIfNotEqual {21}
+	017 LoadAddress rcx, [0x184D51E68]
+	018 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	019 Or stack:0x0, stack:0x0, 0
+	020 Move [0x184F30848], 1
+	021 Move rcx, typeof(System.Globalization.CultureInfo)
+	022 Compare [rcx+228], 0
+	023 JumpIfNotEqual {25}
+	024 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	025 Move rax, typeof(System.Globalization.CultureInfo)
+	026 Move rcx, [rax+184]
+	027 Move rcx, [rcx]
+	028 Or stack:0x0, stack:0x0, 0
+	029 Compare rcx, 0
+	030 JumpIfEqual {46}
+	031 Move rdx, [rcx]
+	032 Move rax, [rdx+472]
+	033 Move rdx, [rdx+480]
+	034 Call rax
+	035 Compare rax, 0
+	036 JumpIfEqual {46}
+	037 Move r8, [rax]
+	038 Move rdx, rbx
+	039 Move rcx, rax
+	040 Move r9, [r8+456]
+	041 Move r8, [r8+464]
+	042 ShiftStack 32
+	043 Move rbx, stack:0x0
+	044 ShiftStack 8
+	045 CallNoReturn r9
+	046 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Char ToLower(System.Char c, System.Globalization.CultureInfo culture)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mov r8,rdx
+	movzx ebx,cx
+	test rdx,rdx
+	je short 000000018295E61Bh
+	mov rdx,[rdx]
+	mov rcx,r8
+	mov rax,[rdx+1D8h]
+	mov rdx,[rdx+1E0h]
+	call rax
+	test rax,rax
+	je short 000000018295E664h
+	mov r8,[rax]
+	movzx edx,bx
+	mov rcx,rax
+	mov r9,[r8+1A8h]
+	mov r8,[r8+1B0h]
+	add rsp,20h
+	pop rbx
+	jmp r9
+	lea rcx,[184D47738h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D00948h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rdx,rax
+	xor r8d,r8d
+	mov rcx,rbx
+	call 0000000182959CA0h
+	lea rcx,[184D15D08h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+	int 3
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move r8, rdx
+	005 Move rbx, rcx
+	006 Compare rdx, 0
+	007 JumpIfEqual {24}
+	008 Move rdx, [rdx]
+	009 Move rcx, r8
+	010 Move rax, [rdx+472]
+	011 Move rdx, [rdx+480]
+	012 Call rax
+	013 Compare rax, 0
+	014 JumpIfEqual {41}
+	015 Move r8, [rax]
+	016 Move rdx, rbx
+	017 Move rcx, rax
+	018 Move r9, [r8+424]
+	019 Move r8, [r8+432]
+	020 ShiftStack 32
+	021 Move rbx, stack:0x0
+	022 ShiftStack 8
+	023 CallNoReturn r9
+	024 LoadAddress rcx, [0x184D47738]
+	025 Call 0x1804BA560, rcx, rdx, r8, r9
+	026 Move rcx, rax
+	027 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	028 LoadAddress rcx, [0x184D00948]
+	029 Move rbx, rax
+	030 Call 0x1804BA560, rcx, rdx, r8, r9
+	031 Move rdx, rax
+	032 Move r8, 0
+	033 Move rcx, rbx
+	034 Call ArgumentNullException..ctor, rcx, rdx
+	035 LoadAddress rcx, [0x184D15D08]
+	036 Call 0x1804BA560, rcx, rdx, r8, r9
+	037 Move rdx, rax
+	038 Move rcx, rbx
+	039 Call 0x1804BA980, rcx, rdx, r8, r9
+	040 Interrupt 
+	041 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Char ToLower(System.Char c)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F3078Eh],0
+	movzx edi,cx
+	jne short 000000018295E69Eh
+	lea rcx,[184D51E68h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3078Eh],1
+	mov rcx,[184D51E68h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295E6B3h
+	call 00000001804C1100h
+	xor ecx,ecx
+	call 0000000182A89A10h
+	mov rbx,rax
+	test rax,rax
+	je short 000000018295E732h
+	cmp byte ptr [184F31056h],0
+	jne short 000000018295E6E3h
+	lea rcx,[184D51E68h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F31056h],1
+	xor edx,edx
+	mov rcx,rbx
+	call 0000000182A896E0h
+	test rax,rax
+	je short 000000018295E732h
+	mov rdx,[rax]
+	mov rcx,rax
+	mov r8,[rdx+1D8h]
+	mov rdx,[rdx+1E0h]
+	call r8
+	test rax,rax
+	je short 000000018295E732h
+	mov r8,[rax]
+	movzx edx,di
+	mov rcx,rax
+	mov r9,[r8+1A8h]
+	mov r8,[r8+1B0h]
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	jmp r9
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F3078E], 0
+	006 Move rdi, rcx
+	007 JumpIfNotEqual {12}
+	008 LoadAddress rcx, [0x184D51E68]
+	009 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	010 Or stack:0x0, stack:0x0, 0
+	011 Move [0x184F3078E], 1
+	012 Move rcx, typeof(System.Globalization.CultureInfo)
+	013 Compare [rcx+228], 0
+	014 JumpIfNotEqual {16}
+	015 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	016 Move rcx, 0
+	017 Call Thread.get_CurrentThread, rcx
+	018 Move rbx, rax
+	019 Compare rax, 0
+	020 JumpIfEqual {49}
+	021 Compare [0x184F31056], 0
+	022 JumpIfNotEqual {27}
+	023 LoadAddress rcx, [0x184D51E68]
+	024 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	025 Or stack:0x0, stack:0x0, 0
+	026 Move [0x184F31056], 1
+	027 Move rdx, 0
+	028 Move rcx, rbx
+	029 Call Thread.GetCurrentCultureNoAppX, rcx, rdx
+	030 Compare rax, 0
+	031 JumpIfEqual {49}
+	032 Move rdx, [rax]
+	033 Move rcx, rax
+	034 Move r8, [rdx+472]
+	035 Move rdx, [rdx+480]
+	036 Call r8
+	037 Compare rax, 0
+	038 JumpIfEqual {49}
+	039 Move r8, [rax]
+	040 Move rdx, rdi
+	041 Move rcx, rax
+	042 Move r9, [r8+424]
+	043 Move r8, [r8+432]
+	044 Move rbx, stack:0x30
+	045 ShiftStack 32
+	046 Move rdi, stack:0x0
+	047 ShiftStack 8
+	048 CallNoReturn r9
+	049 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Char ToLowerInvariant(System.Char c)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	cmp byte ptr [184F3078Fh],0
+	movzx ebx,cx
+	jne short 000000018295E76Ah
+	lea rcx,[184D51E68h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3078Fh],1
+	mov rcx,[184D51E68h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295E77Fh
+	call 00000001804C1100h
+	cmp byte ptr [184F30848h],0
+	jne short 000000018295E7A0h
+	lea rcx,[184D51E68h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F30848h],1
+	mov rcx,[184D51E68h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295E7B5h
+	call 00000001804C1100h
+	mov rax,[184D51E68h]
+	mov rcx,[rax+0B8h]
+	mov rcx,[rcx]
+	lock or dword ptr [rsp],0
+	test rcx,rcx
+	je short 000000018295E807h
+	mov rdx,[rcx]
+	mov rax,[rdx+1D8h]
+	mov rdx,[rdx+1E0h]
+	call rax
+	test rax,rax
+	je short 000000018295E807h
+	mov r8,[rax]
+	movzx edx,bx
+	mov rcx,rax
+	mov r9,[r8+1A8h]
+	mov r8,[r8+1B0h]
+	add rsp,20h
+	pop rbx
+	jmp r9
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare [0x184F3078F], 0
+	005 Move rbx, rcx
+	006 JumpIfNotEqual {11}
+	007 LoadAddress rcx, [0x184D51E68]
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 Move [0x184F3078F], 1
+	011 Move rcx, typeof(System.Globalization.CultureInfo)
+	012 Compare [rcx+228], 0
+	013 JumpIfNotEqual {15}
+	014 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	015 Compare [0x184F30848], 0
+	016 JumpIfNotEqual {21}
+	017 LoadAddress rcx, [0x184D51E68]
+	018 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	019 Or stack:0x0, stack:0x0, 0
+	020 Move [0x184F30848], 1
+	021 Move rcx, typeof(System.Globalization.CultureInfo)
+	022 Compare [rcx+228], 0
+	023 JumpIfNotEqual {25}
+	024 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	025 Move rax, typeof(System.Globalization.CultureInfo)
+	026 Move rcx, [rax+184]
+	027 Move rcx, [rcx]
+	028 Or stack:0x0, stack:0x0, 0
+	029 Compare rcx, 0
+	030 JumpIfEqual {46}
+	031 Move rdx, [rcx]
+	032 Move rax, [rdx+472]
+	033 Move rdx, [rdx+480]
+	034 Call rax
+	035 Compare rax, 0
+	036 JumpIfEqual {46}
+	037 Move r8, [rax]
+	038 Move rdx, rbx
+	039 Move rcx, rax
+	040 Move r9, [r8+424]
+	041 Move r8, [r8+432]
+	042 ShiftStack 32
+	043 Move rbx, stack:0x0
+	044 ShiftStack 8
+	045 CallNoReturn r9
+	046 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.TypeCode GetTypeCode()
+
+Disassembly:
+	mov eax,4
+	ret
+
+ISIL:
+	001 Move rax, 4
+	002 Return rax
+
+Method: System.Boolean System.IConvertible.ToBoolean(System.IFormatProvider provider)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	lea rcx,[184D0C4F8h]
+	call 00000001804BA560h
+	lea rcx,[184D0C4C0h]
+	mov rdi,rax
+	call 00000001804BA560h
+	lea rcx,[184D15D98h]
+	mov rbx,rax
+	call 00000001804BA560h
+	xor r9d,r9d
+	mov r8,rdi
+	mov rdx,rbx
+	mov rcx,rax
+	call 00000001827DF060h
+	lea rcx,[184D03998h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	xor r8d,r8d
+	mov rdx,rbx
+	mov rcx,rax
+	mov rdi,rax
+	call 00000001829FCA60h
+	lea rcx,[184D15CF8h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rdi
+	call 00000001804BA980h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 LoadAddress rcx, [0x184D0C4F8]
+	006 Call 0x1804BA560, rcx, rdx, r8, r9
+	007 LoadAddress rcx, [0x184D0C4C0]
+	008 Move rdi, rax
+	009 Call 0x1804BA560, rcx, rdx, r8, r9
+	010 LoadAddress rcx, [0x184D15D98]
+	011 Move rbx, rax
+	012 Call 0x1804BA560, rcx, rdx, r8, r9
+	013 Move r9, 0
+	014 Move r8, rdi
+	015 Move rdx, rbx
+	016 Move rcx, rax
+	017 Call SR.Format, rcx, rdx, r8, r9
+	018 LoadAddress rcx, [0x184D03998]
+	019 Move rbx, rax
+	020 Call 0x1804BA560, rcx, rdx, r8, r9
+	021 Move rcx, rax
+	022 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	023 Move r8, 0
+	024 Move rdx, rbx
+	025 Move rcx, rax
+	026 Move rdi, rax
+	027 Call InvalidCastException..ctor, rcx, rdx
+	028 LoadAddress rcx, [0x184D15CF8]
+	029 Call 0x1804BA560, rcx, rdx, r8, r9
+	030 Move rdx, rax
+	031 Move rcx, rdi
+	032 Call 0x1804BA980, rcx, rdx, r8, r9
+
+Method: System.Char System.IConvertible.ToChar(System.IFormatProvider provider)
+
+Disassembly:
+	movzx eax,word ptr [rcx]
+	ret
+
+ISIL:
+	001 Move rax, [rcx]
+	002 Return rax
+
+Method: System.SByte System.IConvertible.ToSByte(System.IFormatProvider provider)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	cmp byte ptr [184F30790h],0
+	mov rbx,rcx
+	jne short 000000018295E8CAh
+	lea rcx,[184D57F00h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F30790h],1
+	mov rcx,[184D57F00h]
+	movzx ebx,word ptr [rbx]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295E8E2h
+	call 00000001804C1100h
+	cmp byte ptr [184F307AFh],0
+	jne short 000000018295E903h
+	lea rcx,[184D57F00h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F307AFh],1
+	cmp bx,7Fh
+	ja short 000000018295E912h
+	movzx eax,bl
+	add rsp,20h
+	pop rbx
+	ret
+	mov rcx,[184D57F00h]
+	call 00000001800057B0h
+	xor ecx,ecx
+	call 0000000182961AE0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare [0x184F30790], 0
+	005 Move rbx, rcx
+	006 JumpIfNotEqual {11}
+	007 LoadAddress rcx, [0x184D57F00]
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 Move [0x184F30790], 1
+	011 Move rcx, typeof(System.Convert)
+	012 Move rbx, [rbx]
+	013 Compare [rcx+228], 0
+	014 JumpIfNotEqual {16}
+	015 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	016 Compare [0x184F307AF], 0
+	017 JumpIfNotEqual {22}
+	018 LoadAddress rcx, [0x184D57F00]
+	019 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	020 Or stack:0x0, stack:0x0, 0
+	021 Move [0x184F307AF], 1
+	022 Compare rbx, 127
+	023 JumpIfGreater {29}
+	024 Move rax, rbx
+	025 ShiftStack 32
+	026 Move rbx, stack:0x0
+	027 ShiftStack 8
+	028 Return rax
+	029 Move rcx, typeof(System.Convert)
+	030 Call 0x1800057B0, rcx, rdx, r8, r9
+	031 Move rcx, 0
+	032 Call Convert.ThrowSByteOverflowException, rcx
+
+Method: System.Byte System.IConvertible.ToByte(System.IFormatProvider provider)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	cmp byte ptr [184F30791h],0
+	mov rbx,rcx
+	jne short 000000018295E95Ah
+	lea rcx,[184D57F00h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F30791h],1
+	mov rcx,[184D57F00h]
+	movzx ebx,word ptr [rbx]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295E972h
+	call 00000001804C1100h
+	cmp byte ptr [184F307BCh],0
+	jne short 000000018295E993h
+	lea rcx,[184D57F00h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F307BCh],1
+	mov eax,0FFh
+	cmp bx,ax
+	ja short 000000018295E9A6h
+	movzx eax,bl
+	add rsp,20h
+	pop rbx
+	ret
+	mov rcx,[184D57F00h]
+	call 00000001800057B0h
+	xor ecx,ecx
+	call 0000000182961A90h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare [0x184F30791], 0
+	005 Move rbx, rcx
+	006 JumpIfNotEqual {11}
+	007 LoadAddress rcx, [0x184D57F00]
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 Move [0x184F30791], 1
+	011 Move rcx, typeof(System.Convert)
+	012 Move rbx, [rbx]
+	013 Compare [rcx+228], 0
+	014 JumpIfNotEqual {16}
+	015 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	016 Compare [0x184F307BC], 0
+	017 JumpIfNotEqual {22}
+	018 LoadAddress rcx, [0x184D57F00]
+	019 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	020 Or stack:0x0, stack:0x0, 0
+	021 Move [0x184F307BC], 1
+	022 Move rax, 255
+	023 Compare rbx, rax
+	024 JumpIfGreater {30}
+	025 Move rax, rbx
+	026 ShiftStack 32
+	027 Move rbx, stack:0x0
+	028 ShiftStack 8
+	029 Return rax
+	030 Move rcx, typeof(System.Convert)
+	031 Call 0x1800057B0, rcx, rdx, r8, r9
+	032 Move rcx, 0
+	033 Call Convert.ThrowByteOverflowException, rcx
+
+Method: System.Int16 System.IConvertible.ToInt16(System.IFormatProvider provider)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	cmp byte ptr [184F30792h],0
+	mov rbx,rcx
+	jne short 000000018295E9EAh
+	lea rcx,[184D57F00h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F30792h],1
+	mov rcx,[184D57F00h]
+	movzx ebx,word ptr [rbx]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295EA02h
+	call 00000001804C1100h
+	cmp byte ptr [184F307CAh],0
+	jne short 000000018295EA23h
+	lea rcx,[184D57F00h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F307CAh],1
+	mov eax,7FFFh
+	cmp bx,ax
+	ja short 000000018295EA36h
+	movzx eax,bx
+	add rsp,20h
+	pop rbx
+	ret
+	mov rcx,[184D57F00h]
+	call 00000001800057B0h
+	xor ecx,ecx
+	call 0000000182961B30h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare [0x184F30792], 0
+	005 Move rbx, rcx
+	006 JumpIfNotEqual {11}
+	007 LoadAddress rcx, [0x184D57F00]
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 Move [0x184F30792], 1
+	011 Move rcx, typeof(System.Convert)
+	012 Move rbx, [rbx]
+	013 Compare [rcx+228], 0
+	014 JumpIfNotEqual {16}
+	015 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	016 Compare [0x184F307CA], 0
+	017 JumpIfNotEqual {22}
+	018 LoadAddress rcx, [0x184D57F00]
+	019 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	020 Or stack:0x0, stack:0x0, 0
+	021 Move [0x184F307CA], 1
+	022 Move rax, 0x7FFF
+	023 Compare rbx, rax
+	024 JumpIfGreater {30}
+	025 Move rax, rbx
+	026 ShiftStack 32
+	027 Move rbx, stack:0x0
+	028 ShiftStack 8
+	029 Return rax
+	030 Move rcx, typeof(System.Convert)
+	031 Call 0x1800057B0, rcx, rdx, r8, r9
+	032 Move rcx, 0
+	033 Call Convert.ThrowInt16OverflowException, rcx
+
+Method: System.UInt16 System.IConvertible.ToUInt16(System.IFormatProvider provider)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	cmp byte ptr [184F30793h],0
+	mov rbx,rcx
+	jne short 000000018295EA7Ah
+	lea rcx,[184D57F00h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F30793h],1
+	mov rcx,[184D57F00h]
+	movzx ebx,word ptr [rbx]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295EA92h
+	call 00000001804C1100h
+	movzx eax,bx
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare [0x184F30793], 0
+	005 Move rbx, rcx
+	006 JumpIfNotEqual {11}
+	007 LoadAddress rcx, [0x184D57F00]
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 Move [0x184F30793], 1
+	011 Move rcx, typeof(System.Convert)
+	012 Move rbx, [rbx]
+	013 Compare [rcx+228], 0
+	014 JumpIfNotEqual {16}
+	015 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	016 Move rax, rbx
+	017 ShiftStack 32
+	018 Move rbx, stack:0x0
+	019 ShiftStack 8
+	020 Return rax
+
+Method: System.Int32 System.IConvertible.ToInt32(System.IFormatProvider provider)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	cmp byte ptr [184F30794h],0
+	mov rbx,rcx
+	jne short 000000018295EACAh
+	lea rcx,[184D57F00h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F30794h],1
+	mov rcx,[184D57F00h]
+	movzx ebx,word ptr [rbx]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295EAE2h
+	call 00000001804C1100h
+	mov eax,ebx
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare [0x184F30794], 0
+	005 Move rbx, rcx
+	006 JumpIfNotEqual {11}
+	007 LoadAddress rcx, [0x184D57F00]
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 Move [0x184F30794], 1
+	011 Move rcx, typeof(System.Convert)
+	012 Move rbx, [rbx]
+	013 Compare [rcx+228], 0
+	014 JumpIfNotEqual {16}
+	015 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	016 Move rax, rbx
+	017 ShiftStack 32
+	018 Move rbx, stack:0x0
+	019 ShiftStack 8
+	020 Return rax
+
+Method: System.UInt32 System.IConvertible.ToUInt32(System.IFormatProvider provider)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	cmp byte ptr [184F30795h],0
+	mov rbx,rcx
+	jne short 000000018295EB1Ah
+	lea rcx,[184D57F00h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F30795h],1
+	mov rcx,[184D57F00h]
+	movzx ebx,word ptr [rbx]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295EB32h
+	call 00000001804C1100h
+	mov eax,ebx
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare [0x184F30795], 0
+	005 Move rbx, rcx
+	006 JumpIfNotEqual {11}
+	007 LoadAddress rcx, [0x184D57F00]
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 Move [0x184F30795], 1
+	011 Move rcx, typeof(System.Convert)
+	012 Move rbx, [rbx]
+	013 Compare [rcx+228], 0
+	014 JumpIfNotEqual {16}
+	015 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	016 Move rax, rbx
+	017 ShiftStack 32
+	018 Move rbx, stack:0x0
+	019 ShiftStack 8
+	020 Return rax
+
+Method: System.Int64 System.IConvertible.ToInt64(System.IFormatProvider provider)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	cmp byte ptr [184F30796h],0
+	mov rbx,rcx
+	jne short 000000018295EB6Ah
+	lea rcx,[184D57F00h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F30796h],1
+	mov rcx,[184D57F00h]
+	movzx ebx,word ptr [rbx]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295EB82h
+	call 00000001804C1100h
+	mov rax,rbx
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare [0x184F30796], 0
+	005 Move rbx, rcx
+	006 JumpIfNotEqual {11}
+	007 LoadAddress rcx, [0x184D57F00]
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 Move [0x184F30796], 1
+	011 Move rcx, typeof(System.Convert)
+	012 Move rbx, [rbx]
+	013 Compare [rcx+228], 0
+	014 JumpIfNotEqual {16}
+	015 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	016 Move rax, rbx
+	017 ShiftStack 32
+	018 Move rbx, stack:0x0
+	019 ShiftStack 8
+	020 Return rax
+
+Method: System.UInt64 System.IConvertible.ToUInt64(System.IFormatProvider provider)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	cmp byte ptr [184F30797h],0
+	mov rbx,rcx
+	jne short 000000018295EBBAh
+	lea rcx,[184D57F00h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F30797h],1
+	mov rcx,[184D57F00h]
+	movzx ebx,word ptr [rbx]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295EBD2h
+	call 00000001804C1100h
+	mov rax,rbx
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare [0x184F30797], 0
+	005 Move rbx, rcx
+	006 JumpIfNotEqual {11}
+	007 LoadAddress rcx, [0x184D57F00]
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 Move [0x184F30797], 1
+	011 Move rcx, typeof(System.Convert)
+	012 Move rbx, [rbx]
+	013 Compare [rcx+228], 0
+	014 JumpIfNotEqual {16}
+	015 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	016 Move rax, rbx
+	017 ShiftStack 32
+	018 Move rbx, stack:0x0
+	019 ShiftStack 8
+	020 Return rax
+
+Method: System.Single System.IConvertible.ToSingle(System.IFormatProvider provider)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	lea rcx,[184D0C4B8h]
+	call 00000001804BA560h
+	lea rcx,[184D0C4C0h]
+	mov rdi,rax
+	call 00000001804BA560h
+	lea rcx,[184D15D98h]
+	mov rbx,rax
+	call 00000001804BA560h
+	xor r9d,r9d
+	mov r8,rdi
+	mov rdx,rbx
+	mov rcx,rax
+	call 00000001827DF060h
+	lea rcx,[184D03998h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	xor r8d,r8d
+	mov rdx,rbx
+	mov rcx,rax
+	mov rdi,rax
+	call 00000001829FCA60h
+	lea rcx,[184D15CD0h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rdi
+	call 00000001804BA980h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 LoadAddress rcx, [0x184D0C4B8]
+	006 Call 0x1804BA560, rcx, rdx, r8, r9
+	007 LoadAddress rcx, [0x184D0C4C0]
+	008 Move rdi, rax
+	009 Call 0x1804BA560, rcx, rdx, r8, r9
+	010 LoadAddress rcx, [0x184D15D98]
+	011 Move rbx, rax
+	012 Call 0x1804BA560, rcx, rdx, r8, r9
+	013 Move r9, 0
+	014 Move r8, rdi
+	015 Move rdx, rbx
+	016 Move rcx, rax
+	017 Call SR.Format, rcx, rdx, r8, r9
+	018 LoadAddress rcx, [0x184D03998]
+	019 Move rbx, rax
+	020 Call 0x1804BA560, rcx, rdx, r8, r9
+	021 Move rcx, rax
+	022 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	023 Move r8, 0
+	024 Move rdx, rbx
+	025 Move rcx, rax
+	026 Move rdi, rax
+	027 Call InvalidCastException..ctor, rcx, rdx
+	028 LoadAddress rcx, [0x184D15CD0]
+	029 Call 0x1804BA560, rcx, rdx, r8, r9
+	030 Move rdx, rax
+	031 Move rcx, rdi
+	032 Call 0x1804BA980, rcx, rdx, r8, r9
+
+Method: System.Double System.IConvertible.ToDouble(System.IFormatProvider provider)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	lea rcx,[184D0C4D0h]
+	call 00000001804BA560h
+	lea rcx,[184D0C4C0h]
+	mov rdi,rax
+	call 00000001804BA560h
+	lea rcx,[184D15D98h]
+	mov rbx,rax
+	call 00000001804BA560h
+	xor r9d,r9d
+	mov r8,rdi
+	mov rdx,rbx
+	mov rcx,rax
+	call 00000001827DF060h
+	lea rcx,[184D03998h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	xor r8d,r8d
+	mov rdx,rbx
+	mov rcx,rax
+	mov rdi,rax
+	call 00000001829FCA60h
+	lea rcx,[184D15CC8h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rdi
+	call 00000001804BA980h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 LoadAddress rcx, [0x184D0C4D0]
+	006 Call 0x1804BA560, rcx, rdx, r8, r9
+	007 LoadAddress rcx, [0x184D0C4C0]
+	008 Move rdi, rax
+	009 Call 0x1804BA560, rcx, rdx, r8, r9
+	010 LoadAddress rcx, [0x184D15D98]
+	011 Move rbx, rax
+	012 Call 0x1804BA560, rcx, rdx, r8, r9
+	013 Move r9, 0
+	014 Move r8, rdi
+	015 Move rdx, rbx
+	016 Move rcx, rax
+	017 Call SR.Format, rcx, rdx, r8, r9
+	018 LoadAddress rcx, [0x184D03998]
+	019 Move rbx, rax
+	020 Call 0x1804BA560, rcx, rdx, r8, r9
+	021 Move rcx, rax
+	022 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	023 Move r8, 0
+	024 Move rdx, rbx
+	025 Move rcx, rax
+	026 Move rdi, rax
+	027 Call InvalidCastException..ctor, rcx, rdx
+	028 LoadAddress rcx, [0x184D15CC8]
+	029 Call 0x1804BA560, rcx, rdx, r8, r9
+	030 Move rdx, rax
+	031 Move rcx, rdi
+	032 Call 0x1804BA980, rcx, rdx, r8, r9
+
+Method: System.Decimal System.IConvertible.ToDecimal(System.IFormatProvider provider)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	lea rcx,[184D0C500h]
+	call 00000001804BA560h
+	lea rcx,[184D0C4C0h]
+	mov rdi,rax
+	call 00000001804BA560h
+	lea rcx,[184D15D98h]
+	mov rbx,rax
+	call 00000001804BA560h
+	xor r9d,r9d
+	mov r8,rdi
+	mov rdx,rbx
+	mov rcx,rax
+	call 00000001827DF060h
+	lea rcx,[184D03998h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	xor r8d,r8d
+	mov rdx,rbx
+	mov rcx,rax
+	mov rdi,rax
+	call 00000001829FCA60h
+	lea rcx,[184D15CA8h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rdi
+	call 00000001804BA980h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 LoadAddress rcx, [0x184D0C500]
+	006 Call 0x1804BA560, rcx, rdx, r8, r9
+	007 LoadAddress rcx, [0x184D0C4C0]
+	008 Move rdi, rax
+	009 Call 0x1804BA560, rcx, rdx, r8, r9
+	010 LoadAddress rcx, [0x184D15D98]
+	011 Move rbx, rax
+	012 Call 0x1804BA560, rcx, rdx, r8, r9
+	013 Move r9, 0
+	014 Move r8, rdi
+	015 Move rdx, rbx
+	016 Move rcx, rax
+	017 Call SR.Format, rcx, rdx, r8, r9
+	018 LoadAddress rcx, [0x184D03998]
+	019 Move rbx, rax
+	020 Call 0x1804BA560, rcx, rdx, r8, r9
+	021 Move rcx, rax
+	022 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	023 Move r8, 0
+	024 Move rdx, rbx
+	025 Move rcx, rax
+	026 Move rdi, rax
+	027 Call InvalidCastException..ctor, rcx, rdx
+	028 LoadAddress rcx, [0x184D15CA8]
+	029 Call 0x1804BA560, rcx, rdx, r8, r9
+	030 Move rdx, rax
+	031 Move rcx, rdi
+	032 Call 0x1804BA980, rcx, rdx, r8, r9
+
+Method: System.DateTime System.IConvertible.ToDateTime(System.IFormatProvider provider)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	lea rcx,[184D0C538h]
+	call 00000001804BA560h
+	lea rcx,[184D0C4C0h]
+	mov rdi,rax
+	call 00000001804BA560h
+	lea rcx,[184D15D98h]
+	mov rbx,rax
+	call 00000001804BA560h
+	xor r9d,r9d
+	mov r8,rdi
+	mov rdx,rbx
+	mov rcx,rax
+	call 00000001827DF060h
+	lea rcx,[184D03998h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	xor r8d,r8d
+	mov rdx,rbx
+	mov rcx,rax
+	mov rdi,rax
+	call 00000001829FCA60h
+	lea rcx,[184D15CA0h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rdi
+	call 00000001804BA980h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 LoadAddress rcx, [0x184D0C538]
+	006 Call 0x1804BA560, rcx, rdx, r8, r9
+	007 LoadAddress rcx, [0x184D0C4C0]
+	008 Move rdi, rax
+	009 Call 0x1804BA560, rcx, rdx, r8, r9
+	010 LoadAddress rcx, [0x184D15D98]
+	011 Move rbx, rax
+	012 Call 0x1804BA560, rcx, rdx, r8, r9
+	013 Move r9, 0
+	014 Move r8, rdi
+	015 Move rdx, rbx
+	016 Move rcx, rax
+	017 Call SR.Format, rcx, rdx, r8, r9
+	018 LoadAddress rcx, [0x184D03998]
+	019 Move rbx, rax
+	020 Call 0x1804BA560, rcx, rdx, r8, r9
+	021 Move rcx, rax
+	022 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	023 Move r8, 0
+	024 Move rdx, rbx
+	025 Move rcx, rax
+	026 Move rdi, rax
+	027 Call InvalidCastException..ctor, rcx, rdx
+	028 LoadAddress rcx, [0x184D15CA0]
+	029 Call 0x1804BA560, rcx, rdx, r8, r9
+	030 Move rdx, rax
+	031 Move rcx, rdi
+	032 Call 0x1804BA980, rcx, rdx, r8, r9
+
+Method: System.Object System.IConvertible.ToType(System.Type type, System.IFormatProvider provider)
+
+Disassembly:
+	mov [rsp+10h],rbx
+	mov [rsp+18h],rsi
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F30798h],0
+	mov rdi,r8
+	mov rsi,rdx
+	mov rbx,rcx
+	jne short 000000018295EE59h
+	lea rcx,[184D57F00h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F30798h],1
+	movzx eax,word ptr [rbx]
+	lea rdx,[rsp+30h]
+	mov rcx,[184F250F8h]
+	mov [rsp+30h],ax
+	call 000000018050BE70h
+	mov rcx,[184D57F00h]
+	mov rbx,rax
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295EE8Ah
+	call 00000001804C1100h
+	xor r9d,r9d
+	mov r8,rdi
+	mov rdx,rsi
+	mov rcx,rbx
+	mov rbx,[rsp+38h]
+	mov rsi,[rsp+40h]
+	add rsp,20h
+	pop rdi
+	jmp near ptr 0000000182960790h
+
+ISIL:
+	001 Move stack:0x10, rbx
+	002 Move stack:0x18, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -32
+	006 Compare [0x184F30798], 0
+	007 Move rdi, r8
+	008 Move rsi, rdx
+	009 Move rbx, rcx
+	010 JumpIfNotEqual {15}
+	011 LoadAddress rcx, [0x184D57F00]
+	012 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	013 Or stack:0x0, stack:0x0, 0
+	014 Move [0x184F30798], 1
+	015 Move rax, [rbx]
+	016 LoadAddress rdx, stack:0x30
+	017 Move rcx, [0x184F250F8]
+	018 Move stack:0x30, rax
+	019 Call "il2cpp_vm_object_box", rcx, rdx, r8, r9
+	020 Move rcx, typeof(System.Convert)
+	021 Move rbx, rax
+	022 Compare [rcx+228], 0
+	023 JumpIfNotEqual {25}
+	024 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	025 Move r9, 0
+	026 Move r8, rdi
+	027 Move rdx, rsi
+	028 Move rcx, rbx
+	029 Move rbx, stack:0x38
+	030 Move rsi, stack:0x40
+	031 ShiftStack 32
+	032 Move rdi, stack:0x0
+	033 ShiftStack 8
+	034 Call Convert.DefaultToType, rcx, rdx, r8, r9
+	035 Return rax
+
+Method: System.Boolean IsControl(System.Char c)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mov rax,[184F250F8h]
+	movzx ebx,cx
+	cmp dword ptr [rax+0E4h],0
+	jne short 000000018295EED8h
+	mov rcx,rax
+	call 00000001804C1100h
+	mov rax,[184F250F8h]
+	mov ecx,0FFh
+	cmp bx,cx
+	jbe short 000000018295EEF7h
+	mov ecx,ebx
+	xor edx,edx
+	call 00000001829178F0h
+	cmp eax,0Eh
+	sete al
+	add rsp,20h
+	pop rbx
+	ret
+	cmp dword ptr [rax+0E4h],0
+	jne short 000000018295EF27h
+	mov rcx,rax
+	call 00000001804C1100h
+	mov rax,[184F250F8h]
+	cmp dword ptr [rax+0E4h],0
+	jne short 000000018295EF27h
+	mov rcx,rax
+	call 00000001804C1100h
+	mov rax,[184F250F8h]
+	mov rax,[rax+0B8h]
+	mov rcx,[rax]
+	test rcx,rcx
+	je short 000000018295EF49h
+	cmp ebx,[rcx+18h]
+	jae short 000000018295EF4Fh
+	cmp byte ptr [rbx+rcx+20h],0Eh
+	sete al
+	add rsp,20h
+	pop rbx
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rax, [0x184F250F8]
+	005 Move rbx, rcx
+	006 Compare [rax+228], 0
+	007 JumpIfNotEqual {11}
+	008 Move rcx, rax
+	009 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	010 Move rax, [0x184F250F8]
+	011 Move rcx, 255
+	012 Compare rbx, rcx
+	013 JumpIfLessOrEqual {23}
+	014 Move rcx, rbx
+	015 Move rdx, 0
+	016 Call CharUnicodeInfo.GetUnicodeCategory, rcx, rdx
+	017 Compare rax, 14
+	018 NotImplemented "sete al"
+	019 ShiftStack 32
+	020 Move rbx, stack:0x0
+	021 ShiftStack 8
+	022 Return rax
+	023 Compare [rax+228], 0
+	024 JumpIfNotEqual {33}
+	025 Move rcx, rax
+	026 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	027 Move rax, [0x184F250F8]
+	028 Compare [rax+228], 0
+	029 JumpIfNotEqual {33}
+	030 Move rcx, rax
+	031 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	032 Move rax, [0x184F250F8]
+	033 Move rax, [rax+184]
+	034 Move rcx, [rax]
+	035 Compare rcx, 0
+	036 JumpIfEqual {45}
+	037 Compare rbx, [rcx+24]
+	038 JumpIfGreaterOrEqual {47}
+	039 Compare [rbx+32+rcx], 14
+	040 NotImplemented "sete al"
+	041 ShiftStack 32
+	042 Move rbx, stack:0x0
+	043 ShiftStack 8
+	044 Return rax
+	045 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	046 Interrupt 
+	047 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: System.Boolean CheckNumber(System.Globalization.UnicodeCategory uc)
+
+Disassembly:
+	lea eax,[rcx-8]
+	cmp eax,2
+	setbe al
+	ret
+
+ISIL:
+	001 LoadAddress rax, [rcx-8]
+	002 Compare rax, 2
+	003 NotImplemented "setbe al"
+	004 Return rax
+
+Method: System.Boolean IsNumber(System.Char c)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	movzx ebx,cx
+	mov rcx,[184F250F8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295EF95h
+	call 00000001804C1100h
+	mov rcx,[184F250F8h]
+	mov eax,0FFh
+	cmp bx,ax
+	jbe short 000000018295EFCEh
+	mov ecx,ebx
+	xor edx,edx
+	call 00000001829178F0h
+	mov rcx,[184F250F8h]
+	mov ebx,eax
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295EFBFh
+	call 00000001804C1100h
+	lea eax,[rbx-8]
+	cmp eax,2
+	setbe al
+	add rsp,20h
+	pop rbx
+	ret
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295EFE3h
+	call 00000001804C1100h
+	mov rcx,[184F250F8h]
+	cmp ebx,7Fh
+	jbe short 000000018295F00Fh
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295EFF6h
+	call 00000001804C1100h
+	xor edx,edx
+	movzx ecx,bx
+	call 000000018295DC00h
+	sub eax,8
+	cmp eax,2
+	setbe al
+	add rsp,20h
+	pop rbx
+	ret
+	cmp ebx,30h
+	jae short 000000018295F01Ch
+	xor al,al
+	add rsp,20h
+	pop rbx
+	ret
+	cmp ebx,39h
+	setbe al
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rbx, rcx
+	005 Move rcx, [0x184F250F8]
+	006 Compare [rcx+228], 0
+	007 JumpIfNotEqual {10}
+	008 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	009 Move rcx, [0x184F250F8]
+	010 Move rax, 255
+	011 Compare rbx, rax
+	012 JumpIfLessOrEqual {28}
+	013 Move rcx, rbx
+	014 Move rdx, 0
+	015 Call CharUnicodeInfo.GetUnicodeCategory, rcx, rdx
+	016 Move rcx, [0x184F250F8]
+	017 Move rbx, rax
+	018 Compare [rcx+228], 0
+	019 JumpIfNotEqual {21}
+	020 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	021 LoadAddress rax, [rbx-8]
+	022 Compare rax, 2
+	023 NotImplemented "setbe al"
+	024 ShiftStack 32
+	025 Move rbx, stack:0x0
+	026 ShiftStack 8
+	027 Return rax
+	028 Compare [rcx+228], 0
+	029 JumpIfNotEqual {32}
+	030 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	031 Move rcx, [0x184F250F8]
+	032 Compare rbx, 127
+	033 JumpIfLessOrEqual {47}
+	034 Compare [rcx+228], 0
+	035 JumpIfNotEqual {37}
+	036 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	037 Move rdx, 0
+	038 Move rcx, rbx
+	039 Call Char.GetLatin1UnicodeCategory, rcx, rdx
+	040 Subtract rax, rax, 8
+	041 Compare rax, 2
+	042 NotImplemented "setbe al"
+	043 ShiftStack 32
+	044 Move rbx, stack:0x0
+	045 ShiftStack 8
+	046 Return rax
+	047 Compare rbx, 48
+	048 JumpIfGreaterOrEqual {54}
+	049 Move rax, 0
+	050 ShiftStack 32
+	051 Move rbx, stack:0x0
+	052 ShiftStack 8
+	053 Return rax
+	054 Compare rbx, 57
+	055 NotImplemented "setbe al"
+	056 ShiftStack 32
+	057 Move rbx, stack:0x0
+	058 ShiftStack 8
+	059 Return rax
+
+Method: System.Boolean IsNumber(System.String s, System.Int32 index)
+
+Disassembly:
+	mov [rsp+10h],rbx
+	push rsi
+	sub rsp,20h
+	movsxd rsi,edx
+	mov rbx,rcx
+	test rcx,rcx
+	je near ptr 000000018295F13Eh
+	cmp esi,[rcx+10h]
+	jae near ptr 000000018295F1D8h
+	movsxd r8,dword ptr [rcx+10h]
+	mov eax,esi
+	cmp rax,r8
+	jge near ptr 000000018295F1D0h
+	mov [rsp+30h],rdi
+	movzx edi,word ptr [rcx+rsi*2+14h]
+	mov rcx,[184F250F8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295F087h
+	call 00000001804C1100h
+	mov rcx,[184F250F8h]
+	mov eax,0FFh
+	cmp di,ax
+	jbe short 000000018295F0D7h
+	cmp esi,[rbx+10h]
+	jae near ptr 000000018295F187h
+	xor r8d,r8d
+	mov edx,esi
+	mov rcx,rbx
+	call 0000000182917C00h
+	mov rcx,[184F250F8h]
+	mov ebx,eax
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295F0BEh
+	call 00000001804C1100h
+	lea eax,[rbx-8]
+	mov rdi,[rsp+30h]
+	cmp eax,2
+	setbe al
+	mov rbx,[rsp+38h]
+	add rsp,20h
+	pop rsi
+	ret
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295F0ECh
+	call 00000001804C1100h
+	mov rcx,[184F250F8h]
+	cmp di,7Fh
+	jbe short 000000018295F10Fh
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295F100h
+	call 00000001804C1100h
+	xor edx,edx
+	movzx ecx,di
+	call 000000018295DC00h
+	sub eax,8
+	jmp short 000000018295F0C1h
+	cmp di,30h
+	jae short 000000018295F127h
+	mov rdi,[rsp+30h]
+	xor al,al
+	mov rbx,[rsp+38h]
+	add rsp,20h
+	pop rsi
+	ret
+	mov rbx,[rsp+38h]
+	cmp di,39h
+	mov rdi,[rsp+30h]
+	setbe al
+	add rsp,20h
+	pop rsi
+	ret
+	lea rcx,[184D47738h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D017F8h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rdx,rax
+	xor r8d,r8d
+	mov rcx,rbx
+	call 0000000182959CA0h
+	lea rcx,[184D15C80h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+	int 3
+	lea rcx,[184D47A58h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D47580h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rdx,rax
+	xor r8d,r8d
+	mov rcx,rbx
+	call 0000000182959D80h
+	lea rcx,[184D122B0h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+	int 3
+	xor ecx,ecx
+	call 0000000182A225C0h
+	int 3
+	lea rcx,[184D47A58h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D47580h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rdx,rax
+	xor r8d,r8d
+	mov rcx,rbx
+	call 0000000182959D80h
+	lea rcx,[184D15C80h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+
+ISIL:
+	001 Move stack:0x10, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rsi
+	004 ShiftStack -32
+	005 Move rsi, rdx
+	006 Move rbx, rcx
+	007 Compare rcx, 0
+	008 JumpIfEqual {76}
+	009 Compare rsi, [rcx+16]
+	010 JumpIfGreaterOrEqual {113}
+	011 Move r8, [rcx+16]
+	012 Move rax, rsi
+	013 Compare rax, r8
+	014 JumpIfGreaterOrEqual {110}
+	015 Move stack:0x30, rdi
+	016 Move rdi, [rcx+20+rsi*2]
+	017 Move rcx, [0x184F250F8]
+	018 Compare [rcx+228], 0
+	019 JumpIfNotEqual {22}
+	020 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	021 Move rcx, [0x184F250F8]
+	022 Move rax, 255
+	023 Compare rdi, rax
+	024 JumpIfLessOrEqual {45}
+	025 Compare rsi, [rbx+16]
+	026 JumpIfGreaterOrEqual {93}
+	027 Move r8, 0
+	028 Move rdx, rsi
+	029 Move rcx, rbx
+	030 Call CharUnicodeInfo.InternalGetUnicodeCategory, rcx, rdx, r8
+	031 Move rcx, [0x184F250F8]
+	032 Move rbx, rax
+	033 Compare [rcx+228], 0
+	034 JumpIfNotEqual {36}
+	035 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	036 LoadAddress rax, [rbx-8]
+	037 Move rdi, stack:0x30
+	038 Compare rax, 2
+	039 NotImplemented "setbe al"
+	040 Move rbx, stack:0x38
+	041 ShiftStack 32
+	042 Move rsi, stack:0x0
+	043 ShiftStack 8
+	044 Return rax
+	045 Compare [rcx+228], 0
+	046 JumpIfNotEqual {49}
+	047 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	048 Move rcx, [0x184F250F8]
+	049 Compare rdi, 127
+	050 JumpIfLessOrEqual {59}
+	051 Compare [rcx+228], 0
+	052 JumpIfNotEqual {54}
+	053 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	054 Move rdx, 0
+	055 Move rcx, rdi
+	056 Call Char.GetLatin1UnicodeCategory, rcx, rdx
+	057 Subtract rax, rax, 8
+	058 Goto {37}
+	059 Compare rdi, 48
+	060 JumpIfGreaterOrEqual {68}
+	061 Move rdi, stack:0x30
+	062 Move rax, 0
+	063 Move rbx, stack:0x38
+	064 ShiftStack 32
+	065 Move rsi, stack:0x0
+	066 ShiftStack 8
+	067 Return rax
+	068 Move rbx, stack:0x38
+	069 Compare rdi, 57
+	070 Move rdi, stack:0x30
+	071 NotImplemented "setbe al"
+	072 ShiftStack 32
+	073 Move rsi, stack:0x0
+	074 ShiftStack 8
+	075 Return rax
+	076 LoadAddress rcx, [0x184D47738]
+	077 Call 0x1804BA560, rcx, rdx, r8, r9
+	078 Move rcx, rax
+	079 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	080 LoadAddress rcx, [0x184D017F8]
+	081 Move rbx, rax
+	082 Call 0x1804BA560, rcx, rdx, r8, r9
+	083 Move rdx, rax
+	084 Move r8, 0
+	085 Move rcx, rbx
+	086 Call ArgumentNullException..ctor, rcx, rdx
+	087 LoadAddress rcx, [0x184D15C80]
+	088 Call 0x1804BA560, rcx, rdx, r8, r9
+	089 Move rdx, rax
+	090 Move rcx, rbx
+	091 Call 0x1804BA980, rcx, rdx, r8, r9
+	092 Interrupt 
+	093 LoadAddress rcx, [0x184D47A58]
+	094 Call 0x1804BA560, rcx, rdx, r8, r9
+	095 Move rcx, rax
+	096 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	097 LoadAddress rcx, [0x184D47580]
+	098 Move rbx, rax
+	099 Call 0x1804BA560, rcx, rdx, r8, r9
+	100 Move rdx, rax
+	101 Move r8, 0
+	102 Move rcx, rbx
+	103 Call ArgumentOutOfRangeException..ctor, rcx, rdx
+	104 LoadAddress rcx, [0x184D122B0]
+	105 Call 0x1804BA560, rcx, rdx, r8, r9
+	106 Move rdx, rax
+	107 Move rcx, rbx
+	108 Call 0x1804BA980, rcx, rdx, r8, r9
+	109 Interrupt 
+	110 Move rcx, 0
+	111 Call ThrowHelper.ThrowIndexOutOfRangeException, rcx
+	112 Interrupt 
+	113 LoadAddress rcx, [0x184D47A58]
+	114 Call 0x1804BA560, rcx, rdx, r8, r9
+	115 Move rcx, rax
+	116 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	117 LoadAddress rcx, [0x184D47580]
+	118 Move rbx, rax
+	119 Call 0x1804BA560, rcx, rdx, r8, r9
+	120 Move rdx, rax
+	121 Move r8, 0
+	122 Move rcx, rbx
+	123 Call ArgumentOutOfRangeException..ctor, rcx, rdx
+	124 LoadAddress rcx, [0x184D15C80]
+	125 Call 0x1804BA560, rcx, rdx, r8, r9
+	126 Move rdx, rax
+	127 Move rcx, rbx
+	128 Call 0x1804BA980, rcx, rdx, r8, r9
+
+Method: System.Boolean CheckSeparator(System.Globalization.UnicodeCategory uc)
+
+Disassembly:
+	lea eax,[rcx-0Bh]
+	cmp eax,2
+	setbe al
+	ret
+
+ISIL:
+	001 LoadAddress rax, [rcx-11]
+	002 Compare rax, 2
+	003 NotImplemented "setbe al"
+	004 Return rax
+
+Method: System.Boolean IsSeparatorLatin1(System.Char c)
+
+Disassembly:
+	cmp cx,20h
+	jne short 000000018295F249h
+	mov al,1
+	ret
+	mov eax,0A0h
+	cmp cx,ax
+	sete al
+	ret
+
+ISIL:
+	001 Compare rcx, 32
+	002 JumpIfNotEqual {5}
+	003 Move rax, 1
+	004 Return rax
+	005 Move rax, 160
+	006 Compare rcx, rax
+	007 NotImplemented "sete al"
+	008 Return rax
+
+Method: System.Boolean IsSeparator(System.Char c)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	movzx ebx,cx
+	mov rcx,[184F250F8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295F285h
+	call 00000001804C1100h
+	mov rcx,[184F250F8h]
+	mov eax,0FFh
+	cmp bx,ax
+	jbe short 000000018295F2BEh
+	mov ecx,ebx
+	xor edx,edx
+	call 00000001829178F0h
+	mov rcx,[184F250F8h]
+	mov ebx,eax
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295F2AFh
+	call 00000001804C1100h
+	lea eax,[rbx-0Bh]
+	cmp eax,2
+	setbe al
+	add rsp,20h
+	pop rbx
+	ret
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295F2CCh
+	call 00000001804C1100h
+	cmp ebx,20h
+	jne short 000000018295F2D9h
+	mov al,1
+	add rsp,20h
+	pop rbx
+	ret
+	mov eax,0A0h
+	cmp bx,ax
+	sete al
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rbx, rcx
+	005 Move rcx, [0x184F250F8]
+	006 Compare [rcx+228], 0
+	007 JumpIfNotEqual {10}
+	008 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	009 Move rcx, [0x184F250F8]
+	010 Move rax, 255
+	011 Compare rbx, rax
+	012 JumpIfLessOrEqual {28}
+	013 Move rcx, rbx
+	014 Move rdx, 0
+	015 Call CharUnicodeInfo.GetUnicodeCategory, rcx, rdx
+	016 Move rcx, [0x184F250F8]
+	017 Move rbx, rax
+	018 Compare [rcx+228], 0
+	019 JumpIfNotEqual {21}
+	020 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	021 LoadAddress rax, [rbx-11]
+	022 Compare rax, 2
+	023 NotImplemented "setbe al"
+	024 ShiftStack 32
+	025 Move rbx, stack:0x0
+	026 ShiftStack 8
+	027 Return rax
+	028 Compare [rcx+228], 0
+	029 JumpIfNotEqual {31}
+	030 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	031 Compare rbx, 32
+	032 JumpIfNotEqual {38}
+	033 Move rax, 1
+	034 ShiftStack 32
+	035 Move rbx, stack:0x0
+	036 ShiftStack 8
+	037 Return rax
+	038 Move rax, 160
+	039 Compare rbx, rax
+	040 NotImplemented "sete al"
+	041 ShiftStack 32
+	042 Move rbx, stack:0x0
+	043 ShiftStack 8
+	044 Return rax
+
+Method: System.Boolean IsSurrogate(System.Char c)
+
+Disassembly:
+	mov eax,0D800h
+	cmp cx,ax
+	jae short 000000018295F2FDh
+	xor al,al
+	ret
+	mov eax,0DFFFh
+	cmp cx,ax
+	setbe al
+	ret
+
+ISIL:
+	001 Move rax, 0xD800
+	002 Compare rcx, rax
+	003 JumpIfGreaterOrEqual {6}
+	004 Move rax, 0
+	005 Return rax
+	006 Move rax, 0xDFFF
+	007 Compare rcx, rax
+	008 NotImplemented "setbe al"
+	009 Return rax
+
+Method: System.Boolean IsSurrogate(System.String s, System.Int32 index)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	test rcx,rcx
+	je short 000000018295F373h
+	cmp edx,[rcx+10h]
+	jae near ptr 000000018295F3C4h
+	movsxd r8,dword ptr [rcx+10h]
+	mov eax,edx
+	cmp rax,r8
+	jge near ptr 000000018295F3BCh
+	movsxd rax,edx
+	movzx ebx,word ptr [rcx+rax*2+14h]
+	mov rcx,[184F250F8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295F350h
+	call 00000001804C1100h
+	mov eax,0D800h
+	cmp bx,ax
+	jae short 000000018295F362h
+	xor al,al
+	add rsp,20h
+	pop rbx
+	ret
+	mov eax,0DFFFh
+	cmp bx,ax
+	setbe al
+	add rsp,20h
+	pop rbx
+	ret
+	lea rcx,[184D47738h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D017F8h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rdx,rax
+	xor r8d,r8d
+	mov rcx,rbx
+	call 0000000182959CA0h
+	lea rcx,[184D15C70h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+	int 3
+	xor ecx,ecx
+	call 0000000182A225C0h
+	int 3
+	lea rcx,[184D47A58h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D47580h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rdx,rax
+	xor r8d,r8d
+	mov rcx,rbx
+	call 0000000182959D80h
+	lea rcx,[184D15C70h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare rcx, 0
+	005 JumpIfEqual {33}
+	006 Compare rdx, [rcx+16]
+	007 JumpIfGreaterOrEqual {53}
+	008 Move r8, [rcx+16]
+	009 Move rax, rdx
+	010 Compare rax, r8
+	011 JumpIfGreaterOrEqual {50}
+	012 Move rax, rdx
+	013 Move rbx, [rcx+20+rax*2]
+	014 Move rcx, [0x184F250F8]
+	015 Compare [rcx+228], 0
+	016 JumpIfNotEqual {18}
+	017 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	018 Move rax, 0xD800
+	019 Compare rbx, rax
+	020 JumpIfGreaterOrEqual {26}
+	021 Move rax, 0
+	022 ShiftStack 32
+	023 Move rbx, stack:0x0
+	024 ShiftStack 8
+	025 Return rax
+	026 Move rax, 0xDFFF
+	027 Compare rbx, rax
+	028 NotImplemented "setbe al"
+	029 ShiftStack 32
+	030 Move rbx, stack:0x0
+	031 ShiftStack 8
+	032 Return rax
+	033 LoadAddress rcx, [0x184D47738]
+	034 Call 0x1804BA560, rcx, rdx, r8, r9
+	035 Move rcx, rax
+	036 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	037 LoadAddress rcx, [0x184D017F8]
+	038 Move rbx, rax
+	039 Call 0x1804BA560, rcx, rdx, r8, r9
+	040 Move rdx, rax
+	041 Move r8, 0
+	042 Move rcx, rbx
+	043 Call ArgumentNullException..ctor, rcx, rdx
+	044 LoadAddress rcx, [0x184D15C70]
+	045 Call 0x1804BA560, rcx, rdx, r8, r9
+	046 Move rdx, rax
+	047 Move rcx, rbx
+	048 Call 0x1804BA980, rcx, rdx, r8, r9
+	049 Interrupt 
+	050 Move rcx, 0
+	051 Call ThrowHelper.ThrowIndexOutOfRangeException, rcx
+	052 Interrupt 
+	053 LoadAddress rcx, [0x184D47A58]
+	054 Call 0x1804BA560, rcx, rdx, r8, r9
+	055 Move rcx, rax
+	056 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	057 LoadAddress rcx, [0x184D47580]
+	058 Move rbx, rax
+	059 Call 0x1804BA560, rcx, rdx, r8, r9
+	060 Move rdx, rax
+	061 Move r8, 0
+	062 Move rcx, rbx
+	063 Call ArgumentOutOfRangeException..ctor, rcx, rdx
+	064 LoadAddress rcx, [0x184D15C70]
+	065 Call 0x1804BA560, rcx, rdx, r8, r9
+	066 Move rdx, rax
+	067 Move rcx, rbx
+	068 Call 0x1804BA980, rcx, rdx, r8, r9
+
+Method: System.Boolean IsWhiteSpace(System.String s, System.Int32 index)
+
+Disassembly:
+	mov [rsp+10h],rbx
+	push rdi
+	sub rsp,20h
+	movsxd rdi,edx
+	mov rbx,rcx
+	test rcx,rcx
+	je near ptr 000000018295F4FCh
+	cmp edi,[rcx+10h]
+	jae near ptr 000000018295F596h
+	movsxd r8,dword ptr [rcx+10h]
+	mov eax,edi
+	cmp rax,r8
+	jge near ptr 000000018295F58Eh
+	mov [rsp+30h],rsi
+	movzx esi,word ptr [rcx+rdi*2+14h]
+	mov rcx,[184F250F8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295F467h
+	call 00000001804C1100h
+	mov rcx,[184F250F8h]
+	mov eax,0FFh
+	cmp si,ax
+	mov rsi,[rsp+30h]
+	jbe short 000000018295F4A0h
+	cmp edi,[rbx+10h]
+	jae near ptr 000000018295F545h
+	xor r8d,r8d
+	mov edx,edi
+	mov rcx,rbx
+	call 0000000182917C00h
+	sub eax,0Bh
+	cmp eax,2
+	setbe al
+	mov rbx,[rsp+38h]
+	add rsp,20h
+	pop rdi
+	ret
+	movsxd rdx,dword ptr [rbx+10h]
+	mov eax,edi
+	cmp rax,rdx
+	jge near ptr 000000018295F58Eh
+	cmp dword ptr [rcx+0E4h],0
+	movzx ebx,word ptr [rbx+rdi*2+14h]
+	jne short 000000018295F4C2h
+	call 00000001804C1100h
+	cmp ebx,20h
+	je short 000000018295F4EFh
+	lea eax,[rbx-9]
+	cmp eax,4
+	jbe short 000000018295F4EFh
+	mov eax,0A0h
+	cmp bx,ax
+	je short 000000018295F4EFh
+	mov eax,85h
+	cmp bx,ax
+	sete al
+	mov rbx,[rsp+38h]
+	add rsp,20h
+	pop rdi
+	ret
+	mov rbx,[rsp+38h]
+	mov al,1
+	add rsp,20h
+	pop rdi
+	ret
+	lea rcx,[184D47738h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D017F8h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rdx,rax
+	xor r8d,r8d
+	mov rcx,rbx
+	call 0000000182959CA0h
+	lea rcx,[184D15C98h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+	int 3
+	lea rcx,[184D47A58h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D47580h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rdx,rax
+	xor r8d,r8d
+	mov rcx,rbx
+	call 0000000182959D80h
+	lea rcx,[184D122B0h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+	int 3
+	xor ecx,ecx
+	call 0000000182A225C0h
+	int 3
+	lea rcx,[184D47A58h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D47580h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rdx,rax
+	xor r8d,r8d
+	mov rcx,rbx
+	call 0000000182959D80h
+	lea rcx,[184D15C98h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+
+ISIL:
+	001 Move stack:0x10, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Move rdi, rdx
+	006 Move rbx, rcx
+	007 Compare rcx, 0
+	008 JumpIfEqual {70}
+	009 Compare rdi, [rcx+16]
+	010 JumpIfGreaterOrEqual {107}
+	011 Move r8, [rcx+16]
+	012 Move rax, rdi
+	013 Compare rax, r8
+	014 JumpIfGreaterOrEqual {104}
+	015 Move stack:0x30, rsi
+	016 Move rsi, [rcx+20+rdi*2]
+	017 Move rcx, [0x184F250F8]
+	018 Compare [rcx+228], 0
+	019 JumpIfNotEqual {22}
+	020 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	021 Move rcx, [0x184F250F8]
+	022 Move rax, 255
+	023 Compare rsi, rax
+	024 Move rsi, stack:0x30
+	025 JumpIfLessOrEqual {40}
+	026 Compare rdi, [rbx+16]
+	027 JumpIfGreaterOrEqual {87}
+	028 Move r8, 0
+	029 Move rdx, rdi
+	030 Move rcx, rbx
+	031 Call CharUnicodeInfo.InternalGetUnicodeCategory, rcx, rdx, r8
+	032 Subtract rax, rax, 11
+	033 Compare rax, 2
+	034 NotImplemented "setbe al"
+	035 Move rbx, stack:0x38
+	036 ShiftStack 32
+	037 Move rdi, stack:0x0
+	038 ShiftStack 8
+	039 Return rax
+	040 Move rdx, [rbx+16]
+	041 Move rax, rdi
+	042 Compare rax, rdx
+	043 JumpIfGreaterOrEqual {104}
+	044 Compare [rcx+228], 0
+	045 Move rbx, [rbx+20+rdi*2]
+	046 JumpIfNotEqual {48}
+	047 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	048 Compare rbx, 32
+	049 JumpIfEqual {64}
+	050 LoadAddress rax, [rbx-9]
+	051 Compare rax, 4
+	052 JumpIfLessOrEqual {64}
+	053 Move rax, 160
+	054 Compare rbx, rax
+	055 JumpIfEqual {64}
+	056 Move rax, 133
+	057 Compare rbx, rax
+	058 NotImplemented "sete al"
+	059 Move rbx, stack:0x38
+	060 ShiftStack 32
+	061 Move rdi, stack:0x0
+	062 ShiftStack 8
+	063 Return rax
+	064 Move rbx, stack:0x38
+	065 Move rax, 1
+	066 ShiftStack 32
+	067 Move rdi, stack:0x0
+	068 ShiftStack 8
+	069 Return rax
+	070 LoadAddress rcx, [0x184D47738]
+	071 Call 0x1804BA560, rcx, rdx, r8, r9
+	072 Move rcx, rax
+	073 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	074 LoadAddress rcx, [0x184D017F8]
+	075 Move rbx, rax
+	076 Call 0x1804BA560, rcx, rdx, r8, r9
+	077 Move rdx, rax
+	078 Move r8, 0
+	079 Move rcx, rbx
+	080 Call ArgumentNullException..ctor, rcx, rdx
+	081 LoadAddress rcx, [0x184D15C98]
+	082 Call 0x1804BA560, rcx, rdx, r8, r9
+	083 Move rdx, rax
+	084 Move rcx, rbx
+	085 Call 0x1804BA980, rcx, rdx, r8, r9
+	086 Interrupt 
+	087 LoadAddress rcx, [0x184D47A58]
+	088 Call 0x1804BA560, rcx, rdx, r8, r9
+	089 Move rcx, rax
+	090 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	091 LoadAddress rcx, [0x184D47580]
+	092 Move rbx, rax
+	093 Call 0x1804BA560, rcx, rdx, r8, r9
+	094 Move rdx, rax
+	095 Move r8, 0
+	096 Move rcx, rbx
+	097 Call ArgumentOutOfRangeException..ctor, rcx, rdx
+	098 LoadAddress rcx, [0x184D122B0]
+	099 Call 0x1804BA560, rcx, rdx, r8, r9
+	100 Move rdx, rax
+	101 Move rcx, rbx
+	102 Call 0x1804BA980, rcx, rdx, r8, r9
+	103 Interrupt 
+	104 Move rcx, 0
+	105 Call ThrowHelper.ThrowIndexOutOfRangeException, rcx
+	106 Interrupt 
+	107 LoadAddress rcx, [0x184D47A58]
+	108 Call 0x1804BA560, rcx, rdx, r8, r9
+	109 Move rcx, rax
+	110 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	111 LoadAddress rcx, [0x184D47580]
+	112 Move rbx, rax
+	113 Call 0x1804BA560, rcx, rdx, r8, r9
+	114 Move rdx, rax
+	115 Move r8, 0
+	116 Move rcx, rbx
+	117 Call ArgumentOutOfRangeException..ctor, rcx, rdx
+	118 LoadAddress rcx, [0x184D15C98]
+	119 Call 0x1804BA560, rcx, rdx, r8, r9
+	120 Move rdx, rax
+	121 Move rcx, rbx
+	122 Call 0x1804BA980, rcx, rdx, r8, r9
+
+Method: System.Globalization.UnicodeCategory GetUnicodeCategory(System.Char c)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mov rax,[184F250F8h]
+	movzx ebx,cx
+	cmp dword ptr [rax+0E4h],0
+	jne short 000000018295F608h
+	mov rcx,rax
+	call 00000001804C1100h
+	mov rax,[184F250F8h]
+	mov ecx,0FFh
+	cmp bx,cx
+	jbe short 000000018295F620h
+	mov ecx,ebx
+	xor edx,edx
+	add rsp,20h
+	pop rbx
+	jmp near ptr 00000001829178F0h
+	cmp dword ptr [rax+0E4h],0
+	jne short 000000018295F650h
+	mov rcx,rax
+	call 00000001804C1100h
+	mov rax,[184F250F8h]
+	cmp dword ptr [rax+0E4h],0
+	jne short 000000018295F650h
+	mov rcx,rax
+	call 00000001804C1100h
+	mov rax,[184F250F8h]
+	mov rax,[rax+0B8h]
+	mov rcx,[rax]
+	test rcx,rcx
+	je short 000000018295F66Fh
+	cmp ebx,[rcx+18h]
+	jae short 000000018295F675h
+	movzx eax,byte ptr [rbx+rcx+20h]
+	add rsp,20h
+	pop rbx
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rax, [0x184F250F8]
+	005 Move rbx, rcx
+	006 Compare [rax+228], 0
+	007 JumpIfNotEqual {11}
+	008 Move rcx, rax
+	009 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	010 Move rax, [0x184F250F8]
+	011 Move rcx, 255
+	012 Compare rbx, rcx
+	013 JumpIfLessOrEqual {21}
+	014 Move rcx, rbx
+	015 Move rdx, 0
+	016 ShiftStack 32
+	017 Move rbx, stack:0x0
+	018 ShiftStack 8
+	019 Call CharUnicodeInfo.GetUnicodeCategory, rcx, rdx
+	020 Return rax
+	021 Compare [rax+228], 0
+	022 JumpIfNotEqual {31}
+	023 Move rcx, rax
+	024 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	025 Move rax, [0x184F250F8]
+	026 Compare [rax+228], 0
+	027 JumpIfNotEqual {31}
+	028 Move rcx, rax
+	029 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	030 Move rax, [0x184F250F8]
+	031 Move rax, [rax+184]
+	032 Move rcx, [rax]
+	033 Compare rcx, 0
+	034 JumpIfEqual {42}
+	035 Compare rbx, [rcx+24]
+	036 JumpIfGreaterOrEqual {44}
+	037 Move rax, [rbx+32+rcx]
+	038 ShiftStack 32
+	039 Move rbx, stack:0x0
+	040 ShiftStack 8
+	041 Return rax
+	042 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	043 Interrupt 
+	044 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: System.Globalization.UnicodeCategory GetUnicodeCategory(System.String s, System.Int32 index)
+
+Disassembly:
+	mov [rsp+10h],rbx
+	push rdi
+	sub rsp,20h
+	movsxd rdi,edx
+	mov rbx,rcx
+	test rcx,rcx
+	je near ptr 000000018295F72Fh
+	cmp edi,[rcx+10h]
+	jae near ptr 000000018295F780h
+	movsxd r8,dword ptr [rcx+10h]
+	mov eax,edi
+	cmp rax,r8
+	jge near ptr 000000018295F778h
+	mov [rsp+30h],rsi
+	movzx esi,word ptr [rcx+rdi*2+14h]
+	mov rcx,[184F250F8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295F6D7h
+	call 00000001804C1100h
+	mov rcx,[184F250F8h]
+	mov eax,0FFh
+	cmp si,ax
+	mov rsi,[rsp+30h]
+	jbe short 000000018295F6FDh
+	xor r8d,r8d
+	mov edx,edi
+	mov rcx,rbx
+	mov rbx,[rsp+38h]
+	add rsp,20h
+	pop rdi
+	jmp near ptr 0000000182917C00h
+	movsxd rdx,dword ptr [rbx+10h]
+	mov eax,edi
+	cmp rax,rdx
+	jge short 000000018295F778h
+	cmp dword ptr [rcx+0E4h],0
+	movzx ebx,word ptr [rbx+rdi*2+14h]
+	jne short 000000018295F71Bh
+	call 00000001804C1100h
+	xor edx,edx
+	movzx ecx,bx
+	mov rbx,[rsp+38h]
+	add rsp,20h
+	pop rdi
+	jmp near ptr 000000018295DC00h
+	lea rcx,[184D47738h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D017F8h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rdx,rax
+	xor r8d,r8d
+	mov rcx,rbx
+	call 0000000182959CA0h
+	lea rcx,[184D15C88h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+	int 3
+	xor ecx,ecx
+	call 0000000182A225C0h
+	int 3
+	lea rcx,[184D47A58h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D47580h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rdx,rax
+	xor r8d,r8d
+	mov rcx,rbx
+	call 0000000182959D80h
+	lea rcx,[184D15C88h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+
+ISIL:
+	001 Move stack:0x10, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Move rdi, rdx
+	006 Move rbx, rcx
+	007 Compare rcx, 0
+	008 JumpIfEqual {51}
+	009 Compare rdi, [rcx+16]
+	010 JumpIfGreaterOrEqual {71}
+	011 Move r8, [rcx+16]
+	012 Move rax, rdi
+	013 Compare rax, r8
+	014 JumpIfGreaterOrEqual {68}
+	015 Move stack:0x30, rsi
+	016 Move rsi, [rcx+20+rdi*2]
+	017 Move rcx, [0x184F250F8]
+	018 Compare [rcx+228], 0
+	019 JumpIfNotEqual {22}
+	020 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	021 Move rcx, [0x184F250F8]
+	022 Move rax, 255
+	023 Compare rsi, rax
+	024 Move rsi, stack:0x30
+	025 JumpIfLessOrEqual {35}
+	026 Move r8, 0
+	027 Move rdx, rdi
+	028 Move rcx, rbx
+	029 Move rbx, stack:0x38
+	030 ShiftStack 32
+	031 Move rdi, stack:0x0
+	032 ShiftStack 8
+	033 Call CharUnicodeInfo.InternalGetUnicodeCategory, rcx, rdx, r8
+	034 Return rax
+	035 Move rdx, [rbx+16]
+	036 Move rax, rdi
+	037 Compare rax, rdx
+	038 JumpIfGreaterOrEqual {68}
+	039 Compare [rcx+228], 0
+	040 Move rbx, [rbx+20+rdi*2]
+	041 JumpIfNotEqual {43}
+	042 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	043 Move rdx, 0
+	044 Move rcx, rbx
+	045 Move rbx, stack:0x38
+	046 ShiftStack 32
+	047 Move rdi, stack:0x0
+	048 ShiftStack 8
+	049 Call Char.GetLatin1UnicodeCategory, rcx, rdx
+	050 Return rax
+	051 LoadAddress rcx, [0x184D47738]
+	052 Call 0x1804BA560, rcx, rdx, r8, r9
+	053 Move rcx, rax
+	054 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	055 LoadAddress rcx, [0x184D017F8]
+	056 Move rbx, rax
+	057 Call 0x1804BA560, rcx, rdx, r8, r9
+	058 Move rdx, rax
+	059 Move r8, 0
+	060 Move rcx, rbx
+	061 Call ArgumentNullException..ctor, rcx, rdx
+	062 LoadAddress rcx, [0x184D15C88]
+	063 Call 0x1804BA560, rcx, rdx, r8, r9
+	064 Move rdx, rax
+	065 Move rcx, rbx
+	066 Call 0x1804BA980, rcx, rdx, r8, r9
+	067 Interrupt 
+	068 Move rcx, 0
+	069 Call ThrowHelper.ThrowIndexOutOfRangeException, rcx
+	070 Interrupt 
+	071 LoadAddress rcx, [0x184D47A58]
+	072 Call 0x1804BA560, rcx, rdx, r8, r9
+	073 Move rcx, rax
+	074 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	075 LoadAddress rcx, [0x184D47580]
+	076 Move rbx, rax
+	077 Call 0x1804BA560, rcx, rdx, r8, r9
+	078 Move rdx, rax
+	079 Move r8, 0
+	080 Move rcx, rbx
+	081 Call ArgumentOutOfRangeException..ctor, rcx, rdx
+	082 LoadAddress rcx, [0x184D15C88]
+	083 Call 0x1804BA560, rcx, rdx, r8, r9
+	084 Move rdx, rax
+	085 Move rcx, rbx
+	086 Call 0x1804BA980, rcx, rdx, r8, r9
+
+Method: System.Boolean IsHighSurrogate(System.Char c)
+
+Disassembly:
+	mov eax,0D800h
+	cmp cx,ax
+	jae short 000000018295F7DDh
+	xor al,al
+	ret
+	mov eax,0DBFFh
+	cmp cx,ax
+	setbe al
+	ret
+
+ISIL:
+	001 Move rax, 0xD800
+	002 Compare rcx, rax
+	003 JumpIfGreaterOrEqual {6}
+	004 Move rax, 0
+	005 Return rax
+	006 Move rax, 0xDBFF
+	007 Compare rcx, rax
+	008 NotImplemented "setbe al"
+	009 Return rax
+
+Method: System.Boolean IsHighSurrogate(System.String s, System.Int32 index)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	test rcx,rcx
+	je short 000000018295F85Bh
+	test edx,edx
+	js near ptr 000000018295F8ACh
+	cmp edx,[rcx+10h]
+	jge near ptr 000000018295F8ACh
+	movsxd r8,dword ptr [rcx+10h]
+	mov eax,edx
+	cmp rax,r8
+	jge near ptr 000000018295F8A4h
+	movsxd rax,edx
+	movzx ebx,word ptr [rcx+rax*2+14h]
+	mov rcx,[184F250F8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295F838h
+	call 00000001804C1100h
+	mov eax,0D800h
+	cmp bx,ax
+	jae short 000000018295F84Ah
+	xor al,al
+	add rsp,20h
+	pop rbx
+	ret
+	mov eax,0DBFFh
+	cmp bx,ax
+	setbe al
+	add rsp,20h
+	pop rbx
+	ret
+	lea rcx,[184D47738h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D017F8h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rdx,rax
+	xor r8d,r8d
+	mov rcx,rbx
+	call 0000000182959CA0h
+	lea rcx,[184D15AA8h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+	int 3
+	xor ecx,ecx
+	call 0000000182A225C0h
+	int 3
+	lea rcx,[184D47A58h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D47580h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rdx,rax
+	xor r8d,r8d
+	mov rcx,rbx
+	call 0000000182959D80h
+	lea rcx,[184D15AA8h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare rcx, 0
+	005 JumpIfEqual {35}
+	006 Compare rdx, 0
+	007 JumpIfSign {55}
+	008 Compare rdx, [rcx+16]
+	009 JumpIfGreaterOrEqual {55}
+	010 Move r8, [rcx+16]
+	011 Move rax, rdx
+	012 Compare rax, r8
+	013 JumpIfGreaterOrEqual {52}
+	014 Move rax, rdx
+	015 Move rbx, [rcx+20+rax*2]
+	016 Move rcx, [0x184F250F8]
+	017 Compare [rcx+228], 0
+	018 JumpIfNotEqual {20}
+	019 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	020 Move rax, 0xD800
+	021 Compare rbx, rax
+	022 JumpIfGreaterOrEqual {28}
+	023 Move rax, 0
+	024 ShiftStack 32
+	025 Move rbx, stack:0x0
+	026 ShiftStack 8
+	027 Return rax
+	028 Move rax, 0xDBFF
+	029 Compare rbx, rax
+	030 NotImplemented "setbe al"
+	031 ShiftStack 32
+	032 Move rbx, stack:0x0
+	033 ShiftStack 8
+	034 Return rax
+	035 LoadAddress rcx, [0x184D47738]
+	036 Call 0x1804BA560, rcx, rdx, r8, r9
+	037 Move rcx, rax
+	038 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	039 LoadAddress rcx, [0x184D017F8]
+	040 Move rbx, rax
+	041 Call 0x1804BA560, rcx, rdx, r8, r9
+	042 Move rdx, rax
+	043 Move r8, 0
+	044 Move rcx, rbx
+	045 Call ArgumentNullException..ctor, rcx, rdx
+	046 LoadAddress rcx, [0x184D15AA8]
+	047 Call 0x1804BA560, rcx, rdx, r8, r9
+	048 Move rdx, rax
+	049 Move rcx, rbx
+	050 Call 0x1804BA980, rcx, rdx, r8, r9
+	051 Interrupt 
+	052 Move rcx, 0
+	053 Call ThrowHelper.ThrowIndexOutOfRangeException, rcx
+	054 Interrupt 
+	055 LoadAddress rcx, [0x184D47A58]
+	056 Call 0x1804BA560, rcx, rdx, r8, r9
+	057 Move rcx, rax
+	058 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	059 LoadAddress rcx, [0x184D47580]
+	060 Move rbx, rax
+	061 Call 0x1804BA560, rcx, rdx, r8, r9
+	062 Move rdx, rax
+	063 Move r8, 0
+	064 Move rcx, rbx
+	065 Call ArgumentOutOfRangeException..ctor, rcx, rdx
+	066 LoadAddress rcx, [0x184D15AA8]
+	067 Call 0x1804BA560, rcx, rdx, r8, r9
+	068 Move rdx, rax
+	069 Move rcx, rbx
+	070 Call 0x1804BA980, rcx, rdx, r8, r9
+
+Method: System.Boolean IsLowSurrogate(System.Char c)
+
+Disassembly:
+	mov eax,0DC00h
+	cmp cx,ax
+	jae short 000000018295F90Dh
+	xor al,al
+	ret
+	mov eax,0DFFFh
+	cmp cx,ax
+	setbe al
+	ret
+
+ISIL:
+	001 Move rax, 0xDC00
+	002 Compare rcx, rax
+	003 JumpIfGreaterOrEqual {6}
+	004 Move rax, 0
+	005 Return rax
+	006 Move rax, 0xDFFF
+	007 Compare rcx, rax
+	008 NotImplemented "setbe al"
+	009 Return rax
+
+Method: System.Boolean IsSurrogatePair(System.Char highSurrogate, System.Char lowSurrogate)
+
+Disassembly:
+	mov eax,2800h
+	add cx,ax
+	mov eax,3FFh
+	cmp cx,ax
+	ja short 000000018295F93Ch
+	mov eax,0DC00h
+	cmp dx,ax
+	jae short 000000018295F93Fh
+	xor al,al
+	ret
+	mov eax,0DFFFh
+	cmp dx,ax
+	setbe al
+	ret
+
+ISIL:
+	001 Move rax, 0x2800
+	002 Add rcx, rcx, rax
+	003 Move rax, 1023
+	004 Compare rcx, rax
+	005 JumpIfGreater {9}
+	006 Move rax, 0xDC00
+	007 Compare rdx, rax
+	008 JumpIfGreaterOrEqual {11}
+	009 Move rax, 0
+	010 Return rax
+	011 Move rax, 0xDFFF
+	012 Compare rdx, rax
+	013 NotImplemented "setbe al"
+	014 Return rax
+
+Method: System.Int32 ConvertToUtf32(System.Char highSurrogate, System.Char lowSurrogate)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	movzx edi,cx
+	mov rcx,[184F250F8h]
+	movzx ebx,dx
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295F97Ch
+	call 00000001804C1100h
+	mov rcx,[184F250F8h]
+	mov eax,0D800h
+	cmp di,ax
+	jb short 000000018295F9C8h
+	mov eax,0DBFFh
+	cmp di,ax
+	ja short 000000018295F9C8h
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018295F99Eh
+	call 00000001804C1100h
+	mov eax,0DC00h
+	cmp bx,ax
+	jb short 000000018295FA23h
+	mov eax,0DFFFh
+	cmp bx,ax
+	ja short 000000018295FA23h
+	lea eax,[rdi-0D7F7h]
+	shl eax,0Ah
+	add eax,ebx
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	lea rcx,[184D47A58h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D15AA0h]
+	mov rdi,rax
+	call 00000001804BA560h
+	lea rcx,[184D15AC8h]
+	mov rbx,rax
+	call 00000001804BA560h
+	xor r9d,r9d
+	mov r8,rbx
+	mov rdx,rax
+	mov rcx,rdi
+	call 0000000182959DE0h
+	lea rcx,[184D15AB8h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rdi
+	call 00000001804BA980h
+	int 3
+	lea rcx,[184D47A58h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D15A88h]
+	mov rdi,rax
+	call 00000001804BA560h
+	lea rcx,[184D15A78h]
+	mov rbx,rax
+	call 00000001804BA560h
+	xor r9d,r9d
+	mov r8,rbx
+	mov rdx,rax
+	mov rcx,rdi
+	call 0000000182959DE0h
+	lea rcx,[184D15AB8h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rdi
+	call 00000001804BA980h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Move rdi, rcx
+	006 Move rcx, [0x184F250F8]
+	007 Move rbx, rdx
+	008 Compare [rcx+228], 0
+	009 JumpIfNotEqual {12}
+	010 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	011 Move rcx, [0x184F250F8]
+	012 Move rax, 0xD800
+	013 Compare rdi, rax
+	014 JumpIfLess {35}
+	015 Move rax, 0xDBFF
+	016 Compare rdi, rax
+	017 JumpIfGreater {35}
+	018 Compare [rcx+228], 0
+	019 JumpIfNotEqual {21}
+	020 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	021 Move rax, 0xDC00
+	022 Compare rbx, rax
+	023 JumpIfLess {56}
+	024 Move rax, 0xDFFF
+	025 Compare rbx, rax
+	026 JumpIfGreater {56}
+	027 LoadAddress rax, [rdi-55287]
+	028 ShiftLeft rax, 10
+	029 Add rax, rax, rbx
+	030 Move rbx, stack:0x30
+	031 ShiftStack 32
+	032 Move rdi, stack:0x0
+	033 ShiftStack 8
+	034 Return rax
+	035 LoadAddress rcx, [0x184D47A58]
+	036 Call 0x1804BA560, rcx, rdx, r8, r9
+	037 Move rcx, rax
+	038 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	039 LoadAddress rcx, [0x184D15AA0]
+	040 Move rdi, rax
+	041 Call 0x1804BA560, rcx, rdx, r8, r9
+	042 LoadAddress rcx, [0x184D15AC8]
+	043 Move rbx, rax
+	044 Call 0x1804BA560, rcx, rdx, r8, r9
+	045 Move r9, 0
+	046 Move r8, rbx
+	047 Move rdx, rax
+	048 Move rcx, rdi
+	049 Call ArgumentOutOfRangeException..ctor, rcx, rdx, r8
+	050 LoadAddress rcx, [0x184D15AB8]
+	051 Call 0x1804BA560, rcx, rdx, r8, r9
+	052 Move rdx, rax
+	053 Move rcx, rdi
+	054 Call 0x1804BA980, rcx, rdx, r8, r9
+	055 Interrupt 
+	056 LoadAddress rcx, [0x184D47A58]
+	057 Call 0x1804BA560, rcx, rdx, r8, r9
+	058 Move rcx, rax
+	059 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	060 LoadAddress rcx, [0x184D15A88]
+	061 Move rdi, rax
+	062 Call 0x1804BA560, rcx, rdx, r8, r9
+	063 LoadAddress rcx, [0x184D15A78]
+	064 Move rbx, rax
+	065 Call 0x1804BA560, rcx, rdx, r8, r9
+	066 Move r9, 0
+	067 Move r8, rbx
+	068 Move rdx, rax
+	069 Move rcx, rdi
+	070 Call ArgumentOutOfRangeException..ctor, rcx, rdx, r8
+	071 LoadAddress rcx, [0x184D15AB8]
+	072 Call 0x1804BA560, rcx, rdx, r8, r9
+	073 Move rdx, rax
+	074 Move rcx, rdi
+	075 Call 0x1804BA980, rcx, rdx, r8, r9
+
+Method: System.Void .cctor()
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	cmp byte ptr [184F30799h],0
+	jne short 000000018295FAB8h
+	lea rcx,[184D47AA8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D15A68h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F30799h],1
+	mov rcx,[184D47AA8h]
+	mov edx,100h
+	call 000000018050B540h
+	mov rdx,[184D15A68h]
+	xor r8d,r8d
+	mov rcx,rax
+	mov rbx,rax
+	call 00000001828F0120h
+	cmp dword ptr [184F26B80h],0
+	mov rcx,[184F250F8h]
+	mov rdx,[rcx+0B8h]
+	mov [rdx],rbx
+	je short 000000018295FB41h
+	mov rax,[184F250F8h]
+	lea rcx,[184F85C40h]
+	mov r8,[rax+0B8h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 000000018295FB30h
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare [0x184F30799], 0
+	005 JumpIfNotEqual {13}
+	006 LoadAddress rcx, [0x184D47AA8]
+	007 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	008 Or stack:0x0, stack:0x0, 0
+	009 LoadAddress rcx, [0x184D15A68]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F30799], 1
+	013 Move rcx, typeof(System.Byte[1])
+	014 Move rdx, 256
+	015 Call "il2cpp_vm_array_new_specific", rcx, rdx, r8, r9
+	016 Move rdx, [0x184D15A68]
+	017 Move r8, 0
+	018 Move rcx, rax
+	019 Move rbx, rax
+	020 Call RuntimeHelpers.InitializeArray, rcx, rdx, r8
+	021 Compare [0x184F26B80], 0
+	022 Move rcx, [0x184F250F8]
+	023 Move rdx, [rcx+184]
+	024 Move [rdx], rbx
+	025 JumpIfEqual {47}
+	026 Move rax, [0x184F250F8]
+	027 LoadAddress rcx, [0x184F85C40]
+	028 Move r8, [rax+184]
+	029 ShiftRight r8, 12
+	030 And r8, r8, 0x1FFFFF
+	031 Move rax, r8
+	032 ShiftRight rax, 6
+	033 And r8, r8, 63
+	034 LoadAddress rdx, [rcx+rax*8]
+	035 Nop 
+	036 Nop 
+	037 Move rax, [rdx]
+	038 Move rcx, rax
+	039 NotImplemented "bts rcx,r8"
+	040 Compare rax, [rdx]
+	041 JumpIfNotEqual {44}
+	042 Move [rdx], rcx
+	043 Goto {45}
+	044 Move rax, [rdx]
+	045 Nop 
+	046 JumpIfNotEqual {37}
+	047 ShiftStack 32
+	048 Move rbx, stack:0x0
+	049 ShiftStack 8
+	050 Return 
+

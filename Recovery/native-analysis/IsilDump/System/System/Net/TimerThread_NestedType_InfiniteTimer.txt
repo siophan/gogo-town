@@ -1,0 +1,54 @@
+Type: System.Net.TimerThread+InfiniteTimer
+
+Method: System.Void .ctor()
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mov rbx,rcx
+	mov dword ptr [rcx+14h],0FFFFFFFFh
+	call 0000000180524560h
+	mov [rbx+10h],eax
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rbx, rcx
+	005 Move [rcx+20], 0xFFFFFFFF
+	006 Call 0x180524560, rcx, rdx, r8, r9
+	007 Move [rbx+16], rax
+	008 ShiftStack 32
+	009 Move rbx, stack:0x0
+	010 ShiftStack 8
+	011 Return 
+
+Method: System.Boolean get_HasExpired()
+
+Disassembly:
+	xor al,al
+	ret
+
+ISIL:
+	001 Move rax, 0
+	002 Return rax
+
+Method: System.Boolean Cancel()
+
+Disassembly:
+	mov eax,1
+	xchg eax,[rcx+18h]
+	test eax,eax
+	sete al
+	ret
+
+ISIL:
+	001 Move rax, 1
+	002 Exchange [rcx+24], rax
+	003 Compare rax, 0
+	004 NotImplemented "sete al"
+	005 Return rax
+

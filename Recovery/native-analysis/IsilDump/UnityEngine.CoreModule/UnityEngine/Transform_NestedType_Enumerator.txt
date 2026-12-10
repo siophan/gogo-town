@@ -1,0 +1,194 @@
+Type: UnityEngine.Transform+Enumerator
+
+Method: System.Void .ctor(UnityEngine.Transform outer)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov dword ptr [rcx+18h],0FFFFFFFFh
+	mov [rcx+10h],rdx
+	je short 0000000182EF6C51h
+	lea r8,[rcx+10h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000182EF6C40h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move [rcx+24], 0xFFFFFFFF
+	003 Move [rcx+16], rdx
+	004 JumpIfEqual {25}
+	005 LoadAddress r8, [rcx+16]
+	006 ShiftRight r8, 12
+	007 LoadAddress rcx, [0x184F85C40]
+	008 And r8, r8, 0x1FFFFF
+	009 Move rax, r8
+	010 ShiftRight rax, 6
+	011 And r8, r8, 63
+	012 LoadAddress rdx, [rcx+rax*8]
+	013 Nop 
+	014 Nop 
+	015 Move rax, [rdx]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r8"
+	018 Compare rax, [rdx]
+	019 JumpIfNotEqual {22}
+	020 Move [rdx], rcx
+	021 Goto {23}
+	022 Move rax, [rdx]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Return 
+
+Method: System.Object get_Current()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx+10h]
+	test rax,rax
+	je short 00000001837DC82Fh
+	mov edx,[rcx+18h]
+	xor r8d,r8d
+	mov rcx,rax
+	add rsp,28h
+	jmp near ptr 00000001837DA750h
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx+16]
+	003 Compare rax, 0
+	004 JumpIfEqual {11}
+	005 Move rdx, [rcx+24]
+	006 Move r8, 0
+	007 Move rcx, rax
+	008 ShiftStack 40
+	009 Call Transform.GetChild, rcx, rdx
+	010 Return rax
+	011 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	mov [rsp+10h],rbx
+	push rdi
+	sub rsp,20h
+	mov rbx,[rcx+10h]
+	mov rdi,rcx
+	test rbx,rbx
+	je short 00000001837DC8CBh
+	cmp byte ptr [184F3AC86h],0
+	mov [rsp+30h],rsi
+	jne short 00000001837DC87Ch
+	lea rcx,[184D57400h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3AC86h],1
+	mov rsi,[rbx+10h]
+	test rsi,rsi
+	je short 00000001837DC8E8h
+	mov rax,[184F3ADD0h]
+	test rax,rax
+	jne short 00000001837DC8A9h
+	lea rcx,[183DE14B8h]
+	call 00000001804C9E80h
+	test rax,rax
+	je short 00000001837DC8D1h
+	mov [184F3ADD0h],rax
+	mov rcx,rsi
+	call rax
+	mov ecx,[rdi+18h]
+	inc ecx
+	mov [rdi+18h],ecx
+	mov rsi,[rsp+30h]
+	cmp ecx,eax
+	mov rbx,[rsp+38h]
+	setl al
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+	int 3
+	lea rcx,[183DE14B8h]
+	call 00000001804C9B20h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001804C78B0h
+	int 3
+	xor edx,edx
+	mov rcx,rbx
+	call 00000001837E3450h
+
+ISIL:
+	001 Move stack:0x10, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Move rbx, [rcx+16]
+	006 Move rdi, rcx
+	007 Compare rbx, 0
+	008 JumpIfEqual {40}
+	009 Compare [0x184F3AC86], 0
+	010 Move stack:0x30, rsi
+	011 JumpIfNotEqual {16}
+	012 LoadAddress rcx, [0x184D57400]
+	013 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	014 Or stack:0x0, stack:0x0, 0
+	015 Move [0x184F3AC86], 1
+	016 Move rsi, [rbx+16]
+	017 Compare rsi, 0
+	018 JumpIfEqual {48}
+	019 Move rax, [0x184F3ADD0]
+	020 Compare rax, 0
+	021 JumpIfNotEqual {27}
+	022 LoadAddress rcx, [0x183DE14B8]
+	023 Call "InternalCalls_Resolve", rcx, rdx, r8, r9
+	024 Compare rax, 0
+	025 JumpIfEqual {42}
+	026 Move [0x184F3ADD0], rax
+	027 Move rcx, rsi
+	028 Call rax
+	029 Move rcx, [rdi+24]
+	030 Add rcx, rcx, 1
+	031 Move [rdi+24], rcx
+	032 Move rsi, stack:0x30
+	033 Compare rcx, rax
+	034 Move rbx, stack:0x38
+	035 NotImplemented "setl al"
+	036 ShiftStack 32
+	037 Move rdi, stack:0x0
+	038 ShiftStack 8
+	039 Return rax
+	040 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	041 Interrupt 
+	042 LoadAddress rcx, [0x183DE14B8]
+	043 Call 0x1804C9B20, rcx, rdx, r8, r9
+	044 Move rcx, rax
+	045 Move rdx, 0
+	046 Call "il2cpp_vm_exception_raise", rcx, rdx, r8, r9
+	047 Interrupt 
+	048 Move rdx, 0
+	049 Move rcx, rbx
+	050 Call ThrowHelper.ThrowNullReferenceException, rcx, rdx
+
+Method: System.Void Reset()
+
+Disassembly:
+	mov dword ptr [rcx+18h],0FFFFFFFFh
+	ret
+
+ISIL:
+	001 Move [rcx+24], 0xFFFFFFFF
+	002 Return 
+

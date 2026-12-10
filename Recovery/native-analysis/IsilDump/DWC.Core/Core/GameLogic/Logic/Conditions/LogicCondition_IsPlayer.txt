@@ -1,0 +1,57 @@
+Type: Core.GameLogic.Logic.Conditions.LogicCondition_IsPlayer
+
+Method: Core.Conditions.ConditionElement CreateNew()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F29867h],0
+	jne short 0000000180B99A45h
+	lea rcx,[184CF3530h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F29867h],1
+	mov rcx,[184CF3530h]
+	add rsp,28h
+	jmp near ptr 000000018050C220h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F29867], 0
+	003 JumpIfNotEqual {8}
+	004 LoadAddress rcx, [0x184CF3530]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 Move [0x184F29867], 1
+	008 Move rcx, typeof(Core.Conditions.Logic.Condition_IsPlayer)
+	009 ShiftStack 40
+	010 Call 0x18050C220, rcx, rdx, r8, r9
+	011 Return rax
+
+Method: System.Boolean EvaluateInternal(System.Int32 a_target)
+
+Disassembly:
+	cmp edx,1
+	jge short 0000000180B99A68h
+	xor al,al
+	ret
+	cmp edx,4
+	setle al
+	ret
+
+ISIL:
+	001 Compare rdx, 1
+	002 JumpIfGreaterOrEqual {5}
+	003 Move rax, 0
+	004 Return rax
+	005 Compare rdx, 4
+	006 NotImplemented "setle al"
+	007 Return rax
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

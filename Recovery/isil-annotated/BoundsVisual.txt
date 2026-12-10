@@ -1,0 +1,441 @@
+Type: Core.UI.WorldSpace.BoundsVisual
+  FIELD static +0x0 (0) Object.kInstanceID_None : int
+  FIELD +0x10 (16) Object.m_CachedPtr : IntPtr
+  FIELD static +0x0 (0) Object.OffsetOfInstanceIDInCPlusPlusObject : int
+  FIELD static +0x0 (0) Object.objectIsNullMessage : string
+  FIELD static +0x0 (0) Object.cloneDestroyedMessage : string
+  FIELD +0x18 (24) MonoBehaviour.m_CancellationTokenSource : System.Threading.CancellationTokenSource
+  FIELD +0x20 (32) BoundsVisual.m_boundsCubeRenderer : UnityEngine.MeshRenderer
+  FIELD +0x28 (40) BoundsVisual.m_boundsCubeLines : LineRenderer[]
+  FIELD +0x30 (48) BoundsVisual.<Owner>k__BackingField : Core.Pooling.IPrefabPool
+  VSLOT 4 @376 Core.UI.WorldSpace.BoundsVisual::get_Owner()
+  VSLOT 5 @392 Core.UI.WorldSpace.BoundsVisual::set_Owner(Core.Pooling.IPrefabPool)
+  VSLOT 6 @408 Core.UI.WorldSpace.BoundsVisual::OnTakenFromPool()
+  VSLOT 7 @424 Core.UI.WorldSpace.BoundsVisual::OnReturnToPool()
+
+Method: Core.Pooling.IPrefabPool get_Owner()
+
+Disassembly:
+	mov rax,[rcx+30h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+48]
+	002 Return rax
+
+Method: System.Void set_Owner(Core.Pooling.IPrefabPool value)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov [rcx+30h],rdx
+	je short 00000001805B7941h
+	lea r8,[rcx+30h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001805B7930h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move [rcx+48], rdx
+	003 JumpIfEqual {24}
+	004 LoadAddress r8, [rcx+48]
+	005 ShiftRight r8, 12
+	006 LoadAddress rcx, [0x184F85C40]
+	007 And r8, r8, 0x1FFFFF
+	008 Move rax, r8
+	009 ShiftRight rax, 6
+	010 And r8, r8, 63
+	011 LoadAddress rdx, [rcx+rax*8]
+	012 Nop 
+	013 Nop 
+	014 Move rax, [rdx]
+	015 Move rcx, rax
+	016 NotImplemented "bts rcx,r8"
+	017 Compare rax, [rdx]
+	018 JumpIfNotEqual {21}
+	019 Move [rdx], rcx
+	020 Goto {22}
+	021 Move rax, [rdx]
+	022 Nop 
+	023 JumpIfNotEqual {14}
+	024 Return 
+
+Method: UnityEngine.Material get_CubeMaterial()
+
+Disassembly:
+	sub rsp,28h
+	mov rcx,[rcx+20h]
+	test rcx,rcx
+	je short 0000000180F0A7B8h
+	xor edx,edx
+	add rsp,28h
+	jmp near ptr 000000018374E640h    ; TAILCALL UnityEngine.Renderer::GetSharedMaterial() | UnityEngine.Renderer::get_sharedMaterial()
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rcx, [rcx+32]
+	003 Compare rcx, 0
+	004 JumpIfEqual {9}
+	005 Move rdx, 0
+	006 ShiftStack 40
+	007 Call 0x18374E640, rcx, rdx    ; UnityEngine.Renderer::GetSharedMaterial() | UnityEngine.Renderer::get_sharedMaterial()
+	008 Return rax
+	009 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: UnityEngine.Material get_LineMaterial()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx+28h]
+	test rax,rax
+	je short 0000000180F0A7E7h
+	cmp dword ptr [rax+18h],0
+	jbe short 0000000180F0A7EDh
+	mov rcx,[rax+20h]
+	test rcx,rcx
+	je short 0000000180F0A7E7h
+	xor edx,edx
+	add rsp,28h
+	jmp near ptr 000000018374E640h    ; TAILCALL UnityEngine.Renderer::GetSharedMaterial() | UnityEngine.Renderer::get_sharedMaterial()
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx+40]
+	003 Compare rax, 0
+	004 JumpIfEqual {14}
+	005 Compare [rax+24], 0
+	006 JumpIfLessOrEqual {16}
+	007 Move rcx, [rax+32]
+	008 Compare rcx, 0
+	009 JumpIfEqual {14}
+	010 Move rdx, 0
+	011 ShiftStack 40
+	012 Call 0x18374E640, rcx, rdx    ; UnityEngine.Renderer::GetSharedMaterial() | UnityEngine.Renderer::get_sharedMaterial()
+	013 Return rax
+	014 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	015 Interrupt 
+	016 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: System.Void OnTakenFromPool()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnReturnToPool()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+
+Method: System.Void Set(Core.UI.WorldSpace.Modules.BoundsVisualisationModule+BoundsMaterials a_materials)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rbp
+	mov [rsp+18h],rsi
+	push rdi
+	sub rsp,20h
+	mov rbp,rdx
+	mov rdi,rcx
+	test rdx,rdx
+	je short 0000000180F0A888h
+	mov rcx,[rcx+20h]
+	test rcx,rcx
+	je short 0000000180F0A888h
+	mov rdx,[rdx+10h]
+	xor r8d,r8d
+	call 000000018374E700h
+	mov rdi,[rdi+28h]
+	xor ebx,ebx
+	mov eax,ebx
+	test rdi,rdi
+	je short 0000000180F0A888h
+	lea rsi,[rdi+20h]
+	cmp eax,[rdi+18h]
+	jge short 0000000180F0A86Dh
+	cmp ebx,[rdi+18h]
+	jae short 0000000180F0A882h
+	mov rcx,[rsi]
+	test rcx,rcx
+	je short 0000000180F0A888h
+	mov rdx,[rbp+18h]
+	xor r8d,r8d
+	call 000000018374E700h
+	inc ebx
+	add rsi,8
+	mov eax,ebx
+	jmp short 0000000180F0A845h
+	mov rbx,[rsp+30h]
+	mov rbp,[rsp+38h]
+	mov rsi,[rsp+40h]
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9D0h
+	int 3
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rbp
+	003 Move stack:0x18, rsi
+	004 ShiftStack -8
+	005 Move stack:0x0, rdi
+	006 ShiftStack -32
+	007 Move rbp, rdx
+	008 Move rdi, rcx
+	009 Compare rdx, 0
+	010 JumpIfEqual {46}
+	011 Move rcx, [rcx+32]
+	012 Compare rcx, 0
+	013 JumpIfEqual {46}
+	014 Move rdx, [rdx+16]
+	015 Move r8, 0
+	016 Call Renderer.SetMaterial, rcx, rdx
+	017 Move rdi, [rdi+40]
+	018 Move rbx, 0
+	019 Move rax, rbx
+	020 Compare rdi, 0
+	021 JumpIfEqual {46}
+	022 LoadAddress rsi, [rdi+32]
+	023 Compare rax, [rdi+24]
+	024 JumpIfGreaterOrEqual {37}
+	025 Compare rbx, [rdi+24]
+	026 JumpIfGreaterOrEqual {44}
+	027 Move rcx, [rsi]
+	028 Compare rcx, 0
+	029 JumpIfEqual {46}
+	030 Move rdx, [rbp+24]
+	031 Move r8, 0
+	032 Call Renderer.SetMaterial, rcx, rdx
+	033 Add rbx, rbx, 1
+	034 Add rsi, rsi, 8
+	035 Move rax, rbx
+	036 Goto {23}
+	037 Move rbx, stack:0x30
+	038 Move rbp, stack:0x38
+	039 Move rsi, stack:0x40
+	040 ShiftStack 32
+	041 Move rdi, stack:0x0
+	042 ShiftStack 8
+	043 Return 
+	044 Call 0x1804BA9D0, rcx, rdx, r8, r9
+	045 Interrupt 
+	046 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void SetVisible(System.Boolean a_bIsVisible)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rbp
+	mov [rsp+18h],rsi
+	push rdi
+	push r14
+	push r15
+	sub rsp,20h
+	mov rbp,rcx
+	movzx r15d,dl
+	mov rcx,[rcx+20h]
+	test rcx,rcx
+	je near ptr 0000000180F0A99Ch
+	xor dl,1
+	xor r8d,r8d
+	call 000000018374EEF0h
+	mov rbp,[rbp+28h]
+	xor edi,edi
+	mov eax,edi
+	test rbp,rbp
+	je near ptr 0000000180F0A99Ch
+	xor r15b,1
+	lea r14,[rbp+20h]
+	cmp eax,[rbp+18h]
+	jge short 0000000180F0A95Bh
+	cmp edi,[rbp+18h]
+	jae near ptr 0000000180F0A996h
+	mov rbx,[r14]
+	test rbx,rbx
+	je near ptr 0000000180F0A99Ch
+	cmp byte ptr [184F387C6h],0
+	jne short 0000000180F0A91Bh
+	lea rcx,[184D609D8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F387C6h],1
+	mov rsi,[rbx+10h]
+	test rsi,rsi
+	je short 0000000180F0A98Bh
+	mov rax,[184F38848h]
+	test rax,rax
+	jne short 0000000180F0A948h
+	lea rcx,[183DCB170h]
+	call 00000001804C9E80h
+	test rax,rax
+	je short 0000000180F0A974h
+	mov [184F38848h],rax
+	movzx edx,r15b
+	mov rcx,rsi
+	call rax
+	inc edi
+	add r14,8
+	mov eax,edi
+	jmp short 0000000180F0A8E0h
+	mov rbx,[rsp+40h]
+	mov rbp,[rsp+48h]
+	mov rsi,[rsp+50h]
+	add rsp,20h
+	pop r15
+	pop r14
+	pop rdi
+	ret
+	lea rcx,[183DCB170h]
+	call 00000001804C9B20h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001804C78B0h
+	int 3
+	xor edx,edx
+	mov rcx,rbx
+	call 00000001837E3450h
+	int 3
+	call 00000001804BA9D0h
+	int 3
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rbp
+	003 Move stack:0x18, rsi
+	004 ShiftStack -8
+	005 Move stack:0x0, rdi
+	006 ShiftStack -8
+	007 Move stack:0x0, r14
+	008 ShiftStack -8
+	009 Move stack:0x0, r15
+	010 ShiftStack -32
+	011 Move rbp, rcx
+	012 Move r15, rdx
+	013 Move rcx, [rcx+32]
+	014 Compare rcx, 0
+	015 JumpIfEqual {80}
+	016 Xor rdx, rdx, 1
+	017 Move r8, 0
+	018 Call Renderer.set_forceRenderingOff, rcx, rdx
+	019 Move rbp, [rbp+40]
+	020 Move rdi, 0
+	021 Move rax, rdi
+	022 Compare rbp, 0
+	023 JumpIfEqual {80}
+	024 Xor r15, r15, 1
+	025 LoadAddress r14, [rbp+32]
+	026 Compare rax, [rbp+24]
+	027 JumpIfGreaterOrEqual {57}
+	028 Compare rdi, [rbp+24]
+	029 JumpIfGreaterOrEqual {78}
+	030 Move rbx, [r14]
+	031 Compare rbx, 0
+	032 JumpIfEqual {80}
+	033 Compare [0x184F387C6], 0
+	034 JumpIfNotEqual {39}
+	035 LoadAddress rcx, [0x184D609D8]    ; [184D609D8]=MethodRef:System.IntPtr UnityEngine.Object+MarshalledUnityObject.MarshalNotNull<UnityEngine.Renderer>
+	036 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	037 Or stack:0x0, stack:0x0, 0
+	038 Move [0x184F387C6], 1
+	039 Move rsi, [rbx+16]
+	040 Compare rsi, 0
+	041 JumpIfEqual {74}
+	042 Move rax, [0x184F38848]
+	043 Compare rax, 0
+	044 JumpIfNotEqual {50}
+	045 LoadAddress rcx, [0x183DCB170]
+	046 Call "InternalCalls_Resolve", rcx, rdx, r8, r9
+	047 Compare rax, 0
+	048 JumpIfEqual {68}
+	049 Move [0x184F38848], rax
+	050 Move rdx, r15
+	051 Move rcx, rsi
+	052 Call rax
+	053 Add rdi, rdi, 1
+	054 Add r14, r14, 8
+	055 Move rax, rdi
+	056 Goto {26}
+	057 Move rbx, stack:0x40
+	058 Move rbp, stack:0x48
+	059 Move rsi, stack:0x50
+	060 ShiftStack 32
+	061 Move r15, stack:0x0
+	062 ShiftStack 8
+	063 Move r14, stack:0x0
+	064 ShiftStack 8
+	065 Move rdi, stack:0x0
+	066 ShiftStack 8
+	067 Return 
+	068 LoadAddress rcx, [0x183DCB170]
+	069 Call 0x1804C9B20, rcx, rdx, r8, r9
+	070 Move rcx, rax
+	071 Move rdx, 0
+	072 Call "il2cpp_vm_exception_raise", rcx, rdx, r8, r9
+	073 Interrupt 
+	074 Move rdx, 0
+	075 Move rcx, rbx
+	076 Call ThrowHelper.ThrowNullReferenceException, rcx, rdx
+	077 Interrupt 
+	078 Call 0x1804BA9D0, rcx, rdx, r8, r9
+	079 Interrupt 
+	080 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F3A354h],0
+	jne short 000000018057FE75h
+	lea rcx,[184D47A18h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3A354h],1
+	mov rcx,[184D47A18h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018057FE8Eh
+	add rsp,28h
+	jmp near ptr 00000001804C1100h
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F3A354], 0
+	003 JumpIfNotEqual {8}
+	004 LoadAddress rcx, [0x184D47A18]    ; [184D47A18]=TypeInfo:UnityEngine.Object
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 Move [0x184F3A354], 1
+	008 Move rcx, typeof(UnityEngine.Object)
+	009 Compare [rcx+228], 0
+	010 JumpIfNotEqual {14}
+	011 ShiftStack 40
+	012 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	013 Return 
+	014 ShiftStack 40
+	015 Return 
+

@@ -1,0 +1,13 @@
+using Core.Dialogue;using Core.UI;using Core.UI.Menus.Dialogue;using UnityEngine;
+namespace GGT.Recovery.States {public static class RestoredDialogueVisualLayoutCodex {
+ [Restores("Core.UI.Menus.Dialogue.UIV_Dialogue","SetScreenAttach")]
+ public static void Screen(UIV_Dialogue self){self.m_mode=UIV_Dialogue.EMode.ScreenAttach;self.RectTransform.anchoredPosition=Vector2.zero;self.m_speechTailImage.enabled=false;self.m_preferredValues=Vector2.zero;self.m_speechBubbleContainer.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,400f);self.m_speechBubbleContainer.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,200f);}
+ [Restores("Core.UI.Menus.Dialogue.UIV_Dialogue","SetWorldAttach")]
+ public static void World(UIV_Dialogue self,Vector3 position){if(self.m_mode==UIV_Dialogue.EMode.WorldAttach&&self.m_worldAttach==position)return;self.m_worldAttach=position;self.m_mode=UIV_Dialogue.EMode.WorldAttach;self.m_preferredValues=Vector2.zero;self.m_speechTailImage.enabled=true;}
+ [Restores("Core.UI.Menus.Dialogue.UIV_Dialogue","SkipTypeWriter")]
+ public static bool Skip(UIV_Dialogue self){if(!self.m_typeWriterEffect)return false;var writer=self.m_typeWriterEffect;if(writer._targetTextMesh&&writer._targetTextMesh.textInfo!=null&&writer._caretIndex>=writer._targetTextMesh.textInfo.characterCount)return false;self.m_typeWriterEffect._skipToEnd=true;return true;}
+ [Restores("Core.UI.Menus.Dialogue.UIV_Dialogue","SetStyle")]
+ public static void Style(UIV_Dialogue self,DialogueStyle style){if(!style)style=self.m_defaultStyle;if(!style||!self.m_defaultStyle)return;self.m_speechBubbleImage.sprite=style.SpeechBubble.Get(self.m_defaultStyle.SpeechBubble);self.m_speechBubbleImage.color=style.BGColour.Get(self.m_defaultStyle.BGColour);self.m_speechTailImage.color=style.BGColour.Get(self.m_defaultStyle.BGColour);self.m_text.color=style.TextColour.Get(self.m_defaultStyle.TextColour);self.m_useTypeWriterEffect=style.UseTypingEffect.Get(self.m_defaultStyle.UseTypingEffect);self.m_typeWriterEffect.m_writeSound=style.SoundGlyphWrite.Get(self.m_defaultStyle.SoundGlyphWrite);self.m_appearSound=style.SoundAppear.Get(self.m_defaultStyle.SoundAppear);self.m_disappearSound=style.SoundDisappear.Get(self.m_defaultStyle.SoundDisappear);self.m_speakerNameBG.color=style.HeaderBGColour.Get(self.m_defaultStyle.HeaderBGColour);self.m_speakerText.color=style.HeaderTextColour.Get(self.m_defaultStyle.HeaderTextColour);}
+ [Restores("Core.UI.Menus.Dialogue.UIV_Dialogue","OnDeactivateInternal")]
+ public static void Deactivate(UIV_Dialogue self,bool save){if(save&&self.m_desiredActiveState!=UIBehaviour.EState.None)self.m_desiredActiveState=UIBehaviour.EState.False;self.SetStyle(self.m_defaultStyle);}
+}}

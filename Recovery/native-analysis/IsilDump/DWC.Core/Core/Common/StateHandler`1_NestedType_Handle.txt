@@ -1,0 +1,86 @@
+Type: Core.Common.StateHandler`1+Handle
+
+Method: System.Boolean get_IsSet()
+
+Disassembly:
+	movzx eax,byte ptr [rcx+4]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+4]
+	002 Return rax
+
+Method: System.Void .ctor(Core.Common.StateHandler+HandleId a_handleId, T a_value)
+
+Disassembly:
+	mov [rcx],edx
+	mov [rcx+5],r8b
+	mov byte ptr [rcx+4],1
+	ret
+
+ISIL:
+	001 Move [rcx], rdx
+	002 Move [rcx+5], r8
+	003 Move [rcx+4], 1
+	004 Return 
+
+Method: System.Void .ctor(Core.Common.StateHandler+HandleId a_handleId)
+
+Disassembly:
+	xor eax,eax
+	mov [rcx],edx
+	mov [rcx+4],ax
+	ret
+
+ISIL:
+	001 Move rax, 0
+	002 Move [rcx], rdx
+	003 Move [rcx+4], rax
+	004 Return 
+
+Method: System.Boolean GetValue(out T a_value)
+
+Disassembly:
+	cmp byte ptr [rcx+4],0
+	jne short 000000018177597Bh
+	xor eax,eax
+	mov [rdx],al
+	ret
+	movzx eax,byte ptr [rcx+5]
+	mov [rdx],al
+	mov al,1
+	ret
+
+ISIL:
+	001 Compare [rcx+4], 0
+	002 JumpIfNotEqual {6}
+	003 Move rax, 0
+	004 Move [rdx], rax
+	005 Return rax
+	006 Move rax, [rcx+5]
+	007 Move [rdx], rax
+	008 Move rax, 1
+	009 Return rax
+
+Method: System.Void SetValue(T a_value)
+
+Disassembly:
+	mov byte ptr [rcx+4],1
+	mov [rcx+5],dl
+	ret
+
+ISIL:
+	001 Move [rcx+4], 1
+	002 Move [rcx+5], rdx
+	003 Return 
+
+Method: System.Void ClearValue()
+
+Disassembly:
+	mov word ptr [rcx+4],0
+	ret
+
+ISIL:
+	001 Move [rcx+4], 0
+	002 Return 
+

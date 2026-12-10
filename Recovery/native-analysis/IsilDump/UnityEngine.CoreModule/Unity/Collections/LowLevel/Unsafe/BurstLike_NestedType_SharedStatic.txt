@@ -1,0 +1,72 @@
+Type: Unity.Collections.LowLevel.Unsafe.BurstLike+SharedStatic
+
+Method: System.Void* GetOrCreateSharedStaticInternal(System.Int64 getHashCode64, System.Int64 getSubHashCode64, System.UInt32 sizeOf, System.UInt32 alignment)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,30h
+	mov edi,r8d
+	mov [rsp+20h],rcx
+	mov [rsp+28h],rdx
+	mov rax,[184F374C0h]
+	test r9d,r9d
+	mov ebx,4
+	cmovne ebx,r9d
+	test rax,rax
+	jne short 00000001837196E7h
+	lea rcx,[183DBF960h]
+	call 00000001804C9E80h
+	test rax,rax
+	je short 00000001837196FEh
+	mov [184F374C0h],rax
+	mov r8d,ebx
+	lea rcx,[rsp+20h]
+	mov edx,edi
+	call rax
+	mov rbx,[rsp+40h]
+	add rsp,30h
+	pop rdi
+	ret
+	lea rcx,[183DBF960h]
+	call 00000001804C9B20h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001804C78B0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -48
+	005 Move rdi, r8
+	006 Move stack:0x20, rcx
+	007 Move stack:0x28, rdx
+	008 Move rax, [0x184F374C0]
+	009 Compare r9, 0
+	010 Move rbx, 4
+	011 JumpIfEqual {13}
+	012 Move rbx, r9
+	013 Nop 
+	014 Compare rax, 0
+	015 JumpIfNotEqual {21}
+	016 LoadAddress rcx, [0x183DBF960]
+	017 Call "InternalCalls_Resolve", rcx, rdx, r8, r9
+	018 Compare rax, 0
+	019 JumpIfEqual {30}
+	020 Move [0x184F374C0], rax
+	021 Move r8, rbx
+	022 LoadAddress rcx, stack:0x20
+	023 Move rdx, rdi
+	024 Call rax
+	025 Move rbx, stack:0x40
+	026 ShiftStack 48
+	027 Move rdi, stack:0x0
+	028 ShiftStack 8
+	029 Return rax
+	030 LoadAddress rcx, [0x183DBF960]
+	031 Call 0x1804C9B20, rcx, rdx, r8, r9
+	032 Move rcx, rax
+	033 Move rdx, 0
+	034 Call "il2cpp_vm_exception_raise", rcx, rdx, r8, r9
+

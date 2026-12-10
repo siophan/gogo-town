@@ -1,0 +1,93 @@
+Type: UnityEngine.SystemClock
+
+Method: System.DateTime get_now()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F3AA88h],0
+	jne short 00000001837CDE25h
+	lea rcx,[184D23198h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3AA88h],1
+	mov rcx,[184D23198h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 00000001837CDE3Ah
+	call 00000001804C1100h
+	xor ecx,ecx
+	add rsp,28h
+	jmp near ptr 00000001829D7E40h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F3AA88], 0
+	003 JumpIfNotEqual {8}
+	004 LoadAddress rcx, [0x184D23198]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 Move [0x184F3AA88], 1
+	008 Move rcx, typeof(System.DateTime)
+	009 Compare [rcx+228], 0
+	010 JumpIfNotEqual {12}
+	011 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	012 Move rcx, 0
+	013 ShiftStack 40
+	014 Call DateTime.get_Now, rcx
+	015 Return rax
+
+Method: System.Void .cctor()
+
+Disassembly:
+	sub rsp,58h
+	cmp byte ptr [184F3AA89h],0
+	jne short 00000001837CDE75h
+	lea rcx,[184D28940h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3AA89h],1
+	xor eax,eax
+	lea rcx,[rsp+68h]
+	mov [rsp+40h],rax
+	mov r9d,1
+	mov dword ptr [rsp+38h],1
+	mov edx,7B2h
+	mov [rsp+30h],eax
+	mov r8d,r9d
+	mov [rsp+28h],eax
+	mov [rsp+20h],eax
+	mov [rsp+68h],rax
+	call 00000001829D5710h
+	mov rax,[184D28940h]
+	mov rcx,[rax+0B8h]
+	mov rax,[rsp+68h]
+	mov [rcx],rax
+	add rsp,58h
+	ret
+
+ISIL:
+	001 ShiftStack -88
+	002 Compare [0x184F3AA89], 0
+	003 JumpIfNotEqual {8}
+	004 LoadAddress rcx, [0x184D28940]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 Move [0x184F3AA89], 1
+	008 Move rax, 0
+	009 LoadAddress rcx, stack:0x68
+	010 Move stack:0x40, rax
+	011 Move r9, 1
+	012 Move stack:0x38, 1
+	013 Move rdx, 1970
+	014 Move stack:0x30, rax
+	015 Move r8, r9
+	016 Move stack:0x28, rax
+	017 Move stack:0x20, rax
+	018 Move stack:0x68, rax
+	019 Call DateTime..ctor, rcx, rdx, r8, r9, stack:0x0, stack:0x8, stack:0x10, stack:0x18
+	020 Move rax, typeof(UnityEngine.SystemClock)
+	021 Move rcx, [rax+184]
+	022 Move rax, stack:0x68
+	023 Move [rcx], rax
+	024 ShiftStack 88
+	025 Return 
+

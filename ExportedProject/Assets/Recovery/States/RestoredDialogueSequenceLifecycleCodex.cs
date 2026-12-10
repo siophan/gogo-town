@@ -1,0 +1,11 @@
+using System;using Core.Cinematics;using Core.Data;using Core.GFX;using Core.UI.Menus.OverlayFX;using Seq=Core.Cinematics.DialogueCinematic.Sequence;
+namespace GGT.Recovery.States {public static class RestoredDialogueSequenceLifecycleCodex {
+ [Restores("Core.Cinematics.DialogueCinematic/Sequence","BeginSequence")]
+ public static void Begin(Seq self,CinematicController controller){Seq.__f_m_controller(self)=controller;Seq.__f_m_source(self)=controller.Source as DialogueSO;self.MarkAsSeen();self.Enter(Seq.EPhoneSequence.In);}
+ [Restores("Core.Cinematics.DialogueCinematic/Sequence","Enter")]
+ public static void Enter(Seq self,Seq.EPhoneSequence state){Seq.__f_m_state(self)=state;switch(state){case Seq.EPhoneSequence.NONE:return;case Seq.EPhoneSequence.In:self.BeginSequence(GlobalVariableManager.Get<GlobalVars_FX>().DialogueIn);return;case Seq.EPhoneSequence.Out:self.BeginSequence(GlobalVariableManager.Get<GlobalVars_FX>().DialogueOut);return;case Seq.EPhoneSequence.Active:UIMenu_OverlayFX.Instance.ShowDialogue(self.Strings,self.Speaker,Seq.__f_m_worldAttach(self),Seq.__f_m_style(self));return;default:throw new ArgumentOutOfRangeException();}}
+ [Restores("Core.Cinematics.DialogueCinematic/Sequence","Tick")]
+ public static void Tick(Seq self,CinematicController controller,float delta){switch(Seq.__f_m_state(self)){case Seq.EPhoneSequence.NONE:return;case Seq.EPhoneSequence.In:Seq.__f_m_activeSequence(self).Tick(delta);if(!Seq.__f_m_activeSequence(self).IsWaiting){Seq.__f_m_activeSequence(self).Dispose();Seq.__f_m_activeSequence(self)=null;self.Enter(Seq.EPhoneSequence.Active);}return;case Seq.EPhoneSequence.Active:if(!UIMenu_OverlayFX.Instance.m_dialogue.HasActiveDialogue)self.Enter(Seq.EPhoneSequence.Out);return;case Seq.EPhoneSequence.Out:Seq.__f_m_activeSequence(self).Tick(delta);if(!Seq.__f_m_activeSequence(self).IsWaiting){Seq.__f_m_activeSequence(self).Dispose();Seq.__f_m_activeSequence(self)=null;controller.OnSequenceEnd();}return;default:throw new ArgumentOutOfRangeException();}}
+ [Restores("DialogueSO","DestroySequence")]
+ public static void Destroy(DialogueSO self,ICinematicSequence sequence){if(sequence is Seq)UIMenu_OverlayFX.Instance.m_dialogue.EndDialogue();}
+}}

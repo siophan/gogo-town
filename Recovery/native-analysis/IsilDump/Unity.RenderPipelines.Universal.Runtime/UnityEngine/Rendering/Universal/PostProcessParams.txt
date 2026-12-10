@@ -1,0 +1,67 @@
+Type: UnityEngine.Rendering.Universal.PostProcessParams
+
+Method: UnityEngine.Rendering.Universal.PostProcessParams Create()
+
+Disassembly:
+	xor r10d,r10d
+	mov rdx,rcx
+	mov [rcx+8],r10
+	cmp [184F26B80h],r10d
+	mov [rcx],r10
+	je short 000000018353BAF9h
+	mov r9,rcx
+	lea rcx,[184F85C40h]
+	shr r9,0Ch
+	and r9d,1FFFFFh
+	mov eax,r9d
+	shr rax,6
+	and r9d,3Fh
+	lea r8,[rcx+rax*8]
+	prefetchw [r8]
+	xchg ax,ax
+	mov rax,[r8]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [r8],rcx
+	jne short 000000018353BAE0h
+	mov [rdx+8],r10d
+	mov rax,rdx
+	ret
+	mov [rcx+8],r10d
+	mov rax,rdx
+	ret
+
+ISIL:
+	001 Move r10, 0
+	002 Move rdx, rcx
+	003 Move [rcx+8], r10
+	004 Compare [0x184F26B80], r10
+	005 Move [rcx], r10
+	006 JumpIfEqual {30}
+	007 Move r9, rcx
+	008 LoadAddress rcx, [0x184F85C40]
+	009 ShiftRight r9, 12
+	010 And r9, r9, 0x1FFFFF
+	011 Move rax, r9
+	012 ShiftRight rax, 6
+	013 And r9, r9, 63
+	014 LoadAddress r8, [rcx+rax*8]
+	015 Nop 
+	016 Nop 
+	017 Move rax, [r8]
+	018 Move rcx, rax
+	019 NotImplemented "bts rcx,r9"
+	020 Compare rax, [r8]
+	021 JumpIfNotEqual {24}
+	022 Move [r8], rcx
+	023 Goto {25}
+	024 Move rax, [r8]
+	025 Nop 
+	026 JumpIfNotEqual {17}
+	027 Move [rdx+8], r10
+	028 Move rax, rdx
+	029 Return rax
+	030 Move [rcx+8], r10
+	031 Move rax, rdx
+	032 Return rax
+

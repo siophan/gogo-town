@@ -1,0 +1,535 @@
+Type: System.Guid+GuidResult
+
+Method: System.Void Init(System.Guid+GuidParseThrowStyle canThrow)
+
+Disassembly:
+	mov [rcx+10h],edx
+	ret
+
+ISIL:
+	001 Move [rcx+16], rdx
+	002 Return 
+
+Method: System.Void SetFailure(System.Exception nativeException)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov dword ptr [rcx+14h],4
+	mov [rcx+30h],rdx
+	je short 00000001829F8AF1h
+	lea r8,[rcx+30h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001829F8AE0h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move [rcx+20], 4
+	003 Move [rcx+48], rdx
+	004 JumpIfEqual {25}
+	005 LoadAddress r8, [rcx+48]
+	006 ShiftRight r8, 12
+	007 LoadAddress rcx, [0x184F85C40]
+	008 And r8, r8, 0x1FFFFF
+	009 Move rax, r8
+	010 ShiftRight rax, 6
+	011 And r8, r8, 63
+	012 LoadAddress rdx, [rcx+rax*8]
+	013 Nop 
+	014 Nop 
+	015 Move rax, [rdx]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r8"
+	018 Compare rax, [rdx]
+	019 JumpIfNotEqual {22}
+	020 Move [rdx], rcx
+	021 Goto {23}
+	022 Move rax, [rdx]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Return 
+
+Method: System.Void SetFailure(System.Guid+ParseFailureKind failure, System.String failureMessageID)
+
+Disassembly:
+	sub rsp,48h
+	xor eax,eax
+	xor r9d,r9d
+	mov [rsp+30h],rax
+	mov [rsp+28h],rax
+	mov [rsp+20h],rax
+	call 00000001829F8B50h
+	add rsp,48h
+	ret
+
+ISIL:
+	001 ShiftStack -72
+	002 Move rax, 0
+	003 Move r9, 0
+	004 Move stack:0x30, rax
+	005 Move stack:0x28, rax
+	006 Move stack:0x20, rax
+	007 Call GuidResult.SetFailure, rcx, rdx, r8, r9, stack:0x0, stack:0x8
+	008 ShiftStack 72
+	009 Return 
+
+Method: System.Void SetFailure(System.Guid+ParseFailureKind failure, System.String failureMessageID, System.Object failureMessageFormatArgument)
+
+Disassembly:
+	sub rsp,48h
+	xor eax,eax
+	mov [rsp+30h],rax
+	mov [rsp+28h],rax
+	mov [rsp+20h],rax
+	call 00000001829F8B50h
+	add rsp,48h
+	ret
+
+ISIL:
+	001 ShiftStack -72
+	002 Move rax, 0
+	003 Move stack:0x30, rax
+	004 Move stack:0x28, rax
+	005 Move stack:0x20, rax
+	006 Call GuidResult.SetFailure, rcx, rdx, r8, r9, stack:0x0, stack:0x8
+	007 ShiftStack 72
+	008 Return 
+
+Method: System.Void SetFailure(System.Guid+ParseFailureKind failure, System.String failureMessageID, System.Object failureMessageFormatArgument, System.String failureArgumentName, System.Exception innerException)
+
+Disassembly:
+	sub rsp,28h
+	mov [rcx+14h],edx
+	lea r11,[184F3F960h]
+	mov edx,[184F26B80h]
+	mov r10,rcx
+	mov [rcx+18h],r8
+	test edx,edx
+	je short 00000001829F8BBFh
+	lea r8,[rcx+18h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[r11+rax*8]
+	prefetchw [rdx+462E0h]
+	nop dword ptr [rax]
+	nop dword ptr [rax+rax]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 00000001829F8BA0h
+	mov edx,[184F26B80h]
+	mov [r10+20h],r9
+	test edx,edx
+	je short 00000001829F8C0Fh
+	lea r8,[r10+20h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[r11+rax*8]
+	prefetchw [rdx+462E0h]
+	nop dword ptr [rax]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 00000001829F8BF0h
+	mov edx,[184F26B80h]
+	mov rax,[rsp+50h]
+	mov [r10+28h],rax
+	test edx,edx
+	je short 00000001829F8C60h
+	lea r8,[r10+28h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[r11+rax*8]
+	prefetchw [rdx+462E0h]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 00000001829F8C41h
+	mov edx,[184F26B80h]
+	mov rax,[rsp+58h]
+	mov [r10+30h],rax
+	test edx,edx
+	je short 00000001829F8CABh
+	lea r8,[r10+30h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[r11+rax*8]
+	prefetchw [rdx+462E0h]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 00000001829F8C92h
+	cmp dword ptr [r10+10h],0
+	jne short 00000001829F8CB7h
+	add rsp,28h
+	ret
+	xor edx,edx
+	mov [rsp+20h],rbx
+	mov rcx,r10
+	call 00000001829F8CF0h
+	lea rcx,[184D21558h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+	mov rbx,[rsp+20h]
+
+ISIL:
+	001 ShiftStack -40
+	002 Move [rcx+20], rdx
+	003 LoadAddress r11, [0x184F3F960]
+	004 Move rdx, [0x184F26B80]
+	005 Move r10, rcx
+	006 Move [rcx+24], r8
+	007 Compare rdx, 0
+	008 JumpIfEqual {30}
+	009 LoadAddress r8, [rcx+24]
+	010 ShiftRight r8, 12
+	011 And r8, r8, 0x1FFFFF
+	012 Move rax, r8
+	013 ShiftRight rax, 6
+	014 And r8, r8, 63
+	015 LoadAddress rdx, [r11+rax*8]
+	016 Nop 
+	017 Nop 
+	018 Nop 
+	019 Move rax, [rdx+0x462E0]
+	020 Move rcx, rax
+	021 NotImplemented "bts rcx,r8"
+	022 Compare rax, [rdx+0x462E0]
+	023 JumpIfNotEqual {26}
+	024 Move [rdx+0x462E0], rcx
+	025 Goto {27}
+	026 Move rax, [rdx+0x462E0]
+	027 Nop 
+	028 JumpIfNotEqual {19}
+	029 Move rdx, [0x184F26B80]
+	030 Move [r10+32], r9
+	031 Compare rdx, 0
+	032 JumpIfEqual {53}
+	033 LoadAddress r8, [r10+32]
+	034 ShiftRight r8, 12
+	035 And r8, r8, 0x1FFFFF
+	036 Move rax, r8
+	037 ShiftRight rax, 6
+	038 And r8, r8, 63
+	039 LoadAddress rdx, [r11+rax*8]
+	040 Nop 
+	041 Nop 
+	042 Move rax, [rdx+0x462E0]
+	043 Move rcx, rax
+	044 NotImplemented "bts rcx,r8"
+	045 Compare rax, [rdx+0x462E0]
+	046 JumpIfNotEqual {49}
+	047 Move [rdx+0x462E0], rcx
+	048 Goto {50}
+	049 Move rax, [rdx+0x462E0]
+	050 Nop 
+	051 JumpIfNotEqual {42}
+	052 Move rdx, [0x184F26B80]
+	053 Move rax, stack:0x50
+	054 Move [r10+40], rax
+	055 Compare rdx, 0
+	056 JumpIfEqual {76}
+	057 LoadAddress r8, [r10+40]
+	058 ShiftRight r8, 12
+	059 And r8, r8, 0x1FFFFF
+	060 Move rax, r8
+	061 ShiftRight rax, 6
+	062 And r8, r8, 63
+	063 LoadAddress rdx, [r11+rax*8]
+	064 Nop 
+	065 Move rax, [rdx+0x462E0]
+	066 Move rcx, rax
+	067 NotImplemented "bts rcx,r8"
+	068 Compare rax, [rdx+0x462E0]
+	069 JumpIfNotEqual {72}
+	070 Move [rdx+0x462E0], rcx
+	071 Goto {73}
+	072 Move rax, [rdx+0x462E0]
+	073 Nop 
+	074 JumpIfNotEqual {65}
+	075 Move rdx, [0x184F26B80]
+	076 Move rax, stack:0x58
+	077 Move [r10+48], rax
+	078 Compare rdx, 0
+	079 JumpIfEqual {98}
+	080 LoadAddress r8, [r10+48]
+	081 ShiftRight r8, 12
+	082 And r8, r8, 0x1FFFFF
+	083 Move rax, r8
+	084 ShiftRight rax, 6
+	085 And r8, r8, 63
+	086 LoadAddress rdx, [r11+rax*8]
+	087 Nop 
+	088 Move rax, [rdx+0x462E0]
+	089 Move rcx, rax
+	090 NotImplemented "bts rcx,r8"
+	091 Compare rax, [rdx+0x462E0]
+	092 JumpIfNotEqual {95}
+	093 Move [rdx+0x462E0], rcx
+	094 Goto {96}
+	095 Move rax, [rdx+0x462E0]
+	096 Nop 
+	097 JumpIfNotEqual {88}
+	098 Compare [r10+16], 0
+	099 JumpIfNotEqual {102}
+	100 ShiftStack 40
+	101 Return 
+	102 Move rdx, 0
+	103 Move stack:0x20, rbx
+	104 Move rcx, r10
+	105 Call GuidResult.GetGuidParseException, rcx, rdx
+	106 LoadAddress rcx, [0x184D21558]
+	107 Move rbx, rax
+	108 Call 0x1804BA560, rcx, rdx, r8, r9
+	109 Move rdx, rax
+	110 Move rcx, rbx
+	111 Call 0x1804BA980, rcx, rdx, r8, r9
+	112 Move rbx, stack:0x20
+
+Method: System.Exception GetGuidParseException()
+
+Disassembly:
+	push rsi
+	sub rsp,20h
+	cmp byte ptr [184F30BCCh],0
+	mov rsi,rcx
+	jne short 00000001829F8D3Ch
+	lea rcx,[184D47738h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184CFB2F8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D21788h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F30BCCh],1
+	mov ecx,[rsi+14h]
+	mov [rsp+30h],rbx
+	mov [rsp+38h],rdi
+	sub ecx,1
+	je near ptr 00000001829F8E48h
+	sub ecx,1
+	je near ptr 00000001829F8E42h
+	sub ecx,1
+	je near ptr 00000001829F8DF8h
+	sub ecx,1
+	je short 00000001829F8DE4h
+	cmp ecx,1
+	mov rcx,[184CFB2F8h]
+	je short 00000001829F8DA9h
+	call 000000018050C220h
+	mov rdx,[184D21788h]
+	xor r8d,r8d
+	mov rcx,rax
+	mov rbx,rax
+	call 0000000182A16410h
+	mov rax,rbx
+	mov dword ptr [rbx+60h],80131537h
+	mov rdi,[rsp+38h]
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rsi
+	ret
+	mov rdi,[rsi+18h]
+	mov rbx,[rsi+30h]
+	call 000000018050C220h
+	xor r9d,r9d
+	mov r8,rbx
+	mov rdx,rdi
+	mov rcx,rax
+	mov rsi,rax
+	call 0000000182A16480h
+	mov rax,rsi
+	mov dword ptr [rsi+60h],80131537h
+	mov rdi,[rsp+38h]
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rsi
+	ret
+	mov rax,[rsi+30h]
+	mov rdi,[rsp+38h]
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rsi
+	ret
+	mov rdx,[rsi+20h]
+	xor r8d,r8d
+	mov rcx,[rsi+18h]
+	call 00000001827DEF70h
+	mov rbx,rax
+	mov rcx,[184CFB2F8h]
+	call 000000018050C220h
+	xor r8d,r8d
+	mov rdx,rbx
+	mov rcx,rax
+	mov rdi,rax
+	call 0000000182A16410h
+	mov rax,rdi
+	mov dword ptr [rdi+60h],80131537h
+	mov rdi,[rsp+38h]
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rsi
+	ret
+	mov rbx,[rsi+18h]
+	jmp short 00000001829F8E0Bh
+	mov rcx,[184D47738h]
+	mov rbx,[rsi+28h]
+	mov rdi,[rsi+18h]
+	call 000000018050C220h
+	xor r9d,r9d
+	mov r8,rbx
+	mov rdx,rdi
+	mov rcx,rax
+	mov rsi,rax
+	call 0000000182959890h
+	mov rdi,[rsp+38h]
+	mov rax,rsi
+	mov rbx,[rsp+30h]
+	mov dword ptr [rsi+60h],80004003h
+	add rsp,20h
+	pop rsi
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rsi
+	003 ShiftStack -32
+	004 Compare [0x184F30BCC], 0
+	005 Move rsi, rcx
+	006 JumpIfNotEqual {17}
+	007 LoadAddress rcx, [0x184D47738]
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 LoadAddress rcx, [0x184CFB2F8]
+	011 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	012 Or stack:0x0, stack:0x0, 0
+	013 LoadAddress rcx, [0x184D21788]
+	014 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	015 Or stack:0x0, stack:0x0, 0
+	016 Move [0x184F30BCC], 1
+	017 Move rcx, [rsi+20]
+	018 Move stack:0x30, rbx
+	019 Move stack:0x38, rdi
+	020 Subtract rcx, rcx, 1
+	021 JumpIfEqual {91}
+	022 Subtract rcx, rcx, 1
+	023 JumpIfEqual {89}
+	024 Subtract rcx, rcx, 1
+	025 JumpIfEqual {69}
+	026 Subtract rcx, rcx, 1
+	027 JumpIfEqual {62}
+	028 Compare rcx, 1
+	029 Move rcx, typeof(System.FormatException)
+	030 JumpIfEqual {45}
+	031 Call 0x18050C220, rcx, rdx, r8, r9
+	032 Move rdx, "Unrecognized Guid format."
+	033 Move r8, 0
+	034 Move rcx, rax
+	035 Move rbx, rax
+	036 Call SystemException..ctor, rcx, rdx
+	037 Move rax, rbx
+	038 Move [rbx+96], 0x80131537
+	039 Move rdi, stack:0x38
+	040 Move rbx, stack:0x30
+	041 ShiftStack 32
+	042 Move rsi, stack:0x0
+	043 ShiftStack 8
+	044 Return rax
+	045 Move rdi, [rsi+24]
+	046 Move rbx, [rsi+48]
+	047 Call 0x18050C220, rcx, rdx, r8, r9
+	048 Move r9, 0
+	049 Move r8, rbx
+	050 Move rdx, rdi
+	051 Move rcx, rax
+	052 Move rsi, rax
+	053 Call SystemException..ctor, rcx, rdx, r8
+	054 Move rax, rsi
+	055 Move [rsi+96], 0x80131537
+	056 Move rdi, stack:0x38
+	057 Move rbx, stack:0x30
+	058 ShiftStack 32
+	059 Move rsi, stack:0x0
+	060 ShiftStack 8
+	061 Return rax
+	062 Move rax, [rsi+48]
+	063 Move rdi, stack:0x38
+	064 Move rbx, stack:0x30
+	065 ShiftStack 32
+	066 Move rsi, stack:0x0
+	067 ShiftStack 8
+	068 Return rax
+	069 Move rdx, [rsi+32]
+	070 Move r8, 0
+	071 Move rcx, [rsi+24]
+	072 Call SR.Format, rcx, rdx, r8
+	073 Move rbx, rax
+	074 Move rcx, typeof(System.FormatException)
+	075 Call 0x18050C220, rcx, rdx, r8, r9
+	076 Move r8, 0
+	077 Move rdx, rbx
+	078 Move rcx, rax
+	079 Move rdi, rax
+	080 Call SystemException..ctor, rcx, rdx
+	081 Move rax, rdi
+	082 Move [rdi+96], 0x80131537
+	083 Move rdi, stack:0x38
+	084 Move rbx, stack:0x30
+	085 ShiftStack 32
+	086 Move rsi, stack:0x0
+	087 ShiftStack 8
+	088 Return rax
+	089 Move rbx, [rsi+24]
+	090 Goto {74}
+	091 Move rcx, typeof(System.ArgumentNullException)
+	092 Move rbx, [rsi+40]
+	093 Move rdi, [rsi+24]
+	094 Call 0x18050C220, rcx, rdx, r8, r9
+	095 Move r9, 0
+	096 Move r8, rbx
+	097 Move rdx, rdi
+	098 Move rcx, rax
+	099 Move rsi, rax
+	100 Call ArgumentException..ctor, rcx, rdx, r8
+	101 Move rdi, stack:0x38
+	102 Move rax, rsi
+	103 Move rbx, stack:0x30
+	104 Move [rsi+96], 0x80004003
+	105 ShiftStack 32
+	106 Move rsi, stack:0x0
+	107 ShiftStack 8
+	108 Return rax
+

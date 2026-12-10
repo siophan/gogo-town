@@ -1,0 +1,77 @@
+Type: System.Linq.Expressions.FullConditionalExpressionWithType
+
+Method: System.Void .ctor(System.Linq.Expressions.Expression test, System.Linq.Expressions.Expression ifTrue, System.Linq.Expressions.Expression ifFalse, System.Type type)
+
+Disassembly:
+	push rbx
+	sub rsp,30h
+	mov rbx,rcx
+	mov qword ptr [rsp+20h],0
+	call 0000000182B84080h
+	cmp dword ptr [184F26B80h],0
+	mov rax,[rsp+60h]
+	mov [rbx+28h],rax
+	je short 0000000182B84153h
+	lea r8,[rbx+28h]
+	shr r8,0Ch
+	lea r9,[184F85C40h]
+	and r8d,1FFFFFh
+	mov ecx,r8d
+	shr rcx,6
+	and r8d,3Fh
+	prefetchw [r9+rcx*8]
+	nop
+	mov rax,[r9+rcx*8]
+	mov rdx,rax
+	bts rdx,r8
+	lock cmpxchg [r9+rcx*8],rdx
+	jne short 0000000182B84140h
+	add rsp,30h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -48
+	004 Move rbx, rcx
+	005 Move stack:0x20, 0
+	006 Call FullConditionalExpression..ctor, rcx, rdx, r8, r9
+	007 Compare [0x184F26B80], 0
+	008 Move rax, stack:0x60
+	009 Move [rbx+40], rax
+	010 JumpIfEqual {30}
+	011 LoadAddress r8, [rbx+40]
+	012 ShiftRight r8, 12
+	013 LoadAddress r9, [0x184F85C40]
+	014 And r8, r8, 0x1FFFFF
+	015 Move rcx, r8
+	016 ShiftRight rcx, 6
+	017 And r8, r8, 63
+	018 Nop 
+	019 Nop 
+	020 Move rax, [r9+rcx*8]
+	021 Move rdx, rax
+	022 NotImplemented "bts rdx,r8"
+	023 Compare rax, [r9+rcx*8]
+	024 JumpIfNotEqual {27}
+	025 Move [r9+rcx*8], rdx
+	026 Goto {28}
+	027 Move rax, [r9+rcx*8]
+	028 Nop 
+	029 JumpIfNotEqual {20}
+	030 ShiftStack 48
+	031 Move rbx, stack:0x0
+	032 ShiftStack 8
+	033 Return 
+
+Method: System.Type get_Type()
+
+Disassembly:
+	mov rax,[rcx+28h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+40]
+	002 Return rax
+

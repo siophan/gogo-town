@@ -1,0 +1,638 @@
+Type: Core.Achievements.SteamAchievements
+  FIELD +0x10 (16) SteamAchievements.m_userStatsReceived : Callback<UserStatsReceived_t>
+  FIELD +0x18 (24) SteamAchievements.m_gameId : Steamworks.CGameID
+  FIELD +0x20 (32) SteamAchievements.m_state : SteamAchievements.StatState
+  FIELD +0x24 (36) SteamAchievements.m_storeStats : bool
+  VSLOT 4 @376 Core.Achievements.SteamAchievements::Init()
+  VSLOT 5 @392 Core.Achievements.SteamAchievements::Unlock(System.Int32)
+  VSLOT 6 @408 Core.Achievements.SteamAchievements::DoUpdate(System.Single)
+  VSLOT 7 @424 Core.Achievements.SteamAchievements::ResetAchievements()
+
+Method: System.Void Init()
+
+Disassembly:
+	push rdi
+	sub rsp,20h
+	mov rdi,rcx
+	xor ecx,ecx
+	call 0000000182B55220h
+	test al,al
+	je short 0000000180F37D7Eh
+	xor ecx,ecx
+	mov [rsp+30h],rbx
+	call 00000001805E2110h
+	cmp byte ptr [184F27134h],0
+	mov ebx,eax
+	jne short 0000000180F37D53h
+	lea rcx,[184D4EBF0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F27134h],1
+	mov rcx,[184D4EBF0h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000180F37D68h
+	call 00000001804C1100h
+	and ebx,0FFFFFFh
+	mov dword ptr [rdi+20h],0
+	mov [rdi+18h],rbx
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rdi
+	003 ShiftStack -32
+	004 Move rdi, rcx
+	005 Move rcx, 0
+	006 Call SteamManager.get_Initialized, rcx
+	007 Compare rax, 0
+	008 JumpIfEqual {27}
+	009 Move rcx, 0
+	010 Move stack:0x30, rbx
+	011 Call SteamUtils.GetAppID, rcx
+	012 Compare [0x184F27134], 0
+	013 Move rbx, rax
+	014 JumpIfNotEqual {19}
+	015 LoadAddress rcx, [0x184D4EBF0]    ; [184D4EBF0]=TypeInfo:Steamworks.AppId_t
+	016 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	017 Or stack:0x0, stack:0x0, 0
+	018 Move [0x184F27134], 1
+	019 Move rcx, typeof(Steamworks.AppId_t)
+	020 Compare [rcx+228], 0
+	021 JumpIfNotEqual {23}
+	022 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	023 And rbx, rbx, 0xFFFFFF
+	024 Move [rdi+32], 0
+	025 Move [rdi+24], rbx
+	026 Move rbx, stack:0x30
+	027 ShiftStack 32
+	028 Move rdi, stack:0x0
+	029 ShiftStack 8
+	030 Return 
+
+Method: System.Void Unlock(System.Int32 a_id)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F2B5B7h],0
+	mov ebx,edx
+	mov rdi,rcx
+	jne short 0000000180F37DD1h
+	lea rcx,[184D3FB80h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D3FB90h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F2B5B7h],1
+	xor ecx,ecx
+	call 0000000182B55220h
+	test al,al
+	je short 0000000180F37E39h
+	xor ecx,ecx
+	call 00000001805E1A20h
+	test al,al
+	je short 0000000180F37E39h
+	mov rcx,[184F250B8h]
+	lea eax,[rbx-1]
+	lea rdx,[rsp+48h]
+	cmp eax,20h
+	jge short 0000000180F37E0Dh
+	mov [rsp+48h],eax
+	call 000000018050BE70h
+	mov rcx,[184D3FB80h]
+	jmp short 0000000180F37E20h
+	add eax,0FFFFFFE0h
+	mov [rsp+48h],eax
+	call 000000018050BE70h
+	mov rcx,[184D3FB90h]
+	xor r8d,r8d
+	mov rdx,rax
+	call 000000018280C630h
+	xor edx,edx
+	mov rcx,rax
+	call 00000001805E1C90h
+	mov byte ptr [rdi+24h],1
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F2B5B7], 0
+	006 Move rbx, rdx
+	007 Move rdi, rcx
+	008 JumpIfNotEqual {16}
+	009 LoadAddress rcx, [0x184D3FB80]    ; [184D3FB80]=StringLiteral:NEW_ACHIEVEMENT_1_{0}
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 LoadAddress rcx, [0x184D3FB90]    ; [184D3FB90]=StringLiteral:NEW_ACHIEVEMENT_3_{0}
+	013 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	014 Or stack:0x0, stack:0x0, 0
+	015 Move [0x184F2B5B7], 1
+	016 Move rcx, 0
+	017 Call SteamManager.get_Initialized, rcx
+	018 Compare rax, 0
+	019 JumpIfEqual {44}
+	020 Move rcx, 0
+	021 Call SteamUser.BLoggedOn, rcx
+	022 Compare rax, 0
+	023 JumpIfEqual {44}
+	024 Move rcx, [0x184F250B8]
+	025 LoadAddress rax, [rbx-1]
+	026 LoadAddress rdx, stack:0x48
+	027 Compare rax, 32
+	028 JumpIfGreaterOrEqual {33}
+	029 Move stack:0x48, rax
+	030 Call "il2cpp_vm_object_box", rcx, rdx, r8, r9
+	031 Move rcx, "NEW_ACHIEVEMENT_1_{0}"
+	032 Goto {37}
+	033 Add rax, rax, 18446744073709551584
+	034 Move stack:0x48, rax
+	035 Call "il2cpp_vm_object_box", rcx, rdx, r8, r9
+	036 Move rcx, "NEW_ACHIEVEMENT_3_{0}"
+	037 Move r8, 0
+	038 Move rdx, rax
+	039 Call String.Format, rcx, rdx, r8
+	040 Move rdx, 0
+	041 Move rcx, rax
+	042 Call SteamUserStats.SetAchievement, rcx, rdx
+	043 Move [rdi+36], 1
+	044 Move rbx, stack:0x30
+	045 ShiftStack 32
+	046 Move rdi, stack:0x0
+	047 ShiftStack 8
+	048 Return 
+
+Method: System.Void ResetAchievements()
+
+Disassembly:
+	push rdi
+	sub rsp,50h
+	mov rdi,rcx
+	xor ecx,ecx
+	call 0000000182B55220h
+	test al,al
+	je near ptr 0000000180F37F2Ah
+	xor ecx,ecx
+	call 00000001805E1A20h
+	test al,al
+	je near ptr 0000000180F37F2Ah
+	xor ecx,ecx
+	mov [rsp+60h],rbx
+	call 00000001805E8AE0h
+	cmp byte ptr [184F27154h],0
+	jne short 0000000180F37EA4h
+	lea rcx,[184D4E7B0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F27154h],1
+	mov rax,[184D4E7B0h]
+	mov rcx,[rax+0B8h]
+	mov rax,[184F270E0h]
+	mov rbx,[rcx+28h]
+	test rax,rax
+	jne short 0000000180F37F1Ah
+	lea rax,[183CB6338h]
+	mov qword ptr [rsp+28h],0Bh
+	mov [rsp+20h],rax
+	lea rcx,[rsp+20h]
+	lea rax,[183CB6FC8h]
+	mov qword ptr [rsp+38h],26h
+	mov [rsp+30h],rax
+	mov dword ptr [rsp+40h],1
+	mov dword ptr [rsp+44h],2
+	mov dword ptr [rsp+48h],0Ch
+	mov byte ptr [rsp+4Ch],0
+	call 000000018050C330h
+	mov [184F270E0h],rax
+	mov dl,1
+	mov rcx,rbx
+	call rax
+	mov rbx,[rsp+60h]
+	mov byte ptr [rdi+24h],1
+	add rsp,50h
+	pop rdi
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rdi
+	003 ShiftStack -80
+	004 Move rdi, rcx
+	005 Move rcx, 0
+	006 Call SteamManager.get_Initialized, rcx
+	007 Compare rax, 0
+	008 JumpIfEqual {46}
+	009 Move rcx, 0
+	010 Call SteamUser.BLoggedOn, rcx
+	011 Compare rax, 0
+	012 JumpIfEqual {46}
+	013 Move rcx, 0
+	014 Move stack:0x60, rbx
+	015 Call InteropHelp.TestIfAvailableClient, rcx
+	016 Compare [0x184F27154], 0
+	017 JumpIfNotEqual {22}
+	018 LoadAddress rcx, [0x184D4E7B0]    ; [184D4E7B0]=TypeInfo:Steamworks.CSteamAPIContext
+	019 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	020 Or stack:0x0, stack:0x0, 0
+	021 Move [0x184F27154], 1
+	022 Move rax, typeof(Steamworks.CSteamAPIContext)
+	023 Move rcx, [rax+184]
+	024 Move rax, [0x184F270E0]
+	025 Move rbx, [rcx+40]
+	026 Compare rax, 0
+	027 JumpIfNotEqual {41}
+	028 LoadAddress rax, [0x183CB6338]
+	029 Move stack:0x28, 11
+	030 Move stack:0x20, rax
+	031 LoadAddress rcx, stack:0x20
+	032 LoadAddress rax, [0x183CB6FC8]
+	033 Move stack:0x38, 38
+	034 Move stack:0x30, rax
+	035 Move stack:0x40, 1
+	036 Move stack:0x44, 2
+	037 Move stack:0x48, 12
+	038 Move stack:0x4C, 0
+	039 Call 0x18050C330, rcx, rdx, r8, r9
+	040 Move [0x184F270E0], rax
+	041 Move rdx, 1
+	042 Move rcx, rbx
+	043 Call rax
+	044 Move rbx, stack:0x60
+	045 Move [rdi+36], 1
+	046 ShiftStack 80
+	047 Move rdi, stack:0x0
+	048 ShiftStack 8
+	049 Return 
+
+Method: System.Void DoUpdate(System.Single a_deltaTime)
+
+Disassembly:
+	push rbx
+	sub rsp,50h
+	cmp byte ptr [184F2B5B8h],0
+	mov rbx,rcx
+	jne short 0000000180F37F7Ch
+	lea rcx,[184D3FB88h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D3FB60h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D3FB68h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F2B5B8h],1
+	xor ecx,ecx
+	call 0000000182B55220h
+	test al,al
+	je near ptr 0000000180F381E8h
+	mov ecx,[rbx+20h]
+	mov [rsp+60h],rdi
+	test ecx,ecx
+	je near ptr 0000000180F3806Dh
+	sub ecx,1
+	je near ptr 0000000180F381E3h
+	cmp ecx,1
+	jne near ptr 0000000180F381E3h
+	cmp byte ptr [rbx+24h],0
+	je near ptr 0000000180F381E3h
+	xor ecx,ecx
+	call 00000001805E8AE0h
+	cmp byte ptr [184F27154h],0
+	jne short 0000000180F37FDFh
+	lea rcx,[184D4E7B0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F27154h],1
+	mov rax,[184D4E7B0h]
+	mov rcx,[rax+0B8h]
+	mov rax,[184F270D8h]
+	mov rdi,[rcx+28h]
+	test rax,rax
+	jne short 0000000180F38055h
+	lea rax,[183CB6338h]
+	mov qword ptr [rsp+28h],0Bh
+	mov [rsp+20h],rax
+	lea rcx,[rsp+20h]
+	lea rax,[183CB6FA0h]
+	mov qword ptr [rsp+38h],23h
+	mov [rsp+30h],rax
+	mov dword ptr [rsp+40h],1
+	mov dword ptr [rsp+44h],2
+	mov dword ptr [rsp+48h],8
+	mov byte ptr [rsp+4Ch],0
+	call 000000018050C330h
+	mov [184F270D8h],rax
+	mov rcx,rdi
+	call rax
+	mov rdi,[rsp+60h]
+	test al,al
+	sete al
+	mov [rbx+24h],al
+	add rsp,50h
+	pop rbx
+	ret
+	mov dword ptr [rbx+20h],1
+	mov rcx,[184D3FB60h]
+	call 000000018050C220h
+	cmp dword ptr [184F26B80h],0
+	mov r8,rax
+	mov r10,[184D3FB68h]
+	mov rax,[r10+8]
+	mov [r8+10h],rax
+	mov [r8+28h],r10
+	mov [r8+20h],rbx
+	je short 0000000180F380E1h
+	lea r9,[r8+20h]
+	shr r9,0Ch
+	lea rcx,[184F85C40h]
+	and r9d,1FFFFFh
+	mov eax,r9d
+	shr rax,6
+	and r9d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [rdx],rcx
+	jne short 0000000180F380D0h
+	movzx eax,byte ptr [r10+52h]
+	mov [r8+40h],r8
+	test byte ptr [r10+4Ch],10h
+	je short 0000000180F380FEh
+	cmp al,1
+	jne short 0000000180F380FEh
+	lea rax,[180115090h]
+	jmp short 0000000180F3810Ah
+	mov rax,[r8+20h]
+	mov [r8+40h],rax
+	mov rax,[r8+10h]
+	mov rcx,r8
+	mov [rcx+18h],rax
+	lea rax,[180223910h]
+	mov [r8+38h],rax
+	mov rdx,[184D3FB88h]
+	call 0000000181BB7950h
+	lea rcx,[rbx+10h]
+	mov [rbx+10h],rax
+	call 00000001804BA2B0h
+	xor ecx,ecx
+	call 00000001805E8AE0h
+	cmp byte ptr [184F27154h],0
+	jne short 0000000180F3815Dh
+	lea rcx,[184D4E7B0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F27154h],1
+	mov rax,[184D4E7B0h]
+	mov rcx,[rax+0B8h]
+	mov rax,[184F270C8h]
+	mov rdi,[rcx+28h]
+	test rax,rax
+	jne short 0000000180F381D3h
+	lea rax,[183CB6338h]
+	mov qword ptr [rsp+28h],0Bh
+	mov [rsp+20h],rax
+	lea rcx,[rsp+20h]
+	lea rax,[183CB6F40h]
+	mov qword ptr [rsp+38h],2Ch
+	mov [rsp+30h],rax
+	mov dword ptr [rsp+40h],1
+	mov dword ptr [rsp+44h],2
+	mov dword ptr [rsp+48h],8
+	mov byte ptr [rsp+4Ch],0
+	call 000000018050C330h
+	mov [184F270C8h],rax
+	mov rcx,rdi
+	call rax
+	test al,al
+	jne short 0000000180F381E3h
+	mov dword ptr [rbx+20h],0
+	mov rdi,[rsp+60h]
+	add rsp,50h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -80
+	004 Compare [0x184F2B5B8], 0
+	005 Move rbx, rcx
+	006 JumpIfNotEqual {17}
+	007 LoadAddress rcx, [0x184D3FB88]    ; [184D3FB88]=MethodRef:Steamworks.Callback`1<T> Steamworks.Callback`1<Steamworks.UserStatsReceived_t>.Create
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 LoadAddress rcx, [0x184D3FB60]    ; [184D3FB60]=TypeInfo:DispatchDelegate<UserStatsReceived_t>
+	011 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	012 Or stack:0x0, stack:0x0, 0
+	013 LoadAddress rcx, [0x184D3FB68]    ; [184D3FB68]=MethodDef:Core.Achievements.SteamAchievements::OnUserStatsReceived(Steamworks.UserStatsReceived_t)
+	014 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	015 Or stack:0x0, stack:0x0, 0
+	016 Move [0x184F2B5B8], 1
+	017 Move rcx, 0
+	018 Call SteamManager.get_Initialized, rcx
+	019 Compare rax, 0
+	020 JumpIfEqual {152}
+	021 Move rcx, [rbx+32]
+	022 Move stack:0x60, rdi
+	023 Compare rcx, 0
+	024 JumpIfEqual {68}
+	025 Subtract rcx, rcx, 1
+	026 JumpIfEqual {151}
+	027 Compare rcx, 1
+	028 JumpIfNotEqual {151}
+	029 Compare [rbx+36], 0
+	030 JumpIfEqual {151}
+	031 Move rcx, 0
+	032 Call InteropHelp.TestIfAvailableClient, rcx
+	033 Compare [0x184F27154], 0
+	034 JumpIfNotEqual {39}
+	035 LoadAddress rcx, [0x184D4E7B0]    ; [184D4E7B0]=TypeInfo:Steamworks.CSteamAPIContext
+	036 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	037 Or stack:0x0, stack:0x0, 0
+	038 Move [0x184F27154], 1
+	039 Move rax, typeof(Steamworks.CSteamAPIContext)
+	040 Move rcx, [rax+184]
+	041 Move rax, [0x184F270D8]
+	042 Move rdi, [rcx+40]
+	043 Compare rax, 0
+	044 JumpIfNotEqual {58}
+	045 LoadAddress rax, [0x183CB6338]
+	046 Move stack:0x28, 11
+	047 Move stack:0x20, rax
+	048 LoadAddress rcx, stack:0x20
+	049 LoadAddress rax, [0x183CB6FA0]
+	050 Move stack:0x38, 35
+	051 Move stack:0x30, rax
+	052 Move stack:0x40, 1
+	053 Move stack:0x44, 2
+	054 Move stack:0x48, 8
+	055 Move stack:0x4C, 0
+	056 Call 0x18050C330, rcx, rdx, r8, r9
+	057 Move [0x184F270D8], rax
+	058 Move rcx, rdi
+	059 Call rax
+	060 Move rdi, stack:0x60
+	061 Compare rax, 0
+	062 NotImplemented "sete al"
+	063 Move [rbx+36], rax
+	064 ShiftStack 80
+	065 Move rbx, stack:0x0
+	066 ShiftStack 8
+	067 Return 
+	068 Move [rbx+32], 1
+	069 Move rcx, typeof(Steamworks.Callback`1<UserStatsReceived_t>+DispatchDelegate<UserStatsReceived_t>)
+	070 Call 0x18050C220, rcx, rdx, r8, r9
+	071 Compare [0x184F26B80], 0
+	072 Move r8, rax
+	073 Move r10, [0x184D3FB68]    ; [184D3FB68]=MethodDef:Core.Achievements.SteamAchievements::OnUserStatsReceived(Steamworks.UserStatsReceived_t)
+	074 Move rax, [r10+8]
+	075 Move [r8+16], rax
+	076 Move [r8+40], r10
+	077 Move [r8+32], rbx
+	078 JumpIfEqual {99}
+	079 LoadAddress r9, [r8+32]
+	080 ShiftRight r9, 12
+	081 LoadAddress rcx, [0x184F85C40]
+	082 And r9, r9, 0x1FFFFF
+	083 Move rax, r9
+	084 ShiftRight rax, 6
+	085 And r9, r9, 63
+	086 LoadAddress rdx, [rcx+rax*8]
+	087 Nop 
+	088 Nop 
+	089 Move rax, [rdx]
+	090 Move rcx, rax
+	091 NotImplemented "bts rcx,r9"
+	092 Compare rax, [rdx]
+	093 JumpIfNotEqual {96}
+	094 Move [rdx], rcx
+	095 Goto {97}
+	096 Move rax, [rdx]
+	097 Nop 
+	098 JumpIfNotEqual {89}
+	099 Move rax, [r10+82]
+	100 Move [r8+64], r8
+	101 Compare [r10+76], 16
+	102 JumpIfEqual {107}
+	103 Compare rax, 1
+	104 JumpIfNotEqual {107}
+	105 LoadAddress rax, [0x180115090]
+	106 Goto {110}
+	107 Move rax, [r8+32]
+	108 Move [r8+64], rax
+	109 Move rax, [r8+16]
+	110 Move rcx, r8
+	111 Move [rcx+24], rax
+	112 LoadAddress rax, [0x180223910]
+	113 Move [r8+56], rax
+	114 Move rdx, [0x184D3FB88]    ; [184D3FB88]=MethodRef:Steamworks.Callback`1<T> Steamworks.Callback`1<Steamworks.UserStatsReceived_t>.Create
+	115 Call Callback`1<UserStatsReceived_t>.Create, rcx, rdx
+	116 LoadAddress rcx, [rbx+16]
+	117 Move [rbx+16], rax
+	118 Call 0x1804BA2B0, rcx, rdx, r8, r9
+	119 Move rcx, 0
+	120 Call InteropHelp.TestIfAvailableClient, rcx
+	121 Compare [0x184F27154], 0
+	122 JumpIfNotEqual {127}
+	123 LoadAddress rcx, [0x184D4E7B0]    ; [184D4E7B0]=TypeInfo:Steamworks.CSteamAPIContext
+	124 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	125 Or stack:0x0, stack:0x0, 0
+	126 Move [0x184F27154], 1
+	127 Move rax, typeof(Steamworks.CSteamAPIContext)
+	128 Move rcx, [rax+184]
+	129 Move rax, [0x184F270C8]
+	130 Move rdi, [rcx+40]
+	131 Compare rax, 0
+	132 JumpIfNotEqual {146}
+	133 LoadAddress rax, [0x183CB6338]
+	134 Move stack:0x28, 11
+	135 Move stack:0x20, rax
+	136 LoadAddress rcx, stack:0x20
+	137 LoadAddress rax, [0x183CB6F40]
+	138 Move stack:0x38, 44
+	139 Move stack:0x30, rax
+	140 Move stack:0x40, 1
+	141 Move stack:0x44, 2
+	142 Move stack:0x48, 8
+	143 Move stack:0x4C, 0
+	144 Call 0x18050C330, rcx, rdx, r8, r9
+	145 Move [0x184F270C8], rax
+	146 Move rcx, rdi
+	147 Call rax
+	148 Compare rax, 0
+	149 JumpIfNotEqual {151}
+	150 Move [rbx+32], 0
+	151 Move rdi, stack:0x60
+	152 ShiftStack 80
+	153 Move rbx, stack:0x0
+	154 ShiftStack 8
+	155 Return 
+
+Method: System.Void OnUserStatsReceived(Steamworks.UserStatsReceived_t stats)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,40h
+	mov rdi,rcx
+	mov rbx,rdx
+	xor ecx,ecx
+	call 0000000182B55220h
+	test al,al
+	je short 0000000180F38221h
+	mov rax,[rbx]
+	cmp [rdi+18h],rax
+	jne short 0000000180F38221h
+	cmp dword ptr [rbx+8],1
+	jne short 0000000180F38221h
+	mov dword ptr [rdi+20h],2
+	mov rbx,[rsp+50h]
+	add rsp,40h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -64
+	005 Move rdi, rcx
+	006 Move rbx, rdx
+	007 Move rcx, 0
+	008 Call SteamManager.get_Initialized, rcx
+	009 Compare rax, 0
+	010 JumpIfEqual {17}
+	011 Move rax, [rbx]
+	012 Compare [rdi+24], rax
+	013 JumpIfNotEqual {17}
+	014 Compare [rbx+8], 1
+	015 JumpIfNotEqual {17}
+	016 Move [rdi+32], 2
+	017 Move rbx, stack:0x50
+	018 ShiftStack 64
+	019 Move rdi, stack:0x0
+	020 ShiftStack 8
+	021 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

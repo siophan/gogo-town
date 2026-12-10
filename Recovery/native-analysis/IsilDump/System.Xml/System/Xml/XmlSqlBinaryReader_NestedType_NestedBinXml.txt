@@ -1,0 +1,106 @@
+Type: System.Xml.XmlSqlBinaryReader+NestedBinXml
+
+Method: System.Void .ctor(System.Xml.XmlSqlBinaryReader+SymbolTables symbolTables, System.Int32 docState, System.Xml.XmlSqlBinaryReader+NestedBinXml next)
+
+Disassembly:
+	mov [rsp+8],rbx
+	movups xmm0,[rdx]
+	mov eax,[184F26B80h]
+	mov r11d,r8d
+	lea rbx,[184F3F960h]
+	mov r10,rcx
+	movups xmm1,[rdx+10h]
+	movups [rcx+10h],xmm0
+	movups [rcx+20h],xmm1
+	test eax,eax
+	je short 0000000182D936AFh
+	lea r8,[rcx+10h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rbx+rax*8]
+	prefetchw [rdx+462E0h]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 0000000182D93690h
+	mov eax,[184F26B80h]
+	mov [r10+30h],r11d
+	mov [r10+38h],r9
+	test eax,eax
+	je short 0000000182D936F9h
+	lea r8,[r10+38h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rbx+rax*8]
+	prefetchw [rdx+462E0h]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 0000000182D936E0h
+	mov rbx,[rsp+8]
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move xmm0, [rdx]
+	003 Move rax, [0x184F26B80]
+	004 Move r11, r8
+	005 LoadAddress rbx, [0x184F3F960]
+	006 Move r10, rcx
+	007 Move xmm1, [rdx+16]
+	008 Move [rcx+16], xmm0
+	009 Move [rcx+32], xmm1
+	010 Compare rax, 0
+	011 JumpIfEqual {31}
+	012 LoadAddress r8, [rcx+16]
+	013 ShiftRight r8, 12
+	014 And r8, r8, 0x1FFFFF
+	015 Move rax, r8
+	016 ShiftRight rax, 6
+	017 And r8, r8, 63
+	018 LoadAddress rdx, [rbx+rax*8]
+	019 Nop 
+	020 Move rax, [rdx+0x462E0]
+	021 Move rcx, rax
+	022 NotImplemented "bts rcx,r8"
+	023 Compare rax, [rdx+0x462E0]
+	024 JumpIfNotEqual {27}
+	025 Move [rdx+0x462E0], rcx
+	026 Goto {28}
+	027 Move rax, [rdx+0x462E0]
+	028 Nop 
+	029 JumpIfNotEqual {20}
+	030 Move rax, [0x184F26B80]
+	031 Move [r10+48], r11
+	032 Move [r10+56], r9
+	033 Compare rax, 0
+	034 JumpIfEqual {53}
+	035 LoadAddress r8, [r10+56]
+	036 ShiftRight r8, 12
+	037 And r8, r8, 0x1FFFFF
+	038 Move rax, r8
+	039 ShiftRight rax, 6
+	040 And r8, r8, 63
+	041 LoadAddress rdx, [rbx+rax*8]
+	042 Nop 
+	043 Move rax, [rdx+0x462E0]
+	044 Move rcx, rax
+	045 NotImplemented "bts rcx,r8"
+	046 Compare rax, [rdx+0x462E0]
+	047 JumpIfNotEqual {50}
+	048 Move [rdx+0x462E0], rcx
+	049 Goto {51}
+	050 Move rax, [rdx+0x462E0]
+	051 Nop 
+	052 JumpIfNotEqual {43}
+	053 Move rbx, stack:0x8
+	054 Return 
+

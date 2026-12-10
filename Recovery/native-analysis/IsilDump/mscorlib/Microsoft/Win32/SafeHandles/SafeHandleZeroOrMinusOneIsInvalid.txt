@@ -1,0 +1,37 @@
+Type: Microsoft.Win32.SafeHandles.SafeHandleZeroOrMinusOneIsInvalid
+
+Method: System.Void .ctor(System.Boolean ownsHandle)
+
+Disassembly:
+	movzx r8d,dl
+	xor r9d,r9d
+	xor edx,edx
+	jmp near ptr 00000001828E7DB0h
+
+ISIL:
+	001 Move r8, rdx
+	002 Move r9, 0
+	003 Move rdx, 0
+	004 Call SafeHandle..ctor, rcx, rdx, r8
+	005 Return 
+
+Method: System.Boolean get_IsInvalid()
+
+Disassembly:
+	cmp qword ptr [rcx+10h],0
+	jne short 00000001828068EAh
+	mov al,1
+	ret
+	cmp qword ptr [rcx+10h],0FFFFFFFFFFFFFFFFh
+	sete al
+	ret
+
+ISIL:
+	001 Compare [rcx+16], 0
+	002 JumpIfNotEqual {5}
+	003 Move rax, 1
+	004 Return rax
+	005 Compare [rcx+16], 18446744073709551615
+	006 NotImplemented "sete al"
+	007 Return rax
+

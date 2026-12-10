@@ -1,0 +1,259 @@
+Type: Core.Audio.AudioManager+AudioEvent_Global
+  FIELD +0x10 (16) AudioEvent.m_assignedAudioObject : AudioManager.AudioObject
+  FIELD +0x18 (24) AudioEvent.m_IsAutoDuckingMusic : bool
+  FIELD +0x1C (28) AudioEvent.m_fadeSpeed : float
+  FIELD +0x20 (32) AudioEvent.m_IsFadeDirUp : bool
+  FIELD +0x28 (40) AudioEvent.m_clip : UnityEngine.AudioClip
+  FIELD +0x30 (48) AudioEvent.m_baseVolume : float
+  FIELD +0x34 (52) AudioEvent.m_modVolume : float
+  FIELD +0x38 (56) AudioEvent.m_basePitch : float
+  FIELD +0x3C (60) AudioEvent.m_modPitch : float
+  FIELD +0x40 (64) AudioEvent.m_outputAudioMixerGroup : UnityEngine.Audio.AudioMixerGroup
+  FIELD +0x48 (72) AudioEvent.m_pauseState : bool
+  FIELD +0x49 (73) AudioEvent.m_IsLooping : bool
+  FIELD +0x4A (74) AudioEvent.m_isVolumeAudible : bool
+  FIELD +0x4C (76) AudioEvent.m_bestListenerPrevDist : float
+  FIELD +0x50 (80) AudioEvent.m_bestListener : UnityEngine.Transform
+  FIELD +0x58 (88) AudioEvent.m_preventDupes : bool
+  VSLOT 4 @376 Core.Audio.AudioManager+AudioEvent::IsActivelyPlaying()
+  VSLOT 5 @392 Core.Audio.AudioManager+AudioEvent::Init()
+  VSLOT 6 @408 Core.Audio.AudioManager+AudioEvent::TickInternal(System.Single,System.Single,System.Boolean,System.Single)
+  VSLOT 7 @424 Core.Audio.AudioManager+AudioEvent_Global::BindAudioObject(Core.Audio.AudioManager+AudioObject)
+  VSLOT 8 @440 Core.Audio.AudioManager+AudioEvent_Global::CheckBestVirtualListener(System.Int32,UnityEngine.Vector3,UnityEngine.Transform)
+  VSLOT 9 @456 Core.Audio.AudioManager+AudioEvent_Global::CulledByListener()
+  VSLOT 10 @472 Core.Audio.AudioManager+AudioEvent_Global::IsWithinListenerRange()
+  VSLOT 11 @488 Core.Audio.AudioManager+AudioEvent_Global::IsConsumed()
+  VSLOT 12 @504 Core.Audio.AudioManager+AudioEvent::UpdateAssignedAudioObject()
+  VSLOT 13 @520 Core.Audio.AudioManager+AudioEvent::GetListenerDuckAttenuation()
+
+Method: System.Void BindAudioObject(Core.Audio.AudioManager+AudioObject a_audioObjectIn)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F2A1C0h],0
+	mov rdi,rdx
+	mov rbx,rcx
+	jne short 0000000180CEAF71h
+	lea rcx,[184D51490h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F2A1C0h],1
+	xor r8d,r8d
+	mov rdx,rdi
+	mov rcx,rbx
+	call 0000000180CEABA0h
+	mov rbx,[rbx+10h]
+	test rbx,rbx
+	je short 0000000180CEAFDDh
+	mov rbx,[rbx+10h]
+	test rbx,rbx
+	je short 0000000180CEAFDDh
+	xor r8d,r8d
+	xorps xmm1,xmm1
+	mov rcx,rbx
+	call 000000018370C540h
+	mov rdx,[184D51490h]
+	cmp dword ptr [rdx+0E4h],0
+	jne short 0000000180CEAFBEh
+	mov rcx,rdx
+	call 00000001804C1100h
+	mov rdx,[184D51490h]
+	mov rdx,[rdx+0B8h]
+	xor r8d,r8d
+	mov rcx,rbx
+	mov edx,[rdx+14h]
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	jmp near ptr 000000018370D110h    ; TAILCALL UnityEngine.AudioSource::set_priority(System.Int32)
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F2A1C0], 0
+	006 Move rdi, rdx
+	007 Move rbx, rcx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184D51490]    ; [184D51490]=TypeInfo:Core.Audio.AudioManager
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F2A1C0], 1
+	013 Move r8, 0
+	014 Move rdx, rdi
+	015 Move rcx, rbx
+	016 Call AudioEvent.BindAudioObject, rcx, rdx
+	017 Move rbx, [rbx+16]
+	018 Compare rbx, 0
+	019 JumpIfEqual {43}
+	020 Move rbx, [rbx+16]
+	021 Compare rbx, 0
+	022 JumpIfEqual {43}
+	023 Move r8, 0
+	024 Move xmm1, 0
+	025 Move rcx, rbx
+	026 Call AudioSource.set_spatialBlend, rcx, rdx
+	027 Move rdx, typeof(Core.Audio.AudioManager)
+	028 Compare [rdx+228], 0
+	029 JumpIfNotEqual {33}
+	030 Move rcx, rdx
+	031 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	032 Move rdx, typeof(Core.Audio.AudioManager)
+	033 Move rdx, [rdx+184]
+	034 Move r8, 0
+	035 Move rcx, rbx
+	036 Move rdx, [rdx+20]
+	037 Move rbx, stack:0x30
+	038 ShiftStack 32
+	039 Move rdi, stack:0x0
+	040 ShiftStack 8
+	041 Call AudioSource.set_priority, rcx, rdx
+	042 Return 
+	043 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Boolean IsConsumed()
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	cmp byte ptr [rcx+49h],0
+	mov rbx,rcx
+	jne short 0000000180CEB039h
+	mov rdx,[rcx]
+	mov rax,[rdx+178h]
+	mov rdx,[rdx+180h]
+	call rax
+	test al,al
+	jne short 0000000180CEB01Eh
+	mov al,1
+	add rsp,20h
+	pop rbx
+	ret
+	movss xmm1,dword ptr [rbx+1Ch]
+	xorps xmm0,xmm0
+	comiss xmm1,xmm0
+	jbe short 0000000180CEB031h
+	cmp byte ptr [rbx+20h],0
+	je short 0000000180CEB04Ch
+	xor al,al
+	add rsp,20h
+	pop rbx
+	ret
+	movss xmm1,dword ptr [rcx+1Ch]
+	xorps xmm0,xmm0
+	comiss xmm1,xmm0
+	jbe short 0000000180CEB031h
+	cmp byte ptr [rcx+20h],0
+	jne short 0000000180CEB031h
+	movss xmm1,dword ptr [rbx+34h]
+	mulss xmm1,dword ptr [rbx+30h]
+	movss xmm0,dword ptr [184807D5Ch]
+	comiss xmm0,xmm1
+	setae al
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare [rcx+73], 0
+	005 Move rbx, rcx
+	006 JumpIfNotEqual {29}
+	007 Move rdx, [rcx]
+	008 Move rax, [rdx+376]
+	009 Move rdx, [rdx+384]
+	010 Call rax
+	011 Compare rax, 0
+	012 JumpIfNotEqual {18}
+	013 Move rax, 1
+	014 ShiftStack 32
+	015 Move rbx, stack:0x0
+	016 ShiftStack 8
+	017 Return rax
+	018 Move xmm1, [rbx+28]
+	019 Move xmm0, 0
+	020 Compare xmm1, xmm0
+	021 JumpIfLessOrEqual {24}
+	022 Compare [rbx+32], 0
+	023 JumpIfEqual {35}
+	024 Move rax, 0
+	025 ShiftStack 32
+	026 Move rbx, stack:0x0
+	027 ShiftStack 8
+	028 Return rax
+	029 Move xmm1, [rcx+28]
+	030 Move xmm0, 0
+	031 Compare xmm1, xmm0
+	032 JumpIfLessOrEqual {24}
+	033 Compare [rcx+32], 0
+	034 JumpIfNotEqual {24}
+	035 Move xmm1, [rbx+52]
+	036 Multiply xmm1, xmm1, [rbx+48]
+	037 Move xmm0, [0x184807D5C]
+	038 Compare xmm0, xmm1
+	039 NotImplemented "setae al"
+	040 ShiftStack 32
+	041 Move rbx, stack:0x0
+	042 ShiftStack 8
+	043 Return rax
+
+Method: System.Void CheckBestVirtualListener(System.Int32 a_playerId, UnityEngine.Vector3 a_lPos, UnityEngine.Transform a_lTransform)
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean CulledByListener()
+
+Disassembly:
+	cmp byte ptr [rcx+4Ah],0
+	sete al
+	ret
+
+ISIL:
+	001 Compare [rcx+74], 0
+	002 NotImplemented "sete al"
+	003 Return rax
+
+Method: System.Boolean IsWithinListenerRange()
+
+Disassembly:
+	mov al,1
+	ret
+
+ISIL:
+	001 Move rax, 1
+	002 Return rax
+
+Method: System.Void .ctor()
+
+Disassembly:
+	mov rdx,[rcx]
+	mov dword ptr [rcx+1Ch],0BF800000h
+	mov dword ptr [rcx+30h],3F800000h
+	mov dword ptr [rcx+34h],3F800000h
+	mov dword ptr [rcx+38h],3F800000h
+	mov dword ptr [rcx+3Ch],3F800000h
+	mov rax,[rdx+188h]
+	mov rdx,[rdx+190h]
+	jmp rax
+
+ISIL:
+	001 Move rdx, [rcx]
+	002 Move [rcx+28], 0xBF800000
+	003 Move [rcx+48], 0x3F800000
+	004 Move [rcx+52], 0x3F800000
+	005 Move [rcx+56], 0x3F800000
+	006 Move [rcx+60], 0x3F800000
+	007 Move rax, [rdx+392]
+	008 Move rdx, [rdx+400]
+	009 CallNoReturn rax
+

@@ -1,0 +1,128 @@
+Type: Core.UI.Menus.Phone.AppMenus.UIC_PhoneApp_Common
+
+Method: System.Void Init(Core.UI.Menus.Phone.UIMenu_PhoneApp a_phoneApp)
+
+Disassembly:
+	sub rsp,38h
+	cmp dword ptr [184F26B80h],0
+	mov r9,rcx
+	mov [rcx+58h],rdx
+	je short 00000001806B3C21h
+	lea r8,[rcx+58h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001806B3C10h
+	mov rax,[r9+58h]
+	test rax,rax
+	je short 00000001806B3C65h
+	mov rdx,[rax+0D0h]
+	test rdx,rdx
+	je short 00000001806B3C65h
+	mov rcx,[r9+50h]
+	test rcx,rcx
+	je short 00000001806B3C65h
+	mov r8,[rcx]
+	movups xmm0,[rdx+58h]
+	lea rdx,[rsp+20h]
+	mov rax,[r8+2A8h]
+	mov r8,[r8+2B0h]
+	movaps [rsp+20h],xmm0
+	call rax
+	add rsp,38h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -56
+	002 Compare [0x184F26B80], 0
+	003 Move r9, rcx
+	004 Move [rcx+88], rdx
+	005 JumpIfEqual {26}
+	006 LoadAddress r8, [rcx+88]
+	007 ShiftRight r8, 12
+	008 LoadAddress rcx, [0x184F85C40]
+	009 And r8, r8, 0x1FFFFF
+	010 Move rax, r8
+	011 ShiftRight rax, 6
+	012 And r8, r8, 63
+	013 LoadAddress rdx, [rcx+rax*8]
+	014 Nop 
+	015 Nop 
+	016 Move rax, [rdx]
+	017 Move rcx, rax
+	018 NotImplemented "bts rcx,r8"
+	019 Compare rax, [rdx]
+	020 JumpIfNotEqual {23}
+	021 Move [rdx], rcx
+	022 Goto {24}
+	023 Move rax, [rdx]
+	024 Nop 
+	025 JumpIfNotEqual {16}
+	026 Move rax, [r9+88]
+	027 Compare rax, 0
+	028 JumpIfEqual {44}
+	029 Move rdx, [rax+208]
+	030 Compare rdx, 0
+	031 JumpIfEqual {44}
+	032 Move rcx, [r9+80]
+	033 Compare rcx, 0
+	034 JumpIfEqual {44}
+	035 Move r8, [rcx]
+	036 Move xmm0, [rdx+88]
+	037 LoadAddress rdx, stack:0x20
+	038 Move rax, [r8+680]
+	039 Move r8, [r8+688]
+	040 Move stack:0x20, xmm0
+	041 Call rax
+	042 ShiftStack 56
+	043 Return 
+	044 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F3A354h],0
+	mov word ptr [rcx+48h],101h
+	jne short 00000001806B3BABh
+	lea rcx,[184D47A18h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3A354h],1
+	mov rcx,[184D47A18h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 00000001806B3BC4h
+	add rsp,28h
+	jmp near ptr 00000001804C1100h
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F3A354], 0
+	003 Move [rcx+72], 257
+	004 JumpIfNotEqual {9}
+	005 LoadAddress rcx, [0x184D47A18]
+	006 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	007 Or stack:0x0, stack:0x0, 0
+	008 Move [0x184F3A354], 1
+	009 Move rcx, typeof(UnityEngine.Object)
+	010 Compare [rcx+228], 0
+	011 JumpIfNotEqual {15}
+	012 ShiftStack 40
+	013 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	014 Return 
+	015 ShiftStack 40
+	016 Return 
+

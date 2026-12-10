@@ -1,0 +1,74 @@
+Type: UnityEngine.UIElements.SafeHandleAccess
+
+Method: System.Void .ctor(System.IntPtr ptr)
+
+Disassembly:
+	mov [rcx],rdx
+	ret
+
+ISIL:
+	001 Move [rcx], rdx
+	002 Return 
+
+Method: System.Boolean IsNull()
+
+Disassembly:
+	xchg ax,ax
+	cmp qword ptr [rcx],0
+	sete al
+	ret
+
+ISIL:
+	001 Nop 
+	002 Compare [rcx], 0
+	003 NotImplemented "sete al"
+	004 Return rax
+
+Method: System.IntPtr op_Implicit(UnityEngine.UIElements.SafeHandleAccess a)
+
+Disassembly:
+	sub rsp,28h
+	test rcx,rcx
+	je short 0000000183BA5561h
+	mov rax,rcx
+	add rsp,28h
+	ret
+	lea rcx,[184D47738h]
+	mov [rsp+20h],rbx
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	xor edx,edx
+	mov rcx,rax
+	mov rbx,rax
+	call 0000000182959C50h
+	lea rcx,[184CE40B0h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+	mov rbx,[rsp+20h]
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare rcx, 0
+	003 JumpIfEqual {7}
+	004 Move rax, rcx
+	005 ShiftStack 40
+	006 Return rax
+	007 LoadAddress rcx, [0x184D47738]
+	008 Move stack:0x20, rbx
+	009 Call 0x1804BA560, rcx, rdx, r8, r9
+	010 Move rcx, rax
+	011 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	012 Move rdx, 0
+	013 Move rcx, rax
+	014 Move rbx, rax
+	015 Call ArgumentNullException..ctor, rcx, rdx
+	016 LoadAddress rcx, [0x184CE40B0]
+	017 Call 0x1804BA560, rcx, rdx, r8, r9
+	018 Move rdx, rax
+	019 Move rcx, rbx
+	020 Call 0x1804BA980, rcx, rdx, r8, r9
+	021 Move rbx, stack:0x20
+

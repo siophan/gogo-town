@@ -1,0 +1,8 @@
+using Core.GameData;using Core.UI.Menus.Phone;using Jailbreak;
+namespace GGT.Recovery.States {public static class RestoredUIPhoneUpdateCodex {
+ [Restores("Core.UI.Menus.Phone.UIMenu_Phone","DoUpdateInternal")]public static void Update(UIMenu_Phone self,float a_delta){if(self.m_bootSequencePlaying&&!self.m_bootAnimation.isPlaying)self.EndBootSequence();if(!self.m_bootSequencePlaying&&self.m_launchAppDef){self.ActivateApp(self.m_launchAppDef);self.m_launchAppDef=null;}if(self.m_transitionPhase!=UIMenu_Phone.EAppTransitionPhase.None)self.UpdatePendingAppTransition();else if(GameDataManager.Instance.IsJailbreakEnabled)GameDataManager.Instance.Jailbreak.DoUpdate(a_delta);GGT.Recovery.UI.RestoredUIMenuController.DoUpdateInternal(self,a_delta);}
+ [Restores("Core.GameData.GameDataManager","get_IsJailbreakEnabled")]public static bool Enabled(GameDataManager self)=>self.m_jailbreak!=null&&self.m_jailbreak.Source&&!self.m_jailbreak.Source.m_disableJailbreak;
+ [Restores("Jailbreak.JailbreakSO/Instance","DoUpdate")]public static void JailUpdate(JailbreakSO.Instance self,float a_delta){JailbreakSO.Instance.__f_m_appUnlockListener(self)?.DoUpdate(a_delta);}
+ [Restores("Jailbreak.JailbreakCode/Listener","DoUpdate")]public static void ListenerUpdate(JailbreakCode.Listener self,float a_delta){if(0f>=self.Source.Timeout||!self.HasActiveCode)return;JailbreakCode.Listener.__f_m_timeOut(self)-=a_delta;if(JailbreakCode.Listener.__f_m_timeOut(self)<=0f)self.Timeout();}
+ [Restores("Jailbreak.JailbreakCode/Listener","Timeout")]public static void Timeout(JailbreakCode.Listener self){JailbreakCode.Listener.__f_m_codeState(self).Clear();self.HasActiveCode=false;}
+}}

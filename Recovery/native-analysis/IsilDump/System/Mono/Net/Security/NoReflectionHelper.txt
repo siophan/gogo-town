@@ -1,0 +1,57 @@
+Type: Mono.Net.Security.NoReflectionHelper
+
+Method: System.Object GetProvider()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F31AD9h],0
+	jne short 0000000182C109B5h
+	lea rcx,[184CF9178h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F31AD9h],1
+	mov rcx,[184CF9178h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000182C109CAh
+	call 00000001804C1100h
+	cmp byte ptr [184F31AD3h],0
+	jne short 0000000182C109EBh
+	lea rcx,[184CF9178h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F31AD3h],1
+	mov rcx,[184CF9178h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000182C10A00h
+	call 00000001804C1100h
+	xor ecx,ecx
+	add rsp,28h
+	jmp near ptr 0000000182C0DB20h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F31AD9], 0
+	003 JumpIfNotEqual {8}
+	004 LoadAddress rcx, [0x184CF9178]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 Move [0x184F31AD9], 1
+	008 Move rcx, typeof(Mono.Net.Security.MonoTlsProviderFactory)
+	009 Compare [rcx+228], 0
+	010 JumpIfNotEqual {12}
+	011 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	012 Compare [0x184F31AD3], 0
+	013 JumpIfNotEqual {18}
+	014 LoadAddress rcx, [0x184CF9178]
+	015 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	016 Or stack:0x0, stack:0x0, 0
+	017 Move [0x184F31AD3], 1
+	018 Move rcx, typeof(Mono.Net.Security.MonoTlsProviderFactory)
+	019 Compare [rcx+228], 0
+	020 JumpIfNotEqual {22}
+	021 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	022 Move rcx, 0
+	023 ShiftStack 40
+	024 Call MonoTlsProviderFactory.GetProviderInternal, rcx
+	025 Return rax
+

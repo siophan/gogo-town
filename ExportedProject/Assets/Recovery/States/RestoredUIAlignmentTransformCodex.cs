@@ -1,0 +1,5 @@
+using System;using UnityEngine;using Core.UI.Alignment;
+namespace GGT.Recovery.States {public static class RestoredUIAlignmentTransformCodex {
+ [Restores("Core.UI.Alignment.IAlignable","AlignVertical")]public static void Vertical(RectTransform a_transform,IAlignable.EVertical a_alignment){if(!a_transform||a_alignment==IAlignable.EVertical.NotSet)return;float y;switch(a_alignment){case IAlignable.EVertical.Top:y=1f;break;case IAlignable.EVertical.Middle:y=.5f;break;case IAlignable.EVertical.Bottom:y=0f;break;default:throw new ArgumentOutOfRangeException("a_alignment",a_alignment,null);}a_transform.pivot=new Vector2(a_transform.pivot.x,y);a_transform.anchorMin=new Vector2(a_transform.anchorMin.x,y);a_transform.anchorMax=new Vector2(a_transform.anchorMax.x,y);}
+ [Restores("Core.UI.Alignment.IAlignable","Align")]public static void Both(RectTransform a_transform,IAlignable.EHorizontal a_horiz,IAlignable.EVertical a_vert){IAlignable.AlignHorizontal(a_transform,a_horiz);IAlignable.AlignVertical(a_transform,a_vert);}
+}}

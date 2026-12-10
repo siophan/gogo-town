@@ -1,0 +1,137 @@
+Type: Core.Spawning.Request_Condition
+  FIELD +0x10 (16) Request_Condition.Text : Core.Localization.LocalizedString
+  FIELD +0x28 (40) Request_Condition.Condition : Core.Conditions.ConditionSO
+  VSLOT 4 @376 Core.Spawning.NPCJoinRequest+Request::get_IsHidden()
+  VSLOT 5 @392 Core.Spawning.Request_Condition::get_DisplayText()
+  VSLOT 6 @408 Core.Spawning.Request_Condition::CanMeetRequest(System.Int32,System.Int32,Core.Calendar.CalendarTime)
+  VSLOT 7 @424 Core.Spawning.NPCJoinRequest+Request::OnStartRequest()
+  VSLOT 8 @440 Core.Spawning.NPCJoinRequest+Request::OnCompleteRequest(System.Int32,System.Int32)
+
+Method: Core.Localization.LocalizedString get_DisplayText()
+
+Disassembly:
+	movups xmm0,[rdx+10h]
+	mov rax,rcx
+	movsd xmm1,qword ptr [rdx+20h]
+	movups [rcx],xmm0
+	movsd qword ptr [rcx+10h],xmm1
+	ret
+
+ISIL:
+	001 Move xmm0, [rdx+16]
+	002 Move rax, rcx
+	003 Move xmm1, [rdx+32]
+	004 Move [rcx], xmm0
+	005 Move [rcx+16], xmm1
+	006 Return rax
+
+Method: System.Boolean CanMeetRequest(System.Int32 a_playerId, System.Int32 a_ownerId, Core.Calendar.CalendarTime a_time)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rbp
+	mov [rsp+18h],rsi
+	push rdi
+	sub rsp,80h
+	cmp byte ptr [184F2840Ch],0
+	mov rdi,r9
+	mov esi,r8d
+	mov ebp,edx
+	mov rbx,rcx
+	jne short 00000001808C2D13h
+	lea rcx,[184D54380h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F2840Ch],1
+	mov rbx,[rbx+28h]
+	call 000000018000BB30h
+	test rax,rax
+	je short 00000001808C2D8Fh
+	mov rcx,[rax+60h]
+	test rbx,rbx
+	je short 00000001808C2D8Fh
+	movups xmm0,[rdi]
+	mov qword ptr [rsp+28h],0
+	lea r9,[rsp+30h]
+	movups xmm1,[rdi+10h]
+	mov r8d,esi
+	mov [rsp+20h],rcx
+	movaps [rsp+30h],xmm0
+	mov edx,ebp
+	movups xmm0,[rdi+20h]
+	mov rcx,rbx
+	movaps [rsp+40h],xmm1
+	movups xmm1,[rdi+30h]
+	movaps [rsp+50h],xmm0
+	movups xmm0,[rdi+40h]
+	movaps [rsp+60h],xmm1
+	movaps [rsp+70h],xmm0
+	call 0000000180BE8E40h
+	lea r11,[rsp+80h]
+	mov rbx,[r11+10h]
+	mov rbp,[r11+18h]
+	mov rsi,[r11+20h]
+	mov rsp,r11
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rbp
+	003 Move stack:0x18, rsi
+	004 ShiftStack -8
+	005 Move stack:0x0, rdi
+	006 ShiftStack -128
+	007 Compare [0x184F2840C], 0
+	008 Move rdi, r9
+	009 Move rsi, r8
+	010 Move rbp, rdx
+	011 Move rbx, rcx
+	012 JumpIfNotEqual {17}
+	013 LoadAddress rcx, [0x184D54380]    ; [184D54380]=MethodRef:T Core.Managers.SingletonManager`1<Core.Calendar.CalendarManager>.get_Instance
+	014 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	015 Or stack:0x0, stack:0x0, 0
+	016 Move [0x184F2840C], 1
+	017 Move rbx, [rbx+40]
+	018 Call 0x18000BB30, rcx, rdx, r8, r9
+	019 Compare rax, 0
+	020 JumpIfEqual {49}
+	021 Move rcx, [rax+96]
+	022 Compare rbx, 0
+	023 JumpIfEqual {49}
+	024 Move xmm0, [rdi]
+	025 Move stack:0x28, 0
+	026 LoadAddress r9, stack:0x30
+	027 Move xmm1, [rdi+16]
+	028 Move r8, rsi
+	029 Move stack:0x20, rcx
+	030 Move stack:0x30, xmm0
+	031 Move rdx, rbp
+	032 Move xmm0, [rdi+32]
+	033 Move rcx, rbx
+	034 Move stack:0x40, xmm1
+	035 Move xmm1, [rdi+48]
+	036 Move stack:0x50, xmm0
+	037 Move xmm0, [rdi+64]
+	038 Move stack:0x60, xmm1
+	039 Move stack:0x70, xmm0
+	040 Call ConditionSO.Evaluate, rcx, rdx, r8, r9, stack:0x0
+	041 LoadAddress r11, stack:0x80
+	042 Move rbx, [r11+16]
+	043 Move rbp, [r11+24]
+	044 Move rsi, [r11+32]
+	045 Move rsp, r11
+	046 Move rdi, stack:0x0
+	047 ShiftStack 8
+	048 Return rax
+	049 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

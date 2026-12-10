@@ -1,0 +1,174 @@
+Type: Core.Types.InterpolatedValue`1
+  FIELD +0x0 (0) InterpolatedValue`1.m_target : T
+  FIELD +0x0 (0) InterpolatedValue`1.m_startValue : T
+  FIELD +0x0 (0) InterpolatedValue`1.m_duration : float
+  FIELD +0x0 (0) InterpolatedValue`1.m_time : float
+  FIELD +0x0 (0) InterpolatedValue`1.m_complete : bool
+  FIELD +0x0 (0) InterpolatedValue`1.m_curveType : CurveHelper.CurveType
+  FIELD +0x0 (0) InterpolatedValue`1.<Value>k__BackingField : T
+  VSLOT 4 @376 null
+
+Method: T get_Value()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+28h]
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+40]
+	002 Return rax
+
+Method: System.Void set_Value(T value)
+
+Disassembly:
+	movss dword ptr [rcx+28h],xmm1
+	ret
+
+ISIL:
+	001 Move [rcx+40], xmm1
+	002 Return 
+
+Method: T get_Target()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+10h]
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+16]
+	002 Return rax
+
+Method: System.Void .ctor(T a_initialValue)
+
+Disassembly:
+	movss dword ptr [rcx+14h],xmm1
+	movss dword ptr [rcx+10h],xmm1
+	movss dword ptr [rcx+28h],xmm1
+	mov byte ptr [rcx+20h],1
+	ret
+
+ISIL:
+	001 Move [rcx+20], xmm1
+	002 Move [rcx+16], xmm1
+	003 Move [rcx+40], xmm1
+	004 Move [rcx+32], 1
+	005 Return 
+
+Method: System.Void Clear(T a_value)
+
+Disassembly:
+	movss dword ptr [rcx+14h],xmm1
+	movss dword ptr [rcx+10h],xmm1
+	movss dword ptr [rcx+28h],xmm1
+	mov byte ptr [rcx+20h],1
+	ret
+
+ISIL:
+	001 Move [rcx+20], xmm1
+	002 Move [rcx+16], xmm1
+	003 Move [rcx+40], xmm1
+	004 Move [rcx+32], 1
+	005 Return 
+
+Method: System.Void Set(T a_target, Core.Utils.CurveHelper+CurveType a_curveType, System.Single a_duration)
+
+Disassembly:
+	mov eax,[rcx+28h]
+	mov [rcx+14h],eax
+	movss dword ptr [rcx+10h],xmm1
+	movss dword ptr [rcx+18h],xmm3
+	mov [rcx+24h],r8d
+	mov dword ptr [rcx+1Ch],0
+	mov byte ptr [rcx+20h],0
+	ret
+
+ISIL:
+	001 Move rax, [rcx+40]
+	002 Move [rcx+20], rax
+	003 Move [rcx+16], xmm1
+	004 Move [rcx+24], xmm3
+	005 Move [rcx+36], r8
+	006 Move [rcx+28], 0
+	007 Move [rcx+32], 0
+	008 Return 
+
+Method: System.Void DoUpdate(System.Single a_deltaTime)
+
+Disassembly:
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [rcx+20h],0
+	mov rdi,rcx
+	jne short 000000018184B53Dh
+	addss xmm1,dword ptr [rcx+1Ch]
+	movss dword ptr [rcx+1Ch],xmm1
+	divss xmm1,dword ptr [rcx+18h]
+	comiss xmm1,dword ptr [184808048h]
+	jae short 000000018184B533h
+	mov [rsp+30h],rbx
+	mov edx,[rcx+24h]
+	xor r8d,r8d
+	mov rbx,[rcx]
+	movaps xmm0,xmm1
+	call 0000000180B8FD50h
+	mov rax,[rbx+178h]
+	movaps xmm1,xmm0
+	mov r8,[rbx+180h]
+	mov rcx,rdi
+	call rax
+	mov rbx,[rsp+30h]
+	movss dword ptr [rdi+28h],xmm0
+	add rsp,20h
+	pop rdi
+	ret
+	mov eax,[rcx+10h]
+	mov [rcx+28h],eax
+	mov byte ptr [rcx+20h],1
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rdi
+	003 ShiftStack -32
+	004 Compare [rcx+32], 0
+	005 Move rdi, rcx
+	006 JumpIfNotEqual {32}
+	007 Add xmm1, xmm1, [rcx+28]
+	008 Move [rcx+28], xmm1
+	009 Divide xmm1, xmm1, [rcx+24]
+	010 Compare xmm1, [0x184808048]
+	011 JumpIfGreaterOrEqual {29}
+	012 Move stack:0x30, rbx
+	013 Move rdx, [rcx+36]
+	014 Move r8, 0
+	015 Move rbx, [rcx]
+	016 Move xmm0, xmm1
+	017 Call CurveHelper.CurveByType, xmm0, rdx, r8
+	018 Move rax, [rbx+376]
+	019 Move xmm1, xmm0
+	020 Move r8, [rbx+384]
+	021 Move rcx, rdi
+	022 Call rax
+	023 Move rbx, stack:0x30
+	024 Move [rdi+40], xmm0
+	025 ShiftStack 32
+	026 Move rdi, stack:0x0
+	027 ShiftStack 8
+	028 Return 
+	029 Move rax, [rcx+16]
+	030 Move [rcx+40], rax
+	031 Move [rcx+32], 1
+	032 ShiftStack 32
+	033 Move rdi, stack:0x0
+	034 ShiftStack 8
+	035 Return 
+
+Method: T Interpolate(System.Single a_perc)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated

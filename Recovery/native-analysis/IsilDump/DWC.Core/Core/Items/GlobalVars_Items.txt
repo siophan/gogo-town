@@ -1,0 +1,153 @@
+Type: Core.Items.GlobalVars_Items
+
+Method: System.Single get_DockableUnitSize()
+
+Disassembly:
+	movd xmm1,dword ptr [rcx+34h]
+	movss xmm0,dword ptr [184808048h]
+	cvtdq2ps xmm1,xmm1
+	divss xmm0,xmm1
+	ret
+
+ISIL:
+	001 Move xmm1, [rcx+52]
+	002 Move xmm0, [0x184808048]
+	003 Move xmm1, xmm1
+	004 Divide xmm0, xmm0, xmm1
+	005 Return xmm0
+
+Method: System.Single GetItemUnitSize()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F28CF3h],0
+	jne short 00000001809EDF26h
+	lea rcx,[184D19CF8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D61F38h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F28CF3h],1
+	mov rcx,[184D61F38h]
+	mov qword ptr [rsp+38h],0
+	cmp dword ptr [rcx+0E4h],0
+	jne short 00000001809EDF44h
+	call 00000001804C1100h
+	mov rdx,[184D19CF8h]
+	lea rcx,[rsp+38h]
+	call 000000018114F350h
+	mov rax,[rsp+38h]
+	test rax,rax
+	je short 00000001809EDF69h
+	movss xmm0,dword ptr [rax+30h]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F28CF3], 0
+	003 JumpIfNotEqual {11}
+	004 LoadAddress rcx, [0x184D19CF8]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 LoadAddress rcx, [0x184D61F38]
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 Move [0x184F28CF3], 1
+	011 Move rcx, typeof(Core.Data.GlobalVariableManager)
+	012 Move stack:0x38, 0
+	013 Compare [rcx+228], 0
+	014 JumpIfNotEqual {16}
+	015 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	016 Move rdx, [0x184D19CF8]
+	017 LoadAddress rcx, stack:0x38
+	018 Call 0x18114F350, rcx, rdx
+	019 Move rax, stack:0x38
+	020 Compare rax, 0
+	021 JumpIfEqual {25}
+	022 Move xmm0, [rax+48]
+	023 ShiftStack 40
+	024 Return xmm0
+	025 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Single GetDockableUnitSize()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F28CF4h],0
+	jne short 00000001809EDFA6h
+	lea rcx,[184D19CF8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D61F38h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F28CF4h],1
+	mov rcx,[184D61F38h]
+	mov qword ptr [rsp+38h],0
+	cmp dword ptr [rcx+0E4h],0
+	jne short 00000001809EDFC4h
+	call 00000001804C1100h
+	mov rdx,[184D19CF8h]
+	lea rcx,[rsp+38h]
+	call 000000018114F350h
+	mov rax,[rsp+38h]
+	test rax,rax
+	je short 00000001809EDFF8h
+	movd xmm1,dword ptr [rax+34h]
+	movss xmm0,dword ptr [184808048h]
+	cvtdq2ps xmm1,xmm1
+	divss xmm0,xmm1
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F28CF4], 0
+	003 JumpIfNotEqual {11}
+	004 LoadAddress rcx, [0x184D19CF8]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 LoadAddress rcx, [0x184D61F38]
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 Move [0x184F28CF4], 1
+	011 Move rcx, typeof(Core.Data.GlobalVariableManager)
+	012 Move stack:0x38, 0
+	013 Compare [rcx+228], 0
+	014 JumpIfNotEqual {16}
+	015 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	016 Move rdx, [0x184D19CF8]
+	017 LoadAddress rcx, stack:0x38
+	018 Call 0x18114F350, rcx, rdx
+	019 Move rax, stack:0x38
+	020 Compare rax, 0
+	021 JumpIfEqual {28}
+	022 Move xmm1, [rax+52]
+	023 Move xmm0, [0x184808048]
+	024 Move xmm1, xmm1
+	025 Divide xmm0, xmm0, xmm1
+	026 ShiftStack 40
+	027 Return xmm0
+	028 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	xor edx,edx
+	mov dword ptr [rcx+30h],3E19999Ah
+	mov dword ptr [rcx+34h],8
+	mov dword ptr [rcx+40h],10E0h
+	jmp near ptr 00000001837BEC10h
+
+ISIL:
+	001 Move rdx, 0
+	002 Move [rcx+48], 0x3E19999A
+	003 Move [rcx+52], 8
+	004 Move [rcx+64], 0x10E0
+	005 Call ScriptableObject..ctor, rcx, rdx
+	006 Return 
+

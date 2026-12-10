@@ -1,0 +1,85 @@
+Type: UnityEngine.ResourceManagement.Exceptions.ProviderException
+
+Method: System.Void .ctor(System.String message, UnityEngine.ResourceManagement.ResourceLocations.IResourceLocation location = null, System.Exception innerException = null)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	mov rax,r9
+	mov rbx,r8
+	mov r8,rax
+	xor r9d,r9d
+	mov rdi,rcx
+	call 00000001835D37B0h
+	cmp dword ptr [184F26B80h],0
+	mov [rdi+90h],rbx
+	je short 00000001835D3983h
+	lea r8,[rdi+90h]
+	shr r8,0Ch
+	lea r9,[184F85C40h]
+	and r8d,1FFFFFh
+	mov ecx,r8d
+	shr rcx,6
+	and r8d,3Fh
+	prefetchw [r9+rcx*8]
+	nop word ptr [rax+rax]
+	mov rax,[r9+rcx*8]
+	mov rdx,rax
+	bts rdx,r8
+	lock cmpxchg [r9+rcx*8],rdx
+	jne short 00000001835D3970h
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Move rax, r9
+	006 Move rbx, r8
+	007 Move r8, rax
+	008 Move r9, 0
+	009 Move rdi, rcx
+	010 Call OperationException..ctor, rcx, rdx, r8
+	011 Compare [0x184F26B80], 0
+	012 Move [rdi+144], rbx
+	013 JumpIfEqual {33}
+	014 LoadAddress r8, [rdi+144]
+	015 ShiftRight r8, 12
+	016 LoadAddress r9, [0x184F85C40]
+	017 And r8, r8, 0x1FFFFF
+	018 Move rcx, r8
+	019 ShiftRight rcx, 6
+	020 And r8, r8, 63
+	021 Nop 
+	022 Nop 
+	023 Move rax, [r9+rcx*8]
+	024 Move rdx, rax
+	025 NotImplemented "bts rdx,r8"
+	026 Compare rax, [r9+rcx*8]
+	027 JumpIfNotEqual {30}
+	028 Move [r9+rcx*8], rdx
+	029 Goto {31}
+	030 Move rax, [r9+rcx*8]
+	031 Nop 
+	032 JumpIfNotEqual {23}
+	033 Move rbx, stack:0x30
+	034 ShiftStack 32
+	035 Move rdi, stack:0x0
+	036 ShiftStack 8
+	037 Return 
+
+Method: UnityEngine.ResourceManagement.ResourceLocations.IResourceLocation get_Location()
+
+Disassembly:
+	mov rax,[rcx+90h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+144]
+	002 Return rax
+

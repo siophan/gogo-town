@@ -1,0 +1,1616 @@
+Type: System.Xml.XmlTextReaderImpl+DtdParserProxy
+
+Method: System.Void .ctor(System.Xml.XmlTextReaderImpl reader)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov [rcx+10h],rdx
+	je short 00000001805A7D21h
+	lea r8,[rcx+10h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001805A7D10h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move [rcx+16], rdx
+	003 JumpIfEqual {24}
+	004 LoadAddress r8, [rcx+16]
+	005 ShiftRight r8, 12
+	006 LoadAddress rcx, [0x184F85C40]
+	007 And r8, r8, 0x1FFFFF
+	008 Move rax, r8
+	009 ShiftRight rax, 6
+	010 And r8, r8, 63
+	011 LoadAddress rdx, [rcx+rax*8]
+	012 Nop 
+	013 Nop 
+	014 Move rax, [rdx]
+	015 Move rcx, rax
+	016 NotImplemented "bts rcx,r8"
+	017 Compare rax, [rdx]
+	018 JumpIfNotEqual {21}
+	019 Move [rdx], rcx
+	020 Goto {22}
+	021 Move rax, [rdx]
+	022 Nop 
+	023 JumpIfNotEqual {14}
+	024 Return 
+
+Method: System.Xml.XmlNameTable System.Xml.IDtdParserAdapter.get_NameTable()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx+10h]
+	test rax,rax
+	je short 0000000182EBCA49h
+	mov rax,[rax+0E0h]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx+16]
+	003 Compare rax, 0
+	004 JumpIfEqual {8}
+	005 Move rax, [rax+224]
+	006 ShiftStack 40
+	007 Return rax
+	008 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Xml.IXmlNamespaceResolver System.Xml.IDtdParserAdapter.get_NamespaceResolver()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx+10h]
+	test rax,rax
+	je short 0000000182EBCA69h
+	mov rax,[rax+138h]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx+16]
+	003 Compare rax, 0
+	004 JumpIfEqual {8}
+	005 Move rax, [rax+312]
+	006 ShiftStack 40
+	007 Return rax
+	008 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Uri System.Xml.IDtdParserAdapter.get_BaseUri()
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mov rbx,[rcx+10h]
+	test rbx,rbx
+	je near ptr 0000000182EBCB29h
+	cmp byte ptr [184F32606h],0
+	jne short 0000000182EBCAA4h
+	lea rcx,[184D30158h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F32606h],1
+	mov rax,[rbx+78h]
+	test rax,rax
+	je short 0000000182EBCB29h
+	cmp dword ptr [rax+10h],0
+	jle short 0000000182EBCB1Ch
+	mov rcx,[184D30158h]
+	mov [rsp+30h],rdi
+	mov rdi,[rbx+80h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000182EBCAD4h
+	call 00000001804C1100h
+	test rdi,rdi
+	mov rdi,[rsp+30h]
+	jne short 0000000182EBCB1Ch
+	cmp qword ptr [rbx+0F0h],0
+	je short 0000000182EBCB1Ch
+	mov rcx,[rbx+0F0h]
+	xor edx,edx
+	mov r8,[rbx+78h]
+	mov r9,[rcx]
+	mov r10,[r9+188h]
+	mov r9,[r9+190h]
+	call r10
+	lea rcx,[rbx+80h]
+	mov [rbx+80h],rax
+	call 00000001804BA2B0h
+	mov rax,[rbx+80h]
+	add rsp,20h
+	pop rbx
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rbx, [rcx+16]
+	005 Compare rbx, 0
+	006 JumpIfEqual {44}
+	007 Compare [0x184F32606], 0
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184D30158]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F32606], 1
+	013 Move rax, [rbx+120]
+	014 Compare rax, 0
+	015 JumpIfEqual {44}
+	016 Compare [rax+16], 0
+	017 JumpIfLessOrEqual {39}
+	018 Move rcx, typeof(System.Uri)
+	019 Move stack:0x30, rdi
+	020 Move rdi, [rbx+128]
+	021 Compare [rcx+228], 0
+	022 JumpIfNotEqual {24}
+	023 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	024 Compare rdi, 0
+	025 Move rdi, stack:0x30
+	026 JumpIfNotEqual {39}
+	027 Compare [rbx+240], 0
+	028 JumpIfEqual {39}
+	029 Move rcx, [rbx+240]
+	030 Move rdx, 0
+	031 Move r8, [rbx+120]
+	032 Move r9, [rcx]
+	033 Move r10, [r9+392]
+	034 Move r9, [r9+400]
+	035 Call r10
+	036 LoadAddress rcx, [rbx+128]
+	037 Move [rbx+128], rax
+	038 Call 0x1804BA2B0, rcx, rdx, r8, r9
+	039 Move rax, [rbx+128]
+	040 ShiftStack 32
+	041 Move rbx, stack:0x0
+	042 ShiftStack 8
+	043 Return rax
+	044 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Boolean System.Xml.IDtdParserAdapter.get_IsEof()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx+10h]
+	test rax,rax
+	je short 0000000182EBCB49h
+	movzx eax,byte ptr [rax+88h]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx+16]
+	003 Compare rax, 0
+	004 JumpIfEqual {8}
+	005 Move rax, [rax+136]
+	006 ShiftStack 40
+	007 Return rax
+	008 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Char[] System.Xml.IDtdParserAdapter.get_ParsingBuffer()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx+10h]
+	test rax,rax
+	je short 0000000180706ED6h
+	mov rax,[rax+28h]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx+16]
+	003 Compare rax, 0
+	004 JumpIfEqual {8}
+	005 Move rax, [rax+40]
+	006 ShiftStack 40
+	007 Return rax
+	008 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Int32 System.Xml.IDtdParserAdapter.get_ParsingBufferLength()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx+10h]
+	test rax,rax
+	je short 0000000182EBCB65h
+	mov eax,[rax+34h]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx+16]
+	003 Compare rax, 0
+	004 JumpIfEqual {8}
+	005 Move rax, [rax+52]
+	006 ShiftStack 40
+	007 Return rax
+	008 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Int32 System.Xml.IDtdParserAdapter.get_CurrentPosition()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx+10h]
+	test rax,rax
+	je short 0000000182EBCB85h
+	mov eax,[rax+30h]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx+16]
+	003 Compare rax, 0
+	004 JumpIfEqual {8}
+	005 Move rax, [rax+48]
+	006 ShiftStack 40
+	007 Return rax
+	008 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void System.Xml.IDtdParserAdapter.set_CurrentPosition(System.Int32 value)
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx+10h]
+	test rax,rax
+	je short 0000000182EBCBA5h
+	mov [rax+30h],edx
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx+16]
+	003 Compare rax, 0
+	004 JumpIfEqual {8}
+	005 Move [rax+48], rdx
+	006 ShiftStack 40
+	007 Return 
+	008 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Int32 System.Xml.IDtdParserAdapter.get_EntityStackLength()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx+10h]
+	test rax,rax
+	je short 0000000182EBCBCAh
+	mov eax,[rax+158h]
+	inc eax
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx+16]
+	003 Compare rax, 0
+	004 JumpIfEqual {9}
+	005 Move rax, [rax+344]
+	006 Add rax, rax, 1
+	007 ShiftStack 40
+	008 Return rax
+	009 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Boolean System.Xml.IDtdParserAdapter.get_IsEntityEolNormalized()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx+10h]
+	test rax,rax
+	je short 0000000182EBCBE9h
+	movzx eax,byte ptr [rax+9Ch]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx+16]
+	003 Compare rax, 0
+	004 JumpIfEqual {8}
+	005 Move rax, [rax+156]
+	006 ShiftStack 40
+	007 Return rax
+	008 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void System.Xml.IDtdParserAdapter.OnNewLine(System.Int32 pos)
+
+Disassembly:
+	sub rsp,28h
+	mov r8,[rcx+10h]
+	test r8,r8
+	je short 0000000182EBCC0Dh
+	inc dword ptr [r8+70h]
+	lea eax,[rdx-1]
+	mov [r8+74h],eax
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move r8, [rcx+16]
+	003 Compare r8, 0
+	004 JumpIfEqual {10}
+	005 Add [r8+112], [r8+112], 1
+	006 LoadAddress rax, [rdx-1]
+	007 Move [r8+116], rax
+	008 ShiftStack 40
+	009 Return 
+	010 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Int32 System.Xml.IDtdParserAdapter.get_LineNo()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx+10h]
+	test rax,rax
+	je short 0000000182EBCC35h
+	mov eax,[rax+70h]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx+16]
+	003 Compare rax, 0
+	004 JumpIfEqual {8}
+	005 Move rax, [rax+112]
+	006 ShiftStack 40
+	007 Return rax
+	008 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Int32 System.Xml.IDtdParserAdapter.get_LineStartPosition()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx+10h]
+	test rax,rax
+	je short 0000000182EBCC55h
+	mov eax,[rax+74h]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx+16]
+	003 Compare rax, 0
+	004 JumpIfEqual {8}
+	005 Move rax, [rax+116]
+	006 ShiftStack 40
+	007 Return rax
+	008 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Int32 System.Xml.IDtdParserAdapter.ReadData()
+
+Disassembly:
+	sub rsp,28h
+	mov rcx,[rcx+10h]
+	test rcx,rcx
+	je short 0000000182EBCC78h
+	xor edx,edx
+	add rsp,28h
+	jmp near ptr 0000000182DAF920h
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rcx, [rcx+16]
+	003 Compare rcx, 0
+	004 JumpIfEqual {9}
+	005 Move rdx, 0
+	006 ShiftStack 40
+	007 Call XmlTextReaderImpl.ReadData, rcx, rdx
+	008 Return rax
+	009 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Int32 System.Xml.IDtdParserAdapter.ParseNumericCharRef(System.Text.StringBuilder internalSubsetBuilder)
+
+Disassembly:
+	mov [rsp+20h],rbx
+	push rdi
+	sub rsp,40h
+	mov rbx,[rcx+10h]
+	mov rdi,rdx
+	test rbx,rbx
+	je near ptr 0000000182EBCD2Ah
+	mov [rsp+60h],rsi
+	xor esi,esi
+	cmp [184F32645h],sil
+	mov [rsp+58h],esi
+	jne short 0000000182EBCCC5h
+	lea rcx,[184D55C78h]
+	call 00000001804D48D0h
+	lock or [rsp],esi
+	mov byte ptr [184F32645h],1
+	mov [rsp+50h],esi
+	nop dword ptr [rax]
+	mov edx,[rbx+30h]
+	lea rax,[rsp+58h]
+	mov [rsp+30h],rsi
+	mov r9,rdi
+	mov [rsp+28h],rax
+	mov r8b,1
+	lea rax,[rsp+50h]
+	mov rcx,rbx
+	mov [rsp+20h],rax
+	call 0000000182DBB520h
+	mov ecx,eax
+	cmp eax,0FFFFFFFEh
+	jne short 0000000182EBCD11h
+	xor edx,edx
+	mov rcx,rbx
+	call 0000000182DAF920h
+	test eax,eax
+	je short 0000000182EBCD30h
+	jmp short 0000000182EBCCD0h
+	sub eax,[rsp+50h]
+	mov [rbx+30h],eax
+	mov rsi,[rsp+60h]
+	mov eax,ecx
+	mov rbx,[rsp+68h]
+	add rsp,40h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+	int 3
+	mov rdx,[184D55C78h]
+	xor r8d,r8d
+	mov rcx,rbx
+	call 0000000182DAC8D0h
+
+ISIL:
+	001 Move stack:0x20, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -64
+	005 Move rbx, [rcx+16]
+	006 Move rdi, rdx
+	007 Compare rbx, 0
+	008 JumpIfEqual {48}
+	009 Move stack:0x60, rsi
+	010 Move rsi, 0
+	011 Compare [0x184F32645], rsi
+	012 Move stack:0x58, rsi
+	013 JumpIfNotEqual {18}
+	014 LoadAddress rcx, [0x184D55C78]
+	015 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	016 Or stack:0x0, stack:0x0, rsi
+	017 Move [0x184F32645], 1
+	018 Move stack:0x50, rsi
+	019 Nop 
+	020 Move rdx, [rbx+48]
+	021 LoadAddress rax, stack:0x58
+	022 Move stack:0x30, rsi
+	023 Move r9, rdi
+	024 Move stack:0x28, rax
+	025 Move r8, 1
+	026 LoadAddress rax, stack:0x50
+	027 Move rcx, rbx
+	028 Move stack:0x20, rax
+	029 Call XmlTextReaderImpl.ParseNumericCharRefInline, rcx, rdx, r8, r9, stack:0x0, stack:0x8
+	030 Move rcx, rax
+	031 Compare rax, 18446744073709551614
+	032 JumpIfNotEqual {39}
+	033 Move rdx, 0
+	034 Move rcx, rbx
+	035 Call XmlTextReaderImpl.ReadData, rcx, rdx
+	036 Compare rax, 0
+	037 JumpIfEqual {50}
+	038 Goto {20}
+	039 Subtract rax, rax, stack:0x50
+	040 Move [rbx+48], rax
+	041 Move rsi, stack:0x60
+	042 Move rax, rcx
+	043 Move rbx, stack:0x68
+	044 ShiftStack 64
+	045 Move rdi, stack:0x0
+	046 ShiftStack 8
+	047 Return rax
+	048 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	049 Interrupt 
+	050 Move rdx, "Unexpected end of file while parsing {0} has occurred."
+	051 Move r8, 0
+	052 Move rcx, rbx
+	053 Call XmlTextReaderImpl.Throw, rcx, rdx
+
+Method: System.Int32 System.Xml.IDtdParserAdapter.ParseNamedCharRef(System.Boolean expand, System.Text.StringBuilder internalSubsetBuilder)
+
+Disassembly:
+	sub rsp,28h
+	mov rcx,[rcx+10h]
+	test rcx,rcx
+	je short 0000000182EBCD69h
+	xor r9d,r9d
+	add rsp,28h
+	jmp near ptr 0000000182DBBD20h
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rcx, [rcx+16]
+	003 Compare rcx, 0
+	004 JumpIfEqual {9}
+	005 Move r9, 0
+	006 ShiftStack 40
+	007 Call XmlTextReaderImpl.ParseNamedCharRef, rcx, rdx, r8
+	008 Return rax
+	009 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void System.Xml.IDtdParserAdapter.ParsePI(System.Text.StringBuilder sb)
+
+Disassembly:
+	push rdi
+	sub rsp,20h
+	mov rdi,[rcx+10h]
+	test rdi,rdi
+	je short 0000000182EBCDC1h
+	xor r8d,r8d
+	mov rcx,rdi
+	test rdx,rdx
+	je short 0000000182EBCD94h
+	add rsp,20h
+	pop rdi
+	jmp near ptr 0000000182DB8360h
+	mov [rsp+30h],rbx
+	xor edx,edx
+	mov ebx,[rdi+1E0h]
+	mov dword ptr [rdi+1E0h],1
+	call 0000000182DB8360h
+	mov [rdi+1E0h],ebx
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rdi
+	003 ShiftStack -32
+	004 Move rdi, [rcx+16]
+	005 Compare rdi, 0
+	006 JumpIfEqual {27}
+	007 Move r8, 0
+	008 Move rcx, rdi
+	009 Compare rdx, 0
+	010 JumpIfEqual {16}
+	011 ShiftStack 32
+	012 Move rdi, stack:0x0
+	013 ShiftStack 8
+	014 Call XmlTextReaderImpl.ParsePI, rcx, rdx
+	015 Return 
+	016 Move stack:0x30, rbx
+	017 Move rdx, 0
+	018 Move rbx, [rdi+480]
+	019 Move [rdi+480], 1
+	020 Call XmlTextReaderImpl.ParsePI, rcx, rdx
+	021 Move [rdi+480], rbx
+	022 Move rbx, stack:0x30
+	023 ShiftStack 32
+	024 Move rdi, stack:0x0
+	025 ShiftStack 8
+	026 Return 
+	027 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void System.Xml.IDtdParserAdapter.ParseComment(System.Text.StringBuilder sb)
+
+Disassembly:
+	sub rsp,28h
+	mov rcx,[rcx+10h]
+	test rcx,rcx
+	je short 0000000182EBCDE9h
+	xor r8d,r8d
+	add rsp,28h
+	jmp near ptr 0000000182DAB9F0h
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rcx, [rcx+16]
+	003 Compare rcx, 0
+	004 JumpIfEqual {9}
+	005 Move r8, 0
+	006 ShiftStack 40
+	007 Call XmlTextReaderImpl.DtdParserProxy_ParseComment, rcx, rdx
+	008 Return 
+	009 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Boolean System.Xml.IDtdParserAdapter.PushEntity(System.Xml.IDtdEntityInfo entity, out System.Int32 entityId)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rsi
+	push rdi
+	sub rsp,20h
+	mov rbx,[rcx+10h]
+	mov rsi,r8
+	mov rdi,rdx
+	test rbx,rbx
+	je near ptr 0000000182EBCEC5h
+	cmp byte ptr [184F32608h],0
+	jne short 0000000182EBCE33h
+	lea rcx,[184D55D48h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F32608h],1
+	test rdi,rdi
+	je near ptr 0000000182EBCEC5h
+	mov rdx,[184D55D48h]
+	mov ecx,1
+	mov r8,rdi
+	call 0000000180002240h
+	test al,al
+	jne short 0000000182EBCE7Ch
+	xor r8d,r8d
+	mov rdx,rdi
+	mov rcx,rbx
+	call 0000000182DBE240h
+	mov ecx,[rbx+98h]
+	mov al,1
+	mov [rsi],ecx
+	mov rbx,[rsp+30h]
+	mov rsi,[rsp+38h]
+	add rsp,20h
+	pop rdi
+	ret
+	cmp qword ptr [rbx+0F0h],0
+	je short 0000000182EBCEACh
+	xor r8d,r8d
+	mov rdx,rdi
+	mov rcx,rbx
+	call 0000000182DBE050h
+	mov ecx,[rbx+98h]
+	mov [rsi],ecx
+	mov rbx,[rsp+30h]
+	mov rsi,[rsp+38h]
+	add rsp,20h
+	pop rdi
+	ret
+	mov ecx,0FFFFFFFFh
+	xor al,al
+	mov [rsi],ecx
+	mov rbx,[rsp+30h]
+	mov rsi,[rsp+38h]
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -32
+	006 Move rbx, [rcx+16]
+	007 Move rsi, r8
+	008 Move rdi, rdx
+	009 Compare rbx, 0
+	010 JumpIfEqual {61}
+	011 Compare [0x184F32608], 0
+	012 JumpIfNotEqual {17}
+	013 LoadAddress rcx, [0x184D55D48]
+	014 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	015 Or stack:0x0, stack:0x0, 0
+	016 Move [0x184F32608], 1
+	017 Compare rdi, 0
+	018 JumpIfEqual {61}
+	019 Move rdx, typeof(System.Xml.IDtdEntityInfo)
+	020 Move rcx, 1
+	021 Move r8, rdi
+	022 Call 0x180002240, rcx, rdx, r8, r9
+	023 Compare rax, 0
+	024 JumpIfNotEqual {38}
+	025 Move r8, 0
+	026 Move rdx, rdi
+	027 Move rcx, rbx
+	028 Call XmlTextReaderImpl.PushInternalEntity, rcx, rdx
+	029 Move rcx, [rbx+152]
+	030 Move rax, 1
+	031 Move [rsi], rcx
+	032 Move rbx, stack:0x30
+	033 Move rsi, stack:0x38
+	034 ShiftStack 32
+	035 Move rdi, stack:0x0
+	036 ShiftStack 8
+	037 Return rax
+	038 Compare [rbx+240], 0
+	039 JumpIfEqual {52}
+	040 Move r8, 0
+	041 Move rdx, rdi
+	042 Move rcx, rbx
+	043 Call XmlTextReaderImpl.PushExternalEntity, rcx, rdx
+	044 Move rcx, [rbx+152]
+	045 Move [rsi], rcx
+	046 Move rbx, stack:0x30
+	047 Move rsi, stack:0x38
+	048 ShiftStack 32
+	049 Move rdi, stack:0x0
+	050 ShiftStack 8
+	051 Return rax
+	052 Move rcx, 0xFFFFFFFF
+	053 Move rax, 0
+	054 Move [rsi], rcx
+	055 Move rbx, stack:0x30
+	056 Move rsi, stack:0x38
+	057 ShiftStack 32
+	058 Move rdi, stack:0x0
+	059 ShiftStack 8
+	060 Return rax
+	061 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Boolean System.Xml.IDtdParserAdapter.PopEntity(out System.Xml.IDtdEntityInfo oldEntity, out System.Int32 newEntityId)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	mov rbx,[rcx+10h]
+	mov rdi,r8
+	test rbx,rbx
+	je near ptr 0000000182EBCFCDh
+	cmp dword ptr [rbx+158h],0FFFFFFFFh
+	je short 0000000182EBCF68h
+	cmp dword ptr [184F26B80h],0
+	mov rax,[rbx+90h]
+	mov [rdx],rax
+	je short 0000000182EBCF49h
+	shr rdx,0Ch
+	lea rcx,[184F3F960h]
+	and edx,1FFFFFh
+	mov eax,edx
+	shr rax,6
+	and edx,3Fh
+	lea r8,[rcx+rax*8]
+	prefetchw [r8+462E0h]
+	nop dword ptr [rax]
+	mov rax,[r8+462E0h]
+	mov rcx,rax
+	bts rcx,rdx
+	lock cmpxchg [r8+462E0h],rcx
+	jne short 0000000182EBCF30h
+	xor edx,edx
+	mov rcx,rbx
+	call 0000000182DBE3B0h
+	mov ecx,[rbx+98h]
+	mov al,1
+	mov [rdi],ecx
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	cmp dword ptr [184F26B80h],0
+	mov qword ptr [rdx],0
+	je short 0000000182EBCFB9h
+	shr rdx,0Ch
+	lea rcx,[184F3F960h]
+	and edx,1FFFFFh
+	mov eax,edx
+	shr rax,6
+	and edx,3Fh
+	lea r8,[rcx+rax*8]
+	prefetchw [r8+462E0h]
+	xchg ax,ax
+	mov rax,[r8+462E0h]
+	mov rcx,rax
+	bts rcx,rdx
+	lock cmpxchg [r8+462E0h],rcx
+	jne short 0000000182EBCFA0h
+	mov ecx,0FFFFFFFFh
+	xor al,al
+	mov [rdi],ecx
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Move rbx, [rcx+16]
+	006 Move rdi, r8
+	007 Compare rbx, 0
+	008 JumpIfEqual {75}
+	009 Compare [rbx+344], 18446744073709551615
+	010 JumpIfEqual {45}
+	011 Compare [0x184F26B80], 0
+	012 Move rax, [rbx+144]
+	013 Move [rdx], rax
+	014 JumpIfEqual {34}
+	015 ShiftRight rdx, 12
+	016 LoadAddress rcx, [0x184F3F960]
+	017 And rdx, rdx, 0x1FFFFF
+	018 Move rax, rdx
+	019 ShiftRight rax, 6
+	020 And rdx, rdx, 63
+	021 LoadAddress r8, [rcx+rax*8]
+	022 Nop 
+	023 Nop 
+	024 Move rax, [r8+0x462E0]
+	025 Move rcx, rax
+	026 NotImplemented "bts rcx,rdx"
+	027 Compare rax, [r8+0x462E0]
+	028 JumpIfNotEqual {31}
+	029 Move [r8+0x462E0], rcx
+	030 Goto {32}
+	031 Move rax, [r8+0x462E0]
+	032 Nop 
+	033 JumpIfNotEqual {24}
+	034 Move rdx, 0
+	035 Move rcx, rbx
+	036 Call XmlTextReaderImpl.PopEntity, rcx, rdx
+	037 Move rcx, [rbx+152]
+	038 Move rax, 1
+	039 Move [rdi], rcx
+	040 Move rbx, stack:0x30
+	041 ShiftStack 32
+	042 Move rdi, stack:0x0
+	043 ShiftStack 8
+	044 Return rax
+	045 Compare [0x184F26B80], 0
+	046 Move [rdx], 0
+	047 JumpIfEqual {67}
+	048 ShiftRight rdx, 12
+	049 LoadAddress rcx, [0x184F3F960]
+	050 And rdx, rdx, 0x1FFFFF
+	051 Move rax, rdx
+	052 ShiftRight rax, 6
+	053 And rdx, rdx, 63
+	054 LoadAddress r8, [rcx+rax*8]
+	055 Nop 
+	056 Nop 
+	057 Move rax, [r8+0x462E0]
+	058 Move rcx, rax
+	059 NotImplemented "bts rcx,rdx"
+	060 Compare rax, [r8+0x462E0]
+	061 JumpIfNotEqual {64}
+	062 Move [r8+0x462E0], rcx
+	063 Goto {65}
+	064 Move rax, [r8+0x462E0]
+	065 Nop 
+	066 JumpIfNotEqual {57}
+	067 Move rcx, 0xFFFFFFFF
+	068 Move rax, 0
+	069 Move [rdi], rcx
+	070 Move rbx, stack:0x30
+	071 ShiftStack 32
+	072 Move rdi, stack:0x0
+	073 ShiftStack 8
+	074 Return rax
+	075 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Boolean System.Xml.IDtdParserAdapter.PushExternalSubset(System.String systemId, System.String publicId)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rbp
+	mov [rsp+18h],rsi
+	push rdi
+	sub rsp,30h
+	mov rbx,[rcx+10h]
+	mov rsi,r8
+	mov rbp,rdx
+	test rbx,rbx
+	je near ptr 0000000182EBD15Fh
+	cmp byte ptr [184F32609h],0
+	jne short 0000000182EBD028h
+	lea rcx,[184D30158h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F32609h],1
+	cmp qword ptr [rbx+0F0h],0
+	je near ptr 0000000182EBD15Bh
+	mov rcx,[184D30158h]
+	mov rdi,[rbx+80h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000182EBD052h
+	call 00000001804C1100h
+	test rdi,rdi
+	jne short 0000000182EBD0A1h
+	mov rax,[rbx+78h]
+	test rax,rax
+	je short 0000000182EBD0A1h
+	cmp [rax+10h],edi
+	jbe short 0000000182EBD0A1h
+	mov rcx,[rbx+0F0h]
+	test rcx,rcx
+	je near ptr 0000000182EBD15Fh
+	mov r9,[rcx]
+	xor edx,edx
+	mov r8,[rbx+78h]
+	mov rax,[r9+188h]
+	mov r9,[r9+190h]
+	call rax
+	lea rcx,[rbx+80h]
+	mov [rbx+80h],rax
+	call 00000001804BA2B0h
+	mov r9,[rbx+80h]
+	xor edi,edi
+	mov [rsp+28h],rdi
+	mov r8,rbp
+	mov rdx,rsi
+	mov [rsp+20h],rdi
+	mov rcx,rbx
+	call 0000000182DBD9D0h
+	cmp [184F26B80h],edi
+	mov [rbx+90h],rdi
+	je short 0000000182EBD111h
+	lea r8,[rbx+90h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000182EBD100h
+	mov [rbx+98h],edi
+	cmp byte ptr [rbx+130h],0
+	mov edi,[rbx+30h]
+	je short 0000000182EBD130h
+	xor r8d,r8d
+	xor edx,edx
+	mov rcx,rbx
+	call 0000000182DBB180h
+	xor r8d,r8d
+	mov dl,1
+	mov rcx,rbx
+	call 0000000182DB0460h
+	test al,al
+	jne short 0000000182EBD144h
+	mov [rbx+30h],edi
+	mov al,1
+	mov rbx,[rsp+40h]
+	mov rbp,[rsp+48h]
+	mov rsi,[rsp+50h]
+	add rsp,30h
+	pop rdi
+	ret
+	xor al,al
+	jmp short 0000000182EBD146h
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rbp
+	003 Move stack:0x18, rsi
+	004 ShiftStack -8
+	005 Move stack:0x0, rdi
+	006 ShiftStack -48
+	007 Move rbx, [rcx+16]
+	008 Move rsi, r8
+	009 Move rbp, rdx
+	010 Compare rbx, 0
+	011 JumpIfEqual {100}
+	012 Compare [0x184F32609], 0
+	013 JumpIfNotEqual {18}
+	014 LoadAddress rcx, [0x184D30158]
+	015 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	016 Or stack:0x0, stack:0x0, 0
+	017 Move [0x184F32609], 1
+	018 Compare [rbx+240], 0
+	019 JumpIfEqual {98}
+	020 Move rcx, typeof(System.Uri)
+	021 Move rdi, [rbx+128]
+	022 Compare [rcx+228], 0
+	023 JumpIfNotEqual {25}
+	024 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	025 Compare rdi, 0
+	026 JumpIfNotEqual {44}
+	027 Move rax, [rbx+120]
+	028 Compare rax, 0
+	029 JumpIfEqual {44}
+	030 Compare [rax+16], rdi
+	031 JumpIfLessOrEqual {44}
+	032 Move rcx, [rbx+240]
+	033 Compare rcx, 0
+	034 JumpIfEqual {100}
+	035 Move r9, [rcx]
+	036 Move rdx, 0
+	037 Move r8, [rbx+120]
+	038 Move rax, [r9+392]
+	039 Move r9, [r9+400]
+	040 Call rax
+	041 LoadAddress rcx, [rbx+128]
+	042 Move [rbx+128], rax
+	043 Call 0x1804BA2B0, rcx, rdx, r8, r9
+	044 Move r9, [rbx+128]
+	045 Move rdi, 0
+	046 Move stack:0x28, rdi
+	047 Move r8, rbp
+	048 Move rdx, rsi
+	049 Move stack:0x20, rdi
+	050 Move rcx, rbx
+	051 Call XmlTextReaderImpl.PushExternalEntityOrSubset, rcx, rdx, r8, r9, stack:0x0
+	052 Compare [0x184F26B80], rdi
+	053 Move [rbx+144], rdi
+	054 JumpIfEqual {75}
+	055 LoadAddress r8, [rbx+144]
+	056 ShiftRight r8, 12
+	057 LoadAddress rcx, [0x184F85C40]
+	058 And r8, r8, 0x1FFFFF
+	059 Move rax, r8
+	060 ShiftRight rax, 6
+	061 And r8, r8, 63
+	062 LoadAddress rdx, [rcx+rax*8]
+	063 Nop 
+	064 Nop 
+	065 Move rax, [rdx]
+	066 Move rcx, rax
+	067 NotImplemented "bts rcx,r8"
+	068 Compare rax, [rdx]
+	069 JumpIfNotEqual {72}
+	070 Move [rdx], rcx
+	071 Goto {73}
+	072 Move rax, [rdx]
+	073 Nop 
+	074 JumpIfNotEqual {65}
+	075 Move [rbx+152], rdi
+	076 Compare [rbx+304], 0
+	077 Move rdi, [rbx+48]
+	078 JumpIfEqual {83}
+	079 Move r8, 0
+	080 Move rdx, 0
+	081 Move rcx, rbx
+	082 Call XmlTextReaderImpl.EatWhitespaces, rcx, rdx
+	083 Move r8, 0
+	084 Move rdx, 1
+	085 Move rcx, rbx
+	086 Call XmlTextReaderImpl.ParseXmlDeclaration, rcx, rdx
+	087 Compare rax, 0
+	088 JumpIfNotEqual {90}
+	089 Move [rbx+48], rdi
+	090 Move rax, 1
+	091 Move rbx, stack:0x40
+	092 Move rbp, stack:0x48
+	093 Move rsi, stack:0x50
+	094 ShiftStack 48
+	095 Move rdi, stack:0x0
+	096 ShiftStack 8
+	097 Return rax
+	098 Move rax, 0
+	099 Goto {91}
+	100 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void System.Xml.IDtdParserAdapter.PushInternalDtd(System.String baseUri, System.String internalDtd)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rsi
+	push rdi
+	sub rsp,30h
+	mov rbx,[rcx+10h]
+	mov rdi,r8
+	mov rsi,rdx
+	test rbx,rbx
+	je near ptr 0000000182EBD252h
+	xor edx,edx
+	mov rcx,rbx
+	call 0000000182DBE7D0h
+	test rdi,rdi
+	je near ptr 0000000182EBD252h
+	movsxd rdx,dword ptr [rdi+10h]
+	xor r9d,r9d
+	xor r8d,r8d
+	mov rcx,rbx
+	call 0000000182DC1F90h
+	xor ecx,ecx
+	call 0000000182830F90h
+	mov r9,rdi
+	mov qword ptr [rsp+20h],0
+	mov r8,rax
+	mov rdx,rsi
+	mov rcx,rbx
+	call 0000000182DADCD0h
+	cmp dword ptr [184F26B80h],0
+	mov qword ptr [rbx+90h],0
+	je short 0000000182EBD231h
+	lea r8,[rbx+90h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000182EBD220h
+	mov rsi,[rsp+48h]
+	mov dword ptr [rbx+98h],0
+	mov byte ptr [rbx+9Ch],0
+	mov rbx,[rsp+40h]
+	add rsp,30h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -48
+	006 Move rbx, [rcx+16]
+	007 Move rdi, r8
+	008 Move rsi, rdx
+	009 Compare rbx, 0
+	010 JumpIfEqual {60}
+	011 Move rdx, 0
+	012 Move rcx, rbx
+	013 Call XmlTextReaderImpl.PushParsingState, rcx, rdx
+	014 Compare rdi, 0
+	015 JumpIfEqual {60}
+	016 Move rdx, [rdi+16]
+	017 Move r9, 0
+	018 Move r8, 0
+	019 Move rcx, rbx
+	020 Call XmlTextReaderImpl.RegisterConsumedCharacters, rcx, rdx, r8
+	021 Move rcx, 0
+	022 Call Encoding.get_Unicode, rcx
+	023 Move r9, rdi
+	024 Move stack:0x20, 0
+	025 Move r8, rax
+	026 Move rdx, rsi
+	027 Move rcx, rbx
+	028 Call XmlTextReaderImpl.InitStringInput, rcx, rdx, r8, r9
+	029 Compare [0x184F26B80], 0
+	030 Move [rbx+144], 0
+	031 JumpIfEqual {52}
+	032 LoadAddress r8, [rbx+144]
+	033 ShiftRight r8, 12
+	034 LoadAddress rcx, [0x184F85C40]
+	035 And r8, r8, 0x1FFFFF
+	036 Move rax, r8
+	037 ShiftRight rax, 6
+	038 And r8, r8, 63
+	039 LoadAddress rdx, [rcx+rax*8]
+	040 Nop 
+	041 Nop 
+	042 Move rax, [rdx]
+	043 Move rcx, rax
+	044 NotImplemented "bts rcx,r8"
+	045 Compare rax, [rdx]
+	046 JumpIfNotEqual {49}
+	047 Move [rdx], rcx
+	048 Goto {50}
+	049 Move rax, [rdx]
+	050 Nop 
+	051 JumpIfNotEqual {42}
+	052 Move rsi, stack:0x48
+	053 Move [rbx+152], 0
+	054 Move [rbx+156], 0
+	055 Move rbx, stack:0x40
+	056 ShiftStack 48
+	057 Move rdi, stack:0x0
+	058 ShiftStack 8
+	059 Return 
+	060 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void System.Xml.IDtdParserAdapter.Throw(System.Exception e)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	mov rbx,[rcx+10h]
+	mov rdi,rdx
+	mov rcx,rbx
+	call 00000001800057C0h
+	xor r8d,r8d
+	mov rdx,rdi
+	mov rcx,rbx
+	call 0000000182DAC690h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Move rbx, [rcx+16]
+	006 Move rdi, rdx
+	007 Move rcx, rbx
+	008 Call 0x1800057C0, rcx, rdx, r8, r9
+	009 Move r8, 0
+	010 Move rdx, rdi
+	011 Move rcx, rbx
+	012 Call XmlTextReaderImpl.DtdParserProxy_Throw, rcx, rdx
+
+Method: System.Void System.Xml.IDtdParserAdapter.OnSystemId(System.String systemId, System.Xml.LineInfo keywordLineInfo, System.Xml.LineInfo systemLiteralLineInfo)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rbp
+	mov [rsp+18h],rsi
+	push rdi
+	sub rsp,20h
+	mov rsi,[rcx+10h]
+	mov rbx,r9
+	mov rdi,r8
+	mov rbp,rdx
+	test rsi,rsi
+	je near ptr 0000000182EBD36Eh
+	cmp byte ptr [184F3260Ah],0
+	jne short 0000000182EBD2DBh
+	lea rcx,[184D54CA0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3260Ah],1
+	mov r8d,[rsi+0C0h]
+	xor r9d,r9d
+	mov rdx,[184D54CA0h]
+	inc r8d
+	mov rcx,rsi
+	call 0000000182DBC9B0h
+	mov r9,rax
+	test rax,rax
+	je short 0000000182EBD36Eh
+	cmp dword ptr [184F26B80h],0
+	mov dword ptr [rax+48h],0FFFFFFFFh
+	mov [rax+38h],rbp
+	je short 0000000182EBD351h
+	lea r8,[rax+38h]
+	shr r8,0Ch
+	lea rax,[184F85C40h]
+	and r8d,1FFFFFh
+	mov ecx,r8d
+	shr rcx,6
+	and r8d,3Fh
+	lea rdx,[rax+rcx*8]
+	prefetchw [rdx]
+	nop dword ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000182EBD340h
+	mov rbp,[rsp+38h]
+	mov rsi,[rsp+40h]
+	mov [r9+58h],rbx
+	mov rbx,[rsp+30h]
+	mov [r9+50h],rdi
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rbp
+	003 Move stack:0x18, rsi
+	004 ShiftStack -8
+	005 Move stack:0x0, rdi
+	006 ShiftStack -32
+	007 Move rsi, [rcx+16]
+	008 Move rbx, r9
+	009 Move rdi, r8
+	010 Move rbp, rdx
+	011 Compare rsi, 0
+	012 JumpIfEqual {61}
+	013 Compare [0x184F3260A], 0
+	014 JumpIfNotEqual {19}
+	015 LoadAddress rcx, [0x184D54CA0]
+	016 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	017 Or stack:0x0, stack:0x0, 0
+	018 Move [0x184F3260A], 1
+	019 Move r8, [rsi+192]
+	020 Move r9, 0
+	021 Move rdx, "SYSTEM"
+	022 Add r8, r8, 1
+	023 Move rcx, rsi
+	024 Call XmlTextReaderImpl.AddAttributeNoChecks, rcx, rdx, r8
+	025 Move r9, rax
+	026 Compare rax, 0
+	027 JumpIfEqual {61}
+	028 Compare [0x184F26B80], 0
+	029 Move [rax+72], 0xFFFFFFFF
+	030 Move [rax+56], rbp
+	031 JumpIfEqual {52}
+	032 LoadAddress r8, [rax+56]
+	033 ShiftRight r8, 12
+	034 LoadAddress rax, [0x184F85C40]
+	035 And r8, r8, 0x1FFFFF
+	036 Move rcx, r8
+	037 ShiftRight rcx, 6
+	038 And r8, r8, 63
+	039 LoadAddress rdx, [rax+rcx*8]
+	040 Nop 
+	041 Nop 
+	042 Move rax, [rdx]
+	043 Move rcx, rax
+	044 NotImplemented "bts rcx,r8"
+	045 Compare rax, [rdx]
+	046 JumpIfNotEqual {49}
+	047 Move [rdx], rcx
+	048 Goto {50}
+	049 Move rax, [rdx]
+	050 Nop 
+	051 JumpIfNotEqual {42}
+	052 Move rbp, stack:0x38
+	053 Move rsi, stack:0x40
+	054 Move [r9+88], rbx
+	055 Move rbx, stack:0x30
+	056 Move [r9+80], rdi
+	057 ShiftStack 32
+	058 Move rdi, stack:0x0
+	059 ShiftStack 8
+	060 Return 
+	061 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void System.Xml.IDtdParserAdapter.OnPublicId(System.String publicId, System.Xml.LineInfo keywordLineInfo, System.Xml.LineInfo publicLiteralLineInfo)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rbp
+	mov [rsp+18h],rsi
+	push rdi
+	sub rsp,20h
+	mov rsi,[rcx+10h]
+	mov rbx,r9
+	mov rdi,r8
+	mov rbp,rdx
+	test rsi,rsi
+	je near ptr 0000000182EBD45Eh
+	cmp byte ptr [184F3260Bh],0
+	jne short 0000000182EBD3CBh
+	lea rcx,[184D54CB0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3260Bh],1
+	mov r8d,[rsi+0C0h]
+	xor r9d,r9d
+	mov rdx,[184D54CB0h]
+	inc r8d
+	mov rcx,rsi
+	call 0000000182DBC9B0h
+	mov r9,rax
+	test rax,rax
+	je short 0000000182EBD45Eh
+	cmp dword ptr [184F26B80h],0
+	mov dword ptr [rax+48h],0FFFFFFFFh
+	mov [rax+38h],rbp
+	je short 0000000182EBD441h
+	lea r8,[rax+38h]
+	shr r8,0Ch
+	lea rax,[184F85C40h]
+	and r8d,1FFFFFh
+	mov ecx,r8d
+	shr rcx,6
+	and r8d,3Fh
+	lea rdx,[rax+rcx*8]
+	prefetchw [rdx]
+	nop dword ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000182EBD430h
+	mov rbp,[rsp+38h]
+	mov rsi,[rsp+40h]
+	mov [r9+58h],rbx
+	mov rbx,[rsp+30h]
+	mov [r9+50h],rdi
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rbp
+	003 Move stack:0x18, rsi
+	004 ShiftStack -8
+	005 Move stack:0x0, rdi
+	006 ShiftStack -32
+	007 Move rsi, [rcx+16]
+	008 Move rbx, r9
+	009 Move rdi, r8
+	010 Move rbp, rdx
+	011 Compare rsi, 0
+	012 JumpIfEqual {61}
+	013 Compare [0x184F3260B], 0
+	014 JumpIfNotEqual {19}
+	015 LoadAddress rcx, [0x184D54CB0]
+	016 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	017 Or stack:0x0, stack:0x0, 0
+	018 Move [0x184F3260B], 1
+	019 Move r8, [rsi+192]
+	020 Move r9, 0
+	021 Move rdx, "PUBLIC"
+	022 Add r8, r8, 1
+	023 Move rcx, rsi
+	024 Call XmlTextReaderImpl.AddAttributeNoChecks, rcx, rdx, r8
+	025 Move r9, rax
+	026 Compare rax, 0
+	027 JumpIfEqual {61}
+	028 Compare [0x184F26B80], 0
+	029 Move [rax+72], 0xFFFFFFFF
+	030 Move [rax+56], rbp
+	031 JumpIfEqual {52}
+	032 LoadAddress r8, [rax+56]
+	033 ShiftRight r8, 12
+	034 LoadAddress rax, [0x184F85C40]
+	035 And r8, r8, 0x1FFFFF
+	036 Move rcx, r8
+	037 ShiftRight rcx, 6
+	038 And r8, r8, 63
+	039 LoadAddress rdx, [rax+rcx*8]
+	040 Nop 
+	041 Nop 
+	042 Move rax, [rdx]
+	043 Move rcx, rax
+	044 NotImplemented "bts rcx,r8"
+	045 Compare rax, [rdx]
+	046 JumpIfNotEqual {49}
+	047 Move [rdx], rcx
+	048 Goto {50}
+	049 Move rax, [rdx]
+	050 Nop 
+	051 JumpIfNotEqual {42}
+	052 Move rbp, stack:0x38
+	053 Move rsi, stack:0x40
+	054 Move [r9+88], rbx
+	055 Move rbx, stack:0x30
+	056 Move [r9+80], rdi
+	057 ShiftStack 32
+	058 Move rdi, stack:0x0
+	059 ShiftStack 8
+	060 Return 
+	061 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Boolean System.Xml.IDtdParserAdapterWithValidation.get_DtdValidation()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx+10h]
+	test rax,rax
+	je short 0000000182EBD48Dh
+	cmp qword ptr [rax+1B8h],0
+	seta al
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx+16]
+	003 Compare rax, 0
+	004 JumpIfEqual {9}
+	005 Compare [rax+440], 0
+	006 NotImplemented "seta al"
+	007 ShiftStack 40
+	008 Return rax
+	009 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Xml.IValidationEventHandling System.Xml.IDtdParserAdapterWithValidation.get_ValidationEventHandling()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx+10h]
+	test rax,rax
+	je short 0000000182EBD4B9h
+	mov rax,[rax+1B8h]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx+16]
+	003 Compare rax, 0
+	004 JumpIfEqual {8}
+	005 Move rax, [rax+440]
+	006 ShiftStack 40
+	007 Return rax
+	008 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Boolean System.Xml.IDtdParserAdapterV1.get_Normalization()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx+10h]
+	test rax,rax
+	je short 0000000182EBC149h
+	movzx eax,byte ptr [rax+100h]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx+16]
+	003 Compare rax, 0
+	004 JumpIfEqual {8}
+	005 Move rax, [rax+256]
+	006 ShiftStack 40
+	007 Return rax
+	008 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Boolean System.Xml.IDtdParserAdapterV1.get_Namespaces()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx+10h]
+	test rax,rax
+	je short 0000000182EBC129h
+	movzx eax,byte ptr [rax+101h]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx+16]
+	003 Compare rax, 0
+	004 JumpIfEqual {8}
+	005 Move rax, [rax+257]
+	006 ShiftStack 40
+	007 Return rax
+	008 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Boolean System.Xml.IDtdParserAdapterV1.get_V1CompatibilityMode()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx+10h]
+	test rax,rax
+	je short 0000000182EBD4D9h
+	movzx eax,byte ptr [rax+130h]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx+16]
+	003 Compare rax, 0
+	004 JumpIfEqual {8}
+	005 Move rax, [rax+304]
+	006 ShiftStack 40
+	007 Return rax
+	008 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

@@ -1,0 +1,115 @@
+Type: System.Linq.Expressions.ArrayBuilderExtensions
+
+Method: System.Collections.ObjectModel.ReadOnlyCollection`1<T> ToReadOnly(System.Collections.Generic.ArrayBuilder`1<T> builder)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp qword ptr [rdx+38h],0
+	mov rbx,rdx
+	mov rdi,rcx
+	jne short 000000018107A6EFh
+	mov rcx,rdx
+	call 00000001804B77D0h
+	mov rdx,[rbx+38h]
+	mov rcx,rdi
+	mov rdx,[rdx+8]
+	call 00000001800A7930h
+	mov rcx,[rbx+38h]
+	mov rdi,rax
+	mov rax,[rcx+20h]
+	test byte ptr [rax+135h],1
+	jne short 000000018107A71Bh
+	mov rcx,rax
+	call 00000001804B7750h
+	mov rcx,rax
+	call 000000018050C220h
+	mov r9,rax
+	test rdi,rdi
+	je short 000000018107A77Fh
+	cmp dword ptr [184F26B80h],0
+	mov [rax+10h],rdi
+	je short 000000018107A771h
+	lea r8,[rax+10h]
+	shr r8,0Ch
+	lea rax,[184F85C40h]
+	and r8d,1FFFFFh
+	mov ecx,r8d
+	shr rcx,6
+	and r8d,3Fh
+	lea rdx,[rax+rcx*8]
+	prefetchw [rdx]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 000000018107A760h
+	mov rbx,[rsp+30h]
+	mov rax,r9
+	add rsp,20h
+	pop rdi
+	ret
+	xor edx,edx
+	mov ecx,7
+	call 0000000182A22380h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [rdx+56], 0
+	006 Move rbx, rdx
+	007 Move rdi, rcx
+	008 JumpIfNotEqual {11}
+	009 Move rcx, rdx
+	010 Call 0x1804B77D0, rcx, rdx, r8, r9
+	011 Move rdx, [rbx+56]
+	012 Move rcx, rdi
+	013 Move rdx, [rdx+8]
+	014 Call 0x1800A7930, rcx, rdx, r8, r9
+	015 Move rcx, [rbx+56]
+	016 Move rdi, rax
+	017 Move rax, [rcx+32]
+	018 Compare [rax+309], 1
+	019 JumpIfNotEqual {22}
+	020 Move rcx, rax
+	021 Call 0x1804B7750, rcx, rdx, r8, r9
+	022 Move rcx, rax
+	023 Call 0x18050C220, rcx, rdx, r8, r9
+	024 Move r9, rax
+	025 Compare rdi, 0
+	026 JumpIfEqual {55}
+	027 Compare [0x184F26B80], 0
+	028 Move [rax+16], rdi
+	029 JumpIfEqual {49}
+	030 LoadAddress r8, [rax+16]
+	031 ShiftRight r8, 12
+	032 LoadAddress rax, [0x184F85C40]
+	033 And r8, r8, 0x1FFFFF
+	034 Move rcx, r8
+	035 ShiftRight rcx, 6
+	036 And r8, r8, 63
+	037 LoadAddress rdx, [rax+rcx*8]
+	038 Nop 
+	039 Move rax, [rdx]
+	040 Move rcx, rax
+	041 NotImplemented "bts rcx,r8"
+	042 Compare rax, [rdx]
+	043 JumpIfNotEqual {46}
+	044 Move [rdx], rcx
+	045 Goto {47}
+	046 Move rax, [rdx]
+	047 Nop 
+	048 JumpIfNotEqual {39}
+	049 Move rbx, stack:0x30
+	050 Move rax, r9
+	051 ShiftStack 32
+	052 Move rdi, stack:0x0
+	053 ShiftStack 8
+	054 Return rax
+	055 Move rdx, 0
+	056 Move rcx, 7
+	057 Call ThrowHelper.ThrowArgumentNullException, rcx, rdx
+

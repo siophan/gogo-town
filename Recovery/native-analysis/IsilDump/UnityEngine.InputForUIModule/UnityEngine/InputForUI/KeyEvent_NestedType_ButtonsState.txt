@@ -1,0 +1,329 @@
+Type: UnityEngine.InputForUI.KeyEvent+ButtonsState
+
+Method: System.Boolean ShouldBeProcessed(UnityEngine.KeyCode keyCode)
+
+Disassembly:
+	xchg ax,ax
+	cmp ecx,13Fh
+	setbe al
+	ret
+
+ISIL:
+	001 Nop 
+	002 Compare rcx, 319
+	003 NotImplemented "setbe al"
+	004 Return rax
+
+Method: System.Boolean GetUnchecked(System.UInt32 index)
+
+Disassembly:
+	mov r9,rcx
+	mov eax,edx
+	mov ecx,edx
+	shr rax,3
+	and ecx,7
+	mov r8d,1
+	shl r8b,cl
+	test [rax+r9],r8b
+	seta al
+	ret
+
+ISIL:
+	001 Move r9, rcx
+	002 Move rax, rdx
+	003 Move rcx, rdx
+	004 ShiftRight rax, 3
+	005 And rcx, rcx, 7
+	006 Move r8, 1
+	007 ShiftLeft r8, rcx
+	008 Compare [rax+r9], r8
+	009 NotImplemented "seta al"
+	010 Return rax
+
+Method: System.Void SetUnchecked(System.UInt32 index)
+
+Disassembly:
+	mov r8d,edx
+	and edx,7
+	shr r8,3
+	movsx eax,byte ptr [r8+rcx]
+	bts eax,edx
+	mov [r8+rcx],al
+	ret
+
+ISIL:
+	001 Move r8, rdx
+	002 And rdx, rdx, 7
+	003 ShiftRight r8, 3
+	004 Move rax, [r8+rcx]
+	005 NotImplemented "bts eax,edx"
+	006 Move [r8+rcx], rax
+	007 Return 
+
+Method: System.Void ClearUnchecked(System.UInt32 index)
+
+Disassembly:
+	mov r8d,edx
+	and edx,7
+	shr r8,3
+	movsx eax,byte ptr [r8+rcx]
+	btr eax,edx
+	mov [r8+rcx],al
+	ret
+
+ISIL:
+	001 Move r8, rdx
+	002 And rdx, rdx, 7
+	003 ShiftRight r8, 3
+	004 Move rax, [r8+rcx]
+	005 NotImplemented "btr eax,edx"
+	006 Move [r8+rcx], rax
+	007 Return 
+
+Method: System.Boolean IsPressed(UnityEngine.KeyCode keyCode)
+
+Disassembly:
+	mov eax,edx
+	mov r8,rcx
+	cmp edx,13Fh
+	jbe short 0000000183873180h
+	xor eax,eax
+	ret
+	mov ecx,eax
+	mov edx,1
+	shr rax,3
+	and ecx,7
+	shl dl,cl
+	test [rax+r8],dl
+	seta al
+	ret
+
+ISIL:
+	001 Move rax, rdx
+	002 Move r8, rcx
+	003 Compare rdx, 319
+	004 JumpIfLessOrEqual {7}
+	005 Move rax, 0
+	006 Return rax
+	007 Move rcx, rax
+	008 Move rdx, 1
+	009 ShiftRight rax, 3
+	010 And rcx, rcx, 7
+	011 ShiftLeft rdx, rcx
+	012 Compare [rax+r8], rdx
+	013 NotImplemented "seta al"
+	014 Return rax
+
+Method: System.Collections.Generic.IEnumerable`1<UnityEngine.KeyCode> GetAllPressed()
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F3C5F9h],0
+	mov rdi,rcx
+	jne short 00000001838731CEh
+	lea rcx,[184D379F0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3C5F9h],1
+	mov rcx,[184D379F0h]
+	call 000000018050C220h
+	xor ecx,ecx
+	mov rbx,rax
+	mov dword ptr [rax+10h],0FFFFFFFEh
+	call 0000000182A56C00h
+	mov [rbx+18h],eax
+	mov rax,rbx
+	movups xmm1,[rdi]
+	movups xmm2,[rdi+10h]
+	movsd xmm0,qword ptr [rdi+20h]
+	movups [rbx+44h],xmm1
+	movups [rbx+54h],xmm2
+	movsd qword ptr [rbx+64h],xmm0
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F3C5F9], 0
+	006 Move rdi, rcx
+	007 JumpIfNotEqual {12}
+	008 LoadAddress rcx, [0x184D379F0]
+	009 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	010 Or stack:0x0, stack:0x0, 0
+	011 Move [0x184F3C5F9], 1
+	012 Move rcx, typeof(UnityEngine.InputForUI.KeyEvent+ButtonsState+<GetAllPressed>d__8)
+	013 Call 0x18050C220, rcx, rdx, r8, r9
+	014 Move rcx, 0
+	015 Move rbx, rax
+	016 Move [rax+16], 0xFFFFFFFE
+	017 Call Environment.get_CurrentManagedThreadId, rcx
+	018 Move [rbx+24], rax
+	019 Move rax, rbx
+	020 Move xmm1, [rdi]
+	021 Move xmm2, [rdi+16]
+	022 Move xmm0, [rdi+32]
+	023 Move [rbx+68], xmm1
+	024 Move [rbx+84], xmm2
+	025 Move [rbx+100], xmm0
+	026 Move rbx, stack:0x30
+	027 ShiftStack 32
+	028 Move rdi, stack:0x0
+	029 ShiftStack 8
+	030 Return rax
+
+Method: System.Void SetPressed(UnityEngine.KeyCode keyCode, System.Boolean pressed)
+
+Disassembly:
+	xchg ax,ax
+	cmp edx,13Fh
+	ja short 0000000183873249h
+	mov eax,edx
+	and edx,7
+	shr rax,3
+	add rcx,rax
+	movsx eax,byte ptr [rcx]
+	test r8b,r8b
+	jne short 0000000183873244h
+	btr eax,edx
+	mov [rcx],al
+	ret
+	bts eax,edx
+	mov [rcx],al
+	ret
+
+ISIL:
+	001 Nop 
+	002 Compare rdx, 319
+	003 JumpIfGreater {16}
+	004 Move rax, rdx
+	005 And rdx, rdx, 7
+	006 ShiftRight rax, 3
+	007 Add rcx, rcx, rax
+	008 Move rax, [rcx]
+	009 Compare r8, 0
+	010 JumpIfNotEqual {14}
+	011 NotImplemented "btr eax,edx"
+	012 Move [rcx], rax
+	013 Return 
+	014 NotImplemented "bts eax,edx"
+	015 Move [rcx], rax
+	016 Return 
+
+Method: System.Void Reset()
+
+Disassembly:
+	xorps xmm0,xmm0
+	xor eax,eax
+	movups [rcx],xmm0
+	movups [rcx+10h],xmm0
+	mov [rcx+20h],rax
+	ret
+
+ISIL:
+	001 Move xmm0, 0
+	002 Move rax, 0
+	003 Move [rcx], xmm0
+	004 Move [rcx+16], xmm0
+	005 Move [rcx+32], rax
+	006 Return 
+
+Method: System.String ToString()
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rsi
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F3C5FAh],0
+	mov rbx,rcx
+	jne short 00000001838732B4h
+	lea rcx,[184D379E0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184CF7DD0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3C5FAh],1
+	xor edx,edx
+	mov rcx,rbx
+	call 00000001838731A0h
+	mov rdi,[184D379E0h]
+	mov rsi,rax
+	mov rbx,[184CF7DD0h]
+	cmp qword ptr [rdi+38h],0
+	jne short 00000001838732DEh
+	mov rcx,rdi
+	call 00000001804B77D0h
+	test rbx,rbx
+	jne short 00000001838732F9h
+	mov rax,[184F25100h]
+	mov rcx,[rax+0B8h]
+	mov rbx,[rcx]
+	test rbx,rbx
+	je short 000000018387331Fh
+	mov r9,[rdi+38h]
+	lea rcx,[rbx+14h]
+	mov edx,[rbx+10h]
+	mov r8,rsi
+	mov r9,[r9+8]
+	mov rbx,[rsp+30h]
+	mov rsi,[rsp+38h]
+	add rsp,20h
+	pop rdi
+	jmp near ptr 00000001813A57D0h
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -32
+	006 Compare [0x184F3C5FA], 0
+	007 Move rbx, rcx
+	008 JumpIfNotEqual {16}
+	009 LoadAddress rcx, [0x184D379E0]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 LoadAddress rcx, [0x184CF7DD0]
+	013 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	014 Or stack:0x0, stack:0x0, 0
+	015 Move [0x184F3C5FA], 1
+	016 Move rdx, 0
+	017 Move rcx, rbx
+	018 Call ButtonsState.GetAllPressed, rcx, rdx
+	019 Move rdi, [0x184D379E0]
+	020 Move rsi, rax
+	021 Move rbx, ","
+	022 Compare [rdi+56], 0
+	023 JumpIfNotEqual {26}
+	024 Move rcx, rdi
+	025 Call 0x1804B77D0, rcx, rdx, r8, r9
+	026 Compare rbx, 0
+	027 JumpIfNotEqual {33}
+	028 Move rax, [0x184F25100]
+	029 Move rcx, [rax+184]
+	030 Move rbx, [rcx]
+	031 Compare rbx, 0
+	032 JumpIfEqual {45}
+	033 Move r9, [rdi+56]
+	034 LoadAddress rcx, [rbx+20]
+	035 Move rdx, [rbx+16]
+	036 Move r8, rsi
+	037 Move r9, [r9+8]
+	038 Move rbx, stack:0x30
+	039 Move rsi, stack:0x38
+	040 ShiftStack 32
+	041 Move rdi, stack:0x0
+	042 ShiftStack 8
+	043 Call String.JoinCore, rcx, rdx, r8, r9
+	044 Return rax
+	045 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

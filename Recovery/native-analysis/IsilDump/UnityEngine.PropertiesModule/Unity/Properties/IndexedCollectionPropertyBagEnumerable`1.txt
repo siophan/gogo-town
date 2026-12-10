@@ -1,0 +1,121 @@
+Type: Unity.Properties.IndexedCollectionPropertyBagEnumerable`1
+
+Method: System.Void .ctor(Unity.Properties.IIndexedCollectionPropertyBagEnumerator`1<TContainer> impl, TContainer container)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r10,rcx
+	mov [rcx],rdx
+	je short 00000001817DBB36h
+	mov r9,rcx
+	lea rcx,[184F85C40h]
+	shr r9,0Ch
+	and r9d,1FFFFFh
+	mov eax,r9d
+	shr rax,6
+	and r9d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [rdx],rcx
+	jne short 00000001817DBB20h
+	mov [r10+8],r8
+	ret
+	mov [rcx+8],r8
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r10, rcx
+	003 Move [rcx], rdx
+	004 JumpIfEqual {27}
+	005 Move r9, rcx
+	006 LoadAddress rcx, [0x184F85C40]
+	007 ShiftRight r9, 12
+	008 And r9, r9, 0x1FFFFF
+	009 Move rax, r9
+	010 ShiftRight rax, 6
+	011 And r9, r9, 63
+	012 LoadAddress rdx, [rcx+rax*8]
+	013 Nop 
+	014 Nop 
+	015 Move rax, [rdx]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r9"
+	018 Compare rax, [rdx]
+	019 JumpIfNotEqual {22}
+	020 Move [rdx], rcx
+	021 Goto {23}
+	022 Move rax, [rdx]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Move [r10+8], r8
+	026 Return 
+	027 Move [rcx+8], r8
+	028 Return 
+
+Method: Unity.Properties.IndexedCollectionPropertyBagEnumerator`1<TContainer> GetEnumerator()
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rsi
+	push rdi
+	sub rsp,20h
+	mov rsi,[rdx]
+	xorps xmm0,xmm0
+	mov rbx,[rdx+8]
+	mov rdi,rcx
+	movups [rcx],xmm0
+	movups [rcx+10h],xmm0
+	mov rax,[r8+20h]
+	test byte ptr [rax+135h],1
+	jne short 00000001817DBB78h
+	mov rcx,rax
+	call 00000001804B7750h
+	mov r9,[rax+0C0h]
+	mov r8,rbx
+	mov rdx,rsi
+	mov rcx,rdi
+	mov r9,[r9+20h]
+	call 000000018012A070h
+	mov rbx,[rsp+30h]
+	mov rax,rdi
+	mov rsi,[rsp+38h]
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -32
+	006 Move rsi, [rdx]
+	007 Move xmm0, 0
+	008 Move rbx, [rdx+8]
+	009 Move rdi, rcx
+	010 Move [rcx], xmm0
+	011 Move [rcx+16], xmm0
+	012 Move rax, [r8+32]
+	013 Compare [rax+309], 1
+	014 JumpIfNotEqual {17}
+	015 Move rcx, rax
+	016 Call 0x1804B7750, rcx, rdx, r8, r9
+	017 Move r9, [rax+192]
+	018 Move r8, rbx
+	019 Move rdx, rsi
+	020 Move rcx, rdi
+	021 Move r9, [r9+32]
+	022 Call 0x18012A070, rcx, rdx, r8, r9
+	023 Move rbx, stack:0x30
+	024 Move rax, rdi
+	025 Move rsi, stack:0x38
+	026 ShiftStack 32
+	027 Move rdi, stack:0x0
+	028 ShiftStack 8
+	029 Return rax
+

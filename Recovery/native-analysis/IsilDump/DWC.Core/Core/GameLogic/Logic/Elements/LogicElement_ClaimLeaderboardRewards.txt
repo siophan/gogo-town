@@ -1,0 +1,165 @@
+Type: Core.GameLogic.Logic.Elements.LogicElement_ClaimLeaderboardRewards
+
+Method: System.Boolean CanExecute(T a_owner)
+
+Disassembly:
+	mov al,1
+	ret
+
+ISIL:
+	001 Move rax, 1
+	002 Return rax
+
+Method: System.Boolean Execute(T a_owner, Core.Managers.Common.TimeManager+LocalTimeTicker a_time, out System.Boolean a_success)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rsi
+	push rdi
+	sub rsp,20h
+	mov rbx,[rsp+50h]
+	mov rdi,r9
+	mov rsi,rdx
+	cmp qword ptr [rbx+38h],0
+	jne short 00000001811DA723h
+	lea rcx,[184CF05D0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D5FEF8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D5A4A0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	cmp qword ptr [rbx+38h],0
+	jne short 00000001811DA723h
+	mov rcx,rbx
+	call 00000001804B77D0h
+	mov byte ptr [rdi],1
+	mov rax,[184D5A4A0h]
+	mov rax,[rax+20h]
+	test byte ptr [rax+135h],1
+	jne short 00000001811DA742h
+	mov rcx,rax
+	call 00000001804B7750h
+	mov rax,[rax+0C0h]
+	mov rax,[rax+10h]
+	test byte ptr [rax+135h],1
+	jne short 00000001811DA75Eh
+	mov rcx,rax
+	call 00000001804B7750h
+	mov rax,[rax+0B8h]
+	mov rbx,[rax]
+	test rbx,rbx
+	je short 00000001811DA7DAh
+	mov rbx,[rbx+70h]
+	test rbx,rbx
+	je short 00000001811DA7C8h
+	mov rdx,[184CF05D0h]
+	mov r8,[rbx]
+	movzx eax,byte ptr [rdx+130h]
+	cmp [r8+130h],al
+	jb short 00000001811DA7C8h
+	movzx ecx,al
+	mov rax,[r8+0C8h]
+	cmp [rax+rcx*8-8],rdx
+	jne short 00000001811DA7C8h
+	mov rcx,[184D5FEF8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 00000001811DA7B6h
+	call 00000001804C1100h
+	mov r8d,[rsi+2Ch]
+	xor r9d,r9d
+	mov edx,[rsi+30h]
+	mov rcx,rbx
+	call 0000000180901E10h
+	mov rbx,[rsp+30h]
+	mov al,1
+	mov rsi,[rsp+38h]
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -32
+	006 Move rbx, stack:0x50
+	007 Move rdi, r9
+	008 Move rsi, rdx
+	009 Compare [rbx+56], 0
+	010 JumpIfNotEqual {24}
+	011 LoadAddress rcx, [0x184CF05D0]
+	012 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	013 Or stack:0x0, stack:0x0, 0
+	014 LoadAddress rcx, [0x184D5FEF8]
+	015 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	016 Or stack:0x0, stack:0x0, 0
+	017 LoadAddress rcx, [0x184D5A4A0]
+	018 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	019 Or stack:0x0, stack:0x0, 0
+	020 Compare [rbx+56], 0
+	021 JumpIfNotEqual {24}
+	022 Move rcx, rbx
+	023 Call 0x1804B77D0, rcx, rdx, r8, r9
+	024 Move [rdi], 1
+	025 Move rax, [0x184D5A4A0]
+	026 Move rax, [rax+32]
+	027 Compare [rax+309], 1
+	028 JumpIfNotEqual {31}
+	029 Move rcx, rax
+	030 Call 0x1804B7750, rcx, rdx, r8, r9
+	031 Move rax, [rax+192]
+	032 Move rax, [rax+16]
+	033 Compare [rax+309], 1
+	034 JumpIfNotEqual {37}
+	035 Move rcx, rax
+	036 Call 0x1804B7750, rcx, rdx, r8, r9
+	037 Move rax, [rax+184]
+	038 Move rbx, [rax]
+	039 Compare rbx, 0
+	040 JumpIfEqual {69}
+	041 Move rbx, [rbx+112]
+	042 Compare rbx, 0
+	043 JumpIfEqual {62}
+	044 Move rdx, typeof(Core.Progression.LeaderboardSO+HostInstance)
+	045 Move r8, [rbx]
+	046 Move rax, [rdx+304]
+	047 Compare [r8+304], rax
+	048 JumpIfLess {62}
+	049 Move rcx, rax
+	050 Move rax, [r8+200]
+	051 Compare [rax+0xFFFFFFF8+rcx*8], rdx
+	052 JumpIfNotEqual {62}
+	053 Move rcx, typeof(Core.Actors.Components.LogicComponent)
+	054 Compare [rcx+228], 0
+	055 JumpIfNotEqual {57}
+	056 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	057 Move r8, [rsi+44]
+	058 Move r9, 0
+	059 Move rdx, [rsi+48]
+	060 Move rcx, rbx
+	061 Call HostInstance.ClaimLeaderboardRewards, rcx, rdx, r8
+	062 Move rbx, stack:0x30
+	063 Move rax, 1
+	064 Move rsi, stack:0x38
+	065 ShiftStack 32
+	066 Move rdi, stack:0x0
+	067 ShiftStack 8
+	068 Return rax
+	069 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	xor edx,edx
+	jmp near ptr 0000000180B56090h
+
+ISIL:
+	001 Move rdx, 0
+	002 Call LogicElementBase..ctor, rcx, rdx
+	003 Return 
+

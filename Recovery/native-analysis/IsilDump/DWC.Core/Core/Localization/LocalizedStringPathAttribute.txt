@@ -1,0 +1,154 @@
+Type: Core.Localization.LocalizedStringPathAttribute
+
+Method: System.String get_Path()
+
+Disassembly:
+	mov rax,[rcx+18h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+24]
+	002 Return rax
+
+Method: System.Boolean get_AbsolutePath()
+
+Disassembly:
+	cmp dword ptr [rcx+20h],1
+	sete al
+	ret
+
+ISIL:
+	001 Compare [rcx+32], 1
+	002 NotImplemented "sete al"
+	003 Return rax
+
+Method: Core.Localization.LocalizedStringPathAttribute+EType get_PathType()
+
+Disassembly:
+	mov eax,[rcx+20h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+32]
+	002 Return rax
+
+Method: System.Void .ctor(System.String a_path, System.Boolean a_absolutePath = False)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r10,rcx
+	mov byte ptr [rcx+10h],0
+	mov [rcx+18h],rdx
+	je short 00000001809B4971h
+	lea r9,[rcx+18h]
+	shr r9,0Ch
+	lea rcx,[184F85C40h]
+	and r9d,1FFFFFh
+	mov eax,r9d
+	shr rax,6
+	and r9d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [rdx],rcx
+	jne short 00000001809B4960h
+	mov dword ptr [r10+20h],0
+	test r8b,r8b
+	je short 00000001809B4986h
+	mov dword ptr [r10+20h],1
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r10, rcx
+	003 Move [rcx+16], 0
+	004 Move [rcx+24], rdx
+	005 JumpIfEqual {26}
+	006 LoadAddress r9, [rcx+24]
+	007 ShiftRight r9, 12
+	008 LoadAddress rcx, [0x184F85C40]
+	009 And r9, r9, 0x1FFFFF
+	010 Move rax, r9
+	011 ShiftRight rax, 6
+	012 And r9, r9, 63
+	013 LoadAddress rdx, [rcx+rax*8]
+	014 Nop 
+	015 Nop 
+	016 Move rax, [rdx]
+	017 Move rcx, rax
+	018 NotImplemented "bts rcx,r9"
+	019 Compare rax, [rdx]
+	020 JumpIfNotEqual {23}
+	021 Move [rdx], rcx
+	022 Goto {24}
+	023 Move rax, [rdx]
+	024 Nop 
+	025 JumpIfNotEqual {16}
+	026 Move [r10+32], 0
+	027 Compare r8, 0
+	028 JumpIfEqual {30}
+	029 Move [r10+32], 1
+	030 Return 
+
+Method: System.Void .ctor(System.String a_path, Core.Localization.LocalizedStringPathAttribute+EType a_pathType)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r10,rcx
+	mov byte ptr [rcx+10h],0
+	mov [rcx+18h],rdx
+	je short 00000001809B49E6h
+	lea r9,[rcx+18h]
+	shr r9,0Ch
+	lea rcx,[184F85C40h]
+	and r9d,1FFFFFh
+	mov eax,r9d
+	shr rax,6
+	and r9d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [rdx],rcx
+	jne short 00000001809B49D0h
+	mov [r10+20h],r8d
+	ret
+	mov [rcx+20h],r8d
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r10, rcx
+	003 Move [rcx+16], 0
+	004 Move [rcx+24], rdx
+	005 JumpIfEqual {28}
+	006 LoadAddress r9, [rcx+24]
+	007 ShiftRight r9, 12
+	008 LoadAddress rcx, [0x184F85C40]
+	009 And r9, r9, 0x1FFFFF
+	010 Move rax, r9
+	011 ShiftRight rax, 6
+	012 And r9, r9, 63
+	013 LoadAddress rdx, [rcx+rax*8]
+	014 Nop 
+	015 Nop 
+	016 Move rax, [rdx]
+	017 Move rcx, rax
+	018 NotImplemented "bts rcx,r9"
+	019 Compare rax, [rdx]
+	020 JumpIfNotEqual {23}
+	021 Move [rdx], rcx
+	022 Goto {24}
+	023 Move rax, [rdx]
+	024 Nop 
+	025 JumpIfNotEqual {16}
+	026 Move [r10+32], r8
+	027 Return 
+	028 Move [rcx+32], r8
+	029 Return 
+

@@ -1,0 +1,165 @@
+Type: Core.Input.Wrapper.PlayerInputActions+CallbackDetails
+
+Method: System.Void .ctor(Core.Input.Wrapper.PlayerInputActions+InputDelegate a_callback, Core.Input.Wrapper.PlayerInputActions+EEventType a_typeFlagsFlags)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r9,rcx
+	mov [rcx+8],r8d
+	mov [rcx],rdx
+	je short 0000000180A11A01h
+	shr r9,0Ch
+	lea rcx,[184F85C40h]
+	and r9d,1FFFFFh
+	mov eax,r9d
+	shr rax,6
+	and r9d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [rdx],rcx
+	jne short 0000000180A119F0h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r9, rcx
+	003 Move [rcx+8], r8
+	004 Move [rcx], rdx
+	005 JumpIfEqual {25}
+	006 ShiftRight r9, 12
+	007 LoadAddress rcx, [0x184F85C40]
+	008 And r9, r9, 0x1FFFFF
+	009 Move rax, r9
+	010 ShiftRight rax, 6
+	011 And r9, r9, 63
+	012 LoadAddress rdx, [rcx+rax*8]
+	013 Nop 
+	014 Nop 
+	015 Move rax, [rdx]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r9"
+	018 Compare rax, [rdx]
+	019 JumpIfNotEqual {22}
+	020 Move [rdx], rcx
+	021 Goto {23}
+	022 Move rax, [rdx]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Return 
+
+Method: System.Boolean IsEvent(UnityEngine.InputSystem.InputAction+CallbackContext a_context)
+
+Disassembly:
+	sub rsp,28h
+	cmp dword ptr [rcx+8],0
+	je short 0000000180A11A7Ch
+	cmp qword ptr [rdx],0
+	je short 0000000180A11A75h
+	movsxd rax,dword ptr [rdx+8]
+	imul r8,rax,44h
+	mov rax,[rdx]
+	mov rdx,[rax+60h]
+	movzx r9d,byte ptr [r8+rdx]
+	test r9d,r9d
+	je short 0000000180A11A75h
+	sub r9d,1
+	je short 0000000180A11A75h
+	sub r9d,1
+	je short 0000000180A11A69h
+	sub r9d,1
+	je short 0000000180A11A5Dh
+	cmp r9d,1
+	jne short 0000000180A11A83h
+	test byte ptr [rcx+8],8
+	seta al
+	add rsp,28h
+	ret
+	test byte ptr [rcx+8],4
+	seta al
+	add rsp,28h
+	ret
+	test byte ptr [rcx+8],2
+	seta al
+	add rsp,28h
+	ret
+	xor al,al
+	add rsp,28h
+	ret
+	mov al,1
+	add rsp,28h
+	ret
+	mov [rsp+20h],rbx
+	lea rcx,[184D47A58h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	xor edx,edx
+	mov rcx,rax
+	mov rbx,rax
+	call 0000000182959D30h
+	lea rcx,[184D18B58h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+	mov rbx,[rsp+20h]
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [rcx+8], 0
+	003 JumpIfEqual {36}
+	004 Compare [rdx], 0
+	005 JumpIfEqual {33}
+	006 Move rax, [rdx+8]
+	007 Multiply r8, rax, 68
+	008 Move rax, [rdx]
+	009 Move rdx, [rax+96]
+	010 Move r9, [r8+rdx]
+	011 Compare r9, 0
+	012 JumpIfEqual {33}
+	013 Subtract r9, r9, 1
+	014 JumpIfEqual {33}
+	015 Subtract r9, r9, 1
+	016 JumpIfEqual {29}
+	017 Subtract r9, r9, 1
+	018 JumpIfEqual {25}
+	019 Compare r9, 1
+	020 JumpIfNotEqual {39}
+	021 Compare [rcx+8], 8
+	022 NotImplemented "seta al"
+	023 ShiftStack 40
+	024 Return rax
+	025 Compare [rcx+8], 4
+	026 NotImplemented "seta al"
+	027 ShiftStack 40
+	028 Return rax
+	029 Compare [rcx+8], 2
+	030 NotImplemented "seta al"
+	031 ShiftStack 40
+	032 Return rax
+	033 Move rax, 0
+	034 ShiftStack 40
+	035 Return rax
+	036 Move rax, 1
+	037 ShiftStack 40
+	038 Return rax
+	039 Move stack:0x20, rbx
+	040 LoadAddress rcx, [0x184D47A58]
+	041 Call 0x1804BA560, rcx, rdx, r8, r9
+	042 Move rcx, rax
+	043 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	044 Move rdx, 0
+	045 Move rcx, rax
+	046 Move rbx, rax
+	047 Call ArgumentOutOfRangeException..ctor, rcx, rdx
+	048 LoadAddress rcx, [0x184D18B58]
+	049 Call 0x1804BA560, rcx, rdx, r8, r9
+	050 Move rdx, rax
+	051 Move rcx, rbx
+	052 Call 0x1804BA980, rcx, rdx, r8, r9
+	053 Move rbx, stack:0x20
+

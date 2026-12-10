@@ -1,0 +1,67 @@
+Type: Animancer.Key
+  FIELD static +0x0 (0) Key.NotInList : int
+  FIELD +0x10 (16) Key._Index : int
+  VSLOT 4 @376 Animancer.Key::Animancer.Key.IListItem.get_Key()
+
+Method: System.Int32 IndexOf(Animancer.Key key)
+
+Disassembly:
+	sub rsp,28h
+	test rcx,rcx
+	je short 00000001805839B1h
+	mov eax,[rcx+10h]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare rcx, 0
+	003 JumpIfEqual {7}
+	004 Move rax, [rcx+16]
+	005 ShiftStack 40
+	006 Return rax
+	007 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Boolean IsInList(Animancer.Key key)
+
+Disassembly:
+	sub rsp,28h
+	test rcx,rcx
+	je short 00000001805839D5h
+	cmp dword ptr [rcx+10h],0FFFFFFFFh
+	setne al
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare rcx, 0
+	003 JumpIfEqual {8}
+	004 Compare [rcx+16], 18446744073709551615
+	005 NotImplemented "setne al"
+	006 ShiftStack 40
+	007 Return rax
+	008 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: Animancer.Key Animancer.Key.IListItem.get_Key()
+
+Disassembly:
+	mov rax,rcx
+	ret
+
+ISIL:
+	001 Move rax, rcx
+	002 Return rax
+
+Method: System.Void .ctor()
+
+Disassembly:
+	mov dword ptr [rcx+10h],0FFFFFFFFh
+	ret
+
+ISIL:
+	001 Move [rcx+16], 0xFFFFFFFF
+	002 Return 
+

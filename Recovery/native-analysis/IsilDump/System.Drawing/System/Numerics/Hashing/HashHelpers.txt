@@ -1,0 +1,102 @@
+Type: System.Numerics.Hashing.HashHelpers
+
+Method: System.Int32 Combine(System.Int32 h1, System.Int32 h2)
+
+Disassembly:
+	mov eax,ecx
+	mov r8d,ecx
+	shr eax,1Bh
+	shl r8d,5
+	or eax,r8d
+	add eax,ecx
+	xor eax,edx
+	ret
+
+ISIL:
+	001 Move rax, rcx
+	002 Move r8, rcx
+	003 ShiftRight rax, 27
+	004 ShiftLeft r8, 5
+	005 Or rax, rax, r8
+	006 Add rax, rax, rcx
+	007 Xor rax, rax, rdx
+	008 Return rax
+
+Method: System.Void .cctor()
+
+Disassembly:
+	sub rsp,38h
+	cmp byte ptr [184F32392h],0
+	jne short 0000000182D47965h
+	lea rcx,[184D4FD20h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F32392h],1
+	xorps xmm0,xmm0
+	lea rcx,[rsp+20h]
+	xor r8d,r8d
+	mov edx,10h
+	movups [rsp+20h],xmm0
+	call 00000001827DB5E0h
+	movzx eax,word ptr [rsp+26h]
+	mov ecx,0FFFh
+	and ax,cx
+	or ax,4000h
+	mov [rsp+26h],ax
+	movzx eax,byte ptr [rsp+28h]
+	mov rcx,[rsp+20h]
+	and al,3Fh
+	or al,80h
+	mov r8,rcx
+	mov [rsp+28h],al
+	mov rdx,[rsp+28h]
+	shr r8,20h
+	mov rax,rdx
+	shr rax,20h
+	xor r8d,eax
+	mov rax,[184D4FD20h]
+	xor r8d,ecx
+	xor r8d,edx
+	mov rcx,[rax+0B8h]
+	mov [rcx],r8d
+	add rsp,38h
+	ret
+
+ISIL:
+	001 ShiftStack -56
+	002 Compare [0x184F32392], 0
+	003 JumpIfNotEqual {8}
+	004 LoadAddress rcx, [0x184D4FD20]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 Move [0x184F32392], 1
+	008 Move xmm0, 0
+	009 LoadAddress rcx, stack:0x20
+	010 Move r8, 0
+	011 Move rdx, 16
+	012 Move stack:0x20, xmm0
+	013 Call Interop.GetRandomBytes, rcx, rdx, r8
+	014 Move rax, stack:0x26
+	015 Move rcx, 4095
+	016 And rax, rax, rcx
+	017 Or rax, rax, 0x4000
+	018 Move stack:0x26, rax
+	019 Move rax, stack:0x28
+	020 Move rcx, stack:0x20
+	021 And rax, rax, 63
+	022 Or rax, rax, 128
+	023 Move r8, rcx
+	024 Move stack:0x28, rax
+	025 Move rdx, stack:0x28
+	026 ShiftRight r8, 32
+	027 Move rax, rdx
+	028 ShiftRight rax, 32
+	029 Xor r8, r8, rax
+	030 Move rax, typeof(System.Numerics.Hashing.HashHelpers)
+	031 Xor r8, r8, rcx
+	032 Xor r8, r8, rdx
+	033 Move rcx, [rax+184]
+	034 Move [rcx], r8
+	035 ShiftStack 56
+	036 Return 
+

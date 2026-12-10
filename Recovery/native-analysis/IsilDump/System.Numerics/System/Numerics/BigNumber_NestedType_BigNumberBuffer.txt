@@ -1,0 +1,101 @@
+Type: System.Numerics.BigNumber+BigNumberBuffer
+
+Method: System.Numerics.BigNumber+BigNumberBuffer Create()
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F324F6h],0
+	mov rdi,rcx
+	jne short 0000000182D7922Eh
+	lea rcx,[184D4C178h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F324F6h],1
+	xorps xmm0,xmm0
+	xor eax,eax
+	movups [rdi],xmm0
+	mov [rdi+10h],rax
+	mov rcx,[184D4C178h]
+	call 000000018050C220h
+	xor edx,edx
+	mov rcx,rax
+	mov rbx,rax
+	call 0000000182817EA0h
+	cmp dword ptr [184F26B80h],0
+	mov [rdi],rbx
+	je short 0000000182D792A1h
+	mov r8,rdi
+	lea rcx,[184F85C40h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000182D79290h
+	mov rbx,[rsp+30h]
+	mov rax,rdi
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F324F6], 0
+	006 Move rdi, rcx
+	007 JumpIfNotEqual {12}
+	008 LoadAddress rcx, [0x184D4C178]
+	009 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	010 Or stack:0x0, stack:0x0, 0
+	011 Move [0x184F324F6], 1
+	012 Move xmm0, 0
+	013 Move rax, 0
+	014 Move [rdi], xmm0
+	015 Move [rdi+16], rax
+	016 Move rcx, typeof(System.Text.StringBuilder)
+	017 Call 0x18050C220, rcx, rdx, r8, r9
+	018 Move rdx, 0
+	019 Move rcx, rax
+	020 Move rbx, rax
+	021 Call StringBuilder..ctor, rcx, rdx
+	022 Compare [0x184F26B80], 0
+	023 Move [rdi], rbx
+	024 JumpIfEqual {45}
+	025 Move r8, rdi
+	026 LoadAddress rcx, [0x184F85C40]
+	027 ShiftRight r8, 12
+	028 And r8, r8, 0x1FFFFF
+	029 Move rax, r8
+	030 ShiftRight rax, 6
+	031 And r8, r8, 63
+	032 LoadAddress rdx, [rcx+rax*8]
+	033 Nop 
+	034 Nop 
+	035 Move rax, [rdx]
+	036 Move rcx, rax
+	037 NotImplemented "bts rcx,r8"
+	038 Compare rax, [rdx]
+	039 JumpIfNotEqual {42}
+	040 Move [rdx], rcx
+	041 Goto {43}
+	042 Move rax, [rdx]
+	043 Nop 
+	044 JumpIfNotEqual {35}
+	045 Move rbx, stack:0x30
+	046 Move rax, rdi
+	047 ShiftStack 32
+	048 Move rdi, stack:0x0
+	049 ShiftStack 8
+	050 Return rax
+

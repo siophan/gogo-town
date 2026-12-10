@@ -1,0 +1,114 @@
+// ConvolveSphereMapBlur: translated from the shipped DXBC (kernel CSConvolveBlur, cs_5_0, 8x8x1 threads).
+// Separable 9-tap binomial blur (weights 70,56,28,8,1 / 256) of one mip level: each 8x8 group caches a 16x16
+// texel block (4 texel apron, coordinates clamped with an UNSIGNED min against readWidth-1 / readHeight-1, so the
+// negative apron at the top/left edge clamps to the far edge, exactly like the bytecode), two texels per thread
+// packed as half pairs in groupshared memory, blurs horizontally into the cache as full floats, then vertically
+// into RWTexture[DispatchThreadID]. ReadTexture is read at mip `mipIndex`.
+// Used by ReflectionDrawRenderGraph "Reflection Blur" once per mip 1..3.
+// Original backup: Recovery/backups/shader_standins/sky/ConvolveSphereMapBlur.asset
+
+#pragma kernel CSConvolveBlur
+
+Texture2D<float4> ReadTexture;
+// The bytecode stores the float3 result padded as .xyzx; float4(c, c.r) reproduces that.
+RWTexture2D<float4> RWTexture;
+
+// $Globals (16 bytes): readWidth @0, readHeight @4, mipIndex @8, all uint
+uint readWidth;
+uint readHeight;
+uint mipIndex;
+
+static const float Weights[5] = { 70.0 / 256.0, 56.0 / 256.0, 28.0 / 256.0, 8.0 / 256.0, 1.0 / 256.0 };
+
+groupshared uint CacheR[128];
+groupshared uint CacheG[128];
+groupshared uint CacheB[128];
+
+float3 LoadInput(uint2 coord)
+{
+    uint2 c = min(coord, uint2(readWidth, readHeight) - 1);
+    return ReadTexture.Load(int3(c, mipIndex)).rgb;
+}
+
+void Store2Pixels(uint index, float3 pixel1, float3 pixel2)
+{
+    CacheR[index] = f32tof16(pixel1.r) | (f32tof16(pixel2.r) << 16);
+    CacheG[index] = f32tof16(pixel1.g) | (f32tof16(pixel2.g) << 16);
+    CacheB[index] = f32tof16(pixel1.b) | (f32tof16(pixel2.b) << 16);
+}
+
+void Load2Pixels(uint index, out float3 pixel1, out float3 pixel2)
+{
+    uint rr = CacheR[index];
+    uint gg = CacheG[index];
+    uint bb = CacheB[index];
+    pixel1 = float3(f16tof32(rr), f16tof32(gg), f16tof32(bb));
+    pixel2 = float3(f16tof32(rr >> 16), f16tof32(gg >> 16), f16tof32(bb >> 16));
+}
+
+void Store1Pixel(uint index, float3 pixel)
+{
+    CacheR[index] = asuint(pixel.r);
+    CacheG[index] = asuint(pixel.g);
+    CacheB[index] = asuint(pixel.b);
+}
+
+float3 Load1Pixel(uint index)
+{
+    return asfloat(uint3(CacheR[index], CacheG[index], CacheB[index]));
+}
+
+float3 BlurPixels(float3 a, float3 b, float3 c, float3 d, float3 e, float3 f, float3 g, float3 h, float3 i)
+{
+    return Weights[0] * e + Weights[1] * (d + f) + Weights[2] * (c + g) + Weights[3] * (b + h) + Weights[4] * (a + i);
+}
+
+void BlurHorizontally(uint outIndex, uint leftMostIndex)
+{
+    float3 s0, s1, s2, s3, s4, s5, s6, s7, s8, s9;
+    Load2Pixels(leftMostIndex + 0, s0, s1);
+    Load2Pixels(leftMostIndex + 1, s2, s3);
+    Load2Pixels(leftMostIndex + 2, s4, s5);
+    Load2Pixels(leftMostIndex + 3, s6, s7);
+    Load2Pixels(leftMostIndex + 4, s8, s9);
+
+    Store1Pixel(outIndex, BlurPixels(s0, s1, s2, s3, s4, s5, s6, s7, s8));
+    Store1Pixel(outIndex + 1, BlurPixels(s1, s2, s3, s4, s5, s6, s7, s8, s9));
+}
+
+void BlurVertically(uint2 pixelCoord, uint topMostIndex)
+{
+    float3 s0 = Load1Pixel(topMostIndex);
+    float3 s1 = Load1Pixel(topMostIndex + 8);
+    float3 s2 = Load1Pixel(topMostIndex + 16);
+    float3 s3 = Load1Pixel(topMostIndex + 24);
+    float3 s4 = Load1Pixel(topMostIndex + 32);
+    float3 s5 = Load1Pixel(topMostIndex + 40);
+    float3 s6 = Load1Pixel(topMostIndex + 48);
+    float3 s7 = Load1Pixel(topMostIndex + 56);
+    float3 s8 = Load1Pixel(topMostIndex + 64);
+
+    float3 r = BlurPixels(s0, s1, s2, s3, s4, s5, s6, s7, s8);
+    RWTexture[pixelCoord] = float4(r, r.r);
+}
+
+[numthreads(8, 8, 1)]
+void CSConvolveBlur(uint3 gid : SV_GroupID, uint3 gtid : SV_GroupThreadID, uint3 id : SV_DispatchThreadID)
+{
+    // upper-left texel of the group's 16x16 read block, and of this thread's 2x2 quad (may be "negative")
+    uint2 groupUL = (gid.xy << 3) - 4;
+    uint2 threadUL = (gtid.xy << 1) + groupUL;
+
+    uint destIdx = gtid.x + (gtid.y << 4);
+    Store2Pixels(destIdx + 0, LoadInput(threadUL + uint2(0, 0)), LoadInput(threadUL + uint2(1, 0)));
+    Store2Pixels(destIdx + 8, LoadInput(threadUL + uint2(0, 1)), LoadInput(threadUL + uint2(1, 1)));
+
+    GroupMemoryBarrierWithGroupSync();
+
+    uint row = gtid.y << 4;
+    BlurHorizontally(row + (gtid.x << 1), row + gtid.x + (gtid.x & 4));
+
+    GroupMemoryBarrierWithGroupSync();
+
+    BlurVertically(id.xy, (gtid.y << 3) + gtid.x);
+}

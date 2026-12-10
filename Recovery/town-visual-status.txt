@@ -1,0 +1,22 @@
+Town visual restoration (not simulation/playability)
+
+Native evidence applied:
+- ScriptableObjectWithGUID.Equals(typed): reference identity fast path, null false, UID equality.
+- ScriptableObjectWithGUID.Equals(object): typed comparison for data assets; Unity Object.Equals semantics otherwise.
+- ScriptableObjectWithGUID.GetHashCode: cached UID hash, matching native m_hashCached/m_cachedHashCode.
+- LevelData.EHeading contains literal degrees 0, 90, 180, 270 (removed erroneous additional multiplication by 90).
+- TerrainVisuals.Populate uses TerrainType.m_heightOffset for visual transform Y; m_heightBasis is floor height, not a second model offset.
+- TileVisGroupSO edge rotation table recovered from native .cctor; Rando.SeededNext recovers native xorshift state constants and modulo selection.
+- TileVisGroupSimpleSO/TileVisGroupCardinalSO jump-table entries confirm FLOOR_RIM fallback uses FLOOR_FLAT (not random FLOOR).
+- Four corner RequiresFlatTerrainVisual checks precede DetectFloorRim; source FootprintModule FlattensTerrain/custom footprint data interpreted for initial actor footprints.
+- VisualModeSelectable.GetFirstVisualAssetReference returns Visuals[0], rather than an arbitrary seed-selected variant.
+- Actor VisualModule Component Override/ShouldHide/ShouldHideSelf observed; source subactor Type/LocalPosition/DontAddAsChild/ComponentData interpreted.
+
+Editor adaptations / limits:
+- Original global RNG timeline is not reconstructed. Random actor variants use reproducible per-load seeds; weighted variants use source weights without the original mutable shuffle-bag history.
+- Native ActorManager/component simulation has not been constructed by this visual adapter. RecoveryTownActor records keep original serialized actor data for the runtime agent to bind later.
+- No NPC scheduling, production, inventory, pathfinding, save/load, or gameplay-complete claim follows from Loaded/terrain/renderer counts.
+- Dynamic ActorVisual behaviours, building state, LOD/visibility controller updates, and original postprocessing/shader global uniforms require actual render validation.
+- Native equality methods require root's mapping integration; local terrain dedup also explicitly uses reference identity so counters cannot silently count the same asset four times if patching is delayed.
+
+Public API preserved: RecoveryTown.Instance, Loaded, View; new SubActorInstances, FlatTerrainInstances, RimTerrainInstances, NonVisualSourceActors, HiddenVisualActors, ActorVisualRecords.

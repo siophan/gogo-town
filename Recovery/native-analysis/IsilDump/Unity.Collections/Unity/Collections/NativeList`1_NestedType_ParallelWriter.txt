@@ -1,0 +1,59 @@
+Type: Unity.Collections.NativeList`1+ParallelWriter
+
+Method: System.Void .ctor(Unity.Collections.LowLevel.Unsafe.UnsafeList`1<T>* listData)
+
+Disassembly:
+	mov [rcx],rdx
+	ret
+
+ISIL:
+	001 Move [rcx], rdx
+	002 Return 
+
+Method: System.Void AddRangeNoResize(System.Void* ptr, System.Int32 count)
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx]
+	test rax,rax
+	je short 0000000181C95E00h
+	mov r9d,r8d
+	lock xadd [rax+8],r9d
+	mov r10,[rcx]
+	test r10,r10
+	je short 0000000181C95E00h
+	lea eax,[r8+r8*2]
+	shl eax,2
+	movsxd r8,eax
+	lea eax,[r9+r9*2]
+	shl eax,2
+	xor r9d,r9d
+	movsxd rcx,eax
+	add rcx,[r10]
+	add rsp,28h
+	jmp near ptr 00000001837199A0h
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx]
+	003 Compare rax, 0
+	004 JumpIfEqual {21}
+	005 Move r9, r8
+	006 NotImplemented "lock xadd [rax+8],r9d"
+	007 Move r10, [rcx]
+	008 Compare r10, 0
+	009 JumpIfEqual {21}
+	010 LoadAddress rax, [r8+r8*2]
+	011 ShiftLeft rax, 2
+	012 Move r8, rax
+	013 LoadAddress rax, [r9+r9*2]
+	014 ShiftLeft rax, 2
+	015 Move r9, 0
+	016 Move rcx, rax
+	017 Add rcx, rcx, [r10]
+	018 ShiftStack 40
+	019 Call UnsafeUtility.MemCpy, rcx, rdx, r8, r9
+	020 Return 
+	021 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

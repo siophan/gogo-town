@@ -1,0 +1,331 @@
+Type: UnityEngine.Android.AndroidApplication
+
+Method: System.IntPtr get_UnityPlayerRaw()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[184F35F98h]
+	test rax,rax
+	jne short 00000001836E02B8h
+	lea rcx,[183DB0090h]
+	call 00000001804C9E80h
+	test rax,rax
+	je short 00000001836E02BFh
+	mov [184F35F98h],rax
+	add rsp,28h
+	jmp rax
+	lea rcx,[183DB0090h]
+	call 00000001804C9B20h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001804C78B0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [0x184F35F98]
+	003 Compare rax, 0
+	004 JumpIfNotEqual {10}
+	005 LoadAddress rcx, [0x183DB0090]
+	006 Call "InternalCalls_Resolve", rcx, rdx, r8, r9
+	007 Compare rax, 0
+	008 JumpIfEqual {12}
+	009 Move [0x184F35F98], rax
+	010 ShiftStack 40
+	011 CallNoReturn rax
+	012 LoadAddress rcx, [0x183DB0090]
+	013 Call 0x1804C9B20, rcx, rdx, r8, r9
+	014 Move rcx, rax
+	015 Move rdx, 0
+	016 Call "il2cpp_vm_exception_raise", rcx, rdx, r8, r9
+
+Method: System.Void AcquireMainThreadSynchronizationContext()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F35FA0h],0
+	jne short 00000001836E0305h
+	lea rcx,[184D53CB8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F35FA0h],1
+	xor ecx,ecx
+	call 0000000182A874E0h
+	mov rcx,[184D53CB8h]
+	mov rdx,[rcx+0B8h]
+	mov [rdx],rax
+	cmp dword ptr [184F26B80h],0
+	je short 00000001836E0371h
+	mov rax,[184D53CB8h]
+	lea rcx,[184F85C40h]
+	mov r8,[rax+0B8h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001836E0360h
+	mov rax,[184D53CB8h]
+	mov rcx,[rax+0B8h]
+	cmp qword ptr [rcx],0
+	je short 00000001836E038Ah
+	add rsp,28h
+	ret
+	lea rcx,[184D47528h]
+	mov [rsp+20h],rbx
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D53CB0h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rdx,rax
+	xor r8d,r8d
+	mov rcx,rbx
+	call 0000000182A3F950h
+	lea rcx,[184D53CA8h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+	mov rbx,[rsp+20h]
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F35FA0], 0
+	003 JumpIfNotEqual {8}
+	004 LoadAddress rcx, [0x184D53CB8]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 Move [0x184F35FA0], 1
+	008 Move rcx, 0
+	009 Call SynchronizationContext.get_Current, rcx
+	010 Move rcx, typeof(UnityEngine.Android.AndroidApplication)
+	011 Move rdx, [rcx+184]
+	012 Move [rdx], rax
+	013 Compare [0x184F26B80], 0
+	014 JumpIfEqual {36}
+	015 Move rax, typeof(UnityEngine.Android.AndroidApplication)
+	016 LoadAddress rcx, [0x184F85C40]
+	017 Move r8, [rax+184]
+	018 ShiftRight r8, 12
+	019 And r8, r8, 0x1FFFFF
+	020 Move rax, r8
+	021 ShiftRight rax, 6
+	022 And r8, r8, 63
+	023 LoadAddress rdx, [rcx+rax*8]
+	024 Nop 
+	025 Nop 
+	026 Move rax, [rdx]
+	027 Move rcx, rax
+	028 NotImplemented "bts rcx,r8"
+	029 Compare rax, [rdx]
+	030 JumpIfNotEqual {33}
+	031 Move [rdx], rcx
+	032 Goto {34}
+	033 Move rax, [rdx]
+	034 Nop 
+	035 JumpIfNotEqual {26}
+	036 Move rax, typeof(UnityEngine.Android.AndroidApplication)
+	037 Move rcx, [rax+184]
+	038 Compare [rcx], 0
+	039 JumpIfEqual {42}
+	040 ShiftStack 40
+	041 Return 
+	042 LoadAddress rcx, [0x184D47528]
+	043 Move stack:0x20, rbx
+	044 Call 0x1804BA560, rcx, rdx, r8, r9
+	045 Move rcx, rax
+	046 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	047 LoadAddress rcx, [0x184D53CB0]
+	048 Move rbx, rax
+	049 Call 0x1804BA560, rcx, rdx, r8, r9
+	050 Move rdx, rax
+	051 Move r8, 0
+	052 Move rcx, rbx
+	053 Call Exception..ctor, rcx, rdx
+	054 LoadAddress rcx, [0x184D53CA8]
+	055 Call 0x1804BA560, rcx, rdx, r8, r9
+	056 Move rdx, rax
+	057 Move rcx, rbx
+	058 Call 0x1804BA980, rcx, rdx, r8, r9
+	059 Move rbx, stack:0x20
+
+Method: System.Void SetCurrentConfiguration(UnityEngine.Android.AndroidConfiguration config)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	cmp byte ptr [184F35FA1h],0
+	mov rbx,rcx
+	jne short 00000001836E040Ah
+	lea rcx,[184D53CB8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F35FA1h],1
+	mov rax,[184D53CB8h]
+	mov rdx,[rax+0B8h]
+	mov [rdx+8],rbx
+	cmp dword ptr [184F26B80h],0
+	je short 00000001836E0471h
+	mov rax,[184D53CB8h]
+	lea rcx,[184F85C40h]
+	mov r8,[rax+0B8h]
+	add r8,8
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001836E0460h
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare [0x184F35FA1], 0
+	005 Move rbx, rcx
+	006 JumpIfNotEqual {11}
+	007 LoadAddress rcx, [0x184D53CB8]
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 Move [0x184F35FA1], 1
+	011 Move rax, typeof(UnityEngine.Android.AndroidApplication)
+	012 Move rdx, [rax+184]
+	013 Move [rdx+8], rbx
+	014 Compare [0x184F26B80], 0
+	015 JumpIfEqual {38}
+	016 Move rax, typeof(UnityEngine.Android.AndroidApplication)
+	017 LoadAddress rcx, [0x184F85C40]
+	018 Move r8, [rax+184]
+	019 Add r8, r8, 8
+	020 ShiftRight r8, 12
+	021 And r8, r8, 0x1FFFFF
+	022 Move rax, r8
+	023 ShiftRight rax, 6
+	024 And r8, r8, 63
+	025 LoadAddress rdx, [rcx+rax*8]
+	026 Nop 
+	027 Nop 
+	028 Move rax, [rdx]
+	029 Move rcx, rax
+	030 NotImplemented "bts rcx,r8"
+	031 Compare rax, [rdx]
+	032 JumpIfNotEqual {35}
+	033 Move [rdx], rcx
+	034 Goto {36}
+	035 Move rax, [rdx]
+	036 Nop 
+	037 JumpIfNotEqual {28}
+	038 ShiftStack 32
+	039 Move rbx, stack:0x0
+	040 ShiftStack 8
+	041 Return 
+
+Method: UnityEngine.Android.AndroidConfiguration GetCurrentConfiguration()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F35FA2h],0
+	jne short 00000001836E04A5h
+	lea rcx,[184D53CB8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F35FA2h],1
+	mov rax,[184D53CB8h]
+	mov rax,[rax+0B8h]
+	mov rax,[rax+8]
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F35FA2], 0
+	003 JumpIfNotEqual {8}
+	004 LoadAddress rcx, [0x184D53CB8]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 Move [0x184F35FA2], 1
+	008 Move rax, typeof(UnityEngine.Android.AndroidApplication)
+	009 Move rax, [rax+184]
+	010 Move rax, [rax+8]
+	011 ShiftStack 40
+	012 Return rax
+
+Method: System.Void DispatchConfigurationChanged(System.Boolean notifySubscribers)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	cmp byte ptr [184F35FA3h],0
+	movzx ebx,cl
+	jne short 00000001836E04EAh
+	lea rcx,[184D53CB8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F35FA3h],1
+	test bl,bl
+	je short 00000001836E051Dh
+	mov rdx,[184D53CB8h]
+	mov rax,[rdx+0B8h]
+	mov rcx,[rax+10h]
+	test rcx,rcx
+	je short 00000001836E051Dh
+	mov rdx,[rax+8]
+	mov rax,[rcx+18h]
+	mov r8,[rcx+28h]
+	mov rcx,[rcx+40h]
+	add rsp,20h
+	pop rbx
+	jmp rax
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare [0x184F35FA3], 0
+	005 Move rbx, rcx
+	006 JumpIfNotEqual {11}
+	007 LoadAddress rcx, [0x184D53CB8]
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 Move [0x184F35FA3], 1
+	011 Compare rbx, 0
+	012 JumpIfEqual {26}
+	013 Move rdx, typeof(UnityEngine.Android.AndroidApplication)
+	014 Move rax, [rdx+184]
+	015 Move rcx, [rax+16]
+	016 Compare rcx, 0
+	017 JumpIfEqual {26}
+	018 Move rdx, [rax+8]
+	019 Move rax, [rcx+24]
+	020 Move r8, [rcx+40]
+	021 Move rcx, [rcx+64]
+	022 ShiftStack 32
+	023 Move rbx, stack:0x0
+	024 ShiftStack 8
+	025 CallNoReturn rax
+	026 ShiftStack 32
+	027 Move rbx, stack:0x0
+	028 ShiftStack 8
+	029 Return 
+

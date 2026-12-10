@@ -1,0 +1,93 @@
+Type: Core.Attributes.TableAttribute+ColumnAttribute
+
+Method: System.Boolean get_Ignore()
+
+Disassembly:
+	movzx eax,byte ptr [rcx+18h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+24]
+	002 Return rax
+
+Method: System.Single get_Size()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+1Ch]
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+28]
+	002 Return xmm0
+
+Method: System.String get_Title()
+
+Disassembly:
+	mov rax,[rcx+20h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+32]
+	002 Return rax
+
+Method: System.Void .ctor(System.String a_title = , System.Single a_size = 0, System.Boolean a_ignore = False)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r8,rcx
+	mov byte ptr [rcx+10h],0
+	mov [rcx+20h],rdx
+	je short 000000018064239Eh
+	lea r10,[rcx+20h]
+	shr r10,0Ch
+	lea r11,[184F85C40h]
+	and r10d,1FFFFFh
+	mov edx,r10d
+	shr rdx,6
+	and r10d,3Fh
+	prefetchw [r11+rdx*8]
+	nop word ptr [rax+rax]
+	mov rax,[r11+rdx*8]
+	mov rcx,rax
+	bts rcx,r10
+	lock cmpxchg [r11+rdx*8],rcx
+	jne short 0000000180642380h
+	movss dword ptr [r8+1Ch],xmm2
+	mov [r8+18h],r9b
+	ret
+	movss dword ptr [rcx+1Ch],xmm2
+	mov [rcx+18h],r9b
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r8, rcx
+	003 Move [rcx+16], 0
+	004 Move [rcx+32], rdx
+	005 JumpIfEqual {28}
+	006 LoadAddress r10, [rcx+32]
+	007 ShiftRight r10, 12
+	008 LoadAddress r11, [0x184F85C40]
+	009 And r10, r10, 0x1FFFFF
+	010 Move rdx, r10
+	011 ShiftRight rdx, 6
+	012 And r10, r10, 63
+	013 Nop 
+	014 Nop 
+	015 Move rax, [r11+rdx*8]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r10"
+	018 Compare rax, [r11+rdx*8]
+	019 JumpIfNotEqual {22}
+	020 Move [r11+rdx*8], rcx
+	021 Goto {23}
+	022 Move rax, [r11+rdx*8]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Move [r8+28], xmm2
+	026 Move [r8+24], r9
+	027 Return 
+	028 Move [rcx+28], xmm2
+	029 Move [rcx+24], r9
+	030 Return 
+

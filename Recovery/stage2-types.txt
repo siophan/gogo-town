@@ -1,0 +1,322 @@
+TYPE Core.UI.UICanvas : UnityEngine.MonoBehaviour
+ FIELD UnityEngine.RectTransform Core.UI.UICanvas::Container
+ FIELD UnityEngine.UI.RectMask2D Core.UI.UICanvas::RectMask
+ METHOD System.Void Core.UI.UICanvas::.ctor()
+  IL_0000: ldarg.0
+  IL_0001: call System.Void UnityEngine.MonoBehaviour::.ctor()
+  IL_0006: ret
+TYPE Core.UI.UILayer : System.Object
+ FIELD Core.UI.UILayerDef Core.UI.UILayer::Def
+ FIELD UnityEngine.RectTransform Core.UI.UILayer::Transform
+ FIELD Core.UI.UIMenuController Core.UI.UILayer::LayerMenuInstance
+ FIELD System.Boolean Core.UI.UILayer::HasLayerMenu
+ FIELD Core.UI.UIStack Core.UI.UILayer::Stack
+ FIELD System.Collections.Generic.List`1<Core.UI.UIMenuController> Core.UI.UILayer::Menus
+ FIELD System.Collections.Generic.List`1<Core.UI.UIMenuController> Core.UI.UILayer::PooledMenus
+ METHOD System.Void Core.UI.UILayer::.ctor(Core.UI.UIStack,Core.UI.UILayerDef,UnityEngine.RectTransform)
+  IL_0000: ldarg.0
+  IL_0001: call System.Void System.Object::.ctor()
+  IL_0006: ret
+ METHOD System.Boolean Core.UI.UILayer::IsTransitioning()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD T Core.UI.UILayer::Instantiate(T)
+  IL_0000: ldloca.s V_0
+  IL_0002: initobj T
+  IL_0008: ldloc.0
+  IL_0009: ret
+ METHOD System.Void Core.UI.UILayer::OnHideForScreenshot(System.Boolean)
+  IL_0000: ret
+ METHOD System.Boolean Core.UI.UILayer::GetFirstLoadedMenuOfType(System.Type,Core.UI.UIMenuController,Core.UI.UIMenuController&,System.Boolean)
+  IL_0000: ldarg.3
+  IL_0001: ldnull
+  IL_0002: stind.ref
+  IL_0003: ldc.i4.0
+  IL_0004: ret
+ METHOD System.Boolean Core.UI.UILayer::TryGetMenu(System.Type,System.Collections.Generic.List`1<Core.UI.UIMenuController>,Core.UI.UIMenuController&,System.Boolean)
+  IL_0000: ldarg.3
+  IL_0001: ldnull
+  IL_0002: stind.ref
+  IL_0003: ldc.i4.0
+  IL_0004: ret
+ METHOD System.Void Core.UI.UILayer::AddToLayer(Core.UI.UIMenuController)
+  IL_0000: ret
+ METHOD System.Void Core.UI.UILayer::RemoveFromLayer(Core.UI.UIMenuController,System.Boolean&)
+  IL_0000: ldarg.2
+  IL_0001: initobj System.Boolean
+  IL_0007: ret
+ METHOD System.Void Core.UI.UILayer::DoUpdate(System.Single)
+  IL_0000: ret
+TYPE Core.UI.UIStack : System.Object
+ FIELD System.Boolean Core.UI.UIStack::m_hasDeferredCloses
+ FIELD System.Collections.Generic.List`1<Core.UI.UIMenuController> Core.UI.UIStack::m_deferredClose
+ FIELD Core.Input.Wrapper.ELocalPlayerId Core.UI.UIStack::m_ownerId
+ FIELD Core.Common.StateHandler/HandleId Core.UI.UIStack::m_timeHandle
+ FIELD System.Boolean Core.UI.UIStack::m_closedThisFrame
+ FIELD Core.UI.UIMenuController Core.UI.UIStack::m_focusMenu
+ FIELD UnityEngine.Canvas Core.UI.UIStack::m_canvas
+ FIELD System.Collections.Generic.List`1<Core.UI.UILayer> Core.UI.UIStack::m_layers
+ FIELD UnityEngine.RectTransform Core.UI.UIStack::m_container
+ FIELD UnityEngine.UI.RectMask2D Core.UI.UIStack::m_rectMask2D
+ FIELD System.Boolean Core.UI.UIStack::m_isShared
+ FIELD Core.UI.Transitions.TransitionManager Core.UI.UIStack::<Transitions>k__BackingField
+ FIELD UnityEngine.UI.CanvasScaler Core.UI.UIStack::m_scaler
+ FIELD System.Boolean Core.UI.UIStack::m_hiddenScreenshot
+ FIELD System.Boolean Core.UI.UIStack::m_hiddenDebug
+ FIELD System.Collections.Generic.List`1<Core.UI.UIMenuController> Core.UI.UIStack::m_activeViewCache
+ FIELD System.Collections.Generic.List`1<Core.UI.UIMenuController> Core.UI.UIStack::m_oldViewCache
+ FIELD System.Collections.Generic.List`1<Core.UI.UIMenuController> Core.UI.UIStack::m_newViewCache
+ METHOD UnityEngine.Canvas Core.UI.UIStack::get_RootCanvas()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD Core.UI.Transitions.TransitionManager Core.UI.UIStack::get_Transitions()
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldfld Core.UI.Transitions.TransitionManager Core.UI.UIStack::<Transitions>k__BackingField
+  IL_0006: ret
+ METHOD System.Collections.Generic.List`1<Core.UI.UILayer> Core.UI.UIStack::get_Layers()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD Core.Input.Wrapper.ELocalPlayerId Core.UI.UIStack::get_OwnerId()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD UnityEngine.RectTransform Core.UI.UIStack::get_Container()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD UnityEngine.UI.CanvasScaler Core.UI.UIStack::get_Scaler()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Boolean Core.UI.UIStack::get_CanPause()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.UI.UIStack::get_HasMouseInteraction()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Void Core.UI.UIStack::.ctor(Core.Input.Wrapper.ELocalPlayerId,UnityEngine.Canvas,System.Boolean)
+  IL_0000: ldarg.0
+  IL_0001: call System.Void System.Object::.ctor()
+  IL_0006: ret
+ METHOD System.Void Core.UI.UIStack::SetRectMaskState(System.Boolean)
+  IL_0000: ret
+ METHOD System.Void Core.UI.UIStack::Dispose()
+  IL_0000: ret
+ METHOD System.Void Core.UI.UIStack::OnGameExit(System.Boolean)
+  IL_0000: ret
+ METHOD System.Boolean Core.UI.UIStack::get_IsDebugUIHidden()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Void Core.UI.UIStack::HideScreenshotUI(System.Boolean,System.Boolean)
+  IL_0000: ret
+ METHOD System.Void Core.UI.UIStack::HideDebugUI(System.Boolean,System.Boolean)
+  IL_0000: ret
+ METHOD System.Void Core.UI.UIStack::UpdateHideState(System.Boolean)
+  IL_0000: ret
+ METHOD System.Void Core.UI.UIStack::InitLayers()
+  IL_0000: ret
+ METHOD Core.UI.UILayer Core.UI.UIStack::GetLayer(Core.UI.UILayerDef)
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Void Core.UI.UIStack::DoUpdate(System.Single)
+  IL_0000: ret
+ METHOD System.Void Core.UI.UIStack::DoLateUpdate(System.Single)
+  IL_0000: ret
+ METHOD System.Void Core.UI.UIStack::TryOpenLayerMenu(Core.UI.UILayer)
+  IL_0000: ret
+ METHOD Core.UI.UIMenuController Core.UI.UIStack::Open(System.Type,Core.UI.UIMenuController/Delegate)
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD T Core.UI.UIStack::Open(Core.UI.UIMenuController/Delegate)
+  IL_0000: ldloca.s V_0
+  IL_0002: initobj T
+  IL_0008: ldloc.0
+  IL_0009: ret
+ METHOD System.Boolean Core.UI.UIStack::IsMenuActive(System.Type,System.Boolean)
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.UI.UIStack::IsMenuActive(System.Type,System.Int32,System.Boolean)
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD Core.UI.UIMenuController Core.UI.UIStack::GetTopInstance(System.Type)
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD T Core.UI.UIStack::GetTopInstance()
+  IL_0000: ldloca.s V_0
+  IL_0002: initobj T
+  IL_0008: ldloc.0
+  IL_0009: ret
+ METHOD System.Void Core.UI.UIStack::CloseTopInstance()
+  IL_0000: ret
+ METHOD System.Void Core.UI.UIStack::CloseTopInstance(System.Type)
+  IL_0000: ret
+ METHOD System.Void Core.UI.UIStack::CloseMenusForCinematic()
+  IL_0000: ret
+ METHOD System.Boolean Core.UI.UIStack::HasOpenCinematicLayers()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Void Core.UI.UIStack::CloseMenuInternal(Core.UI.UILayer,Core.UI.UIMenuController)
+  IL_0000: ret
+ METHOD System.Void Core.UI.UIStack::DeferredClose(Core.UI.UIMenuController)
+  IL_0000: ret
+ METHOD System.Void Core.UI.UIStack::Close(Core.UI.UIMenuController)
+  IL_0000: ret
+ METHOD System.Boolean Core.UI.UIStack::CloseAll(Core.UI.UILayer,System.Boolean)
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Void Core.UI.UIStack::RecalculateVisibility()
+  IL_0000: ret
+ METHOD Core.UI.UIMenuController Core.UI.UIStack::GetCurrentFocus()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Void Core.UI.UIStack::GetMenus(System.Collections.Generic.List`1<Core.UI.UIMenuController>&)
+  IL_0000: ret
+ METHOD System.Void Core.UI.UIStack::GetMenusForLayer(System.Int32,System.Collections.Generic.List`1<Core.UI.UIMenuController>&)
+  IL_0000: ret
+ METHOD System.Void Core.UI.UIStack::GetAlwaysActiveMenusForLayer(System.Int32,System.Collections.Generic.List`1<Core.UI.UIMenuController>&)
+  IL_0000: ret
+ METHOD Core.UI.UIMenuController Core.UI.UIStack::GetOrCreateMenu(System.Type)
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD Core.UI.UIMenuController Core.UI.UIStack::GetFirstChild(Core.UI.UILayerDef)
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Boolean Core.UI.UIStack::HasFocus(Core.UI.UIMenuController)
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Void Core.UI.UIStack::OnStateChange(Core.States.IState)
+  IL_0000: ret
+TYPE Core.UI.Menus.Splash.SplashScreenData : Core.Common.ScriptableObjectWithGUID
+ FIELD Core.Localization.Components.LocalizedTextComponent Core.UI.Menus.Splash.SplashScreenData::SplashLabelPrefab
+ FIELD Core.UI.Menus.Splash.UILoadSpinner Core.UI.Menus.Splash.SplashScreenData::LoadSpinner
+ FIELD UnityEngine.Material Core.UI.Menus.Splash.SplashScreenData::TransitionMaterial
+ FIELD UnityEngine.Material Core.UI.Menus.Splash.SplashScreenData::SplashscreenBackgroundMaterial
+ FIELD UnityEngine.Sprite Core.UI.Menus.Splash.SplashScreenData::SplashscreenBackgroundSprite
+ FIELD Core.UI.Menus.Splash.SplashScreenData/SplashMember[] Core.UI.Menus.Splash.SplashScreenData::SplashMembers
+ FIELD Core.UI.Menus.Splash.SplashScreenData/TextMember[] Core.UI.Menus.Splash.SplashScreenData::TextMembers
+ FIELD System.Single Core.UI.Menus.Splash.SplashScreenData::PauseBetweenScreens
+ METHOD System.Void Core.UI.Menus.Splash.SplashScreenData::.ctor()
+  IL_0000: ldarg.0
+  IL_0001: call System.Void Core.Common.ScriptableObjectWithGUID::.ctor()
+  IL_0006: ret
+TYPE Core.UI.Menus.Splash.SplashScreenData/ISplashMember : 
+ METHOD UnityEngine.GameObject Core.UI.Menus.Splash.SplashScreenData/ISplashMember::get_SplashObject()
+ METHOD System.Single Core.UI.Menus.Splash.SplashScreenData/ISplashMember::get_FadeInTime()
+ METHOD System.Single Core.UI.Menus.Splash.SplashScreenData/ISplashMember::get_HoldTime()
+ METHOD System.Single Core.UI.Menus.Splash.SplashScreenData/ISplashMember::get_FadeOutTime()
+ METHOD System.Boolean Core.UI.Menus.Splash.SplashScreenData/ISplashMember::get_CanSkip()
+ METHOD System.Boolean Core.UI.Menus.Splash.SplashScreenData/ISplashMember::get_WaitForLoad()
+ METHOD System.Boolean Core.UI.Menus.Splash.SplashScreenData/ISplashMember::get_IsObjectBased()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Void Core.UI.Menus.Splash.SplashScreenData/ISplashMember::Set(Core.UI.Menus.Splash.UISplashScreen)
+TYPE Core.UI.Menus.Splash.SplashScreenData/SplashMember : System.ValueType
+ FIELD UnityEngine.Sprite Core.UI.Menus.Splash.SplashScreenData/SplashMember::SplashImage
+ FIELD UnityEngine.GameObject Core.UI.Menus.Splash.SplashScreenData/SplashMember::m_splashObject
+ FIELD System.Single Core.UI.Menus.Splash.SplashScreenData/SplashMember::m_fadeInTime
+ FIELD System.Single Core.UI.Menus.Splash.SplashScreenData/SplashMember::m_holdTime
+ FIELD System.Single Core.UI.Menus.Splash.SplashScreenData/SplashMember::m_fadeOutTime
+ FIELD System.Boolean Core.UI.Menus.Splash.SplashScreenData/SplashMember::m_canSkip
+ FIELD System.Boolean Core.UI.Menus.Splash.SplashScreenData/SplashMember::m_waitForLoad
+ METHOD UnityEngine.GameObject Core.UI.Menus.Splash.SplashScreenData/SplashMember::get_SplashObject()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Single Core.UI.Menus.Splash.SplashScreenData/SplashMember::get_FadeInTime()
+  IL_0000: ldc.r4 0
+  IL_0005: ret
+ METHOD System.Single Core.UI.Menus.Splash.SplashScreenData/SplashMember::get_HoldTime()
+  IL_0000: ldc.r4 0
+  IL_0005: ret
+ METHOD System.Single Core.UI.Menus.Splash.SplashScreenData/SplashMember::get_FadeOutTime()
+  IL_0000: ldc.r4 0
+  IL_0005: ret
+ METHOD System.Boolean Core.UI.Menus.Splash.SplashScreenData/SplashMember::get_CanSkip()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.UI.Menus.Splash.SplashScreenData/SplashMember::get_WaitForLoad()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Void Core.UI.Menus.Splash.SplashScreenData/SplashMember::Set(Core.UI.Menus.Splash.UISplashScreen)
+  IL_0000: ret
+TYPE Core.UI.Menus.Splash.SplashScreenData/TextMember : System.ValueType
+ FIELD Core.Localization.LocalizedString Core.UI.Menus.Splash.SplashScreenData/TextMember::m_text
+ FIELD System.Single Core.UI.Menus.Splash.SplashScreenData/TextMember::m_fadeInTime
+ FIELD System.Single Core.UI.Menus.Splash.SplashScreenData/TextMember::m_holdTime
+ FIELD System.Single Core.UI.Menus.Splash.SplashScreenData/TextMember::m_fadeOutTime
+ FIELD System.Boolean Core.UI.Menus.Splash.SplashScreenData/TextMember::m_canSkip
+ FIELD System.Boolean Core.UI.Menus.Splash.SplashScreenData/TextMember::m_waitForLoad
+ METHOD UnityEngine.GameObject Core.UI.Menus.Splash.SplashScreenData/TextMember::get_SplashObject()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Single Core.UI.Menus.Splash.SplashScreenData/TextMember::get_FadeInTime()
+  IL_0000: ldc.r4 0
+  IL_0005: ret
+ METHOD System.Single Core.UI.Menus.Splash.SplashScreenData/TextMember::get_HoldTime()
+  IL_0000: ldc.r4 0
+  IL_0005: ret
+ METHOD System.Single Core.UI.Menus.Splash.SplashScreenData/TextMember::get_FadeOutTime()
+  IL_0000: ldc.r4 0
+  IL_0005: ret
+ METHOD System.Boolean Core.UI.Menus.Splash.SplashScreenData/TextMember::get_CanSkip()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.UI.Menus.Splash.SplashScreenData/TextMember::get_WaitForLoad()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Void Core.UI.Menus.Splash.SplashScreenData/TextMember::Set(Core.UI.Menus.Splash.UISplashScreen)
+  IL_0000: ret
+TYPE Core.SKUData.SKUDataSetup : Core.Common.ScriptableObjectWithGUID
+ FIELD System.Boolean Core.SKUData.SKUDataSetup::IsDefault
+ FIELD Core.Level.GameModeData Core.SKUData.SKUDataSetup::AvailableGameModes
+ FIELD AppTypeEnum Core.SKUData.SKUDataSetup::AppType
+ FIELD Core.Common.OverrideValue`1<System.String> Core.SKUData.SKUDataSetup::SaveExtension
+ FIELD System.Collections.Generic.List`1<UnityEngine.SystemLanguage> Core.SKUData.SKUDataSetup::RestrictedLanguageSet
+ FIELD System.Boolean Core.SKUData.SKUDataSetup::DisableSaves
+ FIELD System.Boolean Core.SKUData.SKUDataSetup::DisableSignInSplash
+ FIELD System.Boolean Core.SKUData.SKUDataSetup::DisableStuffToDoList
+ FIELD System.Boolean Core.SKUData.SKUDataSetup::DisableAchievements
+ FIELD System.Boolean Core.SKUData.SKUDataSetup::EnableFeedback
+ FIELD System.Boolean Core.SKUData.SKUDataSetup::ShowExitSplash
+ FIELD System.Boolean Core.SKUData.SKUDataSetup::ShowDataCollection
+ FIELD System.Boolean Core.SKUData.SKUDataSetup::ShowWishlist
+ FIELD System.Boolean Core.SKUData.SKUDataSetup::ShowSocials
+ FIELD System.Boolean Core.SKUData.SKUDataSetup::ShowCredits
+ FIELD System.Boolean Core.SKUData.SKUDataSetup::m_supportsMultiplayer
+ FIELD System.String Core.SKUData.SKUDataSetup::SUBSCRIBED_KEY
+ METHOD System.Boolean Core.SKUData.SKUDataSetup::IsAppType(AppTypeEnum)
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.SKUData.SKUDataSetup::get_IsFeedbackEnabled()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.SKUData.SKUDataSetup::get_SupportsMultiplayer()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.SKUData.SKUDataSetup::get_ShouldShowWishlist()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.SKUData.SKUDataSetup::get_HasTutorial()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.SKUData.SKUDataSetup::get_ShouldShowSocials()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.SKUData.SKUDataSetup::get_ShouldShowCredits()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.SKUData.SKUDataSetup::get_DisplayExitSplash()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.SKUData.SKUDataSetup::get_HasSubscribedToNewsletter()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Void Core.SKUData.SKUDataSetup::MarkAsSubscribed()
+  IL_0000: ret
+ METHOD Core.SKUData.SKUDataSetup Core.SKUData.SKUDataSetup::GetSKU()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD Core.SKUData.SKUDataSetup Core.SKUData.SKUDataSetup::GetStartingSKUFromCommandLine(System.Collections.Generic.List`1<Core.SKUData.SKUDataSetup>)
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Void Core.SKUData.SKUDataSetup::.ctor()
+  IL_0000: ldarg.0
+  IL_0001: call System.Void Core.Common.ScriptableObjectWithGUID::.ctor()
+  IL_0006: ret

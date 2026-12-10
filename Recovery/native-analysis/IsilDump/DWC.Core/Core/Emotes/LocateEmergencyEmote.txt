@@ -1,0 +1,188 @@
+Type: Core.Emotes.LocateEmergencyEmote
+
+Method: UnityEngine.AddressableAssets.AssetReferenceSprite GetSpriteRef()
+
+Disassembly:
+	mov rax,[rcx+30h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+48]
+	002 Return rax
+
+Method: Core.Localization.LocalizedString get_DisplayName()
+
+Disassembly:
+	movups xmm0,[rdx+40h]
+	mov rax,rcx
+	movsd xmm1,qword ptr [rdx+50h]
+	movups [rcx],xmm0
+	movsd qword ptr [rcx+10h],xmm1
+	ret
+
+ISIL:
+	001 Move xmm0, [rdx+64]
+	002 Move rax, rcx
+	003 Move xmm1, [rdx+80]
+	004 Move [rcx], xmm0
+	005 Move [rcx+16], xmm1
+	006 Return rax
+
+Method: UnityEngine.Sprite get_FeelingsSprite()
+
+Disassembly:
+	mov rax,[rcx+38h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+56]
+	002 Return rax
+
+Method: System.String get_ChatMessage()
+
+Disassembly:
+	mov rax,[rcx+58h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+88]
+	002 Return rax
+
+Method: System.Void Trigger(System.Int32 a_agent)
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F29A1Eh],0
+	jne short 0000000180BC29C5h
+	lea rcx,[184D280C0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F29A1Eh],1
+	mov rax,[184D280C0h]
+	cmp dword ptr [rax+0E4h],0
+	jne short 0000000180BC29E4h
+	mov rcx,rax
+	call 00000001804C1100h
+	mov rax,[184D280C0h]
+	mov rax,[rax+0B8h]
+	mov rcx,[rax+0C8h]
+	test rcx,rcx
+	je short 0000000180BC2A02h
+	xor edx,edx
+	add rsp,28h
+	jmp near ptr 0000000180B8EE80h
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F29A1E], 0
+	003 JumpIfNotEqual {8}
+	004 LoadAddress rcx, [0x184D280C0]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 Move [0x184F29A1E], 1
+	008 Move rax, typeof(Core.Events.GlobalEvents)
+	009 Compare [rax+228], 0
+	010 JumpIfNotEqual {14}
+	011 Move rcx, rax
+	012 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	013 Move rax, typeof(Core.Events.GlobalEvents)
+	014 Move rax, [rax+184]
+	015 Move rcx, [rax+200]
+	016 Compare rcx, 0
+	017 JumpIfEqual {22}
+	018 Move rdx, 0
+	019 ShiftStack 40
+	020 Call Callback.Invoke, rcx, rdx
+	021 Return 
+	022 ShiftStack 40
+	023 Return 
+
+Method: System.Boolean CanPerform(System.Int32 a_agent)
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F29A1Fh],0
+	jne short 0000000180BC2A46h
+	lea rcx,[184D61148h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D55F10h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F29A1Fh],1
+	mov rax,[184D55F10h]
+	mov rax,[rax+20h]
+	test byte ptr [rax+135h],1
+	jne short 0000000180BC2A62h
+	mov rcx,rax
+	call 00000001804B7750h
+	mov rax,[rax+0C0h]
+	mov rax,[rax+10h]
+	test byte ptr [rax+135h],1
+	jne short 0000000180BC2A7Eh
+	mov rcx,rax
+	call 00000001804B7750h
+	mov rax,[rax+0B8h]
+	mov rax,[rax]
+	test rax,rax
+	je short 0000000180BC2AAAh
+	mov rax,[rax+80h]
+	lock or dword ptr [rsp],0
+	test rax,rax
+	je short 0000000180BC2AAAh
+	cmp dword ptr [rax+20h],0
+	setg al
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F29A1F], 0
+	003 JumpIfNotEqual {11}
+	004 LoadAddress rcx, [0x184D61148]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 LoadAddress rcx, [0x184D55F10]
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 Move [0x184F29A1F], 1
+	011 Move rax, [0x184D55F10]
+	012 Move rax, [rax+32]
+	013 Compare [rax+309], 1
+	014 JumpIfNotEqual {17}
+	015 Move rcx, rax
+	016 Call 0x1804B7750, rcx, rdx, r8, r9
+	017 Move rax, [rax+192]
+	018 Move rax, [rax+16]
+	019 Compare [rax+309], 1
+	020 JumpIfNotEqual {23}
+	021 Move rcx, rax
+	022 Call 0x1804B7750, rcx, rdx, r8, r9
+	023 Move rax, [rax+184]
+	024 Move rax, [rax]
+	025 Compare rax, 0
+	026 JumpIfEqual {35}
+	027 Move rax, [rax+128]
+	028 Or stack:0x0, stack:0x0, 0
+	029 Compare rax, 0
+	030 JumpIfEqual {35}
+	031 Compare [rax+32], 0
+	032 NotImplemented "setg al"
+	033 ShiftStack 40
+	034 Return rax
+	035 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	xor edx,edx
+	jmp near ptr 00000001837BEC10h
+
+ISIL:
+	001 Move rdx, 0
+	002 Call ScriptableObject..ctor, rcx, rdx
+	003 Return 
+

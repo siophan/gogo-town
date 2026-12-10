@@ -1,0 +1,83 @@
+Type: Mono.Runtime
+
+Method: System.Void .cctor()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F2FEB9h],0
+	jne short 00000001827DFBE6h
+	lea rcx,[184D4E980h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184CFE708h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F2FEB9h],1
+	mov rcx,[184D4E980h]
+	call 000000018050C220h
+	mov rcx,[184CFE708h]
+	mov rdx,[rcx+0B8h]
+	mov [rdx],rax
+	cmp dword ptr [184F26B80h],0
+	je short 00000001827DFC51h
+	mov rax,[184CFE708h]
+	lea rcx,[184F85C40h]
+	mov r8,[rax+0B8h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	xchg ax,ax
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001827DFC40h
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F2FEB9], 0
+	003 JumpIfNotEqual {11}
+	004 LoadAddress rcx, [0x184D4E980]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 LoadAddress rcx, [0x184CFE708]
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 Move [0x184F2FEB9], 1
+	011 Move rcx, typeof(System.Object)
+	012 Call 0x18050C220, rcx, rdx, r8, r9
+	013 Move rcx, typeof(Mono.Runtime)
+	014 Move rdx, [rcx+184]
+	015 Move [rdx], rax
+	016 Compare [0x184F26B80], 0
+	017 JumpIfEqual {39}
+	018 Move rax, typeof(Mono.Runtime)
+	019 LoadAddress rcx, [0x184F85C40]
+	020 Move r8, [rax+184]
+	021 ShiftRight r8, 12
+	022 And r8, r8, 0x1FFFFF
+	023 Move rax, r8
+	024 ShiftRight rax, 6
+	025 And r8, r8, 63
+	026 LoadAddress rdx, [rcx+rax*8]
+	027 Nop 
+	028 Nop 
+	029 Move rax, [rdx]
+	030 Move rcx, rax
+	031 NotImplemented "bts rcx,r8"
+	032 Compare rax, [rdx]
+	033 JumpIfNotEqual {36}
+	034 Move [rdx], rcx
+	035 Goto {37}
+	036 Move rax, [rdx]
+	037 Nop 
+	038 JumpIfNotEqual {29}
+	039 ShiftStack 40
+	040 Return 
+

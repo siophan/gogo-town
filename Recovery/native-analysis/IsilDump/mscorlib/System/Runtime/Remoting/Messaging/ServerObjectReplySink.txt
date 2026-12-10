@@ -1,0 +1,204 @@
+Type: System.Runtime.Remoting.Messaging.ServerObjectReplySink
+
+Method: System.Void .ctor(System.Runtime.Remoting.ServerIdentity identity, System.Runtime.Remoting.Messaging.IMessageSink replySink)
+
+Disassembly:
+	mov eax,[184F26B80h]
+	lea r11,[184F3F960h]
+	mov [rcx+10h],r8
+	mov r10,rdx
+	mov r9,rcx
+	test eax,eax
+	je short 000000018289A18Fh
+	lea r8,[rcx+10h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[r11+rax*8]
+	prefetchw [rdx+462E0h]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 000000018289A170h
+	mov eax,[184F26B80h]
+	mov [r9+18h],r10
+	test eax,eax
+	je short 000000018289A1D9h
+	lea r8,[r9+18h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[r11+rax*8]
+	prefetchw [rdx+462E0h]
+	nop dword ptr [rax]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 000000018289A1C0h
+	ret
+
+ISIL:
+	001 Move rax, [0x184F26B80]
+	002 LoadAddress r11, [0x184F3F960]
+	003 Move [rcx+16], r8
+	004 Move r10, rdx
+	005 Move r9, rcx
+	006 Compare rax, 0
+	007 JumpIfEqual {27}
+	008 LoadAddress r8, [rcx+16]
+	009 ShiftRight r8, 12
+	010 And r8, r8, 0x1FFFFF
+	011 Move rax, r8
+	012 ShiftRight rax, 6
+	013 And r8, r8, 63
+	014 LoadAddress rdx, [r11+rax*8]
+	015 Nop 
+	016 Move rax, [rdx+0x462E0]
+	017 Move rcx, rax
+	018 NotImplemented "bts rcx,r8"
+	019 Compare rax, [rdx+0x462E0]
+	020 JumpIfNotEqual {23}
+	021 Move [rdx+0x462E0], rcx
+	022 Goto {24}
+	023 Move rax, [rdx+0x462E0]
+	024 Nop 
+	025 JumpIfNotEqual {16}
+	026 Move rax, [0x184F26B80]
+	027 Move [r9+24], r10
+	028 Compare rax, 0
+	029 JumpIfEqual {49}
+	030 LoadAddress r8, [r9+24]
+	031 ShiftRight r8, 12
+	032 And r8, r8, 0x1FFFFF
+	033 Move rax, r8
+	034 ShiftRight rax, 6
+	035 And r8, r8, 63
+	036 LoadAddress rdx, [r11+rax*8]
+	037 Nop 
+	038 Nop 
+	039 Move rax, [rdx+0x462E0]
+	040 Move rcx, rax
+	041 NotImplemented "bts rcx,r8"
+	042 Compare rax, [rdx+0x462E0]
+	043 JumpIfNotEqual {46}
+	044 Move [rdx+0x462E0], rcx
+	045 Goto {47}
+	046 Move rax, [rdx+0x462E0]
+	047 Nop 
+	048 JumpIfNotEqual {39}
+	049 Return 
+
+Method: System.Runtime.Remoting.Messaging.IMessage SyncProcessMessage(System.Runtime.Remoting.Messaging.IMessage msg)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,30h
+	cmp byte ptr [184F30363h],0
+	mov rdi,rdx
+	mov rbx,rcx
+	jne short 00000001828B0A81h
+	lea rcx,[184D07AE8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F30363h],1
+	mov rcx,[rbx+18h]
+	test rcx,rcx
+	je short 00000001828B0AC9h
+	mov qword ptr [rsp+28h],0
+	mov r9b,1
+	mov r8,rdi
+	mov byte ptr [rsp+20h],1
+	xor edx,edx
+	call 0000000182877B60h
+	mov r8,[rbx+10h]
+	test r8,r8
+	je short 00000001828B0AC9h
+	mov rdx,[184D07AE8h]
+	xor ecx,ecx
+	mov r9,rdi
+	mov rbx,[rsp+40h]
+	add rsp,30h
+	pop rdi
+	jmp near ptr 0000000180004FE0h
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -48
+	005 Compare [0x184F30363], 0
+	006 Move rdi, rdx
+	007 Move rbx, rcx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184D07AE8]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F30363], 1
+	013 Move rcx, [rbx+24]
+	014 Compare rcx, 0
+	015 JumpIfEqual {34}
+	016 Move stack:0x28, 0
+	017 Move r9, 1
+	018 Move r8, rdi
+	019 Move stack:0x20, 1
+	020 Move rdx, 0
+	021 Call Identity.NotifyServerDynamicSinks, rcx, rdx, r8, r9, stack:0x0
+	022 Move r8, [rbx+16]
+	023 Compare r8, 0
+	024 JumpIfEqual {34}
+	025 Move rdx, typeof(System.Runtime.Remoting.Messaging.IMessageSink)
+	026 Move rcx, 0
+	027 Move r9, rdi
+	028 Move rbx, stack:0x40
+	029 ShiftStack 48
+	030 Move rdi, stack:0x0
+	031 ShiftStack 8
+	032 Call 0x180004FE0, rcx, rdx, r8, r9
+	033 Return rax
+	034 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Runtime.Remoting.Messaging.IMessageCtrl AsyncProcessMessage(System.Runtime.Remoting.Messaging.IMessage msg, System.Runtime.Remoting.Messaging.IMessageSink replySink)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	lea rcx,[184D47760h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	xor edx,edx
+	mov rcx,rax
+	mov rbx,rax
+	call 00000001829FFE30h
+	lea rcx,[184D0A4E8h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 LoadAddress rcx, [0x184D47760]
+	005 Call 0x1804BA560, rcx, rdx, r8, r9
+	006 Move rcx, rax
+	007 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	008 Move rdx, 0
+	009 Move rcx, rax
+	010 Move rbx, rax
+	011 Call NotSupportedException..ctor, rcx, rdx
+	012 LoadAddress rcx, [0x184D0A4E8]
+	013 Call 0x1804BA560, rcx, rdx, r8, r9
+	014 Move rdx, rax
+	015 Move rcx, rbx
+	016 Call 0x1804BA980, rcx, rdx, r8, r9
+

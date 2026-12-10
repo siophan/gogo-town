@@ -1,0 +1,71 @@
+Type: UnityEngine.UIElements.CustomBinding
+
+Method: UnityEngine.UIElements.BindingResult Update(in UnityEngine.UIElements.BindingContext context)
+
+Disassembly:
+	sub rsp,18h
+	xor eax,eax
+	xorps xmm0,xmm0
+	cmp [184F26B80h],eax
+	mov r9,rcx
+	movups [rcx],xmm0
+	mov [rsp],rax
+	mov [rsp+8],rax
+	je short 000000018396E041h
+	lea r8,[rsp+8]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 000000018396E030h
+	movups xmm0,[rsp]
+	movups [r9],xmm0
+	mov rax,r9
+	add rsp,18h
+	ret
+
+ISIL:
+	001 ShiftStack -24
+	002 Move rax, 0
+	003 Move xmm0, 0
+	004 Compare [0x184F26B80], rax
+	005 Move r9, rcx
+	006 Move [rcx], xmm0
+	007 Move stack:0x0, rax
+	008 Move stack:0x8, rax
+	009 JumpIfEqual {30}
+	010 LoadAddress r8, stack:0x8
+	011 ShiftRight r8, 12
+	012 LoadAddress rcx, [0x184F85C40]
+	013 And r8, r8, 0x1FFFFF
+	014 Move rax, r8
+	015 ShiftRight rax, 6
+	016 And r8, r8, 63
+	017 LoadAddress rdx, [rcx+rax*8]
+	018 Nop 
+	019 Nop 
+	020 Move rax, [rdx]
+	021 Move rcx, rax
+	022 NotImplemented "bts rcx,r8"
+	023 Compare rax, [rdx]
+	024 JumpIfNotEqual {27}
+	025 Move [rdx], rcx
+	026 Goto {28}
+	027 Move rax, [rdx]
+	028 Nop 
+	029 JumpIfNotEqual {20}
+	030 Move xmm0, stack:0x0
+	031 Move [r9], xmm0
+	032 Move rax, r9
+	033 ShiftStack 24
+	034 Return rax
+

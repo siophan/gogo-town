@@ -1,0 +1,57 @@
+Type: Core.Actors.Treasure.TreasureDisplayBind+SlotRef
+  FIELD +0x0 (0) SlotRef.GUID : int
+  FIELD +0x8 (8) SlotRef.SlotTransform : UnityEngine.Transform
+
+Method: System.Void .ctor(Core.Actors.Treasure.TreasureDisplayModule+Slot a_slotRef)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov eax,[rdx]
+	mov [rcx],eax
+	mov qword ptr [rcx+8],0
+	je short 0000000180D763B1h
+	lea r8,[rcx+8]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000180D763A0h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move rax, [rdx]
+	003 Move [rcx], rax
+	004 Move [rcx+8], 0
+	005 JumpIfEqual {26}
+	006 LoadAddress r8, [rcx+8]
+	007 ShiftRight r8, 12
+	008 LoadAddress rcx, [0x184F85C40]
+	009 And r8, r8, 0x1FFFFF
+	010 Move rax, r8
+	011 ShiftRight rax, 6
+	012 And r8, r8, 63
+	013 LoadAddress rdx, [rcx+rax*8]
+	014 Nop 
+	015 Nop 
+	016 Move rax, [rdx]
+	017 Move rcx, rax
+	018 NotImplemented "bts rcx,r8"
+	019 Compare rax, [rdx]
+	020 JumpIfNotEqual {23}
+	021 Move [rdx], rcx
+	022 Goto {24}
+	023 Move rax, [rdx]
+	024 Nop 
+	025 JumpIfNotEqual {16}
+	026 Return 
+

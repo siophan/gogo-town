@@ -1,0 +1,78 @@
+// Recovered from the original LXScatterCS.asset DXBC (backup: Recovery/backups/shader_standins/lx/).
+// CSLXScatter    SHA256 03cb271768b374011b8a2f2c752d6e9fa5cf1a3d8164e4bc2ab6b26b4f87dfc5
+// CSLXInject     SHA256 e69c6100acdfd3c7cb1280e1600a5fbc77c85099c05afaf5bd9a342d56be2117
+// CSLXBorderFill SHA256 fc6d6604a8285292cd2843fbecf829080ad484589556ca1f44e8d076c9e71d10
+//
+// Writes loxels (LXManager.Loxel: float4 colorHeight, int destIndex = 20 bytes) into the LX grid
+// texture, which is (readWidth + 2*lxBorder) x (readHeight + 2*lxBorder) texels.
+#pragma kernel CSLXScatter
+#pragma kernel CSLXInject
+#pragma kernel CSLXBorderFill
+
+struct Loxel {
+    float4 colorHeight;
+    int destIndex;
+};
+
+// $Globals, declared in native order. Native offsets: readWidth 0, readHeight 4, lxBorder 8,
+// lxEdgeColor 16, worldGridWidth 32, _CombinedLightingColor 48, LoxelNum 60. worldGridHeight is set
+// from C# but unused by every kernel; it is what pushes _CombinedLightingColor to offset 48.
+uint readWidth;
+uint readHeight;
+int lxBorder;
+float4 lxEdgeColor;
+uint worldGridWidth;
+uint worldGridHeight;
+float3 _CombinedLightingColor;
+uint LoxelNum;
+
+StructuredBuffer<Loxel> LoxelBuffer;
+RWTexture2D<float4> WriteLXTexture;
+
+// destIndex -> world grid cell. Native order: signed index to float, divide by the width as float,
+// floor, convert to uint; the column is the integer remainder.
+uint2 LoxelCell(int destIndex) {
+    uint row = (uint)floor((float)destIndex / (float)worldGridWidth);
+    uint column = (uint)destIndex - row * worldGridWidth;
+    return uint2(column, row);
+}
+
+[numthreads(64, 1, 1)]
+void CSLXScatter(uint3 threadID : SV_DispatchThreadID) {
+    if (threadID.x >= LoxelNum) return;
+    uint2 cell = LoxelCell(LoxelBuffer[threadID.x].destIndex);
+    if (cell.x < readWidth && cell.y < readHeight) {
+        float4 colorHeight = LoxelBuffer[threadID.x].colorHeight;
+        colorHeight.xyz *= _CombinedLightingColor;
+        WriteLXTexture[cell + (uint)lxBorder] = colorHeight;
+    }
+}
+
+[numthreads(64, 1, 1)]
+void CSLXInject(uint3 threadID : SV_DispatchThreadID) {
+    if (threadID.x >= LoxelNum) return;
+    uint2 cell = LoxelCell(LoxelBuffer[threadID.x].destIndex);
+    if (cell.x < readWidth && cell.y < readHeight) {
+        float4 colorHeight = LoxelBuffer[threadID.x].colorHeight;
+        WriteLXTexture[cell + (uint)lxBorder] = colorHeight * 16.0f;
+    }
+}
+
+// One thread per border texel: bottom row (readWidth + 2), top row (readWidth + 2), then the left and
+// right columns without their corners (readHeight each).
+[numthreads(64, 1, 1)]
+void CSLXBorderFill(uint3 threadID : SV_DispatchThreadID) {
+    uint rowLength = readWidth + 2;
+    if (threadID.x >= rowLength * 2 + readHeight * 2) return;
+    uint2 texel;
+    if (threadID.x < rowLength) {
+        texel = uint2(threadID.x, 0);
+    } else if (threadID.x < rowLength * 2) {
+        texel = uint2(threadID.x - rowLength, readHeight + 1);
+    } else if (threadID.x < rowLength * 2 + readHeight) {
+        texel = uint2(0, threadID.x - rowLength * 2 + 1);
+    } else {
+        texel = uint2(readWidth + 1, threadID.x - rowLength * 2 - readHeight + 1);
+    }
+    WriteLXTexture[texel] = lxEdgeColor;
+}

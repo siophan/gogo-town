@@ -1,0 +1,127 @@
+Type: MS.Internal.Xml.Cache.XPathNodeRef
+
+Method: System.Void .ctor(MS.Internal.Xml.Cache.XPathNode[] page, System.Int32 idx)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r10,rcx
+	mov [rcx],rdx
+	je short 0000000180588066h
+	mov r9,rcx
+	lea rcx,[184F85C40h]
+	shr r9,0Ch
+	and r9d,1FFFFFh
+	mov eax,r9d
+	shr rax,6
+	and r9d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [rdx],rcx
+	jne short 0000000180588050h
+	mov [r10+8],r8d
+	ret
+	mov [rcx+8],r8d
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r10, rcx
+	003 Move [rcx], rdx
+	004 JumpIfEqual {27}
+	005 Move r9, rcx
+	006 LoadAddress rcx, [0x184F85C40]
+	007 ShiftRight r9, 12
+	008 And r9, r9, 0x1FFFFF
+	009 Move rax, r9
+	010 ShiftRight rax, 6
+	011 And r9, r9, 63
+	012 LoadAddress rdx, [rcx+rax*8]
+	013 Nop 
+	014 Nop 
+	015 Move rax, [rdx]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r9"
+	018 Compare rax, [rdx]
+	019 JumpIfNotEqual {22}
+	020 Move [rdx], rcx
+	021 Goto {23}
+	022 Move rax, [rdx]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Move [r10+8], r8
+	026 Return 
+	027 Move [rcx+8], r8
+	028 Return 
+
+Method: MS.Internal.Xml.Cache.XPathNode[] get_Page()
+
+Disassembly:
+	mov rax,[rcx]
+	ret
+
+ISIL:
+	001 Move rax, [rcx]
+	002 Return rax
+
+Method: System.Int32 get_Index()
+
+Disassembly:
+	mov eax,[rcx+8]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+8]
+	002 Return rax
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx]
+	mov edx,[rcx+8]
+	test rax,rax
+	je short 0000000182EA7984h
+	cmp dword ptr [rax+18h],0
+	jbe short 0000000182EA798Ah
+	mov rcx,[rax+20h]
+	test rcx,rcx
+	je short 0000000182EA7984h
+	mov rax,[rcx+48h]
+	test rax,rax
+	je short 0000000182EA7984h
+	mov eax,[rax+10h]
+	shl eax,10h
+	or eax,edx
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx]
+	003 Move rdx, [rcx+8]
+	004 Compare rax, 0
+	005 JumpIfEqual {19}
+	006 Compare [rax+24], 0
+	007 JumpIfLessOrEqual {21}
+	008 Move rcx, [rax+32]
+	009 Compare rcx, 0
+	010 JumpIfEqual {19}
+	011 Move rax, [rcx+72]
+	012 Compare rax, 0
+	013 JumpIfEqual {19}
+	014 Move rax, [rax+16]
+	015 ShiftLeft rax, 16
+	016 Or rax, rax, rdx
+	017 ShiftStack 40
+	018 Return rax
+	019 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	020 Interrupt 
+	021 Call 0x1804BA9D0, rcx, rdx, r8, r9
+

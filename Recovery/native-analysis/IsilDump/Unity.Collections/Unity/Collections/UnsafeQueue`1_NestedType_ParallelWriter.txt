@@ -1,0 +1,84 @@
+Type: Unity.Collections.UnsafeQueue`1+ParallelWriter
+
+Method: System.Void Enqueue(T value)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rbp
+	mov [rsp+18h],rsi
+	mov [rsp+20h],rdi
+	push r14
+	sub rsp,20h
+	mov rsi,[rcx]
+	mov rbp,r8
+	mov edi,[rcx+8]
+	mov rbx,rdx
+	mov r14d,[rcx+0Ch]
+	mov rcx,[r8+20h]
+	test byte ptr [rcx+135h],1
+	jne short 0000000181C9612Ch
+	call 00000001804B7750h
+	mov r8d,r14d
+	mov edx,edi
+	mov rcx,rsi
+	call 0000000180226FD0h
+	mov rdi,rax
+	test rax,rax
+	je short 0000000181C9617Ah
+	mov rcx,[rbp+20h]
+	movsxd rsi,dword ptr [rax+8]
+	test byte ptr [rcx+135h],1
+	jne short 0000000181C96157h
+	call 00000001804B7750h
+	mov rbp,[rsp+38h]
+	mov [rdi+rsi*8+10h],rbx
+	inc dword ptr [rdi+8]
+	mov rdi,[rsp+48h]
+	mov rbx,[rsp+30h]
+	mov rsi,[rsp+40h]
+	add rsp,20h
+	pop r14
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rbp
+	003 Move stack:0x18, rsi
+	004 Move stack:0x20, rdi
+	005 ShiftStack -8
+	006 Move stack:0x0, r14
+	007 ShiftStack -32
+	008 Move rsi, [rcx]
+	009 Move rbp, r8
+	010 Move rdi, [rcx+8]
+	011 Move rbx, rdx
+	012 Move r14, [rcx+12]
+	013 Move rcx, [r8+32]
+	014 Compare [rcx+309], 1
+	015 JumpIfNotEqual {17}
+	016 Call 0x1804B7750, rcx, rdx, r8, r9
+	017 Move r8, r14
+	018 Move rdx, rdi
+	019 Move rcx, rsi
+	020 Call 0x180226FD0, rcx, rdx, r8, r9
+	021 Move rdi, rax
+	022 Compare rax, 0
+	023 JumpIfEqual {39}
+	024 Move rcx, [rbp+32]
+	025 Move rsi, [rax+8]
+	026 Compare [rcx+309], 1
+	027 JumpIfNotEqual {29}
+	028 Call 0x1804B7750, rcx, rdx, r8, r9
+	029 Move rbp, stack:0x38
+	030 Move [rdi+16+rsi*8], rbx
+	031 Add [rdi+8], [rdi+8], 1
+	032 Move rdi, stack:0x48
+	033 Move rbx, stack:0x30
+	034 Move rsi, stack:0x40
+	035 ShiftStack 32
+	036 Move r14, stack:0x0
+	037 ShiftStack 8
+	038 Return 
+	039 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

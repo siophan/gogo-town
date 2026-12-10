@@ -1,0 +1,240 @@
+Type: UnityEngine.InputSystem.Layouts.InputControlLayout+Cache
+
+Method: System.Void Clear()
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov rdx,rcx
+	mov qword ptr [rcx],0
+	je short 0000000183185A61h
+	shr rdx,0Ch
+	lea rcx,[184F85C40h]
+	and edx,1FFFFFh
+	mov eax,edx
+	shr rax,6
+	and edx,3Fh
+	lea r8,[rcx+rax*8]
+	prefetchw [r8]
+	nop word ptr [rax+rax]
+	mov rax,[r8]
+	mov rcx,rax
+	bts rcx,rdx
+	lock cmpxchg [r8],rcx
+	jne short 0000000183185A50h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move rdx, rcx
+	003 Move [rcx], 0
+	004 JumpIfEqual {24}
+	005 ShiftRight rdx, 12
+	006 LoadAddress rcx, [0x184F85C40]
+	007 And rdx, rdx, 0x1FFFFF
+	008 Move rax, rdx
+	009 ShiftRight rax, 6
+	010 And rdx, rdx, 63
+	011 LoadAddress r8, [rcx+rax*8]
+	012 Nop 
+	013 Nop 
+	014 Move rax, [r8]
+	015 Move rcx, rax
+	016 NotImplemented "bts rcx,rdx"
+	017 Compare rax, [r8]
+	018 JumpIfNotEqual {21}
+	019 Move [r8], rcx
+	020 Goto {22}
+	021 Move rax, [r8]
+	022 Nop 
+	023 JumpIfNotEqual {14}
+	024 Return 
+
+Method: UnityEngine.InputSystem.Layouts.InputControlLayout FindOrLoadLayout(System.String name, System.Boolean throwIfNotFound = True)
+
+Disassembly:
+	mov [rsp+18h],rbp
+	push rsi
+	sub rsp,40h
+	cmp byte ptr [184F33DF4h],0
+	movzx esi,r8b
+	mov [rsp+58h],rdi
+	mov rbp,rdx
+	mov rdi,rcx
+	jne short 0000000183185ACCh
+	lea rcx,[184D02C50h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D02C48h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D56790h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F33DF4h],1
+	xorps xmm0,xmm0
+	mov [rsp+50h],rbx
+	xor r8d,r8d
+	lea rcx,[rsp+20h]
+	mov rdx,rbp
+	movups [rsp+20h],xmm0
+	call 0000000183199C80h
+	cmp qword ptr [rdi],0
+	jne short 0000000183185B51h
+	mov rcx,[184D02C48h]
+	call 000000018050C220h
+	mov rdx,[184D02C50h]
+	mov rcx,rax
+	mov rbx,rax
+	call 0000000182631C80h
+	cmp dword ptr [184F26B80h],0
+	mov [rdi],rbx
+	je short 0000000183185B51h
+	mov r8,rdi
+	lea rcx,[184F85C40h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000183185B40h
+	mov rcx,[184D56790h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000183185B6Dh
+	call 00000001804C1100h
+	mov rcx,[184D56790h]
+	mov rcx,[rcx+0B8h]
+	lea rdx,[rsp+30h]
+	movaps xmm0,[rsp+20h]
+	add rcx,10h
+	mov r8,[rdi]
+	xor r9d,r9d
+	movdqa [rsp+30h],xmm0
+	call 00000001832B6370h
+	mov rdi,[rsp+58h]
+	test rax,rax
+	jne short 0000000183185BA2h
+	test sil,sil
+	jne short 0000000183185BB2h
+	mov rbx,[rsp+50h]
+	mov rbp,[rsp+60h]
+	add rsp,40h
+	pop rsi
+	ret
+	lea rcx,[184D02C58h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	xor r8d,r8d
+	mov rdx,rbp
+	mov rcx,rax
+	mov rbx,rax
+	call 0000000183185810h
+	lea rcx,[184D02C60h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+
+ISIL:
+	001 Move stack:0x18, rbp
+	002 ShiftStack -8
+	003 Move stack:0x0, rsi
+	004 ShiftStack -64
+	005 Compare [0x184F33DF4], 0
+	006 Move rsi, r8
+	007 Move stack:0x58, rdi
+	008 Move rbp, rdx
+	009 Move rdi, rcx
+	010 JumpIfNotEqual {21}
+	011 LoadAddress rcx, [0x184D02C50]
+	012 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	013 Or stack:0x0, stack:0x0, 0
+	014 LoadAddress rcx, [0x184D02C48]
+	015 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	016 Or stack:0x0, stack:0x0, 0
+	017 LoadAddress rcx, [0x184D56790]
+	018 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	019 Or stack:0x0, stack:0x0, 0
+	020 Move [0x184F33DF4], 1
+	021 Move xmm0, 0
+	022 Move stack:0x50, rbx
+	023 Move r8, 0
+	024 LoadAddress rcx, stack:0x20
+	025 Move rdx, rbp
+	026 Move stack:0x20, xmm0
+	027 Call InternedString..ctor, rcx, rdx
+	028 Compare [rdi], 0
+	029 JumpIfNotEqual {58}
+	030 Move rcx, typeof(System.Collections.Generic.Dictionary`2<InternedString, InputControlLayout>)
+	031 Call 0x18050C220, rcx, rdx, r8, r9
+	032 Move rdx, [0x184D02C50]
+	033 Move rcx, rax
+	034 Move rbx, rax
+	035 Call 0x182631C80, rcx, rdx
+	036 Compare [0x184F26B80], 0
+	037 Move [rdi], rbx
+	038 JumpIfEqual {58}
+	039 Move r8, rdi
+	040 LoadAddress rcx, [0x184F85C40]
+	041 ShiftRight r8, 12
+	042 And r8, r8, 0x1FFFFF
+	043 Move rax, r8
+	044 ShiftRight rax, 6
+	045 And r8, r8, 63
+	046 LoadAddress rdx, [rcx+rax*8]
+	047 Nop 
+	048 Move rax, [rdx]
+	049 Move rcx, rax
+	050 NotImplemented "bts rcx,r8"
+	051 Compare rax, [rdx]
+	052 JumpIfNotEqual {55}
+	053 Move [rdx], rcx
+	054 Goto {56}
+	055 Move rax, [rdx]
+	056 Nop 
+	057 JumpIfNotEqual {48}
+	058 Move rcx, typeof(UnityEngine.InputSystem.Layouts.InputControlLayout)
+	059 Compare [rcx+228], 0
+	060 JumpIfNotEqual {63}
+	061 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	062 Move rcx, typeof(UnityEngine.InputSystem.Layouts.InputControlLayout)
+	063 Move rcx, [rcx+184]
+	064 LoadAddress rdx, stack:0x30
+	065 Move xmm0, stack:0x20
+	066 Add rcx, rcx, 16
+	067 Move r8, [rdi]
+	068 Move r9, 0
+	069 Move stack:0x30, xmm0
+	070 Call Collection.TryLoadLayout, rcx, rdx, r8
+	071 Move rdi, stack:0x58
+	072 Compare rax, 0
+	073 JumpIfNotEqual {76}
+	074 Compare rsi, 0
+	075 JumpIfNotEqual {82}
+	076 Move rbx, stack:0x50
+	077 Move rbp, stack:0x60
+	078 ShiftStack 64
+	079 Move rsi, stack:0x0
+	080 ShiftStack 8
+	081 Return rax
+	082 LoadAddress rcx, [0x184D02C58]
+	083 Call 0x1804BA560, rcx, rdx, r8, r9
+	084 Move rcx, rax
+	085 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	086 Move r8, 0
+	087 Move rdx, rbp
+	088 Move rcx, rax
+	089 Move rbx, rax
+	090 Call LayoutNotFoundException..ctor, rcx, rdx
+	091 LoadAddress rcx, [0x184D02C60]
+	092 Call 0x1804BA560, rcx, rdx, r8, r9
+	093 Move rdx, rax
+	094 Move rcx, rbx
+	095 Call 0x1804BA980, rcx, rdx, r8, r9
+

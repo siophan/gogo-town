@@ -1,0 +1,211 @@
+Type: Core.UI.Map.IconFilters.PlayerFilter
+
+Method: System.Boolean MatchesInternal(Core.Actors.Actor a_actor)
+
+Disassembly:
+	sub rsp,28h
+	test rdx,rdx
+	je short 000000018077D523h
+	mov eax,[rdx+20h]
+	cmp eax,1
+	jge short 000000018077D518h
+	xor al,al
+	add rsp,28h
+	ret
+	cmp eax,4
+	setle al
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare rdx, 0
+	003 JumpIfEqual {14}
+	004 Move rax, [rdx+32]
+	005 Compare rax, 1
+	006 JumpIfGreaterOrEqual {10}
+	007 Move rax, 0
+	008 ShiftStack 40
+	009 Return rax
+	010 Compare rax, 4
+	011 NotImplemented "setle al"
+	012 ShiftStack 40
+	013 Return rax
+	014 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: UnityEngine.Color GetIconColour(System.Int32 a_target)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rsi
+	push rdi
+	sub rsp,40h
+	cmp byte ptr [184F27A48h],0
+	mov rsi,rdx
+	movsxd rdi,r8d
+	mov rbx,rcx
+	jne short 000000018077D569h
+	lea rcx,[184D541B0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F27A48h],1
+	test edi,edi
+	jle short 000000018077D5DCh
+	call 000000018000BEB0h
+	test rax,rax
+	je near ptr 000000018077D627h
+	mov rcx,[rax+50h]
+	lea r8d,[rdi-1]
+	test rcx,rcx
+	je near ptr 000000018077D627h
+	mov rdx,[rcx+78h]
+	test rdx,rdx
+	je near ptr 000000018077D627h
+	cmp r8d,[rdx+18h]
+	jge short 000000018077D5B6h
+	lea rax,[rdi-1]
+	mov rcx,rdx
+	cmp eax,[rdx+18h]
+	jae short 000000018077D621h
+	lea rax,[rax+rax*8]
+	movups xmm0,[rdx+rax*8+28h]
+	jmp short 000000018077D60Bh
+	movss xmm3,dword ptr [184808048h]
+	lea rcx,[rsp+30h]
+	xorps xmm2,xmm2
+	mov qword ptr [rsp+20h],0
+	mov edx,r8d
+	call 0000000180B8F950h
+	movups xmm0,[rax]
+	jmp short 000000018077D60Bh
+	cmp byte ptr [rsi+48h],0
+	xorps xmm0,xmm0
+	movups [rsp+30h],xmm0
+	je short 000000018077D607h
+	xor r9d,r9d
+	lea r8,[rsp+30h]
+	mov edx,edi
+	mov rcx,rsi
+	call 00000001807702D0h
+	test al,al
+	je short 000000018077D607h
+	movups xmm0,[rsp+30h]
+	jmp short 000000018077D60Bh
+	movups xmm0,[rsi+4Ch]
+	mov rsi,[rsp+58h]
+	mov rax,rbx
+	movups [rbx],xmm0
+	mov rbx,[rsp+50h]
+	add rsp,40h
+	pop rdi
+	ret
+	call 00000001804BA9D0h
+	int 3
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -64
+	006 Compare [0x184F27A48], 0
+	007 Move rsi, rdx
+	008 Move rdi, r8
+	009 Move rbx, rcx
+	010 JumpIfNotEqual {15}
+	011 LoadAddress rcx, [0x184D541B0]
+	012 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	013 Or stack:0x0, stack:0x0, 0
+	014 Move [0x184F27A48], 1
+	015 Compare rdi, 0
+	016 JumpIfLessOrEqual {44}
+	017 Call 0x18000BEB0, rcx, rdx, r8, r9
+	018 Compare rax, 0
+	019 JumpIfEqual {68}
+	020 Move rcx, [rax+80]
+	021 LoadAddress r8, [rdi-1]
+	022 Compare rcx, 0
+	023 JumpIfEqual {68}
+	024 Move rdx, [rcx+120]
+	025 Compare rdx, 0
+	026 JumpIfEqual {68}
+	027 Compare r8, [rdx+24]
+	028 JumpIfGreaterOrEqual {36}
+	029 LoadAddress rax, [rdi-1]
+	030 Move rcx, rdx
+	031 Compare rax, [rdx+24]
+	032 JumpIfGreaterOrEqual {66}
+	033 LoadAddress rax, [rax+rax*8]
+	034 Move xmm0, [rdx+40+rax*8]
+	035 Goto {58}
+	036 Move xmm3, [0x184808048]
+	037 LoadAddress rcx, stack:0x30
+	038 Move xmm2, 0
+	039 Move stack:0x20, 0
+	040 Move rdx, r8
+	041 Call ColourUtils.GetRandomColour, rcx, xmm1, xmm2, r9
+	042 Move xmm0, [rax]
+	043 Goto {58}
+	044 Compare [rsi+72], 0
+	045 Move xmm0, 0
+	046 Move stack:0x30, xmm0
+	047 JumpIfEqual {57}
+	048 Move r9, 0
+	049 LoadAddress r8, stack:0x30
+	050 Move rdx, rdi
+	051 Move rcx, rsi
+	052 Call Filter.TryGetColourOverride, rcx, rdx, r8
+	053 Compare rax, 0
+	054 JumpIfEqual {57}
+	055 Move xmm0, stack:0x30
+	056 Goto {58}
+	057 Move xmm0, [rsi+76]
+	058 Move rsi, stack:0x58
+	059 Move rax, rbx
+	060 Move [rbx], xmm0
+	061 Move rbx, stack:0x50
+	062 ShiftStack 64
+	063 Move rdi, stack:0x0
+	064 ShiftStack 8
+	065 Return rax
+	066 Call 0x1804BA9D0, rcx, rdx, r8, r9
+	067 Interrupt 
+	068 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F27A49h],0
+	jne short 000000018077D655h
+	lea rcx,[184D28240h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F27A49h],1
+	mov rcx,[184D28240h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018077D66Eh
+	add rsp,28h
+	jmp near ptr 00000001804C1100h
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F27A49], 0
+	003 JumpIfNotEqual {8}
+	004 LoadAddress rcx, [0x184D28240]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 Move [0x184F27A49], 1
+	008 Move rcx, typeof(Core.UI.Map.MapFiltersSO+Filter)
+	009 Compare [rcx+228], 0
+	010 JumpIfNotEqual {14}
+	011 ShiftStack 40
+	012 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	013 Return 
+	014 ShiftStack 40
+	015 Return 
+

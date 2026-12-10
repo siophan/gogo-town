@@ -1,0 +1,516 @@
+Type: UnityMeshSimplifier.LODLevel
+
+Method: System.Single get_ScreenRelativeTransitionHeight()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx]
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx]
+	002 Return xmm0
+
+Method: System.Void set_ScreenRelativeTransitionHeight(System.Single value)
+
+Disassembly:
+	xorps xmm0,xmm0
+	comiss xmm0,xmm1
+	ja short 0000000183C41EAAh
+	movss xmm0,dword ptr [184808048h]
+	comiss xmm1,xmm0
+	ja short 0000000183C41EAAh
+	movss dword ptr [rcx],xmm1
+	ret
+	movss dword ptr [rcx],xmm0
+	ret
+
+ISIL:
+	001 Move xmm0, 0
+	002 Compare xmm0, xmm1
+	003 JumpIfGreater {9}
+	004 Move xmm0, [0x184808048]
+	005 Compare xmm1, xmm0
+	006 JumpIfGreater {9}
+	007 Move [rcx], xmm1
+	008 Return 
+	009 Move [rcx], xmm0
+	010 Return 
+
+Method: System.Single get_FadeTransitionWidth()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+4]
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+4]
+	002 Return xmm0
+
+Method: System.Void set_FadeTransitionWidth(System.Single value)
+
+Disassembly:
+	xorps xmm0,xmm0
+	comiss xmm0,xmm1
+	ja short 0000000183C41ECBh
+	movss xmm0,dword ptr [184808048h]
+	comiss xmm1,xmm0
+	ja short 0000000183C41ECBh
+	movss dword ptr [rcx+4],xmm1
+	ret
+	movss dword ptr [rcx+4],xmm0
+	ret
+
+ISIL:
+	001 Move xmm0, 0
+	002 Compare xmm0, xmm1
+	003 JumpIfGreater {9}
+	004 Move xmm0, [0x184808048]
+	005 Compare xmm1, xmm0
+	006 JumpIfGreater {9}
+	007 Move [rcx+4], xmm1
+	008 Return 
+	009 Move [rcx+4], xmm0
+	010 Return 
+
+Method: System.Single get_Quality()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+8]
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+8]
+	002 Return xmm0
+
+Method: System.Void set_Quality(System.Single value)
+
+Disassembly:
+	xorps xmm0,xmm0
+	comiss xmm0,xmm1
+	ja short 000000018356146Bh
+	movss xmm0,dword ptr [184808048h]
+	comiss xmm1,xmm0
+	ja short 000000018356146Bh
+	movss dword ptr [rcx+8],xmm1
+	ret
+	movss dword ptr [rcx+8],xmm0
+	ret
+
+ISIL:
+	001 Move xmm0, 0
+	002 Compare xmm0, xmm1
+	003 JumpIfGreater {9}
+	004 Move xmm0, [0x184808048]
+	005 Compare xmm1, xmm0
+	006 JumpIfGreater {9}
+	007 Move [rcx+8], xmm1
+	008 Return 
+	009 Move [rcx+8], xmm0
+	010 Return 
+
+Method: System.Boolean get_CombineMeshes()
+
+Disassembly:
+	movzx eax,byte ptr [rcx+0Ch]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+12]
+	002 Return rax
+
+Method: System.Void set_CombineMeshes(System.Boolean value)
+
+Disassembly:
+	mov [rcx+0Ch],dl
+	ret
+
+ISIL:
+	001 Move [rcx+12], rdx
+	002 Return 
+
+Method: System.Boolean get_CombineSubMeshes()
+
+Disassembly:
+	movzx eax,byte ptr [rcx+0Dh]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+13]
+	002 Return rax
+
+Method: System.Void set_CombineSubMeshes(System.Boolean value)
+
+Disassembly:
+	mov [rcx+0Dh],dl
+	ret
+
+ISIL:
+	001 Move [rcx+13], rdx
+	002 Return 
+
+Method: UnityEngine.Renderer[] get_Renderers()
+
+Disassembly:
+	mov rax,[rcx+10h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+16]
+	002 Return rax
+
+Method: System.Void set_Renderers(UnityEngine.Renderer[] value)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov [rcx+10h],rdx
+	je short 00000001805A7D21h
+	lea r8,[rcx+10h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001805A7D10h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move [rcx+16], rdx
+	003 JumpIfEqual {24}
+	004 LoadAddress r8, [rcx+16]
+	005 ShiftRight r8, 12
+	006 LoadAddress rcx, [0x184F85C40]
+	007 And r8, r8, 0x1FFFFF
+	008 Move rax, r8
+	009 ShiftRight rax, 6
+	010 And r8, r8, 63
+	011 LoadAddress rdx, [rcx+rax*8]
+	012 Nop 
+	013 Nop 
+	014 Move rax, [rdx]
+	015 Move rcx, rax
+	016 NotImplemented "bts rcx,r8"
+	017 Compare rax, [rdx]
+	018 JumpIfNotEqual {21}
+	019 Move [rdx], rcx
+	020 Goto {22}
+	021 Move rax, [rdx]
+	022 Nop 
+	023 JumpIfNotEqual {14}
+	024 Return 
+
+Method: UnityEngine.SkinQuality get_SkinQuality()
+
+Disassembly:
+	mov eax,[rcx+18h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+24]
+	002 Return rax
+
+Method: System.Void set_SkinQuality(UnityEngine.SkinQuality value)
+
+Disassembly:
+	mov [rcx+18h],edx
+	ret
+
+ISIL:
+	001 Move [rcx+24], rdx
+	002 Return 
+
+Method: UnityEngine.Rendering.ShadowCastingMode get_ShadowCastingMode()
+
+Disassembly:
+	mov eax,[rcx+1Ch]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+28]
+	002 Return rax
+
+Method: System.Void set_ShadowCastingMode(UnityEngine.Rendering.ShadowCastingMode value)
+
+Disassembly:
+	mov [rcx+1Ch],edx
+	ret
+
+ISIL:
+	001 Move [rcx+28], rdx
+	002 Return 
+
+Method: System.Boolean get_ReceiveShadows()
+
+Disassembly:
+	movzx eax,byte ptr [rcx+20h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+32]
+	002 Return rax
+
+Method: System.Void set_ReceiveShadows(System.Boolean value)
+
+Disassembly:
+	mov [rcx+20h],dl
+	ret
+
+ISIL:
+	001 Move [rcx+32], rdx
+	002 Return 
+
+Method: UnityEngine.MotionVectorGenerationMode get_MotionVectorGenerationMode()
+
+Disassembly:
+	mov eax,[rcx+24h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+36]
+	002 Return rax
+
+Method: System.Void set_MotionVectorGenerationMode(UnityEngine.MotionVectorGenerationMode value)
+
+Disassembly:
+	mov [rcx+24h],edx
+	ret
+
+ISIL:
+	001 Move [rcx+36], rdx
+	002 Return 
+
+Method: System.Boolean get_SkinnedMotionVectors()
+
+Disassembly:
+	movzx eax,byte ptr [rcx+28h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+40]
+	002 Return rax
+
+Method: System.Void set_SkinnedMotionVectors(System.Boolean value)
+
+Disassembly:
+	mov [rcx+28h],dl
+	ret
+
+ISIL:
+	001 Move [rcx+40], rdx
+	002 Return 
+
+Method: UnityEngine.Rendering.LightProbeUsage get_LightProbeUsage()
+
+Disassembly:
+	mov eax,[rcx+2Ch]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+44]
+	002 Return rax
+
+Method: System.Void set_LightProbeUsage(UnityEngine.Rendering.LightProbeUsage value)
+
+Disassembly:
+	mov [rcx+2Ch],edx
+	ret
+
+ISIL:
+	001 Move [rcx+44], rdx
+	002 Return 
+
+Method: UnityEngine.Rendering.ReflectionProbeUsage get_ReflectionProbeUsage()
+
+Disassembly:
+	mov eax,[rcx+30h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+48]
+	002 Return rax
+
+Method: System.Void set_ReflectionProbeUsage(UnityEngine.Rendering.ReflectionProbeUsage value)
+
+Disassembly:
+	mov [rcx+30h],edx
+	ret
+
+ISIL:
+	001 Move [rcx+48], rdx
+	002 Return 
+
+Method: System.Void .ctor(System.Single screenRelativeTransitionHeight, System.Single quality)
+
+Disassembly:
+	sub rsp,48h
+	xor eax,eax
+	movaps xmm3,xmm2
+	mov [rsp+38h],rax
+	xorps xmm2,xmm2
+	mov [rsp+30h],rax
+	mov [rsp+28h],al
+	mov [rsp+20h],al
+	call 0000000183C41F70h
+	add rsp,48h
+	ret
+
+ISIL:
+	001 ShiftStack -72
+	002 Move rax, 0
+	003 Move xmm3, xmm2
+	004 Move stack:0x38, rax
+	005 Move xmm2, 0
+	006 Move stack:0x30, rax
+	007 Move stack:0x28, rax
+	008 Move stack:0x20, rax
+	009 Call LODLevel..ctor, rcx, xmm1, xmm2, r9, stack:0x0, stack:0x8, stack:0x10
+	010 ShiftStack 72
+	011 Return 
+
+Method: System.Void .ctor(System.Single screenRelativeTransitionHeight, System.Single fadeTransitionWidth, System.Single quality, System.Boolean combineMeshes, System.Boolean combineSubMeshes)
+
+Disassembly:
+	sub rsp,48h
+	xor eax,eax
+	mov [rsp+38h],rax
+	mov [rsp+30h],rax
+	movzx eax,byte ptr [rsp+78h]
+	mov [rsp+28h],al
+	movzx eax,byte ptr [rsp+70h]
+	mov [rsp+20h],al
+	call 0000000183C41F70h
+	add rsp,48h
+	ret
+
+ISIL:
+	001 ShiftStack -72
+	002 Move rax, 0
+	003 Move stack:0x38, rax
+	004 Move stack:0x30, rax
+	005 Move rax, stack:0x78
+	006 Move stack:0x28, rax
+	007 Move rax, stack:0x70
+	008 Move stack:0x20, rax
+	009 Call LODLevel..ctor, rcx, xmm1, xmm2, r9, stack:0x0, stack:0x8, stack:0x10
+	010 ShiftStack 72
+	011 Return 
+
+Method: System.Void .ctor(System.Single screenRelativeTransitionHeight, System.Single fadeTransitionWidth, System.Single quality, System.Boolean combineMeshes, System.Boolean combineSubMeshes, UnityEngine.Renderer[] renderers)
+
+Disassembly:
+	movss xmm0,dword ptr [184808048h]
+	xorps xmm4,xmm4
+	comiss xmm4,xmm1
+	mov rdx,rcx
+	ja short 0000000183C41F8Dh
+	comiss xmm1,xmm0
+	jbe short 0000000183C41F90h
+	movaps xmm1,xmm0
+	jmp short 0000000183C41F90h
+	xorps xmm1,xmm1
+	comiss xmm4,xmm3
+	movss dword ptr [rcx],xmm1
+	movss dword ptr [rcx+4],xmm2
+	ja short 0000000183C41FA8h
+	comiss xmm3,xmm0
+	jbe short 0000000183C41FABh
+	movaps xmm3,xmm0
+	jmp short 0000000183C41FABh
+	xorps xmm3,xmm3
+	cmp dword ptr [184F26B80h],0
+	movzx eax,byte ptr [rsp+28h]
+	mov [rcx+0Ch],al
+	movzx eax,byte ptr [rsp+30h]
+	mov [rcx+0Dh],al
+	mov rax,[rsp+38h]
+	mov [rcx+10h],rax
+	movss dword ptr [rcx+8],xmm3
+	je short 0000000183C42013h
+	lea r9,[rcx+10h]
+	shr r9,0Ch
+	lea r10,[184F85C40h]
+	and r9d,1FFFFFh
+	mov r8d,r9d
+	shr r8,6
+	and r9d,3Fh
+	prefetchw [r10+r8*8]
+	nop dword ptr [rax+rax]
+	mov rax,[r10+r8*8]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [r10+r8*8],rcx
+	jne short 0000000183C42000h
+	mov dword ptr [rdx+18h],0
+	mov dword ptr [rdx+1Ch],1
+	mov byte ptr [rdx+20h],1
+	mov dword ptr [rdx+24h],1
+	mov byte ptr [rdx+28h],1
+	mov dword ptr [rdx+2Ch],1
+	mov dword ptr [rdx+30h],1
+	ret
+
+ISIL:
+	001 Move xmm0, [0x184808048]
+	002 Move xmm4, 0
+	003 Compare xmm4, xmm1
+	004 Move rdx, rcx
+	005 JumpIfGreater {10}
+	006 Compare xmm1, xmm0
+	007 JumpIfLessOrEqual {11}
+	008 Move xmm1, xmm0
+	009 Goto {11}
+	010 Move xmm1, 0
+	011 Compare xmm4, xmm3
+	012 Move [rcx], xmm1
+	013 Move [rcx+4], xmm2
+	014 JumpIfGreater {19}
+	015 Compare xmm3, xmm0
+	016 JumpIfLessOrEqual {20}
+	017 Move xmm3, xmm0
+	018 Goto {20}
+	019 Move xmm3, 0
+	020 Compare [0x184F26B80], 0
+	021 Move rax, stack:0x28
+	022 Move [rcx+12], rax
+	023 Move rax, stack:0x30
+	024 Move [rcx+13], rax
+	025 Move rax, stack:0x38
+	026 Move [rcx+16], rax
+	027 Move [rcx+8], xmm3
+	028 JumpIfEqual {48}
+	029 LoadAddress r9, [rcx+16]
+	030 ShiftRight r9, 12
+	031 LoadAddress r10, [0x184F85C40]
+	032 And r9, r9, 0x1FFFFF
+	033 Move r8, r9
+	034 ShiftRight r8, 6
+	035 And r9, r9, 63
+	036 Nop 
+	037 Nop 
+	038 Move rax, [r10+r8*8]
+	039 Move rcx, rax
+	040 NotImplemented "bts rcx,r9"
+	041 Compare rax, [r10+r8*8]
+	042 JumpIfNotEqual {45}
+	043 Move [r10+r8*8], rcx
+	044 Goto {46}
+	045 Move rax, [r10+r8*8]
+	046 Nop 
+	047 JumpIfNotEqual {38}
+	048 Move [rdx+24], 0
+	049 Move [rdx+28], 1
+	050 Move [rdx+32], 1
+	051 Move [rdx+36], 1
+	052 Move [rdx+40], 1
+	053 Move [rdx+44], 1
+	054 Move [rdx+48], 1
+	055 Return 
+

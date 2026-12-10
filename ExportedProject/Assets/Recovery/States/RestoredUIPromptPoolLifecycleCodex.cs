@@ -1,0 +1,7 @@
+using Core.UI;using Core.UI.Visuals.Prompts;using Thunderlib.Pooling;namespace GGT.Recovery.States{public static class RestoredUIPromptPoolLifecycleCodex{const string G="Core.UI.Visuals.Prompts.UIV_PromptGroup",P="Core.UI.Visuals.Prompts.UIV_Prompt";
+[Restores(G,"CreateInternal")]public static void Create(UIV_PromptGroup self){self.__base_CreateInternal();self.m_pool=new TrackedPrefabPool<UIV_Prompt>(self.m_promptPrefab,self.m_container);self.m_pool.DisableOnReturn=false;}
+[Restores(G,"GetPrompt")]public static UIV_Prompt Get(UIV_PromptGroup self){var prompt=self.m_pool.Get(self.m_container);self.m_parent.CreateNewChild(prompt,true);prompt.SubscribeToGlyphChanges=false;prompt.AddGlyphListener(false);return prompt;}
+[Restores(G,"ReturnPrompt")]public static void Return(UIV_PromptGroup self,UIV_Prompt prompt,bool remove){self.m_parent.ReturnChild(prompt);self.m_pool.Return(prompt);if(remove)self.m_activePrompts.Remove(prompt);}
+[Restores(P,"OnReturnToPoolInternal")]public static void Returned(UIV_Prompt self){self.m_desiredActiveState=0;self.Group.alpha=0;self.Group.interactable=false;self.ClearEvents();self.ClearBindHold();self.SetFill(0);self.ToggleHoldPrompts(false);}
+[Restores(P,"OnTakenFromPoolInternal")]public static void Taken(UIV_Prompt self){self.Group.alpha=1;self.Group.interactable=true;self.SetFill(0);self.ToggleHoldPrompts(false);}
+}}

@@ -1,0 +1,657 @@
+Type: System.Runtime.Remoting.Messaging.ClientContextTerminatorSink
+
+Method: System.Void .ctor(System.Runtime.Remoting.Contexts.Context ctx)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov [rcx+10h],rdx
+	je short 00000001805A7D21h
+	lea r8,[rcx+10h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001805A7D10h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move [rcx+16], rdx
+	003 JumpIfEqual {24}
+	004 LoadAddress r8, [rcx+16]
+	005 ShiftRight r8, 12
+	006 LoadAddress rcx, [0x184F85C40]
+	007 And r8, r8, 0x1FFFFF
+	008 Move rax, r8
+	009 ShiftRight rax, 6
+	010 And r8, r8, 63
+	011 LoadAddress rdx, [rcx+rax*8]
+	012 Nop 
+	013 Nop 
+	014 Move rax, [rdx]
+	015 Move rcx, rax
+	016 NotImplemented "bts rcx,r8"
+	017 Compare rax, [rdx]
+	018 JumpIfNotEqual {21}
+	019 Move [rdx], rcx
+	020 Goto {22}
+	021 Move rax, [rdx]
+	022 Nop 
+	023 JumpIfNotEqual {14}
+	024 Return 
+
+Method: System.Runtime.Remoting.Messaging.IMessage SyncProcessMessage(System.Runtime.Remoting.Messaging.IMessage msg)
+
+Disassembly:
+	mov [rsp+10h],rbx
+	mov [rsp+18h],rbp
+	push rsi
+	sub rsp,30h
+	cmp byte ptr [184F3030Bh],0
+	mov rbx,rdx
+	mov rsi,rcx
+	jne short 00000001828A3699h
+	lea rcx,[184D07B90h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D07590h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D07AE8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D084F8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3030Bh],1
+	mov rcx,[184D07B90h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 00000001828A36AEh
+	call 00000001804C1100h
+	mov r8b,1
+	mov [rsp+40h],rdi
+	xor ebp,ebp
+	movzx ecx,r8b
+	xor r9d,r9d
+	mov [rsp+20h],rbp
+	mov rdx,rbx
+	call 0000000182892440h
+	mov rcx,[rsi+10h]
+	test rcx,rcx
+	je near ptr 00000001828A37DCh
+	mov r9b,1
+	mov [rsp+28h],rbp
+	movzx edx,r9b
+	mov [rsp+20h],bpl
+	mov r8,rbx
+	call 0000000182892620h
+	mov rdx,[184D07590h]
+	mov rcx,rbx
+	call 000000018050C160h
+	test rax,rax
+	jne short 00000001828A374Dh
+	mov rcx,[184D084F8h]
+	cmp [rcx+0E4h],ebp
+	jne short 00000001828A371Ah
+	call 00000001804C1100h
+	xor edx,edx
+	mov rcx,rbx
+	call 0000000182887350h
+	test rax,rax
+	je near ptr 00000001828A37DCh
+	mov r8,[rax+18h]
+	test r8,r8
+	je near ptr 00000001828A37DCh
+	mov rdx,[184D07AE8h]
+	xor ecx,ecx
+	mov r9,rbx
+	call 0000000180004FE0h
+	jmp short 00000001828A3778h
+	mov rdi,[184D07590h]
+	test rbx,rbx
+	jne short 00000001828A375Eh
+	mov rax,rbp
+	jmp short 00000001828A376Eh
+	mov rdx,rdi
+	mov rcx,rbx
+	call 000000018050C160h
+	test rax,rax
+	je short 00000001828A37E2h
+	xor edx,edx
+	mov rcx,rax
+	call 000000018289A6A0h
+	mov rdi,rax
+	mov rcx,[184D07B90h]
+	cmp [rcx+0E4h],ebp
+	jne short 00000001828A378Fh
+	call 00000001804C1100h
+	xor r9d,r9d
+	mov [rsp+20h],rbp
+	mov r8b,1
+	mov rdx,rbx
+	xor ecx,ecx
+	call 0000000182892440h
+	mov rcx,[rsi+10h]
+	test rcx,rcx
+	je short 00000001828A37DCh
+	mov [rsp+28h],rbp
+	mov r9b,1
+	mov r8,rbx
+	mov [rsp+20h],bpl
+	xor edx,edx
+	call 0000000182892620h
+	mov rbx,[rsp+48h]
+	mov rax,rdi
+	mov rdi,[rsp+40h]
+	mov rbp,[rsp+50h]
+	add rsp,30h
+	pop rsi
+	ret
+	call 00000001804BA9C0h
+	int 3
+	mov rdx,rdi
+	mov rcx,rbx
+	call 00000001804BB150h
+
+ISIL:
+	001 Move stack:0x10, rbx
+	002 Move stack:0x18, rbp
+	003 ShiftStack -8
+	004 Move stack:0x0, rsi
+	005 ShiftStack -48
+	006 Compare [0x184F3030B], 0
+	007 Move rbx, rdx
+	008 Move rsi, rcx
+	009 JumpIfNotEqual {23}
+	010 LoadAddress rcx, [0x184D07B90]
+	011 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	012 Or stack:0x0, stack:0x0, 0
+	013 LoadAddress rcx, [0x184D07590]
+	014 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	015 Or stack:0x0, stack:0x0, 0
+	016 LoadAddress rcx, [0x184D07AE8]
+	017 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	018 Or stack:0x0, stack:0x0, 0
+	019 LoadAddress rcx, [0x184D084F8]
+	020 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	021 Or stack:0x0, stack:0x0, 0
+	022 Move [0x184F3030B], 1
+	023 Move rcx, typeof(System.Runtime.Remoting.Contexts.Context)
+	024 Compare [rcx+228], 0
+	025 JumpIfNotEqual {27}
+	026 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	027 Move r8, 1
+	028 Move stack:0x40, rdi
+	029 Move rbp, 0
+	030 Move rcx, r8
+	031 Move r9, 0
+	032 Move stack:0x20, rbp
+	033 Move rdx, rbx
+	034 Call Context.NotifyGlobalDynamicSinks, rcx, rdx, r8, r9, stack:0x0
+	035 Move rcx, [rsi+16]
+	036 Compare rcx, 0
+	037 JumpIfEqual {107}
+	038 Move r9, 1
+	039 Move stack:0x28, rbp
+	040 Move rdx, r9
+	041 Move stack:0x20, rbp
+	042 Move r8, rbx
+	043 Call Context.NotifyDynamicSinks, rcx, rdx, r8, r9, stack:0x0
+	044 Move rdx, typeof(System.Runtime.Remoting.Activation.IConstructionCallMessage)
+	045 Move rcx, rbx
+	046 Call 0x18050C160, rcx, rdx, r8, r9
+	047 Compare rax, 0
+	048 JumpIfNotEqual {66}
+	049 Move rcx, typeof(System.Runtime.Remoting.RemotingServices)
+	050 Compare [rcx+228], rbp
+	051 JumpIfNotEqual {53}
+	052 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	053 Move rdx, 0
+	054 Move rcx, rbx
+	055 Call RemotingServices.GetMessageTargetIdentity, rcx, rdx
+	056 Compare rax, 0
+	057 JumpIfEqual {107}
+	058 Move r8, [rax+24]
+	059 Compare r8, 0
+	060 JumpIfEqual {107}
+	061 Move rdx, typeof(System.Runtime.Remoting.Messaging.IMessageSink)
+	062 Move rcx, 0
+	063 Move r9, rbx
+	064 Call 0x180004FE0, rcx, rdx, r8, r9
+	065 Goto {79}
+	066 Move rdi, typeof(System.Runtime.Remoting.Activation.IConstructionCallMessage)
+	067 Compare rbx, 0
+	068 JumpIfNotEqual {71}
+	069 Move rax, rbp
+	070 Goto {76}
+	071 Move rdx, rdi
+	072 Move rcx, rbx
+	073 Call 0x18050C160, rcx, rdx, r8, r9
+	074 Compare rax, 0
+	075 JumpIfEqual {109}
+	076 Move rdx, 0
+	077 Move rcx, rax
+	078 Call ActivationServices.RemoteActivate, rcx, rdx
+	079 Move rdi, rax
+	080 Move rcx, typeof(System.Runtime.Remoting.Contexts.Context)
+	081 Compare [rcx+228], rbp
+	082 JumpIfNotEqual {84}
+	083 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	084 Move r9, 0
+	085 Move stack:0x20, rbp
+	086 Move r8, 1
+	087 Move rdx, rbx
+	088 Move rcx, 0
+	089 Call Context.NotifyGlobalDynamicSinks, rcx, rdx, r8, r9, stack:0x0
+	090 Move rcx, [rsi+16]
+	091 Compare rcx, 0
+	092 JumpIfEqual {107}
+	093 Move stack:0x28, rbp
+	094 Move r9, 1
+	095 Move r8, rbx
+	096 Move stack:0x20, rbp
+	097 Move rdx, 0
+	098 Call Context.NotifyDynamicSinks, rcx, rdx, r8, r9, stack:0x0
+	099 Move rbx, stack:0x48
+	100 Move rax, rdi
+	101 Move rdi, stack:0x40
+	102 Move rbp, stack:0x50
+	103 ShiftStack 48
+	104 Move rsi, stack:0x0
+	105 ShiftStack 8
+	106 Return rax
+	107 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	108 Interrupt 
+	109 Move rdx, rdi
+	110 Move rcx, rbx
+	111 Call 0x1804BB150, rcx, rdx, r8, r9
+
+Method: System.Runtime.Remoting.Messaging.IMessageCtrl AsyncProcessMessage(System.Runtime.Remoting.Messaging.IMessage msg, System.Runtime.Remoting.Messaging.IMessageSink replySink)
+
+Disassembly:
+	mov [rsp+18h],rbx
+	mov [rsp+20h],rsi
+	push rdi
+	sub rsp,30h
+	cmp byte ptr [184F3030Ch],0
+	mov rbx,r8
+	mov rdi,rdx
+	mov rsi,rcx
+	jne short 00000001828A385Ch
+	lea rcx,[184D0A658h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D07B90h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D07AE8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D084F8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3030Ch],1
+	mov rax,[rsi+10h]
+	mov [rsp+40h],rbp
+	mov [rsp+48h],r14
+	test rax,rax
+	je near ptr 00000001828A3AF9h
+	xor r14d,r14d
+	cmp [rax+48h],r14
+	je short 00000001828A38A4h
+	mov rax,[rax+48h]
+	mov rcx,[rax+10h]
+	test rcx,rcx
+	je near ptr 00000001828A3AF9h
+	mov rdx,[rcx]
+	mov rax,[rdx+298h]
+	mov rdx,[rdx+2A0h]
+	call rax
+	test eax,eax
+	jg short 00000001828A38C8h
+	mov rcx,[184D07B90h]
+	cmp [rcx+0E4h],r14d
+	jne short 00000001828A38B9h
+	call 00000001804C1100h
+	xor ecx,ecx
+	call 0000000182892570h
+	test al,al
+	je near ptr 00000001828A39DCh
+	mov rcx,[184D07B90h]
+	cmp [rcx+0E4h],r14d
+	jne short 00000001828A38DDh
+	call 00000001804C1100h
+	mov r9b,1
+	mov [rsp+20h],r14
+	movzx r8d,r9b
+	movzx ecx,r9b
+	mov rdx,rdi
+	call 0000000182892440h
+	mov rcx,[rsi+10h]
+	test rcx,rcx
+	je near ptr 00000001828A3AF9h
+	mov r9b,1
+	mov [rsp+28h],r14
+	movzx edx,r9b
+	mov byte ptr [rsp+20h],1
+	mov r8,rdi
+	call 0000000182892620h
+	test rbx,rbx
+	je near ptr 00000001828A39DCh
+	mov rcx,[184D0A658h]
+	mov rbp,[rsi+10h]
+	call 000000018050C220h
+	mov ecx,[184F26B80h]
+	lea r10,[184F3F960h]
+	mov r9,rax
+	mov [rax+10h],rbx
+	test ecx,ecx
+	je short 00000001828A3990h
+	lea r8,[rax+10h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov ecx,r8d
+	shr rcx,6
+	and r8d,3Fh
+	lea rdx,[r10+rcx*8]
+	prefetchw [rdx+462E0h]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 00000001828A3971h
+	mov ecx,[184F26B80h]
+	mov [r9+18h],rbp
+	test ecx,ecx
+	je short 00000001828A39D9h
+	lea r8,[r9+18h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[r10+rax*8]
+	prefetchw [rdx+462E0h]
+	nop dword ptr [rax]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 00000001828A39C0h
+	mov rbx,r9
+	mov rcx,[184D084F8h]
+	cmp [rcx+0E4h],r14d
+	jne short 00000001828A39F1h
+	call 00000001804C1100h
+	xor edx,edx
+	mov rcx,rdi
+	call 0000000182887350h
+	test rax,rax
+	je near ptr 00000001828A3AF9h
+	mov r8,[rax+18h]
+	test r8,r8
+	je near ptr 00000001828A3AF9h
+	mov rdx,[184D07AE8h]
+	mov ecx,1
+	mov r9,rdi
+	mov [rsp+20h],rbx
+	call 0000000180029C90h
+	mov rbp,rax
+	test rbx,rbx
+	jne near ptr 00000001828A3ADCh
+	mov rcx,[rsi+10h]
+	test rcx,rcx
+	je near ptr 00000001828A3AF9h
+	cmp [rcx+48h],r14
+	je short 00000001828A3A71h
+	mov rcx,[rcx+48h]
+	mov rcx,[rcx+10h]
+	test rcx,rcx
+	je near ptr 00000001828A3AF9h
+	mov rdx,[rcx]
+	mov rax,[rdx+298h]
+	mov rdx,[rdx+2A0h]
+	call rax
+	test eax,eax
+	jg short 00000001828A3A91h
+	mov rcx,[184D07B90h]
+	cmp [rcx+0E4h],r14d
+	jne short 00000001828A3A86h
+	call 00000001804C1100h
+	xor ecx,ecx
+	call 0000000182892570h
+	test al,al
+	je short 00000001828A3ADCh
+	mov rcx,[184D07B90h]
+	cmp [rcx+0E4h],r14d
+	jne short 00000001828A3AA6h
+	call 00000001804C1100h
+	mov r9b,1
+	mov [rsp+20h],r14
+	movzx r8d,r9b
+	mov rdx,rdi
+	xor ecx,ecx
+	call 0000000182892440h
+	mov rcx,[rsi+10h]
+	test rcx,rcx
+	je short 00000001828A3AF9h
+	mov [rsp+28h],r14
+	mov r9b,1
+	mov r8,rdi
+	mov byte ptr [rsp+20h],1
+	xor edx,edx
+	call 0000000182892620h
+	mov r14,[rsp+48h]
+	mov rax,rbp
+	mov rbp,[rsp+40h]
+	mov rbx,[rsp+50h]
+	mov rsi,[rsp+58h]
+	add rsp,30h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x18, rbx
+	002 Move stack:0x20, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -48
+	006 Compare [0x184F3030C], 0
+	007 Move rbx, r8
+	008 Move rdi, rdx
+	009 Move rsi, rcx
+	010 JumpIfNotEqual {24}
+	011 LoadAddress rcx, [0x184D0A658]
+	012 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	013 Or stack:0x0, stack:0x0, 0
+	014 LoadAddress rcx, [0x184D07B90]
+	015 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	016 Or stack:0x0, stack:0x0, 0
+	017 LoadAddress rcx, [0x184D07AE8]
+	018 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	019 Or stack:0x0, stack:0x0, 0
+	020 LoadAddress rcx, [0x184D084F8]
+	021 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	022 Or stack:0x0, stack:0x0, 0
+	023 Move [0x184F3030C], 1
+	024 Move rax, [rsi+16]
+	025 Move stack:0x40, rbp
+	026 Move stack:0x48, r14
+	027 Compare rax, 0
+	028 JumpIfEqual {193}
+	029 Move r14, 0
+	030 Compare [rax+72], r14
+	031 JumpIfEqual {42}
+	032 Move rax, [rax+72]
+	033 Move rcx, [rax+16]
+	034 Compare rcx, 0
+	035 JumpIfEqual {193}
+	036 Move rdx, [rcx]
+	037 Move rax, [rdx+664]
+	038 Move rdx, [rdx+672]
+	039 Call rax
+	040 Compare rax, 0
+	041 JumpIfGreater {50}
+	042 Move rcx, typeof(System.Runtime.Remoting.Contexts.Context)
+	043 Compare [rcx+228], r14
+	044 JumpIfNotEqual {46}
+	045 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	046 Move rcx, 0
+	047 Call Context.get_HasGlobalDynamicSinks, rcx
+	048 Compare rax, 0
+	049 JumpIfEqual {122}
+	050 Move rcx, typeof(System.Runtime.Remoting.Contexts.Context)
+	051 Compare [rcx+228], r14
+	052 JumpIfNotEqual {54}
+	053 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	054 Move r9, 1
+	055 Move stack:0x20, r14
+	056 Move r8, r9
+	057 Move rcx, r9
+	058 Move rdx, rdi
+	059 Call Context.NotifyGlobalDynamicSinks, rcx, rdx, r8, r9, stack:0x0
+	060 Move rcx, [rsi+16]
+	061 Compare rcx, 0
+	062 JumpIfEqual {193}
+	063 Move r9, 1
+	064 Move stack:0x28, r14
+	065 Move rdx, r9
+	066 Move stack:0x20, 1
+	067 Move r8, rdi
+	068 Call Context.NotifyDynamicSinks, rcx, rdx, r8, r9, stack:0x0
+	069 Compare rbx, 0
+	070 JumpIfEqual {122}
+	071 Move rcx, typeof(System.Runtime.Remoting.Messaging.ClientContextReplySink)
+	072 Move rbp, [rsi+16]
+	073 Call 0x18050C220, rcx, rdx, r8, r9
+	074 Move rcx, [0x184F26B80]
+	075 LoadAddress r10, [0x184F3F960]
+	076 Move r9, rax
+	077 Move [rax+16], rbx
+	078 Compare rcx, 0
+	079 JumpIfEqual {99}
+	080 LoadAddress r8, [rax+16]
+	081 ShiftRight r8, 12
+	082 And r8, r8, 0x1FFFFF
+	083 Move rcx, r8
+	084 ShiftRight rcx, 6
+	085 And r8, r8, 63
+	086 LoadAddress rdx, [r10+rcx*8]
+	087 Nop 
+	088 Move rax, [rdx+0x462E0]
+	089 Move rcx, rax
+	090 NotImplemented "bts rcx,r8"
+	091 Compare rax, [rdx+0x462E0]
+	092 JumpIfNotEqual {95}
+	093 Move [rdx+0x462E0], rcx
+	094 Goto {96}
+	095 Move rax, [rdx+0x462E0]
+	096 Nop 
+	097 JumpIfNotEqual {88}
+	098 Move rcx, [0x184F26B80]
+	099 Move [r9+24], rbp
+	100 Compare rcx, 0
+	101 JumpIfEqual {121}
+	102 LoadAddress r8, [r9+24]
+	103 ShiftRight r8, 12
+	104 And r8, r8, 0x1FFFFF
+	105 Move rax, r8
+	106 ShiftRight rax, 6
+	107 And r8, r8, 63
+	108 LoadAddress rdx, [r10+rax*8]
+	109 Nop 
+	110 Nop 
+	111 Move rax, [rdx+0x462E0]
+	112 Move rcx, rax
+	113 NotImplemented "bts rcx,r8"
+	114 Compare rax, [rdx+0x462E0]
+	115 JumpIfNotEqual {118}
+	116 Move [rdx+0x462E0], rcx
+	117 Goto {119}
+	118 Move rax, [rdx+0x462E0]
+	119 Nop 
+	120 JumpIfNotEqual {111}
+	121 Move rbx, r9
+	122 Move rcx, typeof(System.Runtime.Remoting.RemotingServices)
+	123 Compare [rcx+228], r14
+	124 JumpIfNotEqual {126}
+	125 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	126 Move rdx, 0
+	127 Move rcx, rdi
+	128 Call RemotingServices.GetMessageTargetIdentity, rcx, rdx
+	129 Compare rax, 0
+	130 JumpIfEqual {193}
+	131 Move r8, [rax+24]
+	132 Compare r8, 0
+	133 JumpIfEqual {193}
+	134 Move rdx, typeof(System.Runtime.Remoting.Messaging.IMessageSink)
+	135 Move rcx, 1
+	136 Move r9, rdi
+	137 Move stack:0x20, rbx
+	138 Call 0x180029C90, rcx, rdx, r8, r9
+	139 Move rbp, rax
+	140 Compare rbx, 0
+	141 JumpIfNotEqual {184}
+	142 Move rcx, [rsi+16]
+	143 Compare rcx, 0
+	144 JumpIfEqual {193}
+	145 Compare [rcx+72], r14
+	146 JumpIfEqual {157}
+	147 Move rcx, [rcx+72]
+	148 Move rcx, [rcx+16]
+	149 Compare rcx, 0
+	150 JumpIfEqual {193}
+	151 Move rdx, [rcx]
+	152 Move rax, [rdx+664]
+	153 Move rdx, [rdx+672]
+	154 Call rax
+	155 Compare rax, 0
+	156 JumpIfGreater {165}
+	157 Move rcx, typeof(System.Runtime.Remoting.Contexts.Context)
+	158 Compare [rcx+228], r14
+	159 JumpIfNotEqual {161}
+	160 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	161 Move rcx, 0
+	162 Call Context.get_HasGlobalDynamicSinks, rcx
+	163 Compare rax, 0
+	164 JumpIfEqual {184}
+	165 Move rcx, typeof(System.Runtime.Remoting.Contexts.Context)
+	166 Compare [rcx+228], r14
+	167 JumpIfNotEqual {169}
+	168 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	169 Move r9, 1
+	170 Move stack:0x20, r14
+	171 Move r8, r9
+	172 Move rdx, rdi
+	173 Move rcx, 0
+	174 Call Context.NotifyGlobalDynamicSinks, rcx, rdx, r8, r9, stack:0x0
+	175 Move rcx, [rsi+16]
+	176 Compare rcx, 0
+	177 JumpIfEqual {193}
+	178 Move stack:0x28, r14
+	179 Move r9, 1
+	180 Move r8, rdi
+	181 Move stack:0x20, 1
+	182 Move rdx, 0
+	183 Call Context.NotifyDynamicSinks, rcx, rdx, r8, r9, stack:0x0
+	184 Move r14, stack:0x48
+	185 Move rax, rbp
+	186 Move rbp, stack:0x40
+	187 Move rbx, stack:0x50
+	188 Move rsi, stack:0x58
+	189 ShiftStack 48
+	190 Move rdi, stack:0x0
+	191 ShiftStack 8
+	192 Return rax
+	193 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

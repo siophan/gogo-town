@@ -1,0 +1,133 @@
+Type: UnityEngine.Rendering.LensFlareDataSRP
+
+Method: System.Void .ctor()
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	xor edx,edx
+	mov rbx,rcx
+	call 00000001837BEC10h
+	cmp dword ptr [184F26B80h],0
+	mov qword ptr [rbx+18h],0
+	je short 00000001833B1C91h
+	lea r8,[rbx+18h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001833B1C80h
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rdx, 0
+	005 Move rbx, rcx
+	006 Call ScriptableObject..ctor, rcx, rdx
+	007 Compare [0x184F26B80], 0
+	008 Move [rbx+24], 0
+	009 JumpIfEqual {30}
+	010 LoadAddress r8, [rbx+24]
+	011 ShiftRight r8, 12
+	012 LoadAddress rcx, [0x184F85C40]
+	013 And r8, r8, 0x1FFFFF
+	014 Move rax, r8
+	015 ShiftRight rax, 6
+	016 And r8, r8, 63
+	017 LoadAddress rdx, [rcx+rax*8]
+	018 Nop 
+	019 Nop 
+	020 Move rax, [rdx]
+	021 Move rcx, rax
+	022 NotImplemented "bts rcx,r8"
+	023 Compare rax, [rdx]
+	024 JumpIfNotEqual {27}
+	025 Move [rdx], rcx
+	026 Goto {28}
+	027 Move rax, [rdx]
+	028 Nop 
+	029 JumpIfNotEqual {20}
+	030 ShiftStack 32
+	031 Move rbx, stack:0x0
+	032 ShiftStack 8
+	033 Return 
+
+Method: System.Boolean HasAModulateByLightColorElement()
+
+Disassembly:
+	sub rsp,28h
+	cmp qword ptr [rcx+18h],0
+	je short 00000001833B1CEAh
+	mov r8,[rcx+18h]
+	xor eax,eax
+	mov r9d,[r8+18h]
+	lea rcx,[r8+20h]
+	mov edx,eax
+	nop dword ptr [rax+rax]
+	cmp eax,r9d
+	jge short 00000001833B1CEAh
+	cmp eax,r9d
+	jae short 00000001833B1CF7h
+	mov rdx,[rcx]
+	test rdx,rdx
+	je short 00000001833B1CF1h
+	cmp byte ptr [rdx+0A4h],0
+	jne short 00000001833B1CE3h
+	inc eax
+	add rcx,8
+	jmp short 00000001833B1CB9h
+	mov al,1
+	add rsp,28h
+	ret
+	xor al,al
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [rcx+24], 0
+	003 JumpIfEqual {25}
+	004 Move r8, [rcx+24]
+	005 Move rax, 0
+	006 Move r9, [r8+24]
+	007 LoadAddress rcx, [r8+32]
+	008 Move rdx, rax
+	009 Nop 
+	010 Compare rax, r9
+	011 JumpIfGreaterOrEqual {25}
+	012 Compare rax, r9
+	013 JumpIfGreaterOrEqual {30}
+	014 Move rdx, [rcx]
+	015 Compare rdx, 0
+	016 JumpIfEqual {28}
+	017 Compare [rdx+164], 0
+	018 JumpIfNotEqual {22}
+	019 Add rax, rax, 1
+	020 Add rcx, rcx, 8
+	021 Goto {8}
+	022 Move rax, 1
+	023 ShiftStack 40
+	024 Return rax
+	025 Move rax, 0
+	026 ShiftStack 40
+	027 Return rax
+	028 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	029 Interrupt 
+	030 Call 0x1804BA9D0, rcx, rdx, r8, r9
+

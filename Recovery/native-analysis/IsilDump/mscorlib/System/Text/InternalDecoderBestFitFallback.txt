@@ -1,0 +1,250 @@
+Type: System.Text.InternalDecoderBestFitFallback
+
+Method: System.Void .ctor(System.Text.Encoding encoding)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov word ptr [rcx+20h],3Fh
+	mov [rcx+10h],rdx
+	je short 0000000182AA6B51h
+	lea r8,[rcx+10h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000182AA6B40h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move [rcx+32], 63
+	003 Move [rcx+16], rdx
+	004 JumpIfEqual {25}
+	005 LoadAddress r8, [rcx+16]
+	006 ShiftRight r8, 12
+	007 LoadAddress rcx, [0x184F85C40]
+	008 And r8, r8, 0x1FFFFF
+	009 Move rax, r8
+	010 ShiftRight rax, 6
+	011 And r8, r8, 63
+	012 LoadAddress rdx, [rcx+rax*8]
+	013 Nop 
+	014 Nop 
+	015 Move rax, [rdx]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r8"
+	018 Compare rax, [rdx]
+	019 JumpIfNotEqual {22}
+	020 Move [rdx], rcx
+	021 Goto {23}
+	022 Move rax, [rdx]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Return 
+
+Method: System.Text.DecoderFallbackBuffer CreateFallbackBuffer()
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F31142h],0
+	mov rdi,rcx
+	jne short 0000000182AA6B8Eh
+	lea rcx,[184CE2AD0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F31142h],1
+	mov rcx,[184CE2AD0h]
+	call 000000018050C220h
+	xor r8d,r8d
+	mov rdx,rdi
+	mov rcx,rax
+	mov rbx,rax
+	call 0000000182AA6D80h
+	mov rax,rbx
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F31142], 0
+	006 Move rdi, rcx
+	007 JumpIfNotEqual {12}
+	008 LoadAddress rcx, [0x184CE2AD0]
+	009 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	010 Or stack:0x0, stack:0x0, 0
+	011 Move [0x184F31142], 1
+	012 Move rcx, typeof(System.Text.InternalDecoderBestFitFallbackBuffer)
+	013 Call 0x18050C220, rcx, rdx, r8, r9
+	014 Move r8, 0
+	015 Move rdx, rdi
+	016 Move rcx, rax
+	017 Move rbx, rax
+	018 Call InternalDecoderBestFitFallbackBuffer..ctor, rcx, rdx
+	019 Move rax, rbx
+	020 Move rbx, stack:0x30
+	021 ShiftStack 32
+	022 Move rdi, stack:0x0
+	023 ShiftStack 8
+	024 Return rax
+
+Method: System.Int32 get_MaxCharCount()
+
+Disassembly:
+	mov eax,1
+	ret
+
+ISIL:
+	001 Move rax, 1
+	002 Return rax
+
+Method: System.Boolean Equals(System.Object value)
+
+Disassembly:
+	mov [rsp+10h],rbx
+	push rsi
+	sub rsp,20h
+	cmp byte ptr [184F31143h],0
+	mov rbx,rdx
+	mov rsi,rcx
+	jne short 0000000182AA6BF1h
+	lea rcx,[184D03AD8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F31143h],1
+	mov [rsp+30h],rdi
+	test rbx,rbx
+	je short 0000000182AA6C60h
+	mov rax,[184D03AD8h]
+	xor edi,edi
+	cmp [rbx],rax
+	cmove rdi,rbx
+	test rdi,rdi
+	je short 0000000182AA6C60h
+	mov rcx,[rsi+10h]
+	test rcx,rcx
+	je short 0000000182AA6C72h
+	mov rdx,[rcx]
+	mov rax,[rdx+2F8h]
+	mov rdx,[rdx+300h]
+	call rax
+	mov rcx,[rdi+10h]
+	mov ebx,eax
+	test rcx,rcx
+	je short 0000000182AA6C72h
+	mov rdx,[rcx]
+	mov r8,[rdx+2F8h]
+	mov rdx,[rdx+300h]
+	call r8
+	cmp ebx,eax
+	sete al
+	mov rdi,[rsp+30h]
+	mov rbx,[rsp+38h]
+	add rsp,20h
+	pop rsi
+	ret
+	mov rdi,[rsp+30h]
+	xor al,al
+	mov rbx,[rsp+38h]
+	add rsp,20h
+	pop rsi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x10, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rsi
+	004 ShiftStack -32
+	005 Compare [0x184F31143], 0
+	006 Move rbx, rdx
+	007 Move rsi, rcx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184D03AD8]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F31143], 1
+	013 Move stack:0x30, rdi
+	014 Compare rbx, 0
+	015 JumpIfEqual {47}
+	016 Move rax, typeof(System.Text.InternalDecoderBestFitFallback)
+	017 Move rdi, 0
+	018 Compare [rbx], rax
+	019 JumpIfNotEqual {21}
+	020 Move rdi, rbx
+	021 Nop 
+	022 Compare rdi, 0
+	023 JumpIfEqual {47}
+	024 Move rcx, [rsi+16]
+	025 Compare rcx, 0
+	026 JumpIfEqual {54}
+	027 Move rdx, [rcx]
+	028 Move rax, [rdx+760]
+	029 Move rdx, [rdx+768]
+	030 Call rax
+	031 Move rcx, [rdi+16]
+	032 Move rbx, rax
+	033 Compare rcx, 0
+	034 JumpIfEqual {54}
+	035 Move rdx, [rcx]
+	036 Move r8, [rdx+760]
+	037 Move rdx, [rdx+768]
+	038 Call r8
+	039 Compare rbx, rax
+	040 NotImplemented "sete al"
+	041 Move rdi, stack:0x30
+	042 Move rbx, stack:0x38
+	043 ShiftStack 32
+	044 Move rsi, stack:0x0
+	045 ShiftStack 8
+	046 Return rax
+	047 Move rdi, stack:0x30
+	048 Move rax, 0
+	049 Move rbx, stack:0x38
+	050 ShiftStack 32
+	051 Move rsi, stack:0x0
+	052 ShiftStack 8
+	053 Return rax
+	054 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	sub rsp,28h
+	mov rcx,[rcx+10h]
+	test rcx,rcx
+	je short 0000000182AA6CA5h
+	mov rdx,[rcx]
+	mov rax,[rdx+2F8h]
+	mov rdx,[rdx+300h]
+	add rsp,28h
+	jmp rax
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rcx, [rcx+16]
+	003 Compare rcx, 0
+	004 JumpIfEqual {10}
+	005 Move rdx, [rcx]
+	006 Move rax, [rdx+760]
+	007 Move rdx, [rdx+768]
+	008 ShiftStack 40
+	009 CallNoReturn rax
+	010 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

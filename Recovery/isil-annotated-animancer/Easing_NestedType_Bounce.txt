@@ -1,0 +1,862 @@
+Type: Animancer.Easing+Bounce
+
+Method: System.Single In(System.Single value)
+
+Disassembly:
+	sub rsp,38h
+	movaps xmm1,xmm0
+	movaps [rsp+20h],xmm6
+	movss xmm6,dword ptr [184808048h]
+	xor edx,edx
+	movaps xmm0,xmm6
+	subss xmm0,xmm1
+	call 00000001805B63C0h
+	subss xmm6,xmm0
+	movaps xmm0,xmm6
+	movaps xmm6,[rsp+20h]
+	add rsp,38h
+	ret
+
+ISIL:
+	001 ShiftStack -56
+	002 Move xmm1, xmm0
+	003 Move stack:0x20, xmm6
+	004 Move xmm6, [0x184808048]
+	005 Move rdx, 0
+	006 Move xmm0, xmm6
+	007 Subtract xmm0, xmm0, xmm1
+	008 Call Bounce.Out, xmm0, rdx
+	009 Subtract xmm6, xmm6, xmm0
+	010 Move xmm0, xmm6
+	011 Move xmm6, stack:0x20
+	012 ShiftStack 56
+	013 Return xmm0
+
+Method: System.Single Out(System.Single value)
+
+Disassembly:
+	movaps xmm1,xmm0
+	xorps xmm0,xmm0
+	ucomiss xmm1,xmm0
+	jp short 00000001805B63D1h
+	je near ptr 00000001805B647Ah
+	movss xmm0,dword ptr [184808048h]
+	ucomiss xmm1,xmm0
+	jp short 00000001805B63E4h
+	je near ptr 00000001805B647Ah
+	movss xmm0,dword ptr [184807F00h]
+	comiss xmm0,xmm1
+	ja short 00000001805B646Bh
+	movss xmm0,dword ptr [184807FA0h]
+	comiss xmm0,xmm1
+	ja short 00000001805B644Bh
+	movss xmm0,dword ptr [184807FF0h]
+	comiss xmm0,xmm1
+	ja short 00000001805B642Bh
+	subss xmm1,dword ptr [184808014h]
+	movaps xmm0,xmm1
+	mulss xmm0,dword ptr [1848082E8h]
+	mulss xmm0,xmm1
+	addss xmm0,dword ptr [18480802Ch]
+	ret
+	subss xmm1,dword ptr [184807FD4h]
+	movaps xmm0,xmm1
+	mulss xmm0,dword ptr [1848082E8h]
+	mulss xmm0,xmm1
+	addss xmm0,dword ptr [184808008h]
+	ret
+	subss xmm1,dword ptr [184807F54h]
+	movaps xmm0,xmm1
+	mulss xmm0,dword ptr [1848082E8h]
+	mulss xmm0,xmm1
+	addss xmm0,dword ptr [184807FB0h]
+	ret
+	movaps xmm0,xmm1
+	mulss xmm0,dword ptr [1848082E8h]
+	mulss xmm0,xmm1
+	ret
+
+ISIL:
+	001 Move xmm1, xmm0
+	002 Move xmm0, 0
+	003 Compare xmm1, xmm0
+	004 NotImplemented "jp short 00000001805B63D1h"
+	005 JumpIfEqual {40}
+	006 Move xmm0, [0x184808048]
+	007 Compare xmm1, xmm0
+	008 NotImplemented "jp short 00000001805B63E4h"
+	009 JumpIfEqual {40}
+	010 Move xmm0, [0x184807F00]
+	011 Compare xmm0, xmm1
+	012 JumpIfGreater {37}
+	013 Move xmm0, [0x184807FA0]
+	014 Compare xmm0, xmm1
+	015 JumpIfGreater {31}
+	016 Move xmm0, [0x184807FF0]
+	017 Compare xmm0, xmm1
+	018 JumpIfGreater {25}
+	019 Subtract xmm1, xmm1, [0x184808014]
+	020 Move xmm0, xmm1
+	021 Multiply xmm0, xmm0, [0x1848082E8]
+	022 Multiply xmm0, xmm0, xmm1
+	023 Add xmm0, xmm0, [0x18480802C]
+	024 Return xmm0
+	025 Subtract xmm1, xmm1, [0x184807FD4]
+	026 Move xmm0, xmm1
+	027 Multiply xmm0, xmm0, [0x1848082E8]
+	028 Multiply xmm0, xmm0, xmm1
+	029 Add xmm0, xmm0, [0x184808008]
+	030 Return xmm0
+	031 Subtract xmm1, xmm1, [0x184807F54]
+	032 Move xmm0, xmm1
+	033 Multiply xmm0, xmm0, [0x1848082E8]
+	034 Multiply xmm0, xmm0, xmm1
+	035 Add xmm0, xmm0, [0x184807FB0]
+	036 Return xmm0
+	037 Move xmm0, xmm1
+	038 Multiply xmm0, xmm0, [0x1848082E8]
+	039 Multiply xmm0, xmm0, xmm1
+	040 Return xmm0
+
+Method: System.Single InOut(System.Single value)
+
+Disassembly:
+	sub rsp,48h
+	movaps [rsp+20h],xmm7
+	xor edx,edx
+	movss xmm7,dword ptr [184807F40h]
+	movaps xmm1,xmm0
+	comiss xmm7,xmm0
+	addss xmm1,xmm0
+	ja short 00000001805B64C1h
+	subss xmm1,dword ptr [184808048h]
+	movaps xmm0,xmm1
+	call 00000001805B63C0h
+	mulss xmm0,xmm7
+	addss xmm0,xmm7
+	movaps xmm7,[rsp+20h]
+	add rsp,48h
+	ret
+	movaps [rsp+30h],xmm6
+	movss xmm6,dword ptr [184808048h]
+	movaps xmm0,xmm6
+	subss xmm0,xmm1
+	call 00000001805B63C0h
+	subss xmm6,xmm0
+	mulss xmm6,xmm7
+	movaps xmm7,[rsp+20h]
+	movaps xmm0,xmm6
+	movaps xmm6,[rsp+30h]
+	add rsp,48h
+	ret
+
+ISIL:
+	001 ShiftStack -72
+	002 Move stack:0x20, xmm7
+	003 Move rdx, 0
+	004 Move xmm7, [0x184807F40]
+	005 Move xmm1, xmm0
+	006 Compare xmm7, xmm0
+	007 Add xmm1, xmm1, xmm0
+	008 JumpIfGreater {17}
+	009 Subtract xmm1, xmm1, [0x184808048]
+	010 Move xmm0, xmm1
+	011 Call Bounce.Out, xmm0, rdx
+	012 Multiply xmm0, xmm0, xmm7
+	013 Add xmm0, xmm0, xmm7
+	014 Move xmm7, stack:0x20
+	015 ShiftStack 72
+	016 Return xmm0
+	017 Move stack:0x30, xmm6
+	018 Move xmm6, [0x184808048]
+	019 Move xmm0, xmm6
+	020 Subtract xmm0, xmm0, xmm1
+	021 Call Bounce.Out, xmm0, rdx
+	022 Subtract xmm6, xmm6, xmm0
+	023 Multiply xmm6, xmm6, xmm7
+	024 Move xmm7, stack:0x20
+	025 Move xmm0, xmm6
+	026 Move xmm6, stack:0x30
+	027 ShiftStack 72
+	028 Return xmm0
+
+Method: System.Single InDerivative(System.Single value)
+
+Disassembly:
+	movss xmm1,dword ptr [184808048h]
+	subss xmm1,xmm0
+	movss xmm0,dword ptr [184807F00h]
+	comiss xmm0,xmm1
+	ja short 00000001805B6563h
+	movss xmm0,dword ptr [184807FA0h]
+	comiss xmm0,xmm1
+	ja short 00000001805B655Bh
+	movss xmm0,dword ptr [184807FF0h]
+	comiss xmm0,xmm1
+	ja short 00000001805B6547h
+	subss xmm1,dword ptr [184808014h]
+	mulss xmm1,dword ptr [184808364h]
+	movaps xmm0,xmm1
+	ret
+	subss xmm1,dword ptr [184807FD4h]
+	mulss xmm1,dword ptr [184808364h]
+	movaps xmm0,xmm1
+	ret
+	subss xmm1,dword ptr [184807F54h]
+	mulss xmm1,dword ptr [184808364h]
+	movaps xmm0,xmm1
+	ret
+
+ISIL:
+	001 Move xmm1, [0x184808048]
+	002 Subtract xmm1, xmm1, xmm0
+	003 Move xmm0, [0x184807F00]
+	004 Compare xmm0, xmm1
+	005 JumpIfGreater {21}
+	006 Move xmm0, [0x184807FA0]
+	007 Compare xmm0, xmm1
+	008 JumpIfGreater {20}
+	009 Move xmm0, [0x184807FF0]
+	010 Compare xmm0, xmm1
+	011 JumpIfGreater {16}
+	012 Subtract xmm1, xmm1, [0x184808014]
+	013 Multiply xmm1, xmm1, [0x184808364]
+	014 Move xmm0, xmm1
+	015 Return xmm0
+	016 Subtract xmm1, xmm1, [0x184807FD4]
+	017 Multiply xmm1, xmm1, [0x184808364]
+	018 Move xmm0, xmm1
+	019 Return xmm0
+	020 Subtract xmm1, xmm1, [0x184807F54]
+	021 Multiply xmm1, xmm1, [0x184808364]
+	022 Move xmm0, xmm1
+	023 Return xmm0
+
+Method: System.Single OutDerivative(System.Single value)
+
+Disassembly:
+	movss xmm1,dword ptr [184807F00h]
+	comiss xmm1,xmm0
+	ja short 00000001805B65C1h
+	movss xmm1,dword ptr [184807FA0h]
+	comiss xmm1,xmm0
+	ja short 00000001805B65B9h
+	movss xmm1,dword ptr [184807FF0h]
+	comiss xmm1,xmm0
+	ja short 00000001805B65A8h
+	subss xmm0,dword ptr [184808014h]
+	mulss xmm0,dword ptr [184808364h]
+	ret
+	subss xmm0,dword ptr [184807FD4h]
+	mulss xmm0,dword ptr [184808364h]
+	ret
+	subss xmm0,dword ptr [184807F54h]
+	mulss xmm0,dword ptr [184808364h]
+	ret
+
+ISIL:
+	001 Move xmm1, [0x184807F00]
+	002 Compare xmm1, xmm0
+	003 JumpIfGreater {17}
+	004 Move xmm1, [0x184807FA0]
+	005 Compare xmm1, xmm0
+	006 JumpIfGreater {16}
+	007 Move xmm1, [0x184807FF0]
+	008 Compare xmm1, xmm0
+	009 JumpIfGreater {13}
+	010 Subtract xmm0, xmm0, [0x184808014]
+	011 Multiply xmm0, xmm0, [0x184808364]
+	012 Return xmm0
+	013 Subtract xmm0, xmm0, [0x184807FD4]
+	014 Multiply xmm0, xmm0, [0x184808364]
+	015 Return xmm0
+	016 Subtract xmm0, xmm0, [0x184807F54]
+	017 Multiply xmm0, xmm0, [0x184808364]
+	018 Return xmm0
+
+Method: System.Single InOutDerivative(System.Single value)
+
+Disassembly:
+	movss xmm2,dword ptr [184808048h]
+	movaps xmm1,xmm0
+	movss xmm0,dword ptr [184807F00h]
+	addss xmm1,xmm1
+	comiss xmm2,xmm1
+	jae short 00000001805B664Bh
+	subss xmm1,xmm2
+	comiss xmm0,xmm1
+	ja short 00000001805B663Fh
+	movss xmm0,dword ptr [184807FA0h]
+	comiss xmm0,xmm1
+	ja short 00000001805B6637h
+	movss xmm0,dword ptr [184807FF0h]
+	comiss xmm0,xmm1
+	ja short 00000001805B6623h
+	subss xmm1,dword ptr [184808014h]
+	mulss xmm1,dword ptr [184808364h]
+	movaps xmm0,xmm1
+	ret
+	subss xmm1,dword ptr [184807FD4h]
+	mulss xmm1,dword ptr [184808364h]
+	movaps xmm0,xmm1
+	ret
+	subss xmm1,dword ptr [184807F54h]
+	mulss xmm1,dword ptr [184808364h]
+	movaps xmm0,xmm1
+	ret
+	subss xmm2,xmm1
+	comiss xmm0,xmm2
+	ja short 00000001805B669Eh
+	movss xmm0,dword ptr [184807FA0h]
+	comiss xmm0,xmm2
+	ja short 00000001805B6696h
+	movss xmm0,dword ptr [184807FF0h]
+	comiss xmm0,xmm2
+	ja short 00000001805B6682h
+	subss xmm2,dword ptr [184808014h]
+	mulss xmm2,dword ptr [184808364h]
+	movaps xmm0,xmm2
+	ret
+	subss xmm2,dword ptr [184807FD4h]
+	mulss xmm2,dword ptr [184808364h]
+	movaps xmm0,xmm2
+	ret
+	subss xmm2,dword ptr [184807F54h]
+	mulss xmm2,dword ptr [184808364h]
+	movaps xmm0,xmm2
+	ret
+
+ISIL:
+	001 Move xmm2, [0x184808048]
+	002 Move xmm1, xmm0
+	003 Move xmm0, [0x184807F00]
+	004 Add xmm1, xmm1, xmm1
+	005 Compare xmm2, xmm1
+	006 JumpIfGreaterOrEqual {28}
+	007 Subtract xmm1, xmm1, xmm2
+	008 Compare xmm0, xmm1
+	009 JumpIfGreater {25}
+	010 Move xmm0, [0x184807FA0]
+	011 Compare xmm0, xmm1
+	012 JumpIfGreater {24}
+	013 Move xmm0, [0x184807FF0]
+	014 Compare xmm0, xmm1
+	015 JumpIfGreater {20}
+	016 Subtract xmm1, xmm1, [0x184808014]
+	017 Multiply xmm1, xmm1, [0x184808364]
+	018 Move xmm0, xmm1
+	019 Return xmm0
+	020 Subtract xmm1, xmm1, [0x184807FD4]
+	021 Multiply xmm1, xmm1, [0x184808364]
+	022 Move xmm0, xmm1
+	023 Return xmm0
+	024 Subtract xmm1, xmm1, [0x184807F54]
+	025 Multiply xmm1, xmm1, [0x184808364]
+	026 Move xmm0, xmm1
+	027 Return xmm0
+	028 Subtract xmm2, xmm2, xmm1
+	029 Compare xmm0, xmm2
+	030 JumpIfGreater {46}
+	031 Move xmm0, [0x184807FA0]
+	032 Compare xmm0, xmm2
+	033 JumpIfGreater {45}
+	034 Move xmm0, [0x184807FF0]
+	035 Compare xmm0, xmm2
+	036 JumpIfGreater {41}
+	037 Subtract xmm2, xmm2, [0x184808014]
+	038 Multiply xmm2, xmm2, [0x184808364]
+	039 Move xmm0, xmm2
+	040 Return xmm0
+	041 Subtract xmm2, xmm2, [0x184807FD4]
+	042 Multiply xmm2, xmm2, [0x184808364]
+	043 Move xmm0, xmm2
+	044 Return xmm0
+	045 Subtract xmm2, xmm2, [0x184807F54]
+	046 Multiply xmm2, xmm2, [0x184808364]
+	047 Move xmm0, xmm2
+	048 Return xmm0
+
+Method: System.Single In(System.Single start, System.Single end, System.Single value)
+
+Disassembly:
+	sub rsp,58h
+	movaps [rsp+40h],xmm6
+	movaps [rsp+30h],xmm7
+	movaps xmm7,xmm0
+	movaps [rsp+20h],xmm8
+	movaps xmm8,xmm1
+	ucomiss xmm7,xmm8
+	jp short 00000001805B66D8h
+	jne short 00000001805B66D8h
+	xorps xmm2,xmm2
+	jmp short 00000001805B66E8h
+	movaps xmm0,xmm8
+	subss xmm2,xmm7
+	subss xmm0,xmm7
+	divss xmm2,xmm0
+	movss xmm6,dword ptr [184808048h]
+	xor edx,edx
+	movaps xmm0,xmm6
+	subss xmm0,xmm2
+	call 00000001805B63C0h
+	subss xmm6,xmm0
+	subss xmm8,xmm7
+	mulss xmm6,xmm8
+	movaps xmm8,[rsp+20h]
+	addss xmm6,xmm7
+	movaps xmm7,[rsp+30h]
+	movaps xmm0,xmm6
+	movaps xmm6,[rsp+40h]
+	add rsp,58h
+	ret
+
+ISIL:
+	001 ShiftStack -88
+	002 Move stack:0x40, xmm6
+	003 Move stack:0x30, xmm7
+	004 Move xmm7, xmm0
+	005 Move stack:0x20, xmm8
+	006 Move xmm8, xmm1
+	007 Compare xmm7, xmm8
+	008 NotImplemented "jp short 00000001805B66D8h"
+	009 JumpIfNotEqual {12}
+	010 Move xmm2, 0
+	011 Goto {16}
+	012 Move xmm0, xmm8
+	013 Subtract xmm2, xmm2, xmm7
+	014 Subtract xmm0, xmm0, xmm7
+	015 Divide xmm2, xmm2, xmm0
+	016 Move xmm6, [0x184808048]
+	017 Move rdx, 0
+	018 Move xmm0, xmm6
+	019 Subtract xmm0, xmm0, xmm2
+	020 Call Bounce.Out, xmm0, rdx
+	021 Subtract xmm6, xmm6, xmm0
+	022 Subtract xmm8, xmm8, xmm7
+	023 Multiply xmm6, xmm6, xmm8
+	024 Move xmm8, stack:0x20
+	025 Add xmm6, xmm6, xmm7
+	026 Move xmm7, stack:0x30
+	027 Move xmm0, xmm6
+	028 Move xmm6, stack:0x40
+	029 ShiftStack 88
+	030 Return xmm0
+
+Method: System.Single Out(System.Single start, System.Single end, System.Single value)
+
+Disassembly:
+	sub rsp,48h
+	movaps [rsp+30h],xmm6
+	movaps xmm6,xmm0
+	movaps [rsp+20h],xmm7
+	movaps xmm7,xmm1
+	ucomiss xmm6,xmm7
+	jp short 00000001805B6750h
+	jne short 00000001805B6750h
+	xorps xmm2,xmm2
+	jmp short 00000001805B675Ch
+	subss xmm2,xmm6
+	subss xmm1,xmm6
+	divss xmm2,xmm1
+	xor edx,edx
+	movaps xmm0,xmm2
+	call 00000001805B63C0h
+	subss xmm7,xmm6
+	mulss xmm0,xmm7
+	movaps xmm7,[rsp+20h]
+	addss xmm0,xmm6
+	movaps xmm6,[rsp+30h]
+	add rsp,48h
+	ret
+
+ISIL:
+	001 ShiftStack -72
+	002 Move stack:0x30, xmm6
+	003 Move xmm6, xmm0
+	004 Move stack:0x20, xmm7
+	005 Move xmm7, xmm1
+	006 Compare xmm6, xmm7
+	007 NotImplemented "jp short 00000001805B6750h"
+	008 JumpIfNotEqual {11}
+	009 Move xmm2, 0
+	010 Goto {14}
+	011 Subtract xmm2, xmm2, xmm6
+	012 Subtract xmm1, xmm1, xmm6
+	013 Divide xmm2, xmm2, xmm1
+	014 Move rdx, 0
+	015 Move xmm0, xmm2
+	016 Call Bounce.Out, xmm0, rdx
+	017 Subtract xmm7, xmm7, xmm6
+	018 Multiply xmm0, xmm0, xmm7
+	019 Move xmm7, stack:0x20
+	020 Add xmm0, xmm0, xmm6
+	021 Move xmm6, stack:0x30
+	022 ShiftStack 72
+	023 Return xmm0
+
+Method: System.Single InOut(System.Single start, System.Single end, System.Single value)
+
+Disassembly:
+	sub rsp,68h
+	movaps [rsp+50h],xmm6
+	movaps xmm6,xmm1
+	movaps [rsp+40h],xmm7
+	movaps xmm7,xmm0
+	ucomiss xmm7,xmm6
+	movaps [rsp+30h],xmm8
+	movaps [rsp+20h],xmm9
+	jp short 00000001805B67BCh
+	jne short 00000001805B67BCh
+	xorps xmm2,xmm2
+	jmp short 00000001805B67CBh
+	movaps xmm0,xmm6
+	subss xmm2,xmm7
+	subss xmm0,xmm7
+	divss xmm2,xmm0
+	movss xmm9,dword ptr [184807F40h]
+	xor edx,edx
+	comiss xmm9,xmm2
+	movaps xmm1,xmm2
+	addss xmm1,xmm2
+	ja short 00000001805B6803h
+	subss xmm1,dword ptr [184808048h]
+	movaps xmm0,xmm1
+	call 00000001805B63C0h
+	movaps xmm8,xmm0
+	mulss xmm8,xmm9
+	addss xmm8,xmm9
+	jmp short 00000001805B6823h
+	movss xmm8,dword ptr [184808048h]
+	movaps xmm0,xmm8
+	subss xmm0,xmm1
+	call 00000001805B63C0h
+	subss xmm8,xmm0
+	mulss xmm8,xmm9
+	movaps xmm9,[rsp+20h]
+	subss xmm6,xmm7
+	mulss xmm6,xmm8
+	movaps xmm8,[rsp+30h]
+	addss xmm6,xmm7
+	movaps xmm7,[rsp+40h]
+	movaps xmm0,xmm6
+	movaps xmm6,[rsp+50h]
+	add rsp,68h
+	ret
+
+ISIL:
+	001 ShiftStack -104
+	002 Move stack:0x50, xmm6
+	003 Move xmm6, xmm1
+	004 Move stack:0x40, xmm7
+	005 Move xmm7, xmm0
+	006 Compare xmm7, xmm6
+	007 Move stack:0x30, xmm8
+	008 Move stack:0x20, xmm9
+	009 NotImplemented "jp short 00000001805B67BCh"
+	010 JumpIfNotEqual {13}
+	011 Move xmm2, 0
+	012 Goto {17}
+	013 Move xmm0, xmm6
+	014 Subtract xmm2, xmm2, xmm7
+	015 Subtract xmm0, xmm0, xmm7
+	016 Divide xmm2, xmm2, xmm0
+	017 Move xmm9, [0x184807F40]
+	018 Move rdx, 0
+	019 Compare xmm9, xmm2
+	020 Move xmm1, xmm2
+	021 Add xmm1, xmm1, xmm2
+	022 JumpIfGreater {30}
+	023 Subtract xmm1, xmm1, [0x184808048]
+	024 Move xmm0, xmm1
+	025 Call Bounce.Out, xmm0, rdx
+	026 Move xmm8, xmm0
+	027 Multiply xmm8, xmm8, xmm9
+	028 Add xmm8, xmm8, xmm9
+	029 Goto {36}
+	030 Move xmm8, [0x184808048]
+	031 Move xmm0, xmm8
+	032 Subtract xmm0, xmm0, xmm1
+	033 Call Bounce.Out, xmm0, rdx
+	034 Subtract xmm8, xmm8, xmm0
+	035 Multiply xmm8, xmm8, xmm9
+	036 Move xmm9, stack:0x20
+	037 Subtract xmm6, xmm6, xmm7
+	038 Multiply xmm6, xmm6, xmm8
+	039 Move xmm8, stack:0x30
+	040 Add xmm6, xmm6, xmm7
+	041 Move xmm7, stack:0x40
+	042 Move xmm0, xmm6
+	043 Move xmm6, stack:0x50
+	044 ShiftStack 104
+	045 Return xmm0
+
+Method: System.Single InDerivative(System.Single start, System.Single end, System.Single value)
+
+Disassembly:
+	movaps xmm3,xmm1
+	movaps xmm4,xmm0
+	ucomiss xmm4,xmm3
+	jp short 00000001805B6862h
+	jne short 00000001805B6862h
+	xorps xmm2,xmm2
+	jmp short 00000001805B6871h
+	movaps xmm0,xmm3
+	subss xmm2,xmm4
+	subss xmm0,xmm4
+	divss xmm2,xmm0
+	movss xmm1,dword ptr [184808048h]
+	movss xmm0,dword ptr [184807F00h]
+	subss xmm1,xmm2
+	comiss xmm0,xmm1
+	ja short 00000001805B68E4h
+	movss xmm0,dword ptr [184807FA0h]
+	comiss xmm0,xmm1
+	ja short 00000001805B68DCh
+	movss xmm0,dword ptr [184807FF0h]
+	comiss xmm0,xmm1
+	ja short 00000001805B68C0h
+	subss xmm1,dword ptr [184808014h]
+	subss xmm3,xmm4
+	mulss xmm1,dword ptr [184808364h]
+	mulss xmm3,xmm1
+	movaps xmm0,xmm3
+	ret
+	subss xmm1,dword ptr [184807FD4h]
+	subss xmm3,xmm4
+	mulss xmm1,dword ptr [184808364h]
+	mulss xmm3,xmm1
+	movaps xmm0,xmm3
+	ret
+	subss xmm1,dword ptr [184807F54h]
+	mulss xmm1,dword ptr [184808364h]
+	subss xmm3,xmm4
+	mulss xmm3,xmm1
+	movaps xmm0,xmm3
+	ret
+
+ISIL:
+	001 Move xmm3, xmm1
+	002 Move xmm4, xmm0
+	003 Compare xmm4, xmm3
+	004 NotImplemented "jp short 00000001805B6862h"
+	005 JumpIfNotEqual {8}
+	006 Move xmm2, 0
+	007 Goto {12}
+	008 Move xmm0, xmm3
+	009 Subtract xmm2, xmm2, xmm4
+	010 Subtract xmm0, xmm0, xmm4
+	011 Divide xmm2, xmm2, xmm0
+	012 Move xmm1, [0x184808048]
+	013 Move xmm0, [0x184807F00]
+	014 Subtract xmm1, xmm1, xmm2
+	015 Compare xmm0, xmm1
+	016 JumpIfGreater {36}
+	017 Move xmm0, [0x184807FA0]
+	018 Compare xmm0, xmm1
+	019 JumpIfGreater {35}
+	020 Move xmm0, [0x184807FF0]
+	021 Compare xmm0, xmm1
+	022 JumpIfGreater {29}
+	023 Subtract xmm1, xmm1, [0x184808014]
+	024 Subtract xmm3, xmm3, xmm4
+	025 Multiply xmm1, xmm1, [0x184808364]
+	026 Multiply xmm3, xmm3, xmm1
+	027 Move xmm0, xmm3
+	028 Return xmm0
+	029 Subtract xmm1, xmm1, [0x184807FD4]
+	030 Subtract xmm3, xmm3, xmm4
+	031 Multiply xmm1, xmm1, [0x184808364]
+	032 Multiply xmm3, xmm3, xmm1
+	033 Move xmm0, xmm3
+	034 Return xmm0
+	035 Subtract xmm1, xmm1, [0x184807F54]
+	036 Multiply xmm1, xmm1, [0x184808364]
+	037 Subtract xmm3, xmm3, xmm4
+	038 Multiply xmm3, xmm3, xmm1
+	039 Move xmm0, xmm3
+	040 Return xmm0
+
+Method: System.Single OutDerivative(System.Single start, System.Single end, System.Single value)
+
+Disassembly:
+	movaps xmm3,xmm0
+	ucomiss xmm3,xmm1
+	jp short 00000001805B6921h
+	jne short 00000001805B6921h
+	subss xmm1,xmm3
+	xorps xmm2,xmm2
+	mulss xmm2,dword ptr [184808364h]
+	mulss xmm1,xmm2
+	movaps xmm0,xmm1
+	ret
+	movaps xmm0,xmm1
+	subss xmm2,xmm3
+	subss xmm0,xmm3
+	divss xmm2,xmm0
+	movss xmm0,dword ptr [184807F00h]
+	comiss xmm0,xmm2
+	ja short 00000001805B6997h
+	movss xmm0,dword ptr [184807FA0h]
+	comiss xmm0,xmm2
+	ja short 00000001805B698Fh
+	movss xmm0,dword ptr [184807FF0h]
+	comiss xmm0,xmm2
+	ja short 00000001805B6973h
+	subss xmm2,dword ptr [184808014h]
+	subss xmm1,xmm3
+	mulss xmm2,dword ptr [184808364h]
+	mulss xmm1,xmm2
+	movaps xmm0,xmm1
+	ret
+	subss xmm2,dword ptr [184807FD4h]
+	subss xmm1,xmm3
+	mulss xmm2,dword ptr [184808364h]
+	mulss xmm1,xmm2
+	movaps xmm0,xmm1
+	ret
+	subss xmm2,dword ptr [184807F54h]
+	mulss xmm2,dword ptr [184808364h]
+	subss xmm1,xmm3
+	mulss xmm1,xmm2
+	movaps xmm0,xmm1
+	ret
+
+ISIL:
+	001 Move xmm3, xmm0
+	002 Compare xmm3, xmm1
+	003 NotImplemented "jp short 00000001805B6921h"
+	004 JumpIfNotEqual {11}
+	005 Subtract xmm1, xmm1, xmm3
+	006 Move xmm2, 0
+	007 Multiply xmm2, xmm2, [0x184808364]
+	008 Multiply xmm1, xmm1, xmm2
+	009 Move xmm0, xmm1
+	010 Return xmm0
+	011 Move xmm0, xmm1
+	012 Subtract xmm2, xmm2, xmm3
+	013 Subtract xmm0, xmm0, xmm3
+	014 Divide xmm2, xmm2, xmm0
+	015 Move xmm0, [0x184807F00]
+	016 Compare xmm0, xmm2
+	017 JumpIfGreater {37}
+	018 Move xmm0, [0x184807FA0]
+	019 Compare xmm0, xmm2
+	020 JumpIfGreater {36}
+	021 Move xmm0, [0x184807FF0]
+	022 Compare xmm0, xmm2
+	023 JumpIfGreater {30}
+	024 Subtract xmm2, xmm2, [0x184808014]
+	025 Subtract xmm1, xmm1, xmm3
+	026 Multiply xmm2, xmm2, [0x184808364]
+	027 Multiply xmm1, xmm1, xmm2
+	028 Move xmm0, xmm1
+	029 Return xmm0
+	030 Subtract xmm2, xmm2, [0x184807FD4]
+	031 Subtract xmm1, xmm1, xmm3
+	032 Multiply xmm2, xmm2, [0x184808364]
+	033 Multiply xmm1, xmm1, xmm2
+	034 Move xmm0, xmm1
+	035 Return xmm0
+	036 Subtract xmm2, xmm2, [0x184807F54]
+	037 Multiply xmm2, xmm2, [0x184808364]
+	038 Subtract xmm1, xmm1, xmm3
+	039 Multiply xmm1, xmm1, xmm2
+	040 Move xmm0, xmm1
+	041 Return xmm0
+
+Method: System.Single InOutDerivative(System.Single start, System.Single end, System.Single value)
+
+Disassembly:
+	movaps xmm3,xmm0
+	ucomiss xmm3,xmm1
+	jp short 00000001805B69BFh
+	jne short 00000001805B69BFh
+	xorps xmm2,xmm2
+	jmp short 00000001805B69CEh
+	movaps xmm0,xmm1
+	subss xmm2,xmm3
+	subss xmm0,xmm3
+	divss xmm2,xmm0
+	movss xmm0,dword ptr [184808048h]
+	addss xmm2,xmm2
+	comiss xmm0,xmm2
+	jae short 00000001805B6A42h
+	subss xmm2,xmm0
+	movss xmm0,dword ptr [184807F00h]
+	comiss xmm0,xmm2
+	ja short 00000001805B6A53h
+	movss xmm0,dword ptr [184807FA0h]
+	comiss xmm0,xmm2
+	ja short 00000001805B6A4Bh
+	movss xmm0,dword ptr [184807FF0h]
+	comiss xmm0,xmm2
+	ja short 00000001805B6A26h
+	subss xmm2,dword ptr [184808014h]
+	subss xmm1,xmm3
+	mulss xmm2,dword ptr [184808364h]
+	mulss xmm1,xmm2
+	movaps xmm0,xmm1
+	ret
+	subss xmm2,dword ptr [184807FD4h]
+	subss xmm1,xmm3
+	mulss xmm2,dword ptr [184808364h]
+	mulss xmm1,xmm2
+	movaps xmm0,xmm1
+	ret
+	subss xmm0,xmm2
+	movaps xmm2,xmm0
+	jmp short 00000001805B69E3h
+	subss xmm2,dword ptr [184807F54h]
+	mulss xmm2,dword ptr [184808364h]
+	subss xmm1,xmm3
+	mulss xmm1,xmm2
+	movaps xmm0,xmm1
+	ret
+
+ISIL:
+	001 Move xmm3, xmm0
+	002 Compare xmm3, xmm1
+	003 NotImplemented "jp short 00000001805B69BFh"
+	004 JumpIfNotEqual {7}
+	005 Move xmm2, 0
+	006 Goto {11}
+	007 Move xmm0, xmm1
+	008 Subtract xmm2, xmm2, xmm3
+	009 Subtract xmm0, xmm0, xmm3
+	010 Divide xmm2, xmm2, xmm0
+	011 Move xmm0, [0x184808048]
+	012 Add xmm2, xmm2, xmm2
+	013 Compare xmm0, xmm2
+	014 JumpIfGreaterOrEqual {37}
+	015 Subtract xmm2, xmm2, xmm0
+	016 Move xmm0, [0x184807F00]
+	017 Compare xmm0, xmm2
+	018 JumpIfGreater {41}
+	019 Move xmm0, [0x184807FA0]
+	020 Compare xmm0, xmm2
+	021 JumpIfGreater {40}
+	022 Move xmm0, [0x184807FF0]
+	023 Compare xmm0, xmm2
+	024 JumpIfGreater {31}
+	025 Subtract xmm2, xmm2, [0x184808014]
+	026 Subtract xmm1, xmm1, xmm3
+	027 Multiply xmm2, xmm2, [0x184808364]
+	028 Multiply xmm1, xmm1, xmm2
+	029 Move xmm0, xmm1
+	030 Return xmm0
+	031 Subtract xmm2, xmm2, [0x184807FD4]
+	032 Subtract xmm1, xmm1, xmm3
+	033 Multiply xmm2, xmm2, [0x184808364]
+	034 Multiply xmm1, xmm1, xmm2
+	035 Move xmm0, xmm1
+	036 Return xmm0
+	037 Subtract xmm0, xmm0, xmm2
+	038 Move xmm2, xmm0
+	039 Goto {16}
+	040 Subtract xmm2, xmm2, [0x184807F54]
+	041 Multiply xmm2, xmm2, [0x184808364]
+	042 Subtract xmm1, xmm1, xmm3
+	043 Multiply xmm1, xmm1, xmm2
+	044 Move xmm0, xmm1
+	045 Return xmm0
+

@@ -1,0 +1,217 @@
+Type: UnityEngine.Rendering.ProbeReferenceVolume+CellStreamingInfo
+
+Method: System.Boolean IsStreaming()
+
+Disassembly:
+	cmp qword ptr [rcx+10h],0
+	jne short 0000000183392C0Ah
+	xor al,al
+	ret
+	mov rax,[rcx+10h]
+	cmp dword ptr [rax+18h],0
+	jne short 0000000183392C17h
+	mov al,1
+	ret
+	cmp dword ptr [rax+18h],1
+	sete al
+	ret
+
+ISIL:
+	001 Compare [rcx+16], 0
+	002 JumpIfNotEqual {5}
+	003 Move rax, 0
+	004 Return rax
+	005 Move rax, [rcx+16]
+	006 Compare [rax+24], 0
+	007 JumpIfNotEqual {10}
+	008 Move rax, 1
+	009 Return rax
+	010 Compare [rax+24], 1
+	011 NotImplemented "sete al"
+	012 Return rax
+
+Method: System.Boolean IsBlendingStreaming()
+
+Disassembly:
+	cmp qword ptr [rcx+18h],0
+	je short 0000000183392C37h
+	mov rax,[rcx+18h]
+	cmp dword ptr [rax+18h],0
+	je short 0000000183392C4Bh
+	cmp dword ptr [rax+18h],1
+	je short 0000000183392C4Bh
+	cmp qword ptr [rcx+20h],0
+	jne short 0000000183392C41h
+	xor al,al
+	ret
+	mov rax,[rcx+20h]
+	cmp dword ptr [rax+18h],0
+	jne short 0000000183392C4Eh
+	mov al,1
+	ret
+	cmp dword ptr [rax+18h],1
+	sete al
+	ret
+
+ISIL:
+	001 Compare [rcx+24], 0
+	002 JumpIfEqual {8}
+	003 Move rax, [rcx+24]
+	004 Compare [rax+24], 0
+	005 JumpIfEqual {15}
+	006 Compare [rax+24], 1
+	007 JumpIfEqual {15}
+	008 Compare [rcx+32], 0
+	009 JumpIfNotEqual {12}
+	010 Move rax, 0
+	011 Return rax
+	012 Move rax, [rcx+32]
+	013 Compare [rax+24], 0
+	014 JumpIfNotEqual {17}
+	015 Move rax, 1
+	016 Return rax
+	017 Compare [rax+24], 1
+	018 NotImplemented "sete al"
+	019 Return rax
+
+Method: System.Void Clear()
+
+Disassembly:
+	mov eax,[184F26B80h]
+	lea r10,[184F3F960h]
+	xor r11d,r11d
+	mov r8,rcx
+	mov [rcx+10h],r11
+	test eax,eax
+	je short 0000000183392CC1h
+	lea r9,[rcx+10h]
+	shr r9,0Ch
+	and r9d,1FFFFFh
+	mov edx,r9d
+	shr rdx,6
+	and r9d,3Fh
+	prefetchw [r10+rdx*8+462E0h]
+	xchg ax,ax
+	mov rax,[r10+rdx*8+462E0h]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [r10+rdx*8+462E0h],rcx
+	jne short 0000000183392CA0h
+	mov eax,[184F26B80h]
+	mov [r8+18h],r11
+	test eax,eax
+	je short 0000000183392D11h
+	lea r9,[r8+18h]
+	shr r9,0Ch
+	and r9d,1FFFFFh
+	mov edx,r9d
+	shr rdx,6
+	and r9d,3Fh
+	prefetchw [r10+rdx*8+462E0h]
+	nop dword ptr [rax]
+	mov rax,[r10+rdx*8+462E0h]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [r10+rdx*8+462E0h],rcx
+	jne short 0000000183392CF0h
+	mov eax,[184F26B80h]
+	mov [r8+20h],r11
+	test eax,eax
+	je short 0000000183392D5Bh
+	lea r9,[r8+20h]
+	shr r9,0Ch
+	and r9d,1FFFFFh
+	mov edx,r9d
+	shr rdx,6
+	and r9d,3Fh
+	prefetchw [r10+rdx*8+462E0h]
+	nop dword ptr [rax]
+	mov rax,[r10+rdx*8+462E0h]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [r10+rdx*8+462E0h],rcx
+	jne short 0000000183392D40h
+	mov [r8+28h],r11d
+	ret
+
+ISIL:
+	001 Move rax, [0x184F26B80]
+	002 LoadAddress r10, [0x184F3F960]
+	003 Move r11, 0
+	004 Move r8, rcx
+	005 Move [rcx+16], r11
+	006 Compare rax, 0
+	007 JumpIfEqual {27}
+	008 LoadAddress r9, [rcx+16]
+	009 ShiftRight r9, 12
+	010 And r9, r9, 0x1FFFFF
+	011 Move rdx, r9
+	012 ShiftRight rdx, 6
+	013 And r9, r9, 63
+	014 Nop 
+	015 Nop 
+	016 Move rax, [r10+0x462E0+rdx*8]
+	017 Move rcx, rax
+	018 NotImplemented "bts rcx,r9"
+	019 Compare rax, [r10+0x462E0+rdx*8]
+	020 JumpIfNotEqual {23}
+	021 Move [r10+0x462E0+rdx*8], rcx
+	022 Goto {24}
+	023 Move rax, [r10+0x462E0+rdx*8]
+	024 Nop 
+	025 JumpIfNotEqual {16}
+	026 Move rax, [0x184F26B80]
+	027 Move [r8+24], r11
+	028 Compare rax, 0
+	029 JumpIfEqual {49}
+	030 LoadAddress r9, [r8+24]
+	031 ShiftRight r9, 12
+	032 And r9, r9, 0x1FFFFF
+	033 Move rdx, r9
+	034 ShiftRight rdx, 6
+	035 And r9, r9, 63
+	036 Nop 
+	037 Nop 
+	038 Move rax, [r10+0x462E0+rdx*8]
+	039 Move rcx, rax
+	040 NotImplemented "bts rcx,r9"
+	041 Compare rax, [r10+0x462E0+rdx*8]
+	042 JumpIfNotEqual {45}
+	043 Move [r10+0x462E0+rdx*8], rcx
+	044 Goto {46}
+	045 Move rax, [r10+0x462E0+rdx*8]
+	046 Nop 
+	047 JumpIfNotEqual {38}
+	048 Move rax, [0x184F26B80]
+	049 Move [r8+32], r11
+	050 Compare rax, 0
+	051 JumpIfEqual {70}
+	052 LoadAddress r9, [r8+32]
+	053 ShiftRight r9, 12
+	054 And r9, r9, 0x1FFFFF
+	055 Move rdx, r9
+	056 ShiftRight rdx, 6
+	057 And r9, r9, 63
+	058 Nop 
+	059 Nop 
+	060 Move rax, [r10+0x462E0+rdx*8]
+	061 Move rcx, rax
+	062 NotImplemented "bts rcx,r9"
+	063 Compare rax, [r10+0x462E0+rdx*8]
+	064 JumpIfNotEqual {67}
+	065 Move [r10+0x462E0+rdx*8], rcx
+	066 Goto {68}
+	067 Move rax, [r10+0x462E0+rdx*8]
+	068 Nop 
+	069 JumpIfNotEqual {60}
+	070 Move [r8+40], r11
+	071 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

@@ -1,0 +1,132 @@
+Type: UnityEngine.Rendering.RenderGraphModule.NativeRenderPassCompiler.NativeListExtensions
+
+Method: System.ReadOnlySpan`1<T> MakeReadOnlySpan(ref Unity.Collections.NativeList`1<T> list, System.Int32 first, System.Int32 numElements)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rbp
+	mov [rsp+18h],rsi
+	push rdi
+	sub rsp,20h
+	mov rbx,rcx
+	movsxd rbp,r8d
+	mov rcx,[rsp+50h]
+	mov edi,r9d
+	mov rsi,rdx
+	cmp qword ptr [rcx+38h],0
+	jne short 0000000181298BF1h
+	call 00000001804B77D0h
+	mov rdx,[rsi]
+	test rdx,rdx
+	je short 0000000181298C28h
+	xorps xmm0,xmm0
+	movups [rbx],xmm0
+	test edi,edi
+	js short 0000000181298C2Eh
+	mov rsi,[rsp+40h]
+	mov rax,rbx
+	imul rcx,rbp,70h
+	mov rbp,[rsp+38h]
+	add rcx,[rdx]
+	mov [rbx],rcx
+	mov [rbx+8],edi
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+	int 3
+	xor ecx,ecx
+	call 0000000182A22670h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rbp
+	003 Move stack:0x18, rsi
+	004 ShiftStack -8
+	005 Move stack:0x0, rdi
+	006 ShiftStack -32
+	007 Move rbx, rcx
+	008 Move rbp, r8
+	009 Move rcx, stack:0x50
+	010 Move rdi, r9
+	011 Move rsi, rdx
+	012 Compare [rcx+56], 0
+	013 JumpIfNotEqual {15}
+	014 Call 0x1804B77D0, rcx, rdx, r8, r9
+	015 Move rdx, [rsi]
+	016 Compare rdx, 0
+	017 JumpIfEqual {34}
+	018 Move xmm0, 0
+	019 Move [rbx], xmm0
+	020 Compare rdi, 0
+	021 JumpIfSign {36}
+	022 Move rsi, stack:0x40
+	023 Move rax, rbx
+	024 Multiply rcx, rbp, 112
+	025 Move rbp, stack:0x38
+	026 Add rcx, rcx, [rdx]
+	027 Move [rbx], rcx
+	028 Move [rbx+8], rdi
+	029 Move rbx, stack:0x30
+	030 ShiftStack 32
+	031 Move rdi, stack:0x0
+	032 ShiftStack 8
+	033 Return rax
+	034 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	035 Interrupt 
+	036 Move rcx, 0
+	037 Call ThrowHelper.ThrowArgumentOutOfRangeException, rcx
+
+Method: System.Int32 LastIndex(ref Unity.Collections.NativeList`1<T> list)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp qword ptr [rdx+38h],0
+	mov rbx,rdx
+	mov rdi,rcx
+	jne short 0000000181298B4Fh
+	mov rcx,rdx
+	call 00000001804B77D0h
+	mov rax,[rbx+38h]
+	mov rdi,[rdi]
+	mov rcx,[rax+8]
+	mov rcx,[rcx+20h]
+	test byte ptr [rcx+135h],1
+	jne short 0000000181298B6Ch
+	call 00000001804B7750h
+	mov eax,[rdi+8]
+	mov rbx,[rsp+30h]
+	dec eax
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [rdx+56], 0
+	006 Move rbx, rdx
+	007 Move rdi, rcx
+	008 JumpIfNotEqual {11}
+	009 Move rcx, rdx
+	010 Call 0x1804B77D0, rcx, rdx, r8, r9
+	011 Move rax, [rbx+56]
+	012 Move rdi, [rdi]
+	013 Move rcx, [rax+8]
+	014 Move rcx, [rcx+32]
+	015 Compare [rcx+309], 1
+	016 JumpIfNotEqual {18}
+	017 Call 0x1804B7750, rcx, rdx, r8, r9
+	018 Move rax, [rdi+8]
+	019 Move rbx, stack:0x30
+	020 Subtract rax, rax, 1
+	021 ShiftStack 32
+	022 Move rdi, stack:0x0
+	023 ShiftStack 8
+	024 Return rax
+

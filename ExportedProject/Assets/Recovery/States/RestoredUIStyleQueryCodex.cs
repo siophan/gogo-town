@@ -1,0 +1,7 @@
+using Core.UI.Style;using Core.Utils;using Core.Assets;
+namespace GGT.Recovery.States {public static class RestoredUIStyleQueryCodex {
+ [Restores("Core.UI.Style.UIStyleProperty`1/Ref","TryGetValue")]public static bool RefGet<T>(UIStyleProperty<T>.Ref self,out T a_value){a_value=default;if(!UID.IsValid(self.Style))return false;var style=AssetManager.GetAssetWithUID<UIStyleDef>(self.Style);if(!style)return false;a_value=style.GetValue(self);return true;}
+ [Restores("Core.UI.Style.UIStyleProperty`1/Ref","GetOrElse")]public static T RefDefault<T>(UIStyleProperty<T>.Ref self,T a_default){T value;return self.TryGetValue(out value)?value:a_default;}
+ [Restores("Core.UI.Style.UIStyleDef","TryGetValue")]public static bool Collection<T>(UIStyleDef self,UIStyleProperty<T>.Ref a_ref,UIStyleProperty[] a_collection,out T a_value){a_value=default;var typed=a_collection as UIStyleProperty<T>[];if(typed!=null)foreach(var property in typed)if(property.Name==a_ref.Name){a_value=property.Value;return true;}return false;}
+ [Restores("Core.UI.Style.UIStyleDef","GetValue")]public static T Get<T>(UIStyleDef self,UIStyleProperty<T>.Ref a_ref){T value;if(self.TryGetValue(a_ref,self.Colours,out value))return value;if(self.TryGetValue(a_ref,self.Buttons,out value))return value;if(self.TryGetValue(a_ref,self.Floats,out value))return value;if(self.TryGetValue(a_ref,self.Labels,out value))return value;return default;}
+}}

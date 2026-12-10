@@ -1,0 +1,94 @@
+Type: Core.Sim.Systems.Agenda.AgendaSystem_Client+_Data
+  FIELD +0x10 (16) InstanceData.ActorCache : List<int>
+  FIELD +0x18 (24) InstanceData.LocalTime : TimeManager.LocalTimeTicker
+  FIELD +0x20 (32) InstanceData.TimeUntilNextTick : int
+  FIELD +0x28 (40) CalendarTimeSystemData.PrevTime : Core.Calendar.CalendarTime
+  FIELD +0x78 (120) CalendarTimeSystemData.FirstTickComplete : bool
+  FIELD +0x80 (128) AgendaSystemBaseData.Agenda : List<AgendaItem>
+  FIELD +0x88 (136) AgendaSystemBaseData.ActiveAgenda : List<AgendaItem>
+  FIELD +0x90 (144) AgendaSystemBaseData.DailyAgendaHistory : List<AgendaItem>
+  VSLOT 4 @376 Core.Sim.Systems.SimSystem+InstanceData::Serialize(Core.Serialization.Serializer)
+  VSLOT 5 @392 Core.Sim.Systems.CalendarTimeSystemData::SerializeChild(Core.Serialization.Serializer)
+  VSLOT 6 @408 Core.Sim.Systems.SimSystem+InstanceData::SetDefaultValues()
+  VSLOT 7 @424 Core.Sim.Systems.Agenda.AgendaSystemBaseData::ResetInternal()
+  VSLOT 8 @440 Core.Sim.Systems.SimSystem+InstanceData::Serialize(Core.Serialization.Serializer)
+  VSLOT 9 @456 Core.Sim.Systems.CalendarTimeSystemData::SerializeChild(Core.Serialization.Serializer)
+  VSLOT 10 @472 Core.Sim.Systems.Agenda.AgendaSystemBaseData::ClearInternal()
+  VSLOT 11 @488 Core.Sim.Systems.Agenda.AgendaSystem_Client+_Data::OnActiveItemStarted(Core.Calendar.Agenda.AgendaItem)
+  VSLOT 12 @504 Core.Sim.Systems.Agenda.AgendaSystem_Client+_Data::OnActiveItemEnded(Core.Calendar.Agenda.AgendaItem)
+
+Method: System.Void OnActiveItemStarted(Core.Calendar.Agenda.AgendaItem a_item)
+
+Disassembly:
+	sub rsp,28h
+	mov rcx,rdx
+	xor edx,edx
+	call 0000000180CCD840h
+	test rax,rax
+	je short 0000000180C7C4FEh
+	mov rdx,[rax]
+	mov rcx,rax
+	mov r8,[rdx+2E8h]
+	mov rdx,[rdx+2F0h]
+	add rsp,28h
+	jmp r8
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rcx, rdx
+	003 Move rdx, 0
+	004 Call AgendaItem.get_Event, rcx, rdx
+	005 Compare rax, 0
+	006 JumpIfEqual {13}
+	007 Move rdx, [rax]
+	008 Move rcx, rax
+	009 Move r8, [rdx+744]
+	010 Move rdx, [rdx+752]
+	011 ShiftStack 40
+	012 CallNoReturn r8
+	013 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void OnActiveItemEnded(Core.Calendar.Agenda.AgendaItem a_item)
+
+Disassembly:
+	sub rsp,28h
+	mov rcx,rdx
+	xor edx,edx
+	call 0000000180CCD840h
+	test rax,rax
+	je short 0000000180C7C53Eh
+	mov rdx,[rax]
+	mov rcx,rax
+	mov r8,[rdx+2F8h]
+	mov rdx,[rdx+300h]
+	add rsp,28h
+	jmp r8
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rcx, rdx
+	003 Move rdx, 0
+	004 Call AgendaItem.get_Event, rcx, rdx
+	005 Compare rax, 0
+	006 JumpIfEqual {13}
+	007 Move rdx, [rax]
+	008 Move rcx, rax
+	009 Move r8, [rdx+760]
+	010 Move rdx, [rdx+768]
+	011 ShiftStack 40
+	012 CallNoReturn r8
+	013 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	xor edx,edx
+	jmp near ptr 0000000180C7BD00h    ; TAILCALL Core.Sim.Systems.Agenda.AgendaSystemBaseData::.ctor()
+
+ISIL:
+	001 Move rdx, 0
+	002 Call AgendaSystemBaseData..ctor, rcx, rdx
+	003 Return 
+

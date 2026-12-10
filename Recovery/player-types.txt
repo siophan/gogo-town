@@ -1,0 +1,942 @@
+TYPE Core.Player.PlayerInputSubManager : Core.Managers.MonoManagerModule
+ FIELD Core.Player.PlayerInputSubManager Core.Player.PlayerInputSubManager::Instance
+ METHOD System.Void Core.Player.PlayerInputSubManager::OnGameExitInternal()
+  IL_0000: ret
+ METHOD Core.Player.PlayerInputSubManager/Data Core.Player.PlayerInputSubManager::GetInputData(Core.Input.Wrapper.ELocalPlayerId)
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Void Core.Player.PlayerInputSubManager::StartInputAction(System.Int32,Core.Actors.InputActions.PlayerInputAction)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerInputSubManager::StartInputAction(Core.Input.Wrapper.ELocalPlayerId,Core.Actors.InputActions.PlayerInputAction)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerInputSubManager::FinishInputAction(System.Int32,Core.Actors.InputActions.PlayerInputAction)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerInputSubManager::FinishInputAction(Core.Input.Wrapper.ELocalPlayerId,Core.Actors.InputActions.PlayerInputAction)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerInputSubManager::Init()
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerInputSubManager::PostInit()
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerInputSubManager::DoUpdate(System.Single)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerInputSubManager::DoLateUpdate(System.Single)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerInputSubManager::UpdateCurrentAction()
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerInputSubManager::UpdateCurrentAction(Core.Input.Wrapper.ELocalPlayerId)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerInputSubManager::SetMoveVal(Core.Input.Wrapper.PlayerWrapper_Local,UnityEngine.Vector2)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerInputSubManager::.ctor()
+  IL_0000: ldarg.0
+  IL_0001: call System.Void Core.Managers.MonoManagerModule::.ctor()
+  IL_0006: ret
+TYPE Core.Player.PlayerManager : Core.Managers.SingletonManager`1<Core.Player.PlayerManager>
+ FIELD Core.Player.PlayerColourSO Core.Player.PlayerManager::m_playerColourData
+ FIELD UnityEngine.GameObject Core.Player.PlayerManager::m_pingSelfPrefabFX
+ FIELD UnityEngine.GameObject Core.Player.PlayerManager::m_pingDirectionPrefabFX
+ FIELD System.Collections.Generic.Dictionary`2<System.Int32,UnityEngine.Material[]> Core.Player.PlayerManager::m_pingSelfMatInstPerPlayer
+ FIELD System.Collections.Generic.Dictionary`2<System.Int32,UnityEngine.Material[]> Core.Player.PlayerManager::m_pingDirectionMatInstPerPlayer
+ FIELD UnityEngine.InputSystem.InputActionReference Core.Player.PlayerManager::m_pauseGameRef
+ FIELD System.Collections.Generic.List`1<Core.Input.Wrapper.PlayerWrapperBase> Core.Player.PlayerManager::m_allWrappers
+ FIELD Core.Input.Wrapper.PlayerWrapper_Local Core.Player.PlayerManager::<LocalPrimaryPlayerWrapper>k__BackingField
+ FIELD Core.Input.Wrapper.PlayerWrapperBase Core.Player.PlayerManager::m_hostPlayerWrapper
+ FIELD Core.Actors.Actor Core.Player.PlayerManager::m_localPrimaryPlayer
+ FIELD System.Collections.Generic.Dictionary`2<System.Int32,Core.Input.Wrapper.PlayerWrapperBase> Core.Player.PlayerManager::m_players
+ FIELD System.Collections.Generic.Dictionary`2<Core.Input.Wrapper.ELocalPlayerId,Core.Input.Wrapper.PlayerWrapper_Local> Core.Player.PlayerManager::m_localPlayers
+ FIELD System.Collections.Generic.List`1<Core.Input.Wrapper.ELocalPlayerId> Core.Player.PlayerManager::LocalPlayerIds
+ FIELD System.Collections.Generic.List`1<System.Int32> Core.Player.PlayerManager::ActiveActorIds
+ FIELD System.Collections.Generic.List`1<Core.Input.Wrapper.PlayerWrapper_Local> Core.Player.PlayerManager::ActiveLocalActors
+ FIELD System.Collections.Generic.HashSet`1<System.Int32> Core.Player.PlayerManager::m_pendingPlayerRemoves
+ FIELD Core.Utils.Callback`1<Core.Input.Wrapper.ELocalPlayerId> Core.Player.PlayerManager::OnLocalPlayerLeft
+ FIELD Core.Utils.Callback`1<Core.Input.Wrapper.ELocalPlayerId> Core.Player.PlayerManager::OnLocalPlayerJoined
+ FIELD Core.Utils.Callback`1<System.Int32> Core.Player.PlayerManager::OnPlayerLeft
+ FIELD Core.Utils.Callback`1<Core.Input.Wrapper.PlayerWrapperBase> Core.Player.PlayerManager::OnPlayerLeaving
+ FIELD Core.Utils.Callback`1<System.Int32> Core.Player.PlayerManager::OnPlayerJoined
+ FIELD Core.Utils.Callback Core.Player.PlayerManager::OnPlayerRequestSent
+ FIELD Core.Utils.Callback`1<System.Int32> Core.Player.PlayerManager::OnPlayerInfoUpdated
+ FIELD System.Boolean Core.Player.PlayerManager::m_isQuitting
+ FIELD System.Boolean Core.Player.PlayerManager::m_enableQuickCoopOnStart
+ FIELD System.Boolean Core.Player.PlayerManager::m_quickCoopEnabled
+ METHOD System.Int32 Core.Player.PlayerManager::get_MaxPlayerCount()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Void Core.Player.PlayerManager::InitInternal()
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::DisposeInternal()
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::DisposeOnQuitInternal()
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::PostInitInternal()
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::OnGameExitInternal()
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::OnGameStart(System.Boolean)
+  IL_0000: ret
+ METHOD Core.Sim.Systems.GenericPooling/PoolObject_Particles Core.Player.PlayerManager::GetPingSelfPFX(System.Int32,UnityEngine.Transform)
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD Core.Sim.Systems.GenericPooling/PoolObject_Particles Core.Player.PlayerManager::GetPingDirectionPFX(System.Int32,UnityEngine.Transform)
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD UnityEngine.Color Core.Player.PlayerManager::GetColour(System.Int32)
+  IL_0000: ldloca.s V_0
+  IL_0002: initobj UnityEngine.Color
+  IL_0008: ldloc.0
+  IL_0009: ret
+ METHOD UnityEngine.Material[] Core.Player.PlayerManager::GetPlayerPingSelfMaterials(System.Int32,UnityEngine.Renderer[])
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD UnityEngine.Material[] Core.Player.PlayerManager::GetPlayerPingDirectionMaterials(System.Int32,UnityEngine.Renderer[])
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD UnityEngine.Material[] Core.Player.PlayerManager::CachePingMaterialArray(UnityEngine.Renderer[],UnityEngine.Color)
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD Core.Input.Wrapper.PlayerWrapper_Local Core.Player.PlayerManager::get_LocalPrimaryPlayerWrapper()
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldfld Core.Input.Wrapper.PlayerWrapper_Local Core.Player.PlayerManager::<LocalPrimaryPlayerWrapper>k__BackingField
+  IL_0006: ret
+ METHOD System.Void Core.Player.PlayerManager::set_LocalPrimaryPlayerWrapper(Core.Input.Wrapper.PlayerWrapper_Local)
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldarg.1
+  IL_0002: stfld Core.Input.Wrapper.PlayerWrapper_Local Core.Player.PlayerManager::<LocalPrimaryPlayerWrapper>k__BackingField
+  IL_0007: ret
+ METHOD Core.Input.Wrapper.PlayerWrapperBase Core.Player.PlayerManager::get_HostPlayerWrapper()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Void Core.Player.PlayerManager::set_HostPlayerWrapper(Core.Input.Wrapper.PlayerWrapperBase)
+  IL_0000: ret
+ METHOD Core.Actors.Actor Core.Player.PlayerManager::get_LocalPrimaryPlayer()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Int32 Core.Player.PlayerManager::get_LocalPrimaryId()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.Player.PlayerManager::get_HasLocalPrimaryPlayer()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD UnityEngine.InputSystem.InputActionReference Core.Player.PlayerManager::get_PauseGameRef()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Collections.Generic.Dictionary`2<System.Int32,Core.Input.Wrapper.PlayerWrapperBase> Core.Player.PlayerManager::get_Players()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Collections.Generic.Dictionary`2<Core.Input.Wrapper.ELocalPlayerId,Core.Input.Wrapper.PlayerWrapper_Local> Core.Player.PlayerManager::get_LocalPlayers()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Boolean Core.Player.PlayerManager::get_IsLocalCoop()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.Player.PlayerManager::get_IsCoop()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.Player.PlayerManager::get_HasMultiplePlayers()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD UnityEngine.Color Core.Player.PlayerManager::GetCoopColor(System.Int32)
+  IL_0000: ldloca.s V_0
+  IL_0002: initobj UnityEngine.Color
+  IL_0008: ldloc.0
+  IL_0009: ret
+ METHOD Core.Player.PlayerColourSO/PlayerColours Core.Player.PlayerManager::GetCoopColours(System.Int32)
+  IL_0000: ldloca.s V_0
+  IL_0002: initobj Core.Player.PlayerColourSO/PlayerColours
+  IL_0008: ldloc.0
+  IL_0009: ret
+ METHOD UnityEngine.Texture2D Core.Player.PlayerManager::GetAvatar(System.Int32)
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD UnityEngine.Texture2D Core.Player.PlayerManager::GetAvatar(Core.Input.Wrapper.PlayerWrapperBase)
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD Core.Localization.LocalizedString Core.Player.PlayerManager::GetPlayerName(System.Int32)
+  IL_0000: ldloca.s V_0
+  IL_0002: initobj Core.Localization.LocalizedString
+  IL_0008: ldloc.0
+  IL_0009: ret
+ METHOD System.String Core.Player.PlayerManager::GetPlayerName(System.Int32,System.Int32)
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Void Core.Player.PlayerManager::LocalPlayerLeft(UnityEngine.InputSystem.PlayerInput)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::TryRemovePlayer(System.Int32,System.Boolean)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::RemovePlayer(System.Int32)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::DoRemovePlayer(Core.Input.Wrapper.PlayerWrapperBase,System.Boolean)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::LocalPlayerLeft(Core.Input.Wrapper.ELocalPlayerId)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::RemoveWrapper(Core.Input.Wrapper.PlayerWrapperBase,System.Int32,System.Boolean,System.Boolean&,Core.Input.Wrapper.ELocalPlayerId&)
+  IL_0000: ldarg.s a_isLocal
+  IL_0002: initobj System.Boolean
+  IL_0008: ldarg.s a_localId
+  IL_000a: initobj Core.Input.Wrapper.ELocalPlayerId
+  IL_0010: ret
+ METHOD System.Boolean Core.Player.PlayerManager::CanRemovePlayer(Core.Input.Wrapper.ELocalPlayerId,System.Int32)
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Void Core.Player.PlayerManager::BootPlayer(System.Int32)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::AddPlayerToGame(Core.Input.Wrapper.PlayerWrapperBase)
+  IL_0000: ret
+ METHOD Core.Actors.Modules.PositionModule/Component/LevelPosition Core.Player.PlayerManager::GetSafePlayerSpawnPosition()
+  IL_0000: ldloca.s V_0
+  IL_0002: initobj Core.Actors.Modules.PositionModule/Component/LevelPosition
+  IL_0008: ldloc.0
+  IL_0009: ret
+ METHOD System.Boolean Core.Player.PlayerManager::get_HasQuickCoop()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Void Core.Player.PlayerManager::ToggleQuickCoop()
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::EnableQuickCoop()
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::TryDisableQuickCoop(System.Boolean)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::EVENT_OnUnpairedDeviceUsed(UnityEngine.InputSystem.InputControl,UnityEngine.InputSystem.LowLevel.InputEventPtr)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::EnableLocalCoop()
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::DisableLocalCoop()
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::BeginWaitForInput()
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::EndWaitForInput()
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::UnbindAllDevices()
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::AssignIdToWrapper(Core.Input.Wrapper.PlayerWrapperBase,System.Int32)
+  IL_0000: ret
+ METHOD Core.Input.Wrapper.ELocalPlayerId Core.Player.PlayerManager::GetNextLocalId()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Int32 Core.Player.PlayerManager::GetNextPlayerId()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.Player.PlayerManager::HasPlayerWithIndex(System.Int32)
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.ValueTuple`2<System.Int32,System.Int32> Core.Player.PlayerManager::GetPlayerCounts()
+  IL_0000: ldloca.s V_0
+  IL_0002: initobj System.ValueTuple`2<System.Int32,System.Int32>
+  IL_0008: ldloc.0
+  IL_0009: ret
+ METHOD System.Boolean Core.Player.PlayerManager::IsPlayer1Local()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.Player.PlayerManager::IsLocalPrimaryPlayer(System.Int32)
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD Core.Input.Wrapper.ELocalPlayerId Core.Player.PlayerManager::IdToLocalId(System.Int32)
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.Player.PlayerManager::IsPlayer(System.Int32)
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.Player.PlayerManager::IsPlayerOrUsedByPlayer(System.Int32)
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Void Core.Player.PlayerManager::TryAssignPrimaryPlayer()
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::RegisterClientPlayer(System.Int32)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::RegisterRemotePlayer(System.Int32)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::HostCreateRemotePlayer(System.Int32,Core.Actors.Types.PlayerActorType/Component&)
+  IL_0000: ret
+ METHOD Core.Input.Wrapper.PlayerWrapper_Remote Core.Player.PlayerManager::GetOrCreateRemoteWrapper(System.Int32,Core.Actors.Types.PlayerActorType/Component&)
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Void Core.Player.PlayerManager::OnCreatePlayerFailed(Core.Networking.Messages.NetworkMessage_CreatePlayer)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::LocalPlayerCreated(Core.Input.Wrapper.PlayerWrapper_Local)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::RegisterLocalPlayer(Core.Input.Wrapper.PlayerWrapper_Local,Core.Input.Wrapper.ELocalPlayerId)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::TriggerLocalPlayerJoined(Core.Input.Wrapper.PlayerWrapper_Local)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::AnalyticsUpdateNumPlayers()
+  IL_0000: ret
+ METHOD System.Boolean Core.Player.PlayerManager::HasPendingWrapper(System.Int32,Core.Input.Wrapper.PlayerWrapper_Local&)
+  IL_0000: ldarg.2
+  IL_0001: ldnull
+  IL_0002: stind.ref
+  IL_0003: ldc.i4.0
+  IL_0004: ret
+ METHOD System.Boolean Core.Player.PlayerManager::TryGetWrapper(UnityEngine.InputSystem.PlayerInput,Core.Input.Wrapper.PlayerWrapperBase&)
+  IL_0000: ldarg.2
+  IL_0001: ldnull
+  IL_0002: stind.ref
+  IL_0003: ldc.i4.0
+  IL_0004: ret
+ METHOD Core.Input.Wrapper.PlayerWrapperBase Core.Player.PlayerManager::GetWrapper(System.Int32)
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD Core.Input.Wrapper.PlayerWrapper_Local Core.Player.PlayerManager::GetLocalWrapper(Core.Input.Wrapper.ELocalPlayerId)
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD T Core.Player.PlayerManager::GetWrapperOfType(System.Int32)
+  IL_0000: ldloca.s V_0
+  IL_0002: initobj T
+  IL_0008: ldloc.0
+  IL_0009: ret
+ METHOD System.Boolean Core.Player.PlayerManager::TryGetWrapper(System.Int32,Core.Input.Wrapper.PlayerWrapperBase&)
+  IL_0000: ldarg.2
+  IL_0001: ldnull
+  IL_0002: stind.ref
+  IL_0003: ldc.i4.0
+  IL_0004: ret
+ METHOD System.Boolean Core.Player.PlayerManager::TryGetLocalWrapper(Core.Input.Wrapper.ELocalPlayerId,Core.Input.Wrapper.PlayerWrapper_Local&)
+  IL_0000: ldarg.2
+  IL_0001: ldnull
+  IL_0002: stind.ref
+  IL_0003: ldc.i4.0
+  IL_0004: ret
+ METHOD System.Boolean Core.Player.PlayerManager::IsRemotePlayer(System.Int32)
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.Player.PlayerManager::IsLocalPlayer(System.Int32)
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.Player.PlayerManager::TryGetActorIdToLocalWrapper(System.Int32,Core.Input.Wrapper.PlayerWrapper_Local&)
+  IL_0000: ldarg.2
+  IL_0001: ldnull
+  IL_0002: stind.ref
+  IL_0003: ldc.i4.0
+  IL_0004: ret
+ METHOD Core.Input.Wrapper.PlayerWrapper_Local Core.Player.PlayerManager::GetLocalWrapperFromLocalId(Core.Input.Wrapper.ELocalPlayerId)
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Void Core.Player.PlayerManager::EVENT_OnOptionsChanged(Core.Options.EOptionsKeys)
+  IL_0000: ret
+ METHOD System.Void Core.Player.PlayerManager::.ctor()
+  IL_0000: ldarg.0
+  IL_0001: call System.Void Core.Managers.SingletonManager`1<Core.Player.PlayerManager>::.ctor()
+  IL_0006: ret
+TYPE Core.Input.InputManager : Core.Managers.SingletonManager`1<Core.Input.InputManager>
+ FIELD System.String Core.Input.InputManager::MKB_GROUP = Keyboard&Mouse
+ FIELD System.String Core.Input.InputManager::GAMEPAD_GROUP = Gamepad
+ FIELD UnityEngine.InputSystem.InputActionReference Core.Input.InputManager::CancelActionRef
+ FIELD System.Boolean Core.Input.InputManager::m_enableNavigation
+ FIELD UnityEngine.InputSystem.PlayerInputManager Core.Input.InputManager::m_playerInputManager
+ FIELD System.Collections.Generic.Dictionary`2<System.Guid,System.Collections.Generic.List`1<System.Guid>> Core.Input.InputManager::m_compositeBindingLookup
+ FIELD Core.Input.Modules.MouseModule Core.Input.InputManager::<MouseModule>k__BackingField
+ FIELD Core.Utils.Callback`2<Core.Input.Wrapper.ELocalPlayerId,Core.Input.InputManager/EControlType> Core.Input.InputManager::OnControllerChange
+ FIELD Core.Utils.Callback`1<Core.Input.Wrapper.ELocalPlayerId> Core.Input.InputManager::OnGlyphChange
+ FIELD System.String Core.Input.InputManager::BUTTON_SOUTH = <Gamepad>/buttonSouth
+ FIELD System.String Core.Input.InputManager::BUTTON_EAST = <Gamepad>/buttonEast
+ FIELD System.String Core.Input.InputManager::SUBMIT = */{Submit}
+ FIELD System.String Core.Input.InputManager::CANCEL = */{Cancel}
+ FIELD System.Collections.Generic.List`1<UnityEngine.InputSystem.InputBinding> Core.Input.InputManager::s_invertedBindings
+ METHOD System.Void Core.Input.InputManager::OnGameExitInternal()
+  IL_0000: ret
+ METHOD System.Void Core.Input.InputManager::OnDestroy()
+  IL_0000: ret
+ METHOD UnityEngine.InputSystem.PlayerInputManager Core.Input.InputManager::get_PlayerInputManager()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD Core.Input.Wrapper.PlayerWrapper_Local Core.Input.InputManager::get_PrimaryPlayer()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD Core.Input.Modules.MouseModule Core.Input.InputManager::get_MouseModule()
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldfld Core.Input.Modules.MouseModule Core.Input.InputManager::<MouseModule>k__BackingField
+  IL_0006: ret
+ METHOD System.Void Core.Input.InputManager::set_MouseModule(Core.Input.Modules.MouseModule)
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldarg.1
+  IL_0002: stfld Core.Input.Modules.MouseModule Core.Input.InputManager::<MouseModule>k__BackingField
+  IL_0007: ret
+ METHOD System.Void Core.Input.InputManager::AddModulesInternal()
+  IL_0000: ret
+ METHOD System.Void Core.Input.InputManager::InitDefaultPlayer()
+  IL_0000: ret
+ METHOD System.Void Core.Input.InputManager::TriggerControllerChange(Core.Input.Wrapper.ELocalPlayerId,Core.Input.InputManager/EControlType)
+  IL_0000: ret
+ METHOD System.Void Core.Input.InputManager::TriggerGlyphChange(Core.Input.Wrapper.ELocalPlayerId)
+  IL_0000: ret
+ METHOD System.Void Core.Input.InputManager::OnPrimaryPlayerCreated()
+  IL_0000: ret
+ METHOD System.Boolean Core.Input.InputManager::IsMouseActiveController()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Void Core.Input.InputManager::PostInitInternal()
+  IL_0000: ret
+ METHOD System.Void Core.Input.InputManager::ApplyBinding(System.String,UnityEngine.InputSystem.InputActionReference)
+  IL_0000: ret
+ METHOD System.Void Core.Input.InputManager::ApplyBindingsForPlayer(Core.Input.Wrapper.PlayerWrapper_Local)
+  IL_0000: ret
+ METHOD System.Void Core.Input.InputManager::ApplyBindings()
+  IL_0000: ret
+ METHOD System.Void Core.Input.InputManager::EVENT_OnResetBinds(Core.Options.EOptionsKeys)
+  IL_0000: ret
+ METHOD System.String Core.Input.InputManager::Print(UnityEngine.InputSystem.InputDevice)
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Void Core.Input.InputManager::EVENT_OnInvertAB(Core.Options.EOptionsKeys)
+  IL_0000: ret
+ METHOD System.Void Core.Input.InputManager::DoInvertAB()
+  IL_0000: ret
+ METHOD System.Void Core.Input.InputManager::Invert(UnityEngine.InputSystem.InputAction,UnityEngine.InputSystem.InputBinding,System.Boolean)
+  IL_0000: ret
+ METHOD System.Void Core.Input.InputManager::GenerateCompositeLookup()
+  IL_0000: ret
+ METHOD System.Boolean Core.Input.InputManager::TryGetCompositeGuid(System.Guid,System.Guid&)
+  IL_0000: ldarg.2
+  IL_0001: initobj System.Guid
+  IL_0007: ldc.i4.0
+  IL_0008: ret
+ METHOD System.String Core.Input.InputManager::GetCompositeForBinding(System.Guid,System.Guid&)
+  IL_0000: ldarg.2
+  IL_0001: initobj System.Guid
+  IL_0007: ldnull
+  IL_0008: ret
+ METHOD System.Guid Core.Input.InputManager::GetCompositeChildGuid(System.Guid,System.Int32)
+  IL_0000: ldloca.s V_0
+  IL_0002: initobj System.Guid
+  IL_0008: ldloc.0
+  IL_0009: ret
+ METHOD System.Void Core.Input.InputManager::Hold(UnityEngine.InputSystem.InputAction/CallbackContext,System.Boolean&)
+  IL_0000: ret
+ METHOD System.Void Core.Input.InputManager::ClearBindingOverrides(UnityEngine.InputSystem.InputAction,UnityEngine.InputSystem.InputControlList`1<UnityEngine.InputSystem.InputControl>)
+  IL_0000: ret
+ METHOD System.Void Core.Input.InputManager::ClearBindingOverrides(UnityEngine.InputSystem.InputAction,UnityEngine.InputSystem.InputControlList`1<UnityEngine.InputSystem.InputControl>,System.Collections.Generic.Dictionary`2<System.String,System.Int32>&)
+  IL_0000: ret
+ METHOD System.Void Core.Input.InputManager::RemoveBindingOverride(UnityEngine.InputSystem.InputAction,UnityEngine.InputSystem.InputControlList`1<UnityEngine.InputSystem.InputControl>,System.Collections.Generic.Dictionary`2<System.String,System.Int32>)
+  IL_0000: ret
+ METHOD System.Void Core.Input.InputManager::HandleOnLocalPlayerLeft(UnityEngine.InputSystem.PlayerInput)
+  IL_0000: ret
+ METHOD System.Void Core.Input.InputManager::HandleOnPlayerJoined(UnityEngine.InputSystem.PlayerInput)
+  IL_0000: ret
+ METHOD UnityEngine.InputSystem.Utilities.ReadOnlyArray`1<UnityEngine.InputSystem.InputDevice> Core.Input.InputManager::GetActiveDevices(Core.Input.Wrapper.ELocalPlayerId)
+  IL_0000: ldloca.s V_0
+  IL_0002: initobj UnityEngine.InputSystem.Utilities.ReadOnlyArray`1<UnityEngine.InputSystem.InputDevice>
+  IL_0008: ldloc.0
+  IL_0009: ret
+ METHOD System.Boolean Core.Input.InputManager::IsDeviceUsableWithPlayerActions(UnityEngine.InputSystem.InputDevice)
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.String Core.Input.InputManager::GetGlyphForText(System.String,Core.Input.Wrapper.ELocalPlayerId)
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Void Core.Input.InputManager::.ctor()
+  IL_0000: ldarg.0
+  IL_0001: call System.Void Core.Managers.SingletonManager`1<Core.Input.InputManager>::.ctor()
+  IL_0006: ret
+ METHOD System.Void Core.Input.InputManager::.cctor()
+  IL_0000: ret
+TYPE Core.Input.Wrapper.PlayerWrapperBase : UnityEngine.MonoBehaviour
+ FIELD System.Boolean Core.Input.Wrapper.PlayerWrapperBase::m_disposed
+ FIELD Core.Input.Wrapper.PlayerWrapperIdentityModule Core.Input.Wrapper.PlayerWrapperBase::m_identity
+ FIELD System.Collections.Generic.List`1<Core.Input.Wrapper.PlayerWrapperModule> Core.Input.Wrapper.PlayerWrapperBase::m_modules
+ FIELD System.Int32 Core.Input.Wrapper.PlayerWrapperBase::<ActorId>k__BackingField
+ FIELD Core.Utils.Callback Core.Input.Wrapper.PlayerWrapperBase::OnPlayerResolved
+ METHOD System.Int32 Core.Input.Wrapper.PlayerWrapperBase::get_ActorId()
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldfld System.Int32 Core.Input.Wrapper.PlayerWrapperBase::<ActorId>k__BackingField
+  IL_0006: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperBase::set_ActorId(System.Int32)
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldarg.1
+  IL_0002: stfld System.Int32 Core.Input.Wrapper.PlayerWrapperBase::<ActorId>k__BackingField
+  IL_0007: ret
+ METHOD System.Collections.Generic.List`1<Core.Input.Wrapper.PlayerWrapperModule> Core.Input.Wrapper.PlayerWrapperBase::get_Modules()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD Core.UI.PlayerModules.IUIStack Core.Input.Wrapper.PlayerWrapperBase::get_UIStack()
+ METHOD Core.Input.Wrapper.PlayerWrapperIdentityModule Core.Input.Wrapper.PlayerWrapperBase::get_Identity()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Boolean Core.Input.Wrapper.PlayerWrapperBase::get_IsDisposed()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperBase::OnDisable()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperBase::OnDestroy()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperBase::Init()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperBase::OnInitInternal()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperBase::CheckInit()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperBase::PostInit()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperBase::PostInitInternal()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperBase::Dispose(System.Boolean)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperBase::DisposeInternalBeforeModules(System.Boolean)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperBase::DisposeInternalAfterModules(System.Boolean)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperBase::Clean()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperBase::OnGameReady()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperBase::SetPlayerId(System.Int32)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperBase::InitModules()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperBase::AddCommonModules()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperBase::AddModules()
+ METHOD T Core.Input.Wrapper.PlayerWrapperBase::GetModule()
+  IL_0000: ldloca.s V_0
+  IL_0002: initobj T
+  IL_0008: ldloc.0
+  IL_0009: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperBase::Update()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperBase::DoUpdateInternal()
+  IL_0000: ret
+ METHOD System.String Core.Input.Wrapper.PlayerWrapperBase::GetDebugString()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperBase::GetDebugStringInternal(System.Text.StringBuilder&)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperBase::LogMsg(System.String)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperBase::.ctor()
+  IL_0000: ldarg.0
+  IL_0001: call System.Void UnityEngine.MonoBehaviour::.ctor()
+  IL_0006: ret
+TYPE Core.Input.Wrapper.PlayerWrapperGlyphModule : Core.Input.Wrapper.PlayerWrapperModule_Local
+ FIELD System.String Core.Input.Wrapper.PlayerWrapperGlyphModule::<ActiveGlyphRef>k__BackingField
+ FIELD Core.Input.InputGlyphDef Core.Input.Wrapper.PlayerWrapperGlyphModule::<ActiveGlyphs>k__BackingField
+ FIELD Core.Input.InputGlyphDef Core.Input.Wrapper.PlayerWrapperGlyphModule::m_mkbDef
+ FIELD Core.Input.InputGlyphDef Core.Input.Wrapper.PlayerWrapperGlyphModule::m_lastControllerDef
+ FIELD System.Collections.Generic.Dictionary`2<Core.Input.InputGlyphDef,System.Collections.Generic.Dictionary`2<System.String,UnityEngine.Sprite>> Core.Input.Wrapper.PlayerWrapperGlyphModule::GlyphCache
+ METHOD System.String Core.Input.Wrapper.PlayerWrapperGlyphModule::get_ActiveGlyphRef()
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldfld System.String Core.Input.Wrapper.PlayerWrapperGlyphModule::<ActiveGlyphRef>k__BackingField
+  IL_0006: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperGlyphModule::set_ActiveGlyphRef(System.String)
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldarg.1
+  IL_0002: stfld System.String Core.Input.Wrapper.PlayerWrapperGlyphModule::<ActiveGlyphRef>k__BackingField
+  IL_0007: ret
+ METHOD Core.Input.InputGlyphDef Core.Input.Wrapper.PlayerWrapperGlyphModule::get_ActiveGlyphs()
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldfld Core.Input.InputGlyphDef Core.Input.Wrapper.PlayerWrapperGlyphModule::<ActiveGlyphs>k__BackingField
+  IL_0006: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperGlyphModule::set_ActiveGlyphs(Core.Input.InputGlyphDef)
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldarg.1
+  IL_0002: stfld Core.Input.InputGlyphDef Core.Input.Wrapper.PlayerWrapperGlyphModule::<ActiveGlyphs>k__BackingField
+  IL_0007: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperGlyphModule::OnCreated()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperGlyphModule::OnDisposed(System.Boolean)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperGlyphModule::OnCleanInternal()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperGlyphModule::HandleOnControlsChange(Core.Input.InputManager/EControlType)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperGlyphModule::RefreshGlyphs()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperGlyphModule::SetActiveGlyph(Core.Input.InputGlyphDef/Ref)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperGlyphModule::OnGlyphsLoaded(UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<Core.Input.InputGlyphDef>)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperGlyphModule::OnGlyphsLoaded(Core.Input.InputGlyphDef)
+  IL_0000: ret
+ METHOD System.String Core.Input.Wrapper.PlayerWrapperGlyphModule::GetGlyphForText(System.String)
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD Core.Input.InputGlyphDef Core.Input.Wrapper.PlayerWrapperGlyphModule::GetMKBDef()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD Core.Input.InputGlyphDef Core.Input.Wrapper.PlayerWrapperGlyphModule::GetLastControllerDef()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperGlyphModule::.ctor()
+  IL_0000: ldarg.0
+  IL_0001: call System.Void Core.Input.Wrapper.PlayerWrapperModule_Local::.ctor()
+  IL_0006: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperGlyphModule::.cctor()
+  IL_0000: ret
+TYPE Core.Input.Wrapper.PlayerWrapperIdentityModule : Core.Input.Wrapper.PlayerWrapperModule
+ FIELD System.String Core.Input.Wrapper.PlayerWrapperIdentityModule::m_serializationFilename
+ FIELD UnityEngine.Texture2D Core.Input.Wrapper.PlayerWrapperIdentityModule::<Avatar>k__BackingField
+ METHOD System.Boolean Core.Input.Wrapper.PlayerWrapperIdentityModule::get_CanLocallySave()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD UnityEngine.Texture2D Core.Input.Wrapper.PlayerWrapperIdentityModule::get_Avatar()
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldfld UnityEngine.Texture2D Core.Input.Wrapper.PlayerWrapperIdentityModule::<Avatar>k__BackingField
+  IL_0006: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperIdentityModule::set_Avatar(UnityEngine.Texture2D)
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldarg.1
+  IL_0002: stfld UnityEngine.Texture2D Core.Input.Wrapper.PlayerWrapperIdentityModule::<Avatar>k__BackingField
+  IL_0007: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperIdentityModule::OnCreated()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperIdentityModule::OnGameReady()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperIdentityModule::OnCleanInternal()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperIdentityModule::EVENT_OnPlayerComponentChanged(System.Int32)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperIdentityModule::OnPlayerIdSet()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperIdentityModule::TrySetFromLocalID(Core.Input.Wrapper.ELocalPlayerId)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperIdentityModule::TrySetFromComponent(Core.Actors.Types.PlayerActorType/Component&)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperIdentityModule::TryBuildUser()
+  IL_0000: ret
+ METHOD System.Boolean Core.Input.Wrapper.PlayerWrapperIdentityModule::Matches(System.Int32)
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.Input.Wrapper.PlayerWrapperIdentityModule::Matches(Core.Actors.Types.PlayerActorType/Component)
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperIdentityModule::OnDisposed(System.Boolean)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperIdentityModule::OnIdentityResolved()
+  IL_0000: ret
+ METHOD System.Boolean Core.Input.Wrapper.PlayerWrapperIdentityModule::TryGetFilename(System.String&)
+  IL_0000: ldarg.1
+  IL_0001: ldnull
+  IL_0002: stind.ref
+  IL_0003: ldc.i4.0
+  IL_0004: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperIdentityModule::Save()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperIdentityModule::Load()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperIdentityModule::CALLBACK_OnLoadSuccess(System.Byte[])
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperIdentityModule::.ctor()
+  IL_0000: ldarg.0
+  IL_0001: call System.Void Core.Input.Wrapper.PlayerWrapperModule::.ctor()
+  IL_0006: ret
+TYPE Core.Input.Wrapper.PlayerWrapperInputModule : Core.Input.Wrapper.PlayerWrapperModule_Local
+ FIELD Core.Common.StateHandler`1<System.Boolean> Core.Input.Wrapper.PlayerWrapperInputModule::m_inputPauseOverrides
+ FIELD Core.Player.PlayerInputSubManager/Data Core.Input.Wrapper.PlayerWrapperInputModule::Data
+ FIELD System.Boolean Core.Input.Wrapper.PlayerWrapperInputModule::<IsBlocked>k__BackingField
+ METHOD Core.Common.StateHandler`1<System.Boolean> Core.Input.Wrapper.PlayerWrapperInputModule::get_InputPauseOverride()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Boolean Core.Input.Wrapper.PlayerWrapperInputModule::get_IsBlocked()
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldfld System.Boolean Core.Input.Wrapper.PlayerWrapperInputModule::<IsBlocked>k__BackingField
+  IL_0006: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperInputModule::set_IsBlocked(System.Boolean)
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldarg.1
+  IL_0002: stfld System.Boolean Core.Input.Wrapper.PlayerWrapperInputModule::<IsBlocked>k__BackingField
+  IL_0007: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperInputModule::OnCreated()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperInputModule::OnDisposed(System.Boolean)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperInputModule::OnCleanInternal()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperInputModule::OnInputPauseChanged(System.Boolean)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperInputModule::.ctor()
+  IL_0000: ldarg.0
+  IL_0001: call System.Void Core.Input.Wrapper.PlayerWrapperModule_Local::.ctor()
+  IL_0006: ret
+TYPE Core.Input.Wrapper.PlayerWrapperModule_Local : Core.Input.Wrapper.PlayerWrapperModule
+ METHOD Core.Input.Wrapper.PlayerWrapper_Local Core.Input.Wrapper.PlayerWrapperModule_Local::get_LocalSource()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperModule_Local::HandleOnControlsChange(Core.Input.InputManager/EControlType)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperModule_Local::.ctor()
+  IL_0000: ldarg.0
+  IL_0001: call System.Void Core.Input.Wrapper.PlayerWrapperModule::.ctor()
+  IL_0006: ret
+TYPE Core.Input.Wrapper.PlayerWrapperModule : System.Object
+ FIELD Core.Input.Wrapper.PlayerWrapperBase Core.Input.Wrapper.PlayerWrapperModule::<Source>k__BackingField
+ METHOD Core.Input.Wrapper.PlayerWrapperBase Core.Input.Wrapper.PlayerWrapperModule::get_Source()
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldfld Core.Input.Wrapper.PlayerWrapperBase Core.Input.Wrapper.PlayerWrapperModule::<Source>k__BackingField
+  IL_0006: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperModule::set_Source(Core.Input.Wrapper.PlayerWrapperBase)
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldarg.1
+  IL_0002: stfld Core.Input.Wrapper.PlayerWrapperBase Core.Input.Wrapper.PlayerWrapperModule::<Source>k__BackingField
+  IL_0007: ret
+ METHOD System.Int32 Core.Input.Wrapper.PlayerWrapperModule::get_ActorId()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperModule::Create(Core.Input.Wrapper.PlayerWrapperBase)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperModule::OnCreated()
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperModule::OnPlayerIdSet()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperModule::OnGameReady()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperModule::Dispose(System.Boolean)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperModule::OnDisposed(System.Boolean)
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperModule::Clean()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperModule::OnCleanInternal()
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperModule::LogMsg(System.String)
+  IL_0000: ret
+ METHOD System.String Core.Input.Wrapper.PlayerWrapperModule::GetDebugString()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapperModule::.ctor()
+  IL_0000: ldarg.0
+  IL_0001: call System.Void System.Object::.ctor()
+  IL_0006: ret
+TYPE Core.Input.Wrapper.PlayerWrapper_Local : Core.Input.Wrapper.PlayerWrapperBase
+ FIELD UnityEngine.InputSystem.UI.InputSystemUIInputModule Core.Input.Wrapper.PlayerWrapper_Local::m_UIInputModule
+ FIELD Core.Input.MPEventSystem Core.Input.Wrapper.PlayerWrapper_Local::m_eventSystem
+ FIELD Core.Input.Wrapper.PlayerInputActions Core.Input.Wrapper.PlayerWrapper_Local::m_actions
+ FIELD Core.Input.Wrapper.PlayerWrapperGlyphModule Core.Input.Wrapper.PlayerWrapper_Local::m_glyphModule
+ FIELD Core.Input.Wrapper.PlayerWrapperInputModule Core.Input.Wrapper.PlayerWrapper_Local::m_inputModule
+ FIELD Core.Cameras.PlayerCamera Core.Input.Wrapper.PlayerWrapper_Local::m_cameraModule
+ FIELD Core.Cameras.PlayerEnviro Core.Input.Wrapper.PlayerWrapper_Local::m_enviroModule
+ FIELD Core.UI.PlayerModules.UIStackPlayerModule_Local Core.Input.Wrapper.PlayerWrapper_Local::m_uiStack
+ FIELD Core.Input.Wrapper.PlayerChatModule Core.Input.Wrapper.PlayerWrapper_Local::m_chatModule
+ FIELD Core.Rumble.RumbleController Core.Input.Wrapper.PlayerWrapper_Local::m_rumble
+ FIELD System.String Core.Input.Wrapper.PlayerWrapper_Local::m_currentControlScheme
+ FIELD Core.Actors.Modules.PositionModule/Component/LevelPosition Core.Input.Wrapper.PlayerWrapper_Local::ActorVisibilityCheckPosCache
+ FIELD System.Boolean Core.Input.Wrapper.PlayerWrapper_Local::ActorVisibilityCheckNeedsImmediateLoad
+ FIELD Core.Input.Wrapper.ELocalPlayerId Core.Input.Wrapper.PlayerWrapper_Local::<LocalId>k__BackingField
+ FIELD UnityEngine.InputSystem.PlayerInput Core.Input.Wrapper.PlayerWrapper_Local::<PlayerInput>k__BackingField
+ FIELD Core.Input.InputManager/EControlType Core.Input.Wrapper.PlayerWrapper_Local::<ActiveControllerType>k__BackingField
+ FIELD UnityEngine.InputSystem.InputDevice Core.Input.Wrapper.PlayerWrapper_Local::<LastDevice>k__BackingField
+ METHOD Core.Input.Wrapper.ELocalPlayerId Core.Input.Wrapper.PlayerWrapper_Local::get_LocalId()
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldfld Core.Input.Wrapper.ELocalPlayerId Core.Input.Wrapper.PlayerWrapper_Local::<LocalId>k__BackingField
+  IL_0006: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapper_Local::set_LocalId(Core.Input.Wrapper.ELocalPlayerId)
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldarg.1
+  IL_0002: stfld Core.Input.Wrapper.ELocalPlayerId Core.Input.Wrapper.PlayerWrapper_Local::<LocalId>k__BackingField
+  IL_0007: ret
+ METHOD UnityEngine.InputSystem.PlayerInput Core.Input.Wrapper.PlayerWrapper_Local::get_PlayerInput()
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldfld UnityEngine.InputSystem.PlayerInput Core.Input.Wrapper.PlayerWrapper_Local::<PlayerInput>k__BackingField
+  IL_0006: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapper_Local::set_PlayerInput(UnityEngine.InputSystem.PlayerInput)
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldarg.1
+  IL_0002: stfld UnityEngine.InputSystem.PlayerInput Core.Input.Wrapper.PlayerWrapper_Local::<PlayerInput>k__BackingField
+  IL_0007: ret
+ METHOD Core.Input.InputManager/EControlType Core.Input.Wrapper.PlayerWrapper_Local::get_ActiveControllerType()
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldfld Core.Input.InputManager/EControlType Core.Input.Wrapper.PlayerWrapper_Local::<ActiveControllerType>k__BackingField
+  IL_0006: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapper_Local::set_ActiveControllerType(Core.Input.InputManager/EControlType)
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldarg.1
+  IL_0002: stfld Core.Input.InputManager/EControlType Core.Input.Wrapper.PlayerWrapper_Local::<ActiveControllerType>k__BackingField
+  IL_0007: ret
+ METHOD UnityEngine.InputSystem.InputDevice Core.Input.Wrapper.PlayerWrapper_Local::get_LastDevice()
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldfld UnityEngine.InputSystem.InputDevice Core.Input.Wrapper.PlayerWrapper_Local::<LastDevice>k__BackingField
+  IL_0006: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapper_Local::set_LastDevice(UnityEngine.InputSystem.InputDevice)
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldarg.1
+  IL_0002: stfld UnityEngine.InputSystem.InputDevice Core.Input.Wrapper.PlayerWrapper_Local::<LastDevice>k__BackingField
+  IL_0007: ret
+ METHOD UnityEngine.InputSystem.UI.MultiplayerEventSystem Core.Input.Wrapper.PlayerWrapper_Local::get_EventSystem()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD Core.Input.Wrapper.PlayerInputActions Core.Input.Wrapper.PlayerWrapper_Local::get_Actions()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD Core.Input.Wrapper.PlayerWrapperGlyphModule Core.Input.Wrapper.PlayerWrapper_Local::get_GlyphModule()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD Core.Input.Wrapper.PlayerWrapperInputModule Core.Input.Wrapper.PlayerWrapper_Local::get_InputModule()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD Core.Cameras.PlayerCamera Core.Input.Wrapper.PlayerWrapper_Local::get_CameraModule()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD Core.Cameras.PlayerEnviro Core.Input.Wrapper.PlayerWrapper_Local::get_EnviroModule()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD Core.Rumble.RumbleController Core.Input.Wrapper.PlayerWrapper_Local::get_Rumble()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD Core.Input.Wrapper.PlayerChatModule Core.Input.Wrapper.PlayerWrapper_Local::get_ChatModule()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD Core.UI.PlayerModules.IUIStack Core.Input.Wrapper.PlayerWrapper_Local::get_UIStack()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD Core.UI.PlayerModules.UIStackPlayerModule_Local Core.Input.Wrapper.PlayerWrapper_Local::get_LocalStack()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapper_Local::SetLocalId(Core.Input.Wrapper.ELocalPlayerId)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapper_Local::SetInput(UnityEngine.InputSystem.PlayerInput)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapper_Local::CheckInit()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapper_Local::OnInitInternal()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapper_Local::PostInitInternal()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapper_Local::DisposeInternalBeforeModules(System.Boolean)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapper_Local::DisposeInternalAfterModules(System.Boolean)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapper_Local::DoUpdateInternal()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapper_Local::AddModules()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapper_Local::HandleOnActionTriggered(UnityEngine.InputSystem.InputAction/CallbackContext)
+  IL_0000: ret
+ METHOD System.Boolean Core.Input.Wrapper.PlayerWrapper_Local::PlayerOwnsMouse()
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapper_Local::HandleOnControlsChange(UnityEngine.InputSystem.PlayerInput)
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapper_Local::OnControlSchemeChange(System.String)
+  IL_0000: ret
+ METHOD UnityEngine.InputSystem.Utilities.ReadOnlyArray`1<UnityEngine.InputSystem.InputDevice> Core.Input.Wrapper.PlayerWrapper_Local::GetActiveDevices()
+  IL_0000: ldloca.s V_0
+  IL_0002: initobj UnityEngine.InputSystem.Utilities.ReadOnlyArray`1<UnityEngine.InputSystem.InputDevice>
+  IL_0008: ldloc.0
+  IL_0009: ret
+ METHOD UnityEngine.InputSystem.InputAction Core.Input.Wrapper.PlayerWrapper_Local::GetAction(UnityEngine.InputSystem.InputActionReference)
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD UnityEngine.InputSystem.InputAction Core.Input.Wrapper.PlayerWrapper_Local::GetAction(System.Guid)
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD UnityEngine.InputSystem.Gamepad Core.Input.Wrapper.PlayerWrapper_Local::GetGamePad()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Boolean Core.Input.Wrapper.PlayerWrapper_Local::OwnsControl(UnityEngine.InputSystem.InputControl)
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Boolean Core.Input.Wrapper.PlayerWrapper_Local::INPUT_TryPause(UnityEngine.InputSystem.InputAction/CallbackContext)
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapper_Local::GetDebugStringInternal(System.Text.StringBuilder&)
+  IL_0000: ret
+ METHOD System.String Core.Input.Wrapper.PlayerWrapper_Local::ToString()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapper_Local::.ctor()
+  IL_0000: ldarg.0
+  IL_0001: call System.Void Core.Input.Wrapper.PlayerWrapperBase::.ctor()
+  IL_0006: ret
+TYPE Core.Input.Wrapper.PlayerWrapper_Remote : Core.Input.Wrapper.PlayerWrapperBase
+ FIELD System.Int32 Core.Input.Wrapper.PlayerWrapper_Remote::m_playerId
+ FIELD Core.UI.PlayerModules.UIStackPlayerModule_Remote Core.Input.Wrapper.PlayerWrapper_Remote::m_uiStack
+ METHOD Core.UI.PlayerModules.IUIStack Core.Input.Wrapper.PlayerWrapper_Remote::get_UIStack()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapper_Remote::AddModules()
+  IL_0000: ret
+ METHOD System.Void Core.Input.Wrapper.PlayerWrapper_Remote::.ctor()
+  IL_0000: ldarg.0
+  IL_0001: call System.Void Core.Input.Wrapper.PlayerWrapperBase::.ctor()
+  IL_0006: ret
+TYPE Core.Actors.Types.PlayerActorType/Component : System.ValueType
+ FIELD Core.Actors.ComponentCollection`1<Core.Actors.Types.PlayerActorType/Component> Core.Actors.Types.PlayerActorType/Component::Components
+ FIELD System.Int32 Core.Actors.Types.PlayerActorType/Component::<ActorId>k__BackingField
+ FIELD Core.Actors.Types.PlayerActorType Core.Actors.Types.PlayerActorType/Component::Source
+ FIELD Core.Actors.Types.PlayerActorType/Component/EHostRelationship Core.Actors.Types.PlayerActorType/Component::Type
+ FIELD System.String Core.Actors.Types.PlayerActorType/Component::PlayerName
+ FIELD System.String Core.Actors.Types.PlayerActorType/Component::UniqueId
+ FIELD System.String Core.Actors.Types.PlayerActorType/Component::ExtraIdInformation
+ FIELD System.Int32 Core.Actors.Types.PlayerActorType/Component::UniqueOffset
+ FIELD Core.Networking.PlayerPermissionSO Core.Actors.Types.PlayerActorType/Component::PermissionType
+ FIELD Core.Networking.PlayerPermissionSO/EMPPermission Core.Actors.Types.PlayerActorType/Component::Permissions
+ METHOD System.Type Core.Actors.Types.PlayerActorType/Component::get_SystemType()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Boolean Core.Actors.Types.PlayerActorType/Component::TryGet(System.Int32)
+  IL_0000: ldc.i4.0
+  IL_0001: ret
+ METHOD System.Void Core.Actors.Types.PlayerActorType/Component::Remove(System.Int32)
+  IL_0000: ret
+ METHOD System.Void Core.Actors.Types.PlayerActorType/Component::Add(System.Int32,System.Boolean)
+  IL_0000: ret
+ METHOD System.Void Core.Actors.Types.PlayerActorType/Component::Commit(System.Boolean)
+  IL_0000: ret
+ METHOD System.Boolean Core.Actors.Types.PlayerActorType/Component::TryGetInChildren(System.Int32,Core.Actors.IActorComponent&,System.Int32&)
+  IL_0000: ldarg.2
+  IL_0001: ldnull
+  IL_0002: stind.ref
+  IL_0003: ldarg.3
+  IL_0004: initobj System.Int32
+  IL_000a: ldc.i4.0
+  IL_000b: ret
+ METHOD System.Collections.Generic.Dictionary`2<System.Int32,Core.Actors.IActorComponent> Core.Actors.Types.PlayerActorType/Component::GetComponentsCopy()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Void Core.Actors.Types.PlayerActorType/Component::WriteComponents(Core.Serialization.Serializer,System.Int32)
+  IL_0000: ret
+ METHOD System.Void Core.Actors.Types.PlayerActorType/Component::SetComponents(System.Collections.Generic.Dictionary`2<System.Int32,Core.Actors.IActorComponent>)
+  IL_0000: ret
+ METHOD System.Void Core.Actors.Types.PlayerActorType/Component::ClearComponents()
+  IL_0000: ret
+ METHOD System.Void Core.Actors.Types.PlayerActorType/Component::Dispose()
+  IL_0000: ret
+ METHOD System.Void Core.Actors.Types.PlayerActorType/Component::Serialize(Core.Serialization.Serializer)
+  IL_0000: ret
+ METHOD System.Void Core.Actors.Types.PlayerActorType/Component::SerializeChild(Core.Serialization.Serializer)
+  IL_0000: ret
+ METHOD System.Void Core.Actors.Types.PlayerActorType/Component::SetDefaultValues()
+  IL_0000: ret
+ METHOD System.Int32 Core.Actors.Types.PlayerActorType/Component::get_ActorId()
+ ATTR System.Runtime.CompilerServices.IsReadOnlyAttribute 
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldfld System.Int32 Core.Actors.Types.PlayerActorType/Component::<ActorId>k__BackingField
+  IL_0006: ret
+ METHOD System.Void Core.Actors.Types.PlayerActorType/Component::set_ActorId(System.Int32)
+ ATTR System.Runtime.CompilerServices.CompilerGeneratedAttribute 
+  IL_0000: ldarg.0
+  IL_0001: ldarg.1
+  IL_0002: stfld System.Int32 Core.Actors.Types.PlayerActorType/Component::<ActorId>k__BackingField
+  IL_0007: ret
+ METHOD System.String Core.Actors.Types.PlayerActorType/Component::get_SerializationFilename()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.String Core.Actors.Types.PlayerActorType/Component::get_DisplayedName()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Void Core.Actors.Types.PlayerActorType/Component::CloneFrom(Core.Actors.Types.PlayerActorType/Component&)
+  IL_0000: ret
+ METHOD System.Void Core.Actors.Types.PlayerActorType/Component::SetExtraInfo()
+  IL_0000: ret
+ METHOD System.String Core.Actors.Types.PlayerActorType/Component::GetEditorOffset()
+  IL_0000: ldnull
+  IL_0001: ret
+ METHOD System.Void Core.Actors.Types.PlayerActorType/Component::.cctor()
+  IL_0000: ret

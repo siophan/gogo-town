@@ -1,0 +1,409 @@
+Type: Unity.Networking.Transport.NetworkConnection
+
+Method: Unity.Networking.Transport.ConnectionId get_ConnectionId()
+
+Disassembly:
+	mov eax,[rcx]
+	mov [rsp+8],eax
+	mov eax,[rcx+4]
+	and eax,0FFFFFFh
+	mov [rsp+0Ch],eax
+	mov rax,[rsp+8]
+	ret
+
+ISIL:
+	001 Move rax, [rcx]
+	002 Move stack:0x8, rax
+	003 Move rax, [rcx+4]
+	004 And rax, rax, 0xFFFFFF
+	005 Move stack:0xC, rax
+	006 Move rax, stack:0x8
+	007 Return rax
+
+Method: System.Void .ctor(Unity.Networking.Transport.ConnectionId connectionId)
+
+Disassembly:
+	mov [rcx],rdx
+	ret
+
+ISIL:
+	001 Move [rcx], rdx
+	002 Return 
+
+Method: System.Int32 Disconnect(Unity.Networking.Transport.NetworkDriver driver)
+
+Disassembly:
+	sub rsp,28h
+	mov rax,rdx
+	xor r8d,r8d
+	mov rdx,[rcx]
+	mov rcx,rax
+	call 00000001832DAF40h
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, rdx
+	003 Move r8, 0
+	004 Move rdx, [rcx]
+	005 Move rcx, rax
+	006 Call NetworkDriver.Disconnect, rcx, rdx
+	007 ShiftStack 40
+	008 Return rax
+
+Method: Unity.Networking.Transport.NetworkEvent+Type PopEvent(Unity.Networking.Transport.NetworkDriver driver, out Unity.Collections.DataStreamReader stream)
+
+Disassembly:
+	sub rsp,38h
+	mov rax,rdx
+	lea r9,[rsp+40h]
+	xor edx,edx
+	mov [rsp+40h],edx
+	mov [rsp+20h],rdx
+	mov rdx,[rcx]
+	mov rcx,rax
+	call 00000001832DB310h
+	add rsp,38h
+	ret
+
+ISIL:
+	001 ShiftStack -56
+	002 Move rax, rdx
+	003 LoadAddress r9, stack:0x40
+	004 Move rdx, 0
+	005 Move stack:0x40, rdx
+	006 Move stack:0x20, rdx
+	007 Move rdx, [rcx]
+	008 Move rcx, rax
+	009 Call NetworkDriver.PopEventForConnection, rcx, rdx, r8, r9
+	010 ShiftStack 56
+	011 Return rax
+
+Method: System.Boolean get_IsCreated()
+
+Disassembly:
+	cmp dword ptr [rcx+4],0
+	seta al
+	ret
+
+ISIL:
+	001 Compare [rcx+4], 0
+	002 NotImplemented "seta al"
+	003 Return rax
+
+Method: Unity.Networking.Transport.NetworkConnection+State GetState(Unity.Networking.Transport.NetworkDriver driver)
+
+Disassembly:
+	sub rsp,28h
+	mov rax,rdx
+	xor r8d,r8d
+	mov rdx,[rcx]
+	mov rcx,rax
+	call 00000001832DAFD0h
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, rdx
+	003 Move r8, 0
+	004 Move rdx, [rcx]
+	005 Move rcx, rax
+	006 Call NetworkDriver.GetConnectionState, rcx, rdx
+	007 ShiftStack 40
+	008 Return rax
+
+Method: System.Boolean op_Equality(Unity.Networking.Transport.NetworkConnection lhs, Unity.Networking.Transport.NetworkConnection rhs)
+
+Disassembly:
+	cmp ecx,edx
+	je short 0000000182D4AC37h
+	xor al,al
+	ret
+	shr rcx,20h
+	shr rdx,20h
+	cmp ecx,edx
+	sete al
+	ret
+
+ISIL:
+	001 Compare rcx, rdx
+	002 JumpIfEqual {5}
+	003 Move rax, 0
+	004 Return rax
+	005 ShiftRight rcx, 32
+	006 ShiftRight rdx, 32
+	007 Compare rcx, rdx
+	008 NotImplemented "sete al"
+	009 Return rax
+
+Method: System.Boolean op_Inequality(Unity.Networking.Transport.NetworkConnection lhs, Unity.Networking.Transport.NetworkConnection rhs)
+
+Disassembly:
+	cmp ecx,edx
+	je short 00000001832C7A37h
+	mov al,1
+	ret
+	shr rcx,20h
+	shr rdx,20h
+	cmp ecx,edx
+	setne al
+	ret
+
+ISIL:
+	001 Compare rcx, rdx
+	002 JumpIfEqual {5}
+	003 Move rax, 1
+	004 Return rax
+	005 ShiftRight rcx, 32
+	006 ShiftRight rdx, 32
+	007 Compare rcx, rdx
+	008 NotImplemented "setne al"
+	009 Return rax
+
+Method: System.Boolean Equals(System.Object o)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F346CBh],0
+	mov rbx,rdx
+	mov rdi,rcx
+	jne short 00000001832D94D1h
+	lea rcx,[184D1BB78h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F346CBh],1
+	mov rdx,[184D1BB78h]
+	test rbx,rbx
+	je short 00000001832D951Ah
+	mov rcx,[rbx]
+	mov rax,[rdx+40h]
+	cmp [rcx+40h],rax
+	jne short 00000001832D9520h
+	mov rax,[rdi]
+	mov rcx,[rbx+10h]
+	cmp eax,ecx
+	je short 00000001832D9502h
+	xor al,al
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	mov rbx,[rsp+30h]
+	shr rax,20h
+	shr rcx,20h
+	cmp eax,ecx
+	sete al
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+	int 3
+	mov rcx,rbx
+	call 00000001804BB150h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F346CB], 0
+	006 Move rbx, rdx
+	007 Move rdi, rcx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184D1BB78]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F346CB], 1
+	013 Move rdx, typeof(Unity.Networking.Transport.NetworkConnection)
+	014 Compare rbx, 0
+	015 JumpIfEqual {39}
+	016 Move rcx, [rbx]
+	017 Move rax, [rdx+64]
+	018 Compare [rcx+64], rax
+	019 JumpIfNotEqual {41}
+	020 Move rax, [rdi]
+	021 Move rcx, [rbx+16]
+	022 Compare rax, rcx
+	023 JumpIfEqual {30}
+	024 Move rax, 0
+	025 Move rbx, stack:0x30
+	026 ShiftStack 32
+	027 Move rdi, stack:0x0
+	028 ShiftStack 8
+	029 Return rax
+	030 Move rbx, stack:0x30
+	031 ShiftRight rax, 32
+	032 ShiftRight rcx, 32
+	033 Compare rax, rcx
+	034 NotImplemented "sete al"
+	035 ShiftStack 32
+	036 Move rdi, stack:0x0
+	037 ShiftStack 8
+	038 Return rax
+	039 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	040 Interrupt 
+	041 Move rcx, rbx
+	042 Call 0x1804BB150, rcx, rdx, r8, r9
+
+Method: System.Boolean Equals(Unity.Networking.Transport.NetworkConnection o)
+
+Disassembly:
+	mov rax,[rcx]
+	cmp eax,edx
+	je short 0000000182D4ACFAh
+	xor al,al
+	ret
+	shr rax,20h
+	shr rdx,20h
+	cmp eax,edx
+	sete al
+	ret
+
+ISIL:
+	001 Move rax, [rcx]
+	002 Compare rax, rdx
+	003 JumpIfEqual {6}
+	004 Move rax, 0
+	005 Return rax
+	006 ShiftRight rax, 32
+	007 ShiftRight rdx, 32
+	008 Compare rax, rdx
+	009 NotImplemented "sete al"
+	010 Return rax
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	mov eax,[rcx]
+	shl eax,8
+	xor eax,[rcx+4]
+	ret
+
+ISIL:
+	001 Move rax, [rcx]
+	002 ShiftLeft rax, 8
+	003 Xor rax, rax, [rcx+4]
+	004 Return rax
+
+Method: System.String ToString()
+
+Disassembly:
+	mov [rsp+10h],rbx
+	push rdi
+	sub rsp,60h
+	cmp byte ptr [184F346CCh],0
+	mov rbx,rcx
+	jne short 00000001832D955Eh
+	lea rcx,[184D1BB60h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F346CCh],1
+	mov eax,[rbx]
+	lea rdx,[rsp+70h]
+	mov rcx,[184F250B8h]
+	mov [rsp+70h],eax
+	call 000000018050BE70h
+	mov ecx,[rbx+4]
+	lea rdx,[rsp+70h]
+	and ecx,0FFFFFFh
+	mov rdi,rax
+	mov [rsp+70h],ecx
+	mov rcx,[184F250B8h]
+	call 000000018050BE70h
+	mov rbx,[184D1BB60h]
+	lea rcx,[rsp+20h]
+	xorps xmm0,xmm0
+	xor r9d,r9d
+	mov r8,rax
+	mov rdx,rdi
+	movups [rsp+20h],xmm0
+	movups [rsp+30h],xmm0
+	call 0000000182A0E2C0h
+	movups xmm0,[rsp+20h]
+	xor r9d,r9d
+	lea r8,[rsp+40h]
+	movups xmm1,[rsp+30h]
+	mov rdx,rbx
+	xor ecx,ecx
+	movaps [rsp+40h],xmm0
+	movaps [rsp+50h],xmm1
+	call 000000018280C890h
+	mov rbx,[rsp+78h]
+	add rsp,60h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x10, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -96
+	005 Compare [0x184F346CC], 0
+	006 Move rbx, rcx
+	007 JumpIfNotEqual {12}
+	008 LoadAddress rcx, [0x184D1BB60]
+	009 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	010 Or stack:0x0, stack:0x0, 0
+	011 Move [0x184F346CC], 1
+	012 Move rax, [rbx]
+	013 LoadAddress rdx, stack:0x70
+	014 Move rcx, [0x184F250B8]
+	015 Move stack:0x70, rax
+	016 Call "il2cpp_vm_object_box", rcx, rdx, r8, r9
+	017 Move rcx, [rbx+4]
+	018 LoadAddress rdx, stack:0x70
+	019 And rcx, rcx, 0xFFFFFF
+	020 Move rdi, rax
+	021 Move stack:0x70, rcx
+	022 Move rcx, [0x184F250B8]
+	023 Call "il2cpp_vm_object_box", rcx, rdx, r8, r9
+	024 Move rbx, "NetworkConnection[id{0},v{1}]"
+	025 LoadAddress rcx, stack:0x20
+	026 Move xmm0, 0
+	027 Move r9, 0
+	028 Move r8, rax
+	029 Move rdx, rdi
+	030 Move stack:0x20, xmm0
+	031 Move stack:0x30, xmm0
+	032 Call ParamsArray..ctor, rcx, rdx, r8
+	033 Move xmm0, stack:0x20
+	034 Move r9, 0
+	035 LoadAddress r8, stack:0x40
+	036 Move xmm1, stack:0x30
+	037 Move rdx, rbx
+	038 Move rcx, 0
+	039 Move stack:0x40, xmm0
+	040 Move stack:0x50, xmm1
+	041 Call String.FormatHelper, rcx, rdx, r8, r9
+	042 Move rbx, stack:0x78
+	043 ShiftStack 96
+	044 Move rdi, stack:0x0
+	045 ShiftStack 8
+	046 Return rax
+
+Method: System.Int32 get_InternalId()
+
+Disassembly:
+	mov eax,[rcx]
+	ret
+
+ISIL:
+	001 Move rax, [rcx]
+	002 Return rax
+
+Method: System.Int32 get_Version()
+
+Disassembly:
+	mov eax,[rcx+4]
+	and eax,0FFFFFFh
+	ret
+
+ISIL:
+	001 Move rax, [rcx+4]
+	002 And rax, rax, 0xFFFFFF
+	003 Return rax
+

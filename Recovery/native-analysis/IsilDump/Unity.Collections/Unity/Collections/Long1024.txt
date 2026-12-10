@@ -1,0 +1,60 @@
+Type: Unity.Collections.Long1024
+
+Method: System.Int32 get_Length()
+
+Disassembly:
+	mov eax,400h
+	ret
+
+ISIL:
+	001 Move rax, 1024
+	002 Return rax
+
+Method: System.Void set_Length(System.Int32 value)
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+
+Method: System.Int64 ElementAt(System.Int32 index)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F33C38h],0
+	mov rdi,rcx
+	movsxd rbx,edx
+	jne short 000000018313AE71h
+	lea rcx,[184D42588h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F33C38h],1
+	lea rax,[rdi+rbx*8]
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F33C38], 0
+	006 Move rdi, rcx
+	007 Move rbx, rdx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184D42588]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F33C38], 1
+	013 LoadAddress rax, [rdi+rbx*8]
+	014 Move rbx, stack:0x30
+	015 ShiftStack 32
+	016 Move rdi, stack:0x0
+	017 ShiftStack 8
+	018 Return rax
+

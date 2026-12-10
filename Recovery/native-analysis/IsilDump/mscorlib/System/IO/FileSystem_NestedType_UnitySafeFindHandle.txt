@@ -1,0 +1,91 @@
+Type: System.IO.FileSystem+UnitySafeFindHandle
+
+Method: System.Void .ctor(System.IntPtr handle)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F30471h],0
+	mov rdi,rdx
+	mov rbx,rcx
+	jne short 000000018299D881h
+	lea rcx,[184D47160h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F30471h],1
+	mov qword ptr [rbx+10h],0
+	mov dword ptr [rbx+18h],4
+	mov word ptr [rbx+1Ch],101h
+	mov [rbx+20h],rdi
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F30471], 0
+	006 Move rdi, rdx
+	007 Move rbx, rcx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184D47160]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F30471], 1
+	013 Move [rbx+16], 0
+	014 Move [rbx+24], 4
+	015 Move [rbx+28], 257
+	016 Move [rbx+32], rdi
+	017 Move rbx, stack:0x30
+	018 ShiftStack 32
+	019 Move rdi, stack:0x0
+	020 ShiftStack 8
+	021 Return 
+
+Method: System.IntPtr get_Handle()
+
+Disassembly:
+	mov rax,[rcx+20h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+32]
+	002 Return rax
+
+Method: System.Boolean get_IsInvalid()
+
+Disassembly:
+	cmp qword ptr [rcx+20h],0
+	sete al
+	ret
+
+ISIL:
+	001 Compare [rcx+32], 0
+	002 NotImplemented "sete al"
+	003 Return rax
+
+Method: System.Void Dispose(System.Boolean disposing)
+
+Disassembly:
+	test dl,dl
+	je short 000000018299D8C4h
+	cmp qword ptr [rcx+20h],0
+	je short 000000018299D8C4h
+	mov rcx,[rcx+20h]
+	jmp near ptr 00000001804DD070h
+	ret
+
+ISIL:
+	001 Compare rdx, 0
+	002 JumpIfEqual {8}
+	003 Compare [rcx+32], 0
+	004 JumpIfEqual {8}
+	005 Move rcx, [rcx+32]
+	006 Call 0x1804DD070, rcx, rdx, r8, r9
+	007 Return 
+	008 Return 
+

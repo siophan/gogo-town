@@ -1,0 +1,188 @@
+Type: System.Linq.Expressions.Interpreter.DivInstruction+DivUInt64
+
+Method: System.Int32 Run(System.Linq.Expressions.Interpreter.InterpretedFrame frame)
+
+Disassembly:
+	push rbx
+	push rsi
+	push rdi
+	sub rsp,20h
+	mov rsi,rdx
+	test rdx,rdx
+	je near ptr 0000000182BA312Dh
+	mov rbx,[rdx+38h]
+	movsxd rdi,dword ptr [rdx+48h]
+	test rbx,rbx
+	je near ptr 0000000182BA312Dh
+	lea r9,[rdi-2]
+	mov [rsp+40h],rbp
+	mov [rsp+50h],r14
+	cmp r9d,[rbx+18h]
+	jae near ptr 0000000182BA315Bh
+	mov r9,[rbx+r9*8+20h]
+	test r9,r9
+	je short 0000000182BA30B3h
+	lea r10,[rdi-1]
+	cmp r10d,[rbx+18h]
+	jae near ptr 0000000182BA315Bh
+	mov r10,[rbx+r10*8+20h]
+	test r10,r10
+	jne short 0000000182BA30D0h
+	xor r14d,r14d
+	lea ebp,[rdi-2]
+	movsxd rdx,ebp
+	mov r8,r14
+	mov rcx,rbx
+	call 00000001800022F0h
+	mov rbp,[rsp+40h]
+	lea eax,[rdi-1]
+	mov r14,[rsp+50h]
+	mov [rsi+48h],eax
+	mov eax,1
+	add rsp,20h
+	pop rdi
+	pop rsi
+	pop rbx
+	ret
+	mov r8,[184F250E0h]
+	mov rdx,[r9]
+	mov rcx,[r8+40h]
+	cmp [rdx+40h],rcx
+	jne short 0000000182BA314Fh
+	mov rdx,[r10]
+	cmp [rdx+40h],rcx
+	jne short 0000000182BA3143h
+	mov rax,[r9+10h]
+	xor edx,edx
+	div qword ptr [r10+10h]
+	lea rdx,[rsp+48h]
+	mov rcx,r8
+	mov [rsp+48h],rax
+	call 000000018050BE70h
+	lea ebp,[rdi-2]
+	mov r14,rax
+	test rax,rax
+	je short 0000000182BA30A5h
+	mov rdx,[rbx]
+	mov rcx,rax
+	mov rdx,[rdx+40h]
+	call 000000018050C160h
+	test rax,rax
+	je short 0000000182BA3133h
+	jmp near ptr 0000000182BA30A5h
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BAB90h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001804BA980h
+	int 3
+	mov rdx,r8
+	mov rcx,r10
+	call 00000001804BB150h
+	int 3
+	mov rdx,r8
+	mov rcx,r9
+	call 00000001804BB150h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -8
+	004 Move stack:0x0, rsi
+	005 ShiftStack -8
+	006 Move stack:0x0, rdi
+	007 ShiftStack -32
+	008 Move rsi, rdx
+	009 Compare rdx, 0
+	010 JumpIfEqual {74}
+	011 Move rbx, [rdx+56]
+	012 Move rdi, [rdx+72]
+	013 Compare rbx, 0
+	014 JumpIfEqual {74}
+	015 LoadAddress r9, [rdi-2]
+	016 Move stack:0x40, rbp
+	017 Move stack:0x50, r14
+	018 Compare r9, [rbx+24]
+	019 JumpIfGreaterOrEqual {89}
+	020 Move r9, [rbx+32+r9*8]
+	021 Compare r9, 0
+	022 JumpIfEqual {35}
+	023 LoadAddress r10, [rdi-1]
+	024 Compare r10, [rbx+24]
+	025 JumpIfGreaterOrEqual {89}
+	026 Move r10, [rbx+32+r10*8]
+	027 Compare r10, 0
+	028 JumpIfNotEqual {48}
+	029 Move r14, 0
+	030 LoadAddress rbp, [rdi-2]
+	031 Move rdx, rbp
+	032 Move r8, r14
+	033 Move rcx, rbx
+	034 Call 0x1800022F0, rcx, rdx, r8, r9
+	035 Move rbp, stack:0x40
+	036 LoadAddress rax, [rdi-1]
+	037 Move r14, stack:0x50
+	038 Move [rsi+72], rax
+	039 Move rax, 1
+	040 ShiftStack 32
+	041 Move rdi, stack:0x0
+	042 ShiftStack 8
+	043 Move rsi, stack:0x0
+	044 ShiftStack 8
+	045 Move rbx, stack:0x0
+	046 ShiftStack 8
+	047 Return rax
+	048 Move r8, [0x184F250E0]
+	049 Move rdx, [r9]
+	050 Move rcx, [r8+64]
+	051 Compare [rdx+64], rcx
+	052 JumpIfNotEqual {85}
+	053 Move rdx, [r10]
+	054 Compare [rdx+64], rcx
+	055 JumpIfNotEqual {81}
+	056 Move rax, [r9+16]
+	057 Move rdx, 0
+	058 NotImplemented "div qword ptr [r10+10h]"
+	059 LoadAddress rdx, stack:0x48
+	060 Move rcx, r8
+	061 Move stack:0x48, rax
+	062 Call "il2cpp_vm_object_box", rcx, rdx, r8, r9
+	063 LoadAddress rbp, [rdi-2]
+	064 Move r14, rax
+	065 Compare rax, 0
+	066 JumpIfEqual {31}
+	067 Move rdx, [rbx]
+	068 Move rcx, rax
+	069 Move rdx, [rdx+64]
+	070 Call 0x18050C160, rcx, rdx, r8, r9
+	071 Compare rax, 0
+	072 JumpIfEqual {76}
+	073 Goto {31}
+	074 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	075 Interrupt 
+	076 Call 0x1804BAB90, rcx, rdx, r8, r9
+	077 Move rcx, rax
+	078 Move rdx, 0
+	079 Call 0x1804BA980, rcx, rdx, r8, r9
+	080 Interrupt 
+	081 Move rdx, r8
+	082 Move rcx, r10
+	083 Call 0x1804BB150, rcx, rdx, r8, r9
+	084 Interrupt 
+	085 Move rdx, r8
+	086 Move rcx, r9
+	087 Call 0x1804BB150, rcx, rdx, r8, r9
+	088 Interrupt 
+	089 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

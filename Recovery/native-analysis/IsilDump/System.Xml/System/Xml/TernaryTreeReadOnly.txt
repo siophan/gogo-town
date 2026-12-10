@@ -1,0 +1,255 @@
+Type: System.Xml.TernaryTreeReadOnly
+
+Method: System.Void .ctor(System.Byte[] nodeBuffer)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov [rcx+10h],rdx
+	je short 00000001805A7D21h
+	lea r8,[rcx+10h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001805A7D10h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move [rcx+16], rdx
+	003 JumpIfEqual {24}
+	004 LoadAddress r8, [rcx+16]
+	005 ShiftRight r8, 12
+	006 LoadAddress rcx, [0x184F85C40]
+	007 And r8, r8, 0x1FFFFF
+	008 Move rax, r8
+	009 ShiftRight rax, 6
+	010 And r8, r8, 63
+	011 LoadAddress rdx, [rcx+rax*8]
+	012 Nop 
+	013 Nop 
+	014 Move rax, [rdx]
+	015 Move rcx, rax
+	016 NotImplemented "bts rcx,r8"
+	017 Compare rax, [rdx]
+	018 JumpIfNotEqual {21}
+	019 Move [rdx], rcx
+	020 Goto {22}
+	021 Move rax, [rdx]
+	022 Nop 
+	023 JumpIfNotEqual {14}
+	024 Return 
+
+Method: System.Byte FindCaseInsensitiveString(System.String stringToFind)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rbp
+	mov [rsp+18h],rsi
+	push rdi
+	sub rsp,20h
+	mov r8,[rcx+10h]
+	xor r11d,r11d
+	xor r9d,r9d
+	mov rdi,rdx
+	test rdx,rdx
+	je near ptr 0000000182EA9CC1h
+	cmp [rdx+10h],r9d
+	jle near ptr 0000000182EA9CCDh
+	movzx r10d,word ptr [rdx+14h]
+	cmp r10d,7Ah
+	ja near ptr 0000000182EA9CBDh
+	xor ecx,ecx
+	xor eax,eax
+	test r8,r8
+	je near ptr 0000000182EA9CC1h
+	mov ebp,[r8+18h]
+	lea edx,[r10-20h]
+	mov esi,[rdi+10h]
+	lea rbx,[rdi+14h]
+	cmp r10d,61h
+	cmovb edx,r10d
+	cmp eax,ebp
+	jae near ptr 0000000182EA9CC7h
+	cdqe
+	movzx r10d,byte ptr [rax+r8+20h]
+	cmp edx,r10d
+	jl short 0000000182EA9C6Ah
+	jg short 0000000182EA9C39h
+	test edx,edx
+	je near ptr 0000000182EA9C97h
+	inc r9d
+	add rbx,2
+	inc r11d
+	cmp r11d,esi
+	je short 0000000182EA9C2Bh
+	jae near ptr 0000000182EA9CCDh
+	movzx edx,word ptr [rbx]
+	cmp edx,7Ah
+	ja near ptr 0000000182EA9CBDh
+	cmp edx,61h
+	jb short 0000000182EA9C88h
+	lea ecx,[r9*4]
+	add edx,0FFFFFFE0h
+	mov eax,ecx
+	jmp short 0000000182EA9BD7h
+	lea ecx,[r9*4]
+	xor edx,edx
+	mov eax,ecx
+	jmp short 0000000182EA9BD7h
+	lea eax,[rcx+2]
+	cmp eax,ebp
+	jae near ptr 0000000182EA9CC7h
+	movsxd rax,ecx
+	cmp byte ptr [rax+r8+22h],0
+	je short 0000000182EA9CBDh
+	movsxd rax,ecx
+	movzx ecx,byte ptr [rax+r8+22h]
+	add r9d,ecx
+	lea ecx,[r9*4]
+	mov eax,ecx
+	jmp near ptr 0000000182EA9BD7h
+	lea eax,[rcx+1]
+	cmp eax,ebp
+	jae short 0000000182EA9CC7h
+	movsxd rax,ecx
+	cmp byte ptr [rax+r8+21h],0
+	je short 0000000182EA9CBDh
+	movsxd rax,ecx
+	movzx ecx,byte ptr [rax+r8+21h]
+	add r9d,ecx
+	lea ecx,[r9*4]
+	mov eax,ecx
+	jmp near ptr 0000000182EA9BD7h
+	movsxd rax,ecx
+	add rax,3
+	cmp eax,ebp
+	jae short 0000000182EA9CC7h
+	movzx eax,byte ptr [rax+r8+20h]
+	mov rbx,[rsp+30h]
+	mov rbp,[rsp+38h]
+	mov rsi,[rsp+40h]
+	add rsp,20h
+	pop rdi
+	ret
+	xor al,al
+	jmp short 0000000182EA9CA8h
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+	int 3
+	xor ecx,ecx
+	call 0000000182A225C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rbp
+	003 Move stack:0x18, rsi
+	004 ShiftStack -8
+	005 Move stack:0x0, rdi
+	006 ShiftStack -32
+	007 Move r8, [rcx+16]
+	008 Move r11, 0
+	009 Move r9, 0
+	010 Move rdi, rdx
+	011 Compare rdx, 0
+	012 JumpIfEqual {96}
+	013 Compare [rdx+16], r9
+	014 JumpIfLessOrEqual {100}
+	015 Move r10, [rdx+20]
+	016 Compare r10, 122
+	017 JumpIfGreater {94}
+	018 Move rcx, 0
+	019 Move rax, 0
+	020 Compare r8, 0
+	021 JumpIfEqual {96}
+	022 Move rbp, [r8+24]
+	023 LoadAddress rdx, [r10-32]
+	024 Move rsi, [rdi+16]
+	025 LoadAddress rbx, [rdi+20]
+	026 Compare r10, 97
+	027 JumpIfGreaterOrEqual {29}
+	028 Move rdx, r10
+	029 Nop 
+	030 Compare rax, rbp
+	031 JumpIfGreaterOrEqual {98}
+	032 Move rax, rax
+	033 Move r10, [rax+32+r8]
+	034 Compare rdx, r10
+	035 JumpIfLess {70}
+	036 JumpIfGreater {58}
+	037 Compare rdx, 0
+	038 JumpIfEqual {82}
+	039 Add r9, r9, 1
+	040 Add rbx, rbx, 2
+	041 Add r11, r11, 1
+	042 Compare r11, rsi
+	043 JumpIfEqual {54}
+	044 JumpIfGreaterOrEqual {100}
+	045 Move rdx, [rbx]
+	046 Compare rdx, 122
+	047 JumpIfGreater {94}
+	048 Compare rdx, 97
+	049 JumpIfLess {79}
+	050 LoadAddress rcx, []
+	051 Add rdx, rdx, 18446744073709551584
+	052 Move rax, rcx
+	053 Goto {30}
+	054 LoadAddress rcx, []
+	055 Move rdx, 0
+	056 Move rax, rcx
+	057 Goto {30}
+	058 LoadAddress rax, [rcx+2]
+	059 Compare rax, rbp
+	060 JumpIfGreaterOrEqual {98}
+	061 Move rax, rcx
+	062 Compare [rax+34+r8], 0
+	063 JumpIfEqual {94}
+	064 Move rax, rcx
+	065 Move rcx, [rax+34+r8]
+	066 Add r9, r9, rcx
+	067 LoadAddress rcx, []
+	068 Move rax, rcx
+	069 Goto {30}
+	070 LoadAddress rax, [rcx+1]
+	071 Compare rax, rbp
+	072 JumpIfGreaterOrEqual {98}
+	073 Move rax, rcx
+	074 Compare [rax+33+r8], 0
+	075 JumpIfEqual {94}
+	076 Move rax, rcx
+	077 Move rcx, [rax+33+r8]
+	078 Add r9, r9, rcx
+	079 LoadAddress rcx, []
+	080 Move rax, rcx
+	081 Goto {30}
+	082 Move rax, rcx
+	083 Add rax, rax, 3
+	084 Compare rax, rbp
+	085 JumpIfGreaterOrEqual {98}
+	086 Move rax, [rax+32+r8]
+	087 Move rbx, stack:0x30
+	088 Move rbp, stack:0x38
+	089 Move rsi, stack:0x40
+	090 ShiftStack 32
+	091 Move rdi, stack:0x0
+	092 ShiftStack 8
+	093 Return rax
+	094 Move rax, 0
+	095 Goto {87}
+	096 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	097 Interrupt 
+	098 Call 0x1804BA9D0, rcx, rdx, r8, r9
+	099 Interrupt 
+	100 Move rcx, 0
+	101 Call ThrowHelper.ThrowIndexOutOfRangeException, rcx
+

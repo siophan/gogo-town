@@ -1,0 +1,74 @@
+Type: Core.Stats.ActorStatDataSO+RuntimeStatData
+  FIELD +0x0 (0) RuntimeStatData.Stat : Core.Stats.StatType
+  FIELD +0x8 (8) RuntimeStatData.Starting : StatMod.Runtime
+  FIELD +0x10 (16) RuntimeStatData.Cap : StatMod.Runtime
+  FIELD +0x18 (24) RuntimeStatData.Tick : StatMod.Runtime
+  FIELD +0x20 (32) RuntimeStatData.Provides : StatMod.Runtime
+  FIELD +0x28 (40) RuntimeStatData.Cooldown : Runtime<int>
+  FIELD +0x30 (48) RuntimeStatData.MaxApplyPercent : Runtime<float>
+
+Method: System.Void .ctor(Core.Stats.StatType a_type)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r9,rcx
+	mov [rcx],rdx
+	je short 00000001808A41F1h
+	mov r8,rcx
+	lea rcx,[184F85C40h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001808A41E0h
+	xor eax,eax
+	mov [r9+8],rax
+	mov [r9+10h],rax
+	mov [r9+18h],rax
+	mov [r9+20h],rax
+	mov [r9+28h],rax
+	mov [r9+30h],rax
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r9, rcx
+	003 Move [rcx], rdx
+	004 JumpIfEqual {25}
+	005 Move r8, rcx
+	006 LoadAddress rcx, [0x184F85C40]
+	007 ShiftRight r8, 12
+	008 And r8, r8, 0x1FFFFF
+	009 Move rax, r8
+	010 ShiftRight rax, 6
+	011 And r8, r8, 63
+	012 LoadAddress rdx, [rcx+rax*8]
+	013 Nop 
+	014 Nop 
+	015 Move rax, [rdx]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r8"
+	018 Compare rax, [rdx]
+	019 JumpIfNotEqual {22}
+	020 Move [rdx], rcx
+	021 Goto {23}
+	022 Move rax, [rdx]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Move rax, 0
+	026 Move [r9+8], rax
+	027 Move [r9+16], rax
+	028 Move [r9+24], rax
+	029 Move [r9+32], rax
+	030 Move [r9+40], rax
+	031 Move [r9+48], rax
+	032 Return 
+

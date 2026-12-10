@@ -1,0 +1,37 @@
+Type: $BurstDirectCallInitializer
+
+Method: System.Void Initialize()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F33C25h],0
+	jne short 0000000183139A65h
+	lea rcx,[184D48B90h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F33C25h],1
+	mov rcx,[184D48B90h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000183139A7Eh
+	add rsp,28h
+	jmp near ptr 00000001804C1100h
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F33C25], 0
+	003 JumpIfNotEqual {8}
+	004 LoadAddress rcx, [0x184D48B90]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 Move [0x184F33C25], 1
+	008 Move rcx, typeof(Unity.Burst.BurstCompiler)
+	009 Compare [rcx+228], 0
+	010 JumpIfNotEqual {14}
+	011 ShiftStack 40
+	012 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	013 Return 
+	014 ShiftStack 40
+	015 Return 
+

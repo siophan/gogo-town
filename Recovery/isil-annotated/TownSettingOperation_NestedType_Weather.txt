@@ -1,0 +1,108 @@
+Type: Core.TownSettings.TownSettingOperation+Weather
+  FIELD +0x10 (16) TownSettingOperation.m_id : Core.Utils.UID
+  FIELD +0x18 (24) GameFlagOverride.m_direction : TownSettingOperation.GameFlagOverride.EDirection
+  FIELD +0x20 (32) GameFlagOverride.m_flag : Ref<Data<GameFlagCollection.GameFlag>>
+  FIELD +0x38 (56) GameFlagOverride.m_valueWhenSet : bool
+  FIELD +0x40 (64) Weather.m_weatherAgenda : Core.Calendar.Agenda.AgendaQueueSO
+  VSLOT 4 @376 Core.TownSettings.TownSettingOperation::get_ID()
+  VSLOT 5 @392 Core.TownSettings.TownSettingOperation::set_ID(Core.Utils.UID)
+  VSLOT 6 @408 Core.Common.UIDValidation.IUIDSource::get_IDProperty()
+  VSLOT 7 @424 Core.Common.UIDValidation.IUIDSource::Validate(System.Collections.Generic.HashSet`1<Core.Utils.UID>,Core.Utils.UID)
+  VSLOT 8 @440 Core.Common.UIDValidation.IUIDSource::IsValid(System.Collections.Generic.List`1<Core.Common.UIDValidation.IUIDSource>)
+  VSLOT 9 @456 Core.Common.UIDValidation.IUIDSource::GetUniqueType()
+  VSLOT 10 @472 Core.TownSettings.TownSettingOperation+GameFlagOverride::Set(Core.TownSettings.TownSettingsSO+Instance,System.Boolean,System.Boolean)
+  VSLOT 11 @488 Core.TownSettings.TownSettingOperation+Weather::OnSetInternal(Core.TownSettings.TownSettingsSO+Instance,System.Boolean,System.Boolean)
+
+Method: System.Void OnSetInternal(Core.TownSettings.TownSettingsSO+Instance a_source, System.Boolean a_isOverrideActive, System.Boolean a_isLoad)
+
+Disassembly:
+	sub rsp,28h
+	test r9b,r9b
+	jne near ptr 0000000180837FD4h
+	mov [rsp+20h],rbx
+	cmp [184F29E32h],r9b
+	mov rbx,[rcx+40h]
+	jne short 0000000180837F57h
+	lea rcx,[184D61CC8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F29E32h],1
+	cmp byte ptr [184F24F3Fh],0
+	jne short 0000000180837F78h
+	lea rcx,[184D60E80h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F24F3Fh],1
+	mov rax,[184D60E80h]
+	mov rcx,[rax+0B8h]
+	mov rcx,[rcx]
+	test rcx,rcx
+	je short 0000000180837FCFh
+	mov r9,[184D61CC8h]
+	mov r10,[rcx]
+	movzx eax,byte ptr [r9+130h]
+	cmp [r10+130h],al
+	jb short 0000000180837FCFh
+	movzx r8d,al
+	mov rax,[r10+0C8h]
+	cmp [rax+r8*8-8],r9
+	jne short 0000000180837FCFh
+	xor r8d,r8d
+	mov rdx,rbx
+	mov rbx,[rsp+20h]
+	add rsp,28h
+	jmp near ptr 0000000180C7CFE0h    ; TAILCALL Core.Sim.Systems.Agenda.AgendaSystem_Host::RebuildQueueInternal(Core.Calendar.Agenda.AgendaQueueSO)
+	mov rbx,[rsp+20h]
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare r9, 0
+	003 JumpIfNotEqual {39}
+	004 Move stack:0x20, rbx
+	005 Compare [0x184F29E32], r9
+	006 Move rbx, [rcx+64]
+	007 JumpIfNotEqual {12}
+	008 LoadAddress rcx, [0x184D61CC8]    ; [184D61CC8]=TypeInfo:Core.Sim.Systems.Agenda.AgendaSystem_Host
+	009 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	010 Or stack:0x0, stack:0x0, 0
+	011 Move [0x184F29E32], 1
+	012 Compare [0x184F24F3F], 0
+	013 JumpIfNotEqual {18}
+	014 LoadAddress rcx, [0x184D60E80]    ; [184D60E80]=TypeInfo:Core.Sim.Systems.Agenda.IAgendaSystem
+	015 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	016 Or stack:0x0, stack:0x0, 0
+	017 Move [0x184F24F3F], 1
+	018 Move rax, typeof(Core.Sim.Systems.Agenda.IAgendaSystem)
+	019 Move rcx, [rax+184]
+	020 Move rcx, [rcx]
+	021 Compare rcx, 0
+	022 JumpIfEqual {38}
+	023 Move r9, typeof(Core.Sim.Systems.Agenda.AgendaSystem_Host)
+	024 Move r10, [rcx]
+	025 Move rax, [r9+304]
+	026 Compare [r10+304], rax
+	027 JumpIfLess {38}
+	028 Move r8, rax
+	029 Move rax, [r10+200]
+	030 Compare [rax+0xFFFFFFF8+r8*8], r9
+	031 JumpIfNotEqual {38}
+	032 Move r8, 0
+	033 Move rdx, rbx
+	034 Move rbx, stack:0x20
+	035 ShiftStack 40
+	036 Call AgendaSystem_Host.RebuildQueueInternal, rcx, rdx
+	037 Return 
+	038 Move rbx, stack:0x20
+	039 ShiftStack 40
+	040 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

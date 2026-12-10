@@ -1,0 +1,5 @@
+using UnityEngine;using UnityEngine.UI;using Core.Utils;using Core.UI.Style.Components;
+namespace GGT.Recovery.States {public static class RestoredUIStyleButtonColourCodex {
+ [Restores("Core.UI.Style.Components.UIStyle_ButtonColour","ApplyStyle")]public static void ApplyStyle(UIStyle_ButtonColour self){Color colour;if(self.m_colour.TryGetValue(out colour))UIStyle_ButtonColour.Apply(colour,self.Target,.5f);}
+ [Restores("Core.UI.Style.Components.UIStyle_ButtonColour","Apply")]public static void Apply(Color a_colour,Selectable a_button,float a_multiplier){var highlighted=ColourUtils.Lighten(a_colour,a_multiplier);float h,s,v;Color.RGBToHSV(a_colour,out h,out s,out v);var disabled=Color.HSVToRGB(h,0,v,true);var pressed=ColourUtils.Lighten(a_colour,a_multiplier);var selected=ColourUtils.Lighten(a_colour,a_multiplier);var desired=new ColorBlock{normalColor=a_colour,highlightedColor=highlighted,pressedColor=pressed,selectedColor=selected,disabledColor=disabled,colorMultiplier=1,fadeDuration=0};if(!a_button.colors.Equals(desired))a_button.colors=desired;}
+}}

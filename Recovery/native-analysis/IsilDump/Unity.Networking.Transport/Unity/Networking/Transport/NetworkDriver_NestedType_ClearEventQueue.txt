@@ -1,0 +1,52 @@
+Type: Unity.Networking.Transport.NetworkDriver+ClearEventQueue
+
+Method: System.Void Execute()
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	xor edx,edx
+	mov rbx,rcx
+	call 00000001832DEE30h
+	cmp byte ptr [184F346DFh],0
+	jne short 00000001832DC041h
+	lea rcx,[184D1BAC8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F346DFh],1
+	mov rax,[184D1BAC8h]
+	mov rbx,[rbx+70h]
+	mov rcx,[rax+20h]
+	test byte ptr [rcx+135h],1
+	jne short 00000001832DC05Eh
+	call 00000001804B7750h
+	mov dword ptr [rbx+8],0
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rdx, 0
+	005 Move rbx, rcx
+	006 Call NetworkEventQueue.Clear, rcx, rdx
+	007 Compare [0x184F346DF], 0
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184D1BAC8]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F346DF], 1
+	013 Move rax, [0x184D1BAC8]
+	014 Move rbx, [rbx+112]
+	015 Move rcx, [rax+32]
+	016 Compare [rcx+309], 1
+	017 JumpIfNotEqual {19}
+	018 Call 0x1804B7750, rcx, rdx, r8, r9
+	019 Move [rbx+8], 0
+	020 ShiftStack 32
+	021 Move rbx, stack:0x0
+	022 ShiftStack 8
+	023 Return 
+

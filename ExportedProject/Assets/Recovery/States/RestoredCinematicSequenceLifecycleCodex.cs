@@ -1,0 +1,9 @@
+using Core.Cameras;using Core.Cameras.Solvers;using Core.Cinematics;using Core.Player;using PC=Core.Actors.Modules.PositionModule.Component;
+namespace GGT.Recovery.States {public static class RestoredCinematicSequenceLifecycleCodex {
+ [Restores("Core.Cinematics.CinematicSequence","BeginSequence")]
+ public static void Begin(CinematicSequence self,CinematicController controller){self.SetPlayerOverrideActionMap(true);self.beatIDX=0;if(!self.IsLevelChangeRequired(self.m_targetPosition)){self.m_hasBegun=true;self.CurrentBeat.Begin(controller);}else{self.m_hasBegun=false;self.ChangeLevel(self.m_targetPosition,true);}}
+ [Restores("Core.Cinematics.CinematicSequence","Tick")]
+ public static void Tick(CinematicSequence self,CinematicController controller,float delta){if(self.LevelChangeInProgress())return;if(!self.m_hasBegun){self.m_hasBegun=true;if(!self.IsEnded())self.CurrentBeat.Begin(controller);}if(self.IsEnded()&&self.TryExitCinematic(controller))return;if(controller.CanContinueSequence()&&!self.IsWaiting()){self.Next();if(!self.IsEnded())self.CurrentBeat.Begin(controller);}if(!self.IsEnded())self.CurrentBeat.Tick(delta);if(self.IsEnded())self.TryExitCinematic(controller);}
+ [Restores("Core.Cinematics.CinematicSequence","TryExitCinematic")]
+ public static bool Exit(CinematicSequence self,ICinematicController controller){var position=PC.Components.Get(PlayerManager.Instance.LocalPrimaryPlayer.Id);var target=PC.__f_m_levelPosition(ref position);if(!self.IsLevelChangeRequired(target)){self.SetPlayerOverrideActionMap(false);controller.OnSequenceEnd();var follow=PlayerManager.Instance.LocalPrimaryPlayerWrapper.m_cameraModule.Solver.ActiveSolver as IActorFollowCamera;if(follow!=null)follow.SetEntityTarget(PlayerManager.Instance.LocalPrimaryPlayerWrapper.ActorId,CameraTransition.EaseInOut_1);return true;}self.ChangeLevel(target,false);return false;}
+}}

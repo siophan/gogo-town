@@ -1,0 +1,190 @@
+Type: Core.UI.TextSize
+  FIELD +0x0 (0) TextSize.m_lastValue : string
+  FIELD +0x8 (8) TextSize.Size : UnityEngine.Vector2
+
+Method: System.Boolean TryUpdate(TMPro.TextMeshProUGUI a_label)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,40h
+	mov rdi,rdx
+	mov rbx,rcx
+	test rdx,rdx
+	je near ptr 0000000180D3880Dh
+	mov rdx,[rdx]
+	mov rcx,rdi
+	mov rax,[rdx+548h]
+	mov rdx,[rdx+550h]
+	call rax
+	mov rdx,[rbx]
+	cmp rax,rdx
+	je near ptr 0000000180D38800h
+	test rax,rax
+	je short 0000000180D3873Ch
+	test rdx,rdx
+	je short 0000000180D3873Ch
+	mov ecx,[rdx+10h]
+	cmp [rax+10h],ecx
+	jne short 0000000180D3873Ch
+	movsxd r8,dword ptr [rax+10h]
+	lea rcx,[rax+14h]
+	add r8,r8
+	add rdx,14h
+	xor r9d,r9d
+	call 0000000182A13850h
+	test al,al
+	jne near ptr 0000000180D38800h
+	movaps [rsp+30h],xmm6
+	movaps [rsp+20h],xmm7
+	xor edx,edx
+	mov byte ptr [rdi+435h],1
+	mov rcx,rdi
+	call 0000000183675CB0h
+	movss xmm1,dword ptr [184808598h]
+	xor r8d,r8d
+	movaps xmm6,xmm1
+	mov rcx,rdi
+	unpcklps xmm6,xmm1
+	movq rdx,xmm6
+	call 0000000183679950h
+	xor r8d,r8d
+	movq rdx,xmm6
+	mov rcx,rdi
+	movaps xmm7,xmm0
+	call 0000000183679D00h
+	movss dword ptr [rbx+0Ch],xmm0
+	mov rcx,rdi
+	movss dword ptr [rbx+8],xmm7
+	mov rdx,[rdi]
+	mov rax,[rdx+548h]
+	mov rdx,[rdx+550h]
+	call rax
+	cmp dword ptr [184F26B80h],0
+	movaps xmm7,[rsp+20h]
+	movaps xmm6,[rsp+30h]
+	mov [rbx],rax
+	je short 0000000180D387F3h
+	shr rbx,0Ch
+	lea r8,[184F85C40h]
+	and ebx,1FFFFFh
+	mov edx,ebx
+	shr rdx,6
+	and ebx,3Fh
+	prefetchw [r8+rdx*8]
+	nop dword ptr [rax]
+	mov rax,[r8+rdx*8]
+	mov rcx,rax
+	bts rcx,rbx
+	lock cmpxchg [r8+rdx*8],rcx
+	jne short 0000000180D387E0h
+	mov al,1
+	mov rbx,[rsp+50h]
+	add rsp,40h
+	pop rdi
+	ret
+	mov rbx,[rsp+50h]
+	xor al,al
+	add rsp,40h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -64
+	005 Move rdi, rdx
+	006 Move rbx, rcx
+	007 Compare rdx, 0
+	008 JumpIfEqual {96}
+	009 Move rdx, [rdx]
+	010 Move rcx, rdi
+	011 Move rax, [rdx+1352]
+	012 Move rdx, [rdx+1360]
+	013 Call rax
+	014 Move rdx, [rbx]
+	015 Compare rax, rdx
+	016 JumpIfEqual {90}
+	017 Compare rax, 0
+	018 JumpIfEqual {32}
+	019 Compare rdx, 0
+	020 JumpIfEqual {32}
+	021 Move rcx, [rdx+16]
+	022 Compare [rax+16], rcx
+	023 JumpIfNotEqual {32}
+	024 Move r8, [rax+16]
+	025 LoadAddress rcx, [rax+20]
+	026 Add r8, r8, r8
+	027 Add rdx, rdx, 20
+	028 Move r9, 0
+	029 Call SpanHelpers.SequenceEqual, rcx, rdx, r8, r9
+	030 Compare rax, 0
+	031 JumpIfNotEqual {90}
+	032 Move stack:0x30, xmm6
+	033 Move stack:0x20, xmm7
+	034 Move rdx, 0
+	035 Move [rdi+1077], 1
+	036 Move rcx, rdi
+	037 Call TMP_Text.ParseInputText, rcx, rdx
+	038 Move xmm1, [0x184808598]
+	039 Move r8, 0
+	040 Move xmm6, xmm1
+	041 Move rcx, rdi
+	042 Move XMM_TEMP.S[0], xmm6.S[0]
+	043 Move XMM_TEMP.S[1], xmm1.S[0]
+	044 Move XMM_TEMP.S[2], xmm6.S[1]
+	045 Move XMM_TEMP.S[3], xmm1.S[1]
+	046 Move xmm6, XMM_TEMP
+	047 Move rdx, xmm6
+	048 Call TMP_Text.GetPreferredWidth, rcx, rdx
+	049 Move r8, 0
+	050 Move rdx, xmm6
+	051 Move rcx, rdi
+	052 Move xmm7, xmm0
+	053 Call TMP_Text.GetPreferredHeight, rcx, rdx
+	054 Move [rbx+12], xmm0
+	055 Move rcx, rdi
+	056 Move [rbx+8], xmm7
+	057 Move rdx, [rdi]
+	058 Move rax, [rdx+1352]
+	059 Move rdx, [rdx+1360]
+	060 Call rax
+	061 Compare [0x184F26B80], 0
+	062 Move xmm7, stack:0x20
+	063 Move xmm6, stack:0x30
+	064 Move [rbx], rax
+	065 JumpIfEqual {84}
+	066 ShiftRight rbx, 12
+	067 LoadAddress r8, [0x184F85C40]
+	068 And rbx, rbx, 0x1FFFFF
+	069 Move rdx, rbx
+	070 ShiftRight rdx, 6
+	071 And rbx, rbx, 63
+	072 Nop 
+	073 Nop 
+	074 Move rax, [r8+rdx*8]
+	075 Move rcx, rax
+	076 NotImplemented "bts rcx,rbx"
+	077 Compare rax, [r8+rdx*8]
+	078 JumpIfNotEqual {81}
+	079 Move [r8+rdx*8], rcx
+	080 Goto {82}
+	081 Move rax, [r8+rdx*8]
+	082 Nop 
+	083 JumpIfNotEqual {74}
+	084 Move rax, 1
+	085 Move rbx, stack:0x50
+	086 ShiftStack 64
+	087 Move rdi, stack:0x0
+	088 ShiftStack 8
+	089 Return rax
+	090 Move rbx, stack:0x50
+	091 Move rax, 0
+	092 ShiftStack 64
+	093 Move rdi, stack:0x0
+	094 ShiftStack 8
+	095 Return rax
+	096 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

@@ -1,0 +1,90 @@
+Type: Core.Types.InterpolatedFloat
+
+Method: System.Void .ctor(System.Single a_initialValue)
+
+Disassembly:
+	push rbx
+	sub rsp,30h
+	cmp byte ptr [184F27CC5h],0
+	mov rbx,rcx
+	movaps [rsp+20h],xmm6
+	movaps xmm6,xmm1
+	jne short 00000001807D42A2h
+	lea rcx,[184D2C990h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F27CC5h],1
+	movss dword ptr [rbx+14h],xmm6
+	movss dword ptr [rbx+10h],xmm6
+	movss dword ptr [rbx+28h],xmm6
+	movaps xmm6,[rsp+20h]
+	mov byte ptr [rbx+20h],1
+	add rsp,30h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -48
+	004 Compare [0x184F27CC5], 0
+	005 Move rbx, rcx
+	006 Move stack:0x20, xmm6
+	007 Move xmm6, xmm1
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184D2C990]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F27CC5], 1
+	013 Move [rbx+20], xmm6
+	014 Move [rbx+16], xmm6
+	015 Move [rbx+40], xmm6
+	016 Move xmm6, stack:0x20
+	017 Move [rbx+32], 1
+	018 ShiftStack 48
+	019 Move rbx, stack:0x0
+	020 ShiftStack 8
+	021 Return 
+
+Method: System.Single Interpolate(System.Single a_perc)
+
+Disassembly:
+	movss xmm3,dword ptr [rcx+14h]
+	xorps xmm2,xmm2
+	comiss xmm2,xmm1
+	movss xmm0,dword ptr [rcx+10h]
+	ja short 00000001807D42EFh
+	movss xmm2,dword ptr [184808048h]
+	comiss xmm1,xmm2
+	jbe short 00000001807D42F2h
+	movaps xmm1,xmm2
+	subss xmm0,xmm3
+	mulss xmm0,xmm1
+	addss xmm0,xmm3
+	ret
+	xorps xmm1,xmm1
+	subss xmm0,xmm3
+	mulss xmm0,xmm1
+	addss xmm0,xmm3
+	ret
+
+ISIL:
+	001 Move xmm3, [rcx+20]
+	002 Move xmm2, 0
+	003 Compare xmm2, xmm1
+	004 Move xmm0, [rcx+16]
+	005 JumpIfGreater {14}
+	006 Move xmm2, [0x184808048]
+	007 Compare xmm1, xmm2
+	008 JumpIfLessOrEqual {15}
+	009 Move xmm1, xmm2
+	010 Subtract xmm0, xmm0, xmm3
+	011 Multiply xmm0, xmm0, xmm1
+	012 Add xmm0, xmm0, xmm3
+	013 Return xmm0
+	014 Move xmm1, 0
+	015 Subtract xmm0, xmm0, xmm3
+	016 Multiply xmm0, xmm0, xmm1
+	017 Add xmm0, xmm0, xmm3
+	018 Return xmm0
+

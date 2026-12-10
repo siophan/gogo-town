@@ -1,0 +1,99 @@
+Type: Core.Utils.StructEnumerable`2
+
+Method: System.Void .ctor(System.Collections.Generic.List`1<T> mPool)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r8,rcx
+	mov [rcx],rdx
+	je short 000000018064DC71h
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 000000018064DC60h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r8, rcx
+	003 Move [rcx], rdx
+	004 JumpIfEqual {25}
+	005 ShiftRight r8, 12
+	006 LoadAddress rcx, [0x184F85C40]
+	007 And r8, r8, 0x1FFFFF
+	008 Move rax, r8
+	009 ShiftRight rax, 6
+	010 And r8, r8, 63
+	011 LoadAddress rdx, [rcx+rax*8]
+	012 Nop 
+	013 Nop 
+	014 Nop 
+	015 Move rax, [rdx]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r8"
+	018 Compare rax, [rdx]
+	019 JumpIfNotEqual {22}
+	020 Move [rdx], rcx
+	021 Goto {23}
+	022 Move rax, [rdx]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Return 
+
+Method: Core.Utils.StructEnumerator`2<K, T> GetEnumerator()
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	mov rdi,[rdx]
+	xorps xmm0,xmm0
+	movups [rcx],xmm0
+	mov rbx,rcx
+	mov rcx,[r8+20h]
+	test byte ptr [rcx+135h],1
+	jne short 0000000181ECEDB8h
+	call 00000001804B7750h
+	mov rdx,rdi
+	mov rcx,rbx
+	call 0000000180245B30h
+	mov rax,rbx
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Move rdi, [rdx]
+	006 Move xmm0, 0
+	007 Move [rcx], xmm0
+	008 Move rbx, rcx
+	009 Move rcx, [r8+32]
+	010 Compare [rcx+309], 1
+	011 JumpIfNotEqual {13}
+	012 Call 0x1804B7750, rcx, rdx, r8, r9
+	013 Move rdx, rdi
+	014 Move rcx, rbx
+	015 Call 0x180245B30, rcx, rdx, r8, r9
+	016 Move rax, rbx
+	017 Move rbx, stack:0x30
+	018 ShiftStack 32
+	019 Move rdi, stack:0x0
+	020 ShiftStack 8
+	021 Return rax
+

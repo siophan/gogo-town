@@ -1,0 +1,211 @@
+Type: Core.Calendar.TimeDefinition
+  FIELD +0x0 (0) TimeDefinition.SpecificCalendarTime : bool
+  FIELD +0x4 (4) TimeDefinition.CalendarYear : int
+  FIELD +0x8 (8) TimeDefinition.CalendarSeason : int
+  FIELD +0xC (12) TimeDefinition.CalendarMonth : int
+  FIELD +0x10 (16) TimeDefinition.CalendarDay : int
+  FIELD +0x14 (20) TimeDefinition.Hour : int
+  FIELD +0x18 (24) TimeDefinition.Minute : int
+  FIELD +0x1C (28) TimeDefinition.Second : int
+
+Method: System.Void .ctor(System.Int32 a_hour, System.Int32 a_minute = 0, System.Int32 a_second = 0)
+
+Disassembly:
+	mov [rcx+14h],edx
+	mov [rcx+18h],r8d
+	mov [rcx+1Ch],r9d
+	mov byte ptr [rcx],0
+	mov qword ptr [rcx+4],0FFFFFFFFFFFFFFFFh
+	mov qword ptr [rcx+0Ch],0FFFFFFFFFFFFFFFFh
+	ret
+
+ISIL:
+	001 Move [rcx+20], rdx
+	002 Move [rcx+24], r8
+	003 Move [rcx+28], r9
+	004 Move [rcx], 0
+	005 Move [rcx+4], 18446744073709551615
+	006 Move [rcx+12], 18446744073709551615
+	007 Return 
+
+Method: System.String ToString()
+
+Disassembly:
+	mov [rsp+10h],rbx
+	mov [rsp+18h],rsi
+	push rdi
+	sub rsp,70h
+	cmp byte ptr [184F2A0EDh],0
+	mov rdi,rcx
+	jne short 0000000180CCCED3h
+	lea rcx,[184D4DA38h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F2A0EDh],1
+	mov eax,[rdi+14h]
+	lea rdx,[rsp+80h]
+	mov rcx,[184F250B8h]
+	mov [rsp+80h],eax
+	call 000000018050BE70h
+	mov ecx,[rdi+18h]
+	lea rdx,[rsp+80h]
+	mov [rsp+80h],ecx
+	mov rsi,rax
+	mov rcx,[184F250B8h]
+	call 000000018050BE70h
+	mov ecx,[rdi+1Ch]
+	lea rdx,[rsp+80h]
+	mov [rsp+80h],ecx
+	mov rbx,rax
+	mov rcx,[184F250B8h]
+	call 000000018050BE70h
+	mov rdi,[184D4DA38h]
+	lea rcx,[rsp+30h]
+	xorps xmm0,xmm0
+	mov qword ptr [rsp+20h],0
+	mov r9,rax
+	mov r8,rbx
+	mov rdx,rsi
+	movups [rsp+30h],xmm0
+	movups [rsp+40h],xmm0
+	call 0000000182A0E480h
+	movups xmm0,[rsp+30h]
+	xor r9d,r9d
+	lea r8,[rsp+50h]
+	movups xmm1,[rsp+40h]
+	mov rdx,rdi
+	xor ecx,ecx
+	movaps [rsp+50h],xmm0
+	movaps [rsp+60h],xmm1
+	call 000000018280C890h
+	lea r11,[rsp+70h]
+	mov rbx,[r11+18h]
+	mov rsi,[r11+20h]
+	mov rsp,r11
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x10, rbx
+	002 Move stack:0x18, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -112
+	006 Compare [0x184F2A0ED], 0
+	007 Move rdi, rcx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184D4DA38]    ; [184D4DA38]=StringLiteral:{0:00}:{1:00}:{2:00}
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F2A0ED], 1
+	013 Move rax, [rdi+20]
+	014 LoadAddress rdx, stack:0x80
+	015 Move rcx, [0x184F250B8]
+	016 Move stack:0x80, rax
+	017 Call "il2cpp_vm_object_box", rcx, rdx, r8, r9
+	018 Move rcx, [rdi+24]
+	019 LoadAddress rdx, stack:0x80
+	020 Move stack:0x80, rcx
+	021 Move rsi, rax
+	022 Move rcx, [0x184F250B8]
+	023 Call "il2cpp_vm_object_box", rcx, rdx, r8, r9
+	024 Move rcx, [rdi+28]
+	025 LoadAddress rdx, stack:0x80
+	026 Move stack:0x80, rcx
+	027 Move rbx, rax
+	028 Move rcx, [0x184F250B8]
+	029 Call "il2cpp_vm_object_box", rcx, rdx, r8, r9
+	030 Move rdi, "{0:00}:{1:00}:{2:00}"
+	031 LoadAddress rcx, stack:0x30
+	032 Move xmm0, 0
+	033 Move stack:0x20, 0
+	034 Move r9, rax
+	035 Move r8, rbx
+	036 Move rdx, rsi
+	037 Move stack:0x30, xmm0
+	038 Move stack:0x40, xmm0
+	039 Call ParamsArray..ctor, rcx, rdx, r8, r9
+	040 Move xmm0, stack:0x30
+	041 Move r9, 0
+	042 LoadAddress r8, stack:0x50
+	043 Move xmm1, stack:0x40
+	044 Move rdx, rdi
+	045 Move rcx, 0
+	046 Move stack:0x50, xmm0
+	047 Move stack:0x60, xmm1
+	048 Call String.FormatHelper, rcx, rdx, r8, r9
+	049 LoadAddress r11, stack:0x70
+	050 Move rbx, [r11+24]
+	051 Move rsi, [r11+32]
+	052 Move rsp, r11
+	053 Move rdi, stack:0x0
+	054 ShiftStack 8
+	055 Return rax
+
+Method: System.Int32 ToMinutes(Core.Calendar.CalendarData a_data)
+
+Disassembly:
+	sub rsp,28h
+	test rdx,rdx
+	je short 0000000180CCCFD6h
+	mov eax,[rdx+4Ch]
+	imul eax,[rcx+14h]
+	movd xmm1,dword ptr [rdx+50h]
+	cvtdq2ps xmm1,xmm1
+	add eax,[rcx+18h]
+	imul eax,[rdx+50h]
+	add eax,[rcx+1Ch]
+	movd xmm0,eax
+	cvtdq2ps xmm0,xmm0
+	divss xmm0,xmm1
+	add rsp,28h
+	jmp near ptr 00000001805A68A0h
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare rdx, 0
+	003 JumpIfEqual {17}
+	004 Move rax, [rdx+76]
+	005 Multiply rax, rax, [rcx+20]
+	006 Move xmm1, [rdx+80]
+	007 Move xmm1, xmm1
+	008 Add rax, rax, [rcx+24]
+	009 Multiply rax, rax, [rdx+80]
+	010 Add rax, rax, [rcx+28]
+	011 Move xmm0, rax
+	012 Move xmm0, xmm0
+	013 Divide xmm0, xmm0, xmm1
+	014 ShiftStack 40
+	015 Call 0x1805A68A0, rcx, rdx, r8, r9
+	016 Return rax
+	017 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Int32 ToSeconds(Core.Calendar.CalendarData a_data)
+
+Disassembly:
+	sub rsp,28h
+	test rdx,rdx
+	je short 0000000180CCCFFFh
+	mov eax,[rdx+4Ch]
+	imul eax,[rcx+14h]
+	add eax,[rcx+18h]
+	imul eax,[rdx+50h]
+	add eax,[rcx+1Ch]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare rdx, 0
+	003 JumpIfEqual {11}
+	004 Move rax, [rdx+76]
+	005 Multiply rax, rax, [rcx+20]
+	006 Add rax, rax, [rcx+24]
+	007 Multiply rax, rax, [rdx+80]
+	008 Add rax, rax, [rcx+28]
+	009 ShiftStack 40
+	010 Return rax
+	011 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

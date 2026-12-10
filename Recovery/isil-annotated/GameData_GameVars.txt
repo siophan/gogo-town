@@ -1,0 +1,138 @@
+Type: Core.GameData.Data.GameData_GameVars
+  FIELD +0x10 (16) GameData.UID : Core.Utils.UID
+  FIELD +0x18 (24) GameData_GameVars.m_infiniteBattery : bool
+  VSLOT 4 @376 Core.GameData.GameData::Serialize(Core.Serialization.Serializer)
+  VSLOT 5 @392 Core.GameData.GameData::SerializeChild(Core.Serialization.Serializer)
+  VSLOT 6 @408 Core.GameData.GameData::SetDefaultValues()
+  VSLOT 7 @424 Core.GameData.GameData::Serialize(Core.Serialization.Serializer)
+  VSLOT 8 @440 Core.GameData.GameData::SerializeChild(Core.Serialization.Serializer)
+  VSLOT 9 @456 Core.GameData.GameData::SetDefaultValues()
+  VSLOT 10 @472 Core.GameData.GameData::OnNewGame(Core.Level.WorldData)
+  VSLOT 11 @488 Core.GameData.GameData::OnNewDay()
+  VSLOT 12 @504 Core.GameData.GameData::OnGameExit()
+  VSLOT 13 @520 Core.GameData.Data.GameData_GameVars::InitStartingDataInternal(System.Boolean,Core.GameData.GameData+IStartingData)
+  VSLOT 14 @536 Core.GameData.GameData::PostInitInternal()
+  VSLOT 15 @552 Core.GameData.GameData::DrawDebug(System.Single)
+
+Method: System.Boolean get_InfiniteBattery()
+
+Disassembly:
+	movzx eax,byte ptr [rcx+18h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+24]
+	002 Return rax
+
+Method: Core.GameData.GameData+IStartingData GetStartingData()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F29929h],0
+	jne short 0000000180BAA325h
+	lea rcx,[184CF1D28h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F29929h],1
+	mov rcx,[184CF1D28h]
+	lea rdx,[rsp+38h]
+	mov byte ptr [rsp+38h],0
+	call 000000018050BE70h
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F29929], 0
+	003 JumpIfNotEqual {8}
+	004 LoadAddress rcx, [0x184CF1D28]    ; [184CF1D28]=TypeInfo:GameData_GameVars.StartingData
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 Move [0x184F29929], 1
+	008 Move rcx, typeof(Core.GameData.Data.GameData_GameVars+StartingData)
+	009 LoadAddress rdx, stack:0x38
+	010 Move stack:0x38, 0
+	011 Call "il2cpp_vm_object_box", rcx, rdx, r8, r9
+	012 ShiftStack 40
+	013 Return rax
+
+Method: System.Void InitStartingDataInternal(System.Boolean a_isNewGame, Core.GameData.GameData+IStartingData a_data)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F2992Ah],0
+	mov rbx,r8
+	mov rdi,rcx
+	jne short 0000000180BAA371h
+	lea rcx,[184CF1D28h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F2992Ah],1
+	test rbx,rbx
+	je short 0000000180BAA39Fh
+	mov rdx,[184CF1D28h]
+	xor eax,eax
+	cmp [rbx],rdx
+	cmove rax,rbx
+	test rax,rax
+	je short 0000000180BAA39Fh
+	mov rcx,[rbx]
+	mov rax,[rdx+40h]
+	cmp [rcx+40h],rax
+	jne short 0000000180BAA3AAh
+	movzx eax,byte ptr [rbx+10h]
+	mov [rdi+18h],al
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	mov rcx,rbx
+	call 00000001804BB150h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F2992A], 0
+	006 Move rbx, r8
+	007 Move rdi, rcx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184CF1D28]    ; [184CF1D28]=TypeInfo:GameData_GameVars.StartingData
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F2992A], 1
+	013 Compare rbx, 0
+	014 JumpIfEqual {29}
+	015 Move rdx, typeof(Core.GameData.Data.GameData_GameVars+StartingData)
+	016 Move rax, 0
+	017 Compare [rbx], rdx
+	018 JumpIfNotEqual {20}
+	019 Move rax, rbx
+	020 Nop 
+	021 Compare rax, 0
+	022 JumpIfEqual {29}
+	023 Move rcx, [rbx]
+	024 Move rax, [rdx+64]
+	025 Compare [rcx+64], rax
+	026 JumpIfNotEqual {34}
+	027 Move rax, [rbx+16]
+	028 Move [rdi+24], rax
+	029 Move rbx, stack:0x30
+	030 ShiftStack 32
+	031 Move rdi, stack:0x0
+	032 ShiftStack 8
+	033 Return 
+	034 Move rcx, rbx
+	035 Call 0x1804BB150, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

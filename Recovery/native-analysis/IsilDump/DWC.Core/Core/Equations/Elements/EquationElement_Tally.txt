@@ -1,0 +1,129 @@
+Type: Core.Equations.Elements.EquationElement_Tally
+
+Method: System.Single Evaluate(Core.Conditions.ConditionElement+StateData a_stateData, System.Boolean a_debug)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mov r8,rdx
+	mov rbx,rcx
+	mov rdx,[rcx+28h]
+	test rdx,rdx
+	je near ptr 0000000180BC1384h
+	cmp qword ptr [rdx+30h],0
+	je short 0000000180BC1319h
+	mov rcx,[rdx+30h]
+	mov r9,[rcx]
+	mov rax,[r9+178h]
+	mov r9,[r9+180h]
+	call rax
+	jmp short 0000000180BC131Bh
+	xor eax,eax
+	mov r8d,[rbx+20h]
+	mov edx,[rbx+24h]
+	movss xmm1,dword ptr [184808048h]
+	cmp r8d,edx
+	mov r9d,edx
+	mov ecx,r8d
+	cmovle r9d,r8d
+	cmovle ecx,edx
+	cmp eax,r9d
+	jl short 0000000180BC1366h
+	cmp eax,ecx
+	jge short 0000000180BC1361h
+	sub eax,r9d
+	sub ecx,r9d
+	inc eax
+	inc ecx
+	movd xmm2,eax
+	movd xmm0,ecx
+	cvtdq2ps xmm0,xmm0
+	cvtdq2ps xmm2,xmm2
+	divss xmm2,xmm0
+	jmp short 0000000180BC1369h
+	movaps xmm2,xmm1
+	jmp short 0000000180BC1369h
+	xorps xmm2,xmm2
+	cmp r8d,edx
+	jle short 0000000180BC137Bh
+	subss xmm1,xmm2
+	movaps xmm0,xmm1
+	add rsp,20h
+	pop rbx
+	ret
+	movaps xmm0,xmm2
+	add rsp,20h
+	pop rbx
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move r8, rdx
+	005 Move rbx, rcx
+	006 Move rdx, [rcx+40]
+	007 Compare rdx, 0
+	008 JumpIfEqual {60}
+	009 Compare [rdx+48], 0
+	010 JumpIfEqual {17}
+	011 Move rcx, [rdx+48]
+	012 Move r9, [rcx]
+	013 Move rax, [r9+376]
+	014 Move r9, [r9+384]
+	015 Call rax
+	016 Goto {18}
+	017 Move rax, 0
+	018 Move r8, [rbx+32]
+	019 Move rdx, [rbx+36]
+	020 Move xmm1, [0x184808048]
+	021 Compare r8, rdx
+	022 Move r9, rdx
+	023 Move rcx, r8
+	024 JumpIfGreater {26}
+	025 Move r9, r8
+	026 Nop 
+	027 JumpIfGreater {29}
+	028 Move rcx, rdx
+	029 Nop 
+	030 Compare rax, r9
+	031 JumpIfLess {46}
+	032 Compare rax, rcx
+	033 JumpIfGreaterOrEqual {44}
+	034 Subtract rax, rax, r9
+	035 Subtract rcx, rcx, r9
+	036 Add rax, rax, 1
+	037 Add rcx, rcx, 1
+	038 Move xmm2, rax
+	039 Move xmm0, rcx
+	040 Move xmm0, xmm0
+	041 Move xmm2, xmm2
+	042 Divide xmm2, xmm2, xmm0
+	043 Goto {47}
+	044 Move xmm2, xmm1
+	045 Goto {47}
+	046 Move xmm2, 0
+	047 Compare r8, rdx
+	048 JumpIfLessOrEqual {55}
+	049 Subtract xmm1, xmm1, xmm2
+	050 Move xmm0, xmm1
+	051 ShiftStack 32
+	052 Move rbx, stack:0x0
+	053 ShiftStack 8
+	054 Return xmm0
+	055 Move xmm0, xmm2
+	056 ShiftStack 32
+	057 Move rbx, stack:0x0
+	058 ShiftStack 8
+	059 Return xmm0
+	060 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

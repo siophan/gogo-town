@@ -1,0 +1,112 @@
+Type: System.Runtime.CompilerServices.StrongBox`1
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+
+Method: System.Void .ctor(T value)
+
+Disassembly:
+	mov [rcx+10h],edx
+	ret
+
+ISIL:
+	001 Move [rcx+16], rdx
+	002 Return 
+
+Method: System.Object System.Runtime.CompilerServices.IStrongBox.get_Value()
+
+Disassembly:
+	sub rsp,28h
+	mov eax,[rcx+10h]
+	mov [rsp+30h],eax
+	mov rax,[rdx+20h]
+	lea rdx,[rsp+30h]
+	mov rcx,[rax+0C0h]
+	mov rcx,[rcx]
+	call 000000018050BE70h
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx+16]
+	003 Move stack:0x30, rax
+	004 Move rax, [rdx+32]
+	005 LoadAddress rdx, stack:0x30
+	006 Move rcx, [rax+192]
+	007 Move rcx, [rcx]
+	008 Call "il2cpp_vm_object_box", rcx, rdx, r8, r9
+	009 ShiftStack 40
+	010 Return rax
+
+Method: System.Void System.Runtime.CompilerServices.IStrongBox.set_Value(System.Object value)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	mov rax,[r8+20h]
+	mov rbx,rdx
+	mov rdi,rcx
+	mov r8,[rax+0C0h]
+	mov rax,[r8]
+	test byte ptr [rax+135h],1
+	jne short 0000000181ECE92Fh
+	mov rcx,rax
+	call 00000001804B7750h
+	test rbx,rbx
+	je short 0000000181ECE952h
+	mov rdx,[rbx]
+	mov rcx,[rax+40h]
+	cmp [rdx+40h],rcx
+	jne short 0000000181ECE958h
+	mov eax,[rbx+10h]
+	mov rbx,[rsp+30h]
+	mov [rdi+10h],eax
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+	int 3
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BB150h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Move rax, [r8+32]
+	006 Move rbx, rdx
+	007 Move rdi, rcx
+	008 Move r8, [rax+192]
+	009 Move rax, [r8]
+	010 Compare [rax+309], 1
+	011 JumpIfNotEqual {14}
+	012 Move rcx, rax
+	013 Call 0x1804B7750, rcx, rdx, r8, r9
+	014 Compare rbx, 0
+	015 JumpIfEqual {27}
+	016 Move rdx, [rbx]
+	017 Move rcx, [rax+64]
+	018 Compare [rdx+64], rcx
+	019 JumpIfNotEqual {29}
+	020 Move rax, [rbx+16]
+	021 Move rbx, stack:0x30
+	022 Move [rdi+16], rax
+	023 ShiftStack 32
+	024 Move rdi, stack:0x0
+	025 ShiftStack 8
+	026 Return 
+	027 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	028 Interrupt 
+	029 Move rdx, rax
+	030 Move rcx, rbx
+	031 Call 0x1804BB150, rcx, rdx, r8, r9
+

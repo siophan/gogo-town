@@ -1,0 +1,306 @@
+Type: Core.Types.DecimalInt
+  FIELD static +0x0 (0) DecimalInt.DecimalPlaces : int
+  FIELD +0x0 (0) DecimalInt.m_rawValue : int
+  VSLOT 4 @376 Core.Types.DecimalInt::Serialize(Core.Serialization.Serializer)
+  VSLOT 5 @392 Core.Types.DecimalInt::SerializeChild(Core.Serialization.Serializer)
+  VSLOT 6 @408 Core.Types.DecimalInt::SetDefaultValues()
+
+Method: System.Int32 get_RawValue()
+
+Disassembly:
+	mov eax,[rcx]
+	ret
+
+ISIL:
+	001 Move rax, [rcx]
+	002 Return rax
+
+Method: System.Int32 get_Value()
+
+Disassembly:
+	movd xmm0,dword ptr [rcx]
+	cvtdq2ps xmm0,xmm0
+	divss xmm0,dword ptr [184808530h]
+	jmp near ptr 00000001805A68A0h
+
+ISIL:
+	001 Move xmm0, [rcx]
+	002 Move xmm0, xmm0
+	003 Divide xmm0, xmm0, [0x184808530]
+	004 Call 0x1805A68A0, rcx, rdx, r8, r9
+	005 Return rax
+
+Method: System.Void .ctor(System.Single a_floatValue)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mulss xmm1,dword ptr [184808530h]
+	mov rbx,rcx
+	movaps xmm0,xmm1
+	call 00000001805A68A0h
+	mov [rbx],eax
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Multiply xmm1, xmm1, [0x184808530]
+	005 Move rbx, rcx
+	006 Move xmm0, xmm1
+	007 Call 0x1805A68A0, rcx, rdx, r8, r9
+	008 Move [rbx], rax
+	009 ShiftStack 32
+	010 Move rbx, stack:0x0
+	011 ShiftStack 8
+	012 Return 
+
+Method: System.Void SetValue(System.Single a_value)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mulss xmm1,dword ptr [184808530h]
+	mov rbx,rcx
+	movaps xmm0,xmm1
+	call 00000001805A68A0h
+	mov [rbx],eax
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Multiply xmm1, xmm1, [0x184808530]
+	005 Move rbx, rcx
+	006 Move xmm0, xmm1
+	007 Call 0x1805A68A0, rcx, rdx, r8, r9
+	008 Move [rbx], rax
+	009 ShiftStack 32
+	010 Move rbx, stack:0x0
+	011 ShiftStack 8
+	012 Return 
+
+Method: System.Void SetValue(System.Int32 a_value)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	movd xmm0,edx
+	mov rbx,rcx
+	cvtdq2ps xmm0,xmm0
+	mulss xmm0,dword ptr [184808530h]
+	call 00000001805A68A0h
+	mov [rbx],eax
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move xmm0, rdx
+	005 Move rbx, rcx
+	006 Move xmm0, xmm0
+	007 Multiply xmm0, xmm0, [0x184808530]
+	008 Call 0x1805A68A0, rcx, rdx, r8, r9
+	009 Move [rbx], rax
+	010 ShiftStack 32
+	011 Move rbx, stack:0x0
+	012 ShiftStack 8
+	013 Return 
+
+Method: System.Void SetRawValue(System.Int32 a_rawValue)
+
+Disassembly:
+	mov [rcx],edx
+	ret
+
+ISIL:
+	001 Move [rcx], rdx
+	002 Return 
+
+Method: System.Int32 ToRaw(System.Single a_value)
+
+Disassembly:
+	mulss xmm0,dword ptr [184808530h]
+	jmp near ptr 00000001805A68A0h
+
+ISIL:
+	001 Multiply xmm0, xmm0, [0x184808530]
+	002 Call 0x1805A68A0, rcx, rdx, r8, r9
+	003 Return rax
+
+Method: System.Int32 FromRaw(System.Int32 a_value)
+
+Disassembly:
+	movd xmm0,ecx
+	cvtdq2ps xmm0,xmm0
+	divss xmm0,dword ptr [184808530h]
+	jmp near ptr 00000001805A68A0h
+
+ISIL:
+	001 Move xmm0, rcx
+	002 Move xmm0, xmm0
+	003 Divide xmm0, xmm0, [0x184808530]
+	004 Call 0x1805A68A0, rcx, rdx, r8, r9
+	005 Return rax
+
+Method: System.Void Serialize(Core.Serialization.Serializer a_serializer)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rsi
+	push rdi
+	sub rsp,30h
+	cmp byte ptr [184F27CB2h],0
+	mov rdi,rdx
+	mov rsi,rcx
+	jne short 00000001807D30B7h
+	lea rcx,[184D2CA30h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D55DC8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F27CB2h],1
+	mov rcx,[184D55DC8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 00000001807D30CCh
+	call 00000001804C1100h
+	mov rbx,[184D2CA30h]
+	cmp qword ptr [rbx+38h],0
+	jne short 00000001807D30FAh
+	lea rcx,[184D58A28h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	cmp qword ptr [rbx+38h],0
+	jne short 00000001807D30FAh
+	mov rcx,rbx
+	call 00000001804B77D0h
+	mov rcx,[184D58A28h]
+	call 0000000181E475E0h
+	test rax,rax
+	je short 00000001807D3150h
+	mov rax,[rbx+38h]
+	mov rcx,[rax+8]
+	cmp qword ptr [rcx+38h],0
+	jne short 00000001807D311Fh
+	call 00000001804B77D0h
+	test rdi,rdi
+	je short 00000001807D3150h
+	xor r9d,r9d
+	mov qword ptr [rsp+20h],0
+	mov r8,rsi
+	mov edx,0Eh
+	mov rcx,rdi
+	call 00000001808DDD90h
+	mov rbx,[rsp+40h]
+	mov rsi,[rsp+48h]
+	add rsp,30h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -48
+	006 Compare [0x184F27CB2], 0
+	007 Move rdi, rdx
+	008 Move rsi, rcx
+	009 JumpIfNotEqual {17}
+	010 LoadAddress rcx, [0x184D2CA30]    ; [184D2CA30]=MethodRef:System.Void Core.Serialization.SerializationExtensions.SerializeStruct<Core.Types.DecimalInt>
+	011 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	012 Or stack:0x0, stack:0x0, 0
+	013 LoadAddress rcx, [0x184D55DC8]    ; [184D55DC8]=TypeInfo:Core.Serialization.SerializationExtensions
+	014 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	015 Or stack:0x0, stack:0x0, 0
+	016 Move [0x184F27CB2], 1
+	017 Move rcx, typeof(Core.Serialization.SerializationExtensions)
+	018 Compare [rcx+228], 0
+	019 JumpIfNotEqual {21}
+	020 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	021 Move rbx, [0x184D2CA30]    ; [184D2CA30]=MethodRef:System.Void Core.Serialization.SerializationExtensions.SerializeStruct<Core.Types.DecimalInt>
+	022 Compare [rbx+56], 0
+	023 JumpIfNotEqual {31}
+	024 LoadAddress rcx, [0x184D58A28]    ; [184D58A28]=MethodRef:T Core.Managers.Singleton`1<Core.Serialization.SerializationManager>.get_Instance
+	025 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	026 Or stack:0x0, stack:0x0, 0
+	027 Compare [rbx+56], 0
+	028 JumpIfNotEqual {31}
+	029 Move rcx, rbx
+	030 Call 0x1804B77D0, rcx, rdx, r8, r9
+	031 Move rcx, [0x184D58A28]    ; [184D58A28]=MethodRef:T Core.Managers.Singleton`1<Core.Serialization.SerializationManager>.get_Instance
+	032 Call 0x181E475E0, rcx    ; Core.Managers.Singleton`1::get_Instance()
+	033 Compare rax, 0
+	034 JumpIfEqual {54}
+	035 Move rax, [rbx+56]
+	036 Move rcx, [rax+8]
+	037 Compare [rcx+56], 0
+	038 JumpIfNotEqual {40}
+	039 Call 0x1804B77D0, rcx, rdx, r8, r9
+	040 Compare rdi, 0
+	041 JumpIfEqual {54}
+	042 Move r9, 0
+	043 Move stack:0x20, 0
+	044 Move r8, rsi
+	045 Move rdx, 14
+	046 Move rcx, rdi
+	047 Call Serializer.AddInt, rcx, rdx, r8, r9
+	048 Move rbx, stack:0x40
+	049 Move rsi, stack:0x48
+	050 ShiftStack 48
+	051 Move rdi, stack:0x0
+	052 ShiftStack 8
+	053 Return 
+	054 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void SerializeChild(Core.Serialization.Serializer a_serializer)
+
+Disassembly:
+	sub rsp,38h
+	mov rax,rdx
+	test rdx,rdx
+	je short 00000001807D318Dh
+	mov r8,rcx
+	mov qword ptr [rsp+20h],0
+	mov rcx,rax
+	xor r9d,r9d
+	mov edx,0Eh
+	call 00000001808DDD90h
+	add rsp,38h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -56
+	002 Move rax, rdx
+	003 Compare rdx, 0
+	004 JumpIfEqual {13}
+	005 Move r8, rcx
+	006 Move stack:0x20, 0
+	007 Move rcx, rax
+	008 Move r9, 0
+	009 Move rdx, 14
+	010 Call Serializer.AddInt, rcx, rdx, r8, r9
+	011 ShiftStack 56
+	012 Return 
+	013 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void SetDefaultValues()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

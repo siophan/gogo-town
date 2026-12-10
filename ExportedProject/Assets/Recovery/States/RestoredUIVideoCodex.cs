@@ -1,0 +1,9 @@
+using UnityEngine;using UnityEngine.UI;using UnityEngine.Video;using UnityEngine.AddressableAssets;using Core.Addressable;using Core.UI.Components;
+namespace GGT.Recovery.States {public static class RestoredUIVideoCodex {
+ [Restores("Core.UI.Components.UIC_Video",".ctor")]public static void Ctor(UIC_Video self){self.m_assetLoader=new AddressableLoad<AssetReferenceT<VideoClip>,VideoClip>();self.m_activateOnEnable=true;self.m_deactivateOnDisable=true;}
+ [Restores("Core.UI.Components.UIC_Video","get_Image")]public static RawImage Image(UIC_Video self){if(!self.m_image)self.m_image=self.GetComponent<RawImage>();return self.m_image;}
+ [Restores("Core.UI.Components.UIC_Video","OnDeactivateInternal")]public static void Deactivate(UIC_Video self,bool a_saveDesiredState){self.m_assetLoader.OnLoadComplete.RemoveListener(self.HandleOnLoadComplete);}
+ [Restores("Core.UI.Components.UIC_Video","PlayClip")]public static void Play(UIC_Video self){if(!self.m_texture){var rect=self.Image.rectTransform.rect;self.m_texture=new RenderTexture((int)rect.width,(int)rect.height,0,(RenderTextureFormat)7);self.Image.texture=self.m_texture;self.m_videoPlayer.targetTexture=self.m_texture;}self.m_videoPlayer.Play();}
+ [Restores("Core.UI.Components.UIC_Video","Load")]public static void Load(UIC_Video self,AssetReferenceT<VideoClip> a_valueVideoClip){self.m_videoPlayer.Stop();self.m_assetLoader.OnLoadComplete.AddListener(self.HandleOnLoadComplete);if(!self.m_assetLoader.Load(a_valueVideoClip)){self.Image.enabled=false;self.m_loadingContainer.SetActive(true);}}
+ [Restores("Core.UI.Components.UIC_Video","HandleOnLoadComplete")]public static void Complete(UIC_Video self,VideoClip a_obj){self.m_assetLoader.OnLoadComplete.RemoveListener(self.HandleOnLoadComplete);self.m_loadingContainer.SetActive(false);self.Image.enabled=true;self.m_videoPlayer.clip=a_obj;if(a_obj)self.PlayClip();}
+}}

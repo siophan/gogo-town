@@ -1,0 +1,50 @@
+Type: UnityEngine.Bindings.StringMarshaller
+
+Method: System.Boolean TryMarshalEmptyOrNullString(System.String s, ref UnityEngine.Bindings.ManagedSpanWrapper managedSpanWrapper)
+
+Disassembly:
+	sub rsp,18h
+	test rcx,rcx
+	je short 00000001837E3693h
+	cmp dword ptr [rcx+10h],0
+	je short 00000001837E3676h
+	xor al,al
+	add rsp,18h
+	ret
+	xor eax,eax
+	mov qword ptr [rsp],1
+	mov [rsp+8],rax
+	mov al,1
+	movups xmm0,[rsp]
+	movups [rdx],xmm0
+	add rsp,18h
+	ret
+	xorps xmm0,xmm0
+	mov al,1
+	movups [rdx],xmm0
+	add rsp,18h
+	ret
+
+ISIL:
+	001 ShiftStack -24
+	002 Compare rcx, 0
+	003 JumpIfEqual {17}
+	004 Compare [rcx+16], 0
+	005 JumpIfEqual {9}
+	006 Move rax, 0
+	007 ShiftStack 24
+	008 Return rax
+	009 Move rax, 0
+	010 Move stack:0x0, 1
+	011 Move stack:0x8, rax
+	012 Move rax, 1
+	013 Move xmm0, stack:0x0
+	014 Move [rdx], xmm0
+	015 ShiftStack 24
+	016 Return rax
+	017 Move xmm0, 0
+	018 Move rax, 1
+	019 Move [rdx], xmm0
+	020 ShiftStack 24
+	021 Return rax
+

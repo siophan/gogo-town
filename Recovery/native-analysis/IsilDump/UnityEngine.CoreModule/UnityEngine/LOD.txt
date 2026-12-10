@@ -1,0 +1,53 @@
+Type: UnityEngine.LOD
+
+Method: System.Void .ctor(System.Single screenRelativeTransitionHeight, UnityEngine.Renderer[] renderers)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	movss dword ptr [rcx],xmm1
+	mov dword ptr [rcx+4],0
+	mov [rcx+8],r8
+	je short 000000018376F083h
+	lea r8,[rcx+8]
+	shr r8,0Ch
+	lea r9,[184F85C40h]
+	and r8d,1FFFFFh
+	mov edx,r8d
+	shr rdx,6
+	and r8d,3Fh
+	prefetchw [r9+rdx*8]
+	xchg ax,ax
+	mov rax,[r9+rdx*8]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [r9+rdx*8],rcx
+	jne short 000000018376F070h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move [rcx], xmm1
+	003 Move [rcx+4], 0
+	004 Move [rcx+8], r8
+	005 JumpIfEqual {25}
+	006 LoadAddress r8, [rcx+8]
+	007 ShiftRight r8, 12
+	008 LoadAddress r9, [0x184F85C40]
+	009 And r8, r8, 0x1FFFFF
+	010 Move rdx, r8
+	011 ShiftRight rdx, 6
+	012 And r8, r8, 63
+	013 Nop 
+	014 Nop 
+	015 Move rax, [r9+rdx*8]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r8"
+	018 Compare rax, [r9+rdx*8]
+	019 JumpIfNotEqual {22}
+	020 Move [r9+rdx*8], rcx
+	021 Goto {23}
+	022 Move rax, [r9+rdx*8]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Return 
+

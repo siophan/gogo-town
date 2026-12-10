@@ -1,0 +1,64 @@
+Type: System.Linq.Expressions.Interpreter.NullableMethodCallInstruction+HasValue
+
+Method: System.Int32 Run(System.Linq.Expressions.Interpreter.InterpretedFrame frame)
+
+Disassembly:
+	sub rsp,28h
+	mov r9,rdx
+	test rdx,rdx
+	je short 0000000182BE2D77h
+	mov rcx,[rdx+38h]
+	movsxd rdx,dword ptr [rdx+48h]
+	lea eax,[rdx-1]
+	mov [r9+48h],eax
+	test rcx,rcx
+	je short 0000000182BE2D77h
+	lea rax,[rdx-1]
+	cmp eax,[rcx+18h]
+	jae short 0000000182BE2D7Dh
+	cmp qword ptr [rcx+rax*8+20h],0
+	mov rcx,r9
+	seta dl
+	xor r8d,r8d
+	call 0000000182BB1A10h
+	mov eax,1
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move r9, rdx
+	003 Compare rdx, 0
+	004 JumpIfEqual {22}
+	005 Move rcx, [rdx+56]
+	006 Move rdx, [rdx+72]
+	007 LoadAddress rax, [rdx-1]
+	008 Move [r9+72], rax
+	009 Compare rcx, 0
+	010 JumpIfEqual {22}
+	011 LoadAddress rax, [rdx-1]
+	012 Compare rax, [rcx+24]
+	013 JumpIfGreaterOrEqual {24}
+	014 Compare [rcx+32+rax*8], 0
+	015 Move rcx, r9
+	016 NotImplemented "seta dl"
+	017 Move r8, 0
+	018 Call InterpretedFrame.Push, rcx, rdx
+	019 Move rax, 1
+	020 ShiftStack 40
+	021 Return rax
+	022 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	023 Interrupt 
+	024 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

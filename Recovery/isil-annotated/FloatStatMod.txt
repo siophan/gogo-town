@@ -1,0 +1,101 @@
+Type: Core.Stats.FloatStatMod
+  FIELD +0x0 (0) FloatStatMod.Mode : StatMod.EMode
+  FIELD +0x4 (4) FloatStatMod.Value : float
+  VSLOT 4 @376 Core.Stats.FloatStatMod::Apply(System.Single,Core.Stats.ITypeStatMod`1+Runtime<System.Single>)
+
+Method: System.Void Apply(System.Single a_startingValue, ref Core.Stats.ITypeStatMod`1+Runtime<System.Single> a_runtime)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,30h
+	cmp byte ptr [184F28328h],0
+	mov rbx,r8
+	movaps [rsp+20h],xmm6
+	mov rdi,rcx
+	movaps xmm6,xmm1
+	jne short 00000001808A6439h
+	lea rcx,[184D420A8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F28328h],1
+	mov edx,[rdi]
+	test edx,edx
+	je short 00000001808A645Dh
+	sub edx,1
+	je short 00000001808A6450h
+	cmp edx,1
+	jne short 00000001808A646Dh
+	mov eax,[rdi+4]
+	mov [rbx],eax
+	jmp short 00000001808A6459h
+	mulss xmm6,dword ptr [rdi+4]
+	movss dword ptr [rbx],xmm6
+	mov byte ptr [rbx+4],1
+	mov rbx,[rsp+40h]
+	movaps xmm6,[rsp+20h]
+	add rsp,30h
+	pop rdi
+	ret
+	lea rcx,[184D47A58h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	xor edx,edx
+	mov rcx,rax
+	mov rbx,rax
+	call 0000000182959D30h
+	lea rcx,[184D42098h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -48
+	005 Compare [0x184F28328], 0
+	006 Move rbx, r8
+	007 Move stack:0x20, xmm6
+	008 Move rdi, rcx
+	009 Move xmm6, xmm1
+	010 JumpIfNotEqual {15}
+	011 LoadAddress rcx, [0x184D420A8]    ; [184D420A8]=MethodRef:System.Void Core.Stats.ITypeStatMod`1+Runtime<float>.SetValue
+	012 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	013 Or stack:0x0, stack:0x0, 0
+	014 Move [0x184F28328], 1
+	015 Move rdx, [rdi]
+	016 Compare rdx, 0
+	017 JumpIfEqual {28}
+	018 Subtract rdx, rdx, 1
+	019 JumpIfEqual {25}
+	020 Compare rdx, 1
+	021 JumpIfNotEqual {34}
+	022 Move rax, [rdi+4]
+	023 Move [rbx], rax
+	024 Goto {27}
+	025 Multiply xmm6, xmm6, [rdi+4]
+	026 Move [rbx], xmm6
+	027 Move [rbx+4], 1
+	028 Move rbx, stack:0x40
+	029 Move xmm6, stack:0x20
+	030 ShiftStack 48
+	031 Move rdi, stack:0x0
+	032 ShiftStack 8
+	033 Return 
+	034 LoadAddress rcx, [0x184D47A58]    ; [184D47A58]=TypeInfo:System.ArgumentOutOfRangeException
+	035 Call 0x1804BA560, rcx, rdx, r8, r9
+	036 Move rcx, rax
+	037 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	038 Move rdx, 0
+	039 Move rcx, rax
+	040 Move rbx, rax
+	041 Call ArgumentOutOfRangeException..ctor, rcx, rdx
+	042 LoadAddress rcx, [0x184D42098]    ; [184D42098]=MethodDef:Core.Stats.FloatStatMod::Apply(System.Single,Core.Stats.ITypeStatMod`1+Runtime<System.Single>)
+	043 Call 0x1804BA560, rcx, rdx, r8, r9
+	044 Move rdx, rax
+	045 Move rcx, rbx
+	046 Call 0x1804BA980, rcx, rdx, r8, r9
+

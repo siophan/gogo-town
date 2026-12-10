@@ -1,0 +1,63 @@
+Type: System.Globalization.DateTimeFormatInfo+TokenHashValue
+
+Method: System.Void .ctor(System.String tokenString, System.TokenType tokenType, System.Int32 tokenValue)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r10,rcx
+	mov [rcx+10h],rdx
+	je short 0000000180C8A3CAh
+	lea r11,[rcx+10h]
+	shr r11,0Ch
+	lea rcx,[184F85C40h]
+	and r11d,1FFFFFh
+	mov eax,r11d
+	shr rax,6
+	and r11d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r11
+	lock cmpxchg [rdx],rcx
+	jne short 0000000180C8A3B0h
+	mov [r10+18h],r8d
+	mov [r10+1Ch],r9d
+	ret
+	mov [rcx+18h],r8d
+	mov [rcx+1Ch],r9d
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r10, rcx
+	003 Move [rcx+16], rdx
+	004 JumpIfEqual {28}
+	005 LoadAddress r11, [rcx+16]
+	006 ShiftRight r11, 12
+	007 LoadAddress rcx, [0x184F85C40]
+	008 And r11, r11, 0x1FFFFF
+	009 Move rax, r11
+	010 ShiftRight rax, 6
+	011 And r11, r11, 63
+	012 LoadAddress rdx, [rcx+rax*8]
+	013 Nop 
+	014 Nop 
+	015 Move rax, [rdx]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r11"
+	018 Compare rax, [rdx]
+	019 JumpIfNotEqual {22}
+	020 Move [rdx], rcx
+	021 Goto {23}
+	022 Move rax, [rdx]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Move [r10+24], r8
+	026 Move [r10+28], r9
+	027 Return 
+	028 Move [rcx+24], r8
+	029 Move [rcx+28], r9
+	030 Return 
+

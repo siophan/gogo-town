@@ -1,0 +1,367 @@
+Type: Core.GameLogic.Blackboard
+  FIELD +0x10 (16) Blackboard.m_variables : Variable[]
+  FIELD +0x18 (24) Blackboard.m_hiddenVariables : Variable[]
+
+Method: Core.GameLogic.Variables.Variable[] get_PublicVariables()
+
+Disassembly:
+	mov rax,[rcx+10h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+16]
+	002 Return rax
+
+Method: System.String GetNameForGUID(System.Int32 a_variableGuid)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F29526h],0
+	mov ebx,edx
+	mov rdi,rcx
+	jne short 0000000180B46810h
+	lea rcx,[184CE4DD0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F29526h],1
+	xor r9d,r9d
+	mov qword ptr [rsp+48h],0
+	lea r8,[rsp+48h]
+	mov edx,ebx
+	mov rcx,rdi
+	call 0000000180B46860h
+	test al,al
+	jne short 0000000180B46841h
+	mov rax,[184CE4DD0h]
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	mov rax,[rsp+48h]
+	test rax,rax
+	je short 0000000180B4685Ah
+	mov rax,[rax+18h]
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F29526], 0
+	006 Move rbx, rdx
+	007 Move rdi, rcx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184CE4DD0]    ; [184CE4DD0]=StringLiteral:INVALID GUID
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F29526], 1
+	013 Move r9, 0
+	014 Move stack:0x48, 0
+	015 LoadAddress r8, stack:0x48
+	016 Move rdx, rbx
+	017 Move rcx, rdi
+	018 Call Blackboard.TryGetVariable, rcx, rdx, r8
+	019 Compare rax, 0
+	020 JumpIfNotEqual {27}
+	021 Move rax, "INVALID GUID"
+	022 Move rbx, stack:0x30
+	023 ShiftStack 32
+	024 Move rdi, stack:0x0
+	025 ShiftStack 8
+	026 Return rax
+	027 Move rax, stack:0x48
+	028 Compare rax, 0
+	029 JumpIfEqual {36}
+	030 Move rax, [rax+24]
+	031 Move rbx, stack:0x30
+	032 ShiftStack 32
+	033 Move rdi, stack:0x0
+	034 ShiftStack 8
+	035 Return rax
+	036 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Boolean TryGetVariable(System.Int32 a_guid, out Core.GameLogic.Variables.Variable a_variable)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp qword ptr [rcx+10h],0
+	mov ebx,edx
+	mov rdx,rcx
+	je short 0000000180B468C4h
+	mov r11,[rcx+10h]
+	xor eax,eax
+	xor r10d,r10d
+	mov edi,[r11+18h]
+	lea r9,[r11+20h]
+	cmp r10d,edi
+	jge short 0000000180B468C4h
+	cmp eax,edi
+	jae near ptr 0000000180B4695Eh
+	mov rcx,[r9]
+	test rcx,rcx
+	je short 0000000180B468A1h
+	cmp [rcx+10h],ebx
+	je short 0000000180B468ACh
+	inc eax
+	add r9,8
+	mov r10d,eax
+	jmp short 0000000180B46887h
+	mov [r8],rcx
+	mov rcx,r8
+	call 00000001804BA2B0h
+	mov al,1
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	cmp qword ptr [rdx+18h],0
+	je short 0000000180B46901h
+	mov r9,[rdx+18h]
+	xor eax,eax
+	xor ecx,ecx
+	mov r10d,[r9+18h]
+	lea rdx,[r9+20h]
+	nop dword ptr [rax+rax]
+	cmp ecx,r10d
+	jge short 0000000180B46901h
+	cmp eax,r10d
+	jae short 0000000180B4695Eh
+	mov rcx,[rdx]
+	test rcx,rcx
+	je short 0000000180B468F7h
+	cmp [rcx+10h],ebx
+	je short 0000000180B468ACh
+	inc eax
+	add rdx,8
+	mov ecx,eax
+	jmp short 0000000180B468E0h
+	cmp dword ptr [184F26B80h],0
+	mov qword ptr [r8],0
+	je short 0000000180B46951h
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000180B46940h
+	mov rbx,[rsp+30h]
+	xor al,al
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9D0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [rcx+16], 0
+	006 Move rbx, rdx
+	007 Move rdx, rcx
+	008 JumpIfEqual {36}
+	009 Move r11, [rcx+16]
+	010 Move rax, 0
+	011 Move r10, 0
+	012 Move rdi, [r11+24]
+	013 LoadAddress r9, [r11+32]
+	014 Compare r10, rdi
+	015 JumpIfGreaterOrEqual {36}
+	016 Compare rax, rdi
+	017 JumpIfGreaterOrEqual {85}
+	018 Move rcx, [r9]
+	019 Compare rcx, 0
+	020 JumpIfEqual {23}
+	021 Compare [rcx+16], rbx
+	022 JumpIfEqual {27}
+	023 Add rax, rax, 1
+	024 Add r9, r9, 8
+	025 Move r10, rax
+	026 Goto {14}
+	027 Move [r8], rcx
+	028 Move rcx, r8
+	029 Call 0x1804BA2B0, rcx, rdx, r8, r9
+	030 Move rax, 1
+	031 Move rbx, stack:0x30
+	032 ShiftStack 32
+	033 Move rdi, stack:0x0
+	034 ShiftStack 8
+	035 Return rax
+	036 Compare [rdx+24], 0
+	037 JumpIfEqual {57}
+	038 Move r9, [rdx+24]
+	039 Move rax, 0
+	040 Move rcx, 0
+	041 Move r10, [r9+24]
+	042 LoadAddress rdx, [r9+32]
+	043 Nop 
+	044 Compare rcx, r10
+	045 JumpIfGreaterOrEqual {57}
+	046 Compare rax, r10
+	047 JumpIfGreaterOrEqual {85}
+	048 Move rcx, [rdx]
+	049 Compare rcx, 0
+	050 JumpIfEqual {53}
+	051 Compare [rcx+16], rbx
+	052 JumpIfEqual {27}
+	053 Add rax, rax, 1
+	054 Add rdx, rdx, 8
+	055 Move rcx, rax
+	056 Goto {44}
+	057 Compare [0x184F26B80], 0
+	058 Move [r8], 0
+	059 JumpIfEqual {79}
+	060 ShiftRight r8, 12
+	061 LoadAddress rcx, [0x184F85C40]
+	062 And r8, r8, 0x1FFFFF
+	063 Move rax, r8
+	064 ShiftRight rax, 6
+	065 And r8, r8, 63
+	066 LoadAddress rdx, [rcx+rax*8]
+	067 Nop 
+	068 Nop 
+	069 Move rax, [rdx]
+	070 Move rcx, rax
+	071 NotImplemented "bts rcx,r8"
+	072 Compare rax, [rdx]
+	073 JumpIfNotEqual {76}
+	074 Move [rdx], rcx
+	075 Goto {77}
+	076 Move rax, [rdx]
+	077 Nop 
+	078 JumpIfNotEqual {69}
+	079 Move rbx, stack:0x30
+	080 Move rax, 0
+	081 ShiftStack 32
+	082 Move rdi, stack:0x0
+	083 ShiftStack 8
+	084 Return rax
+	085 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: T GetOrDefault(Core.GameLogic.Blackboard+Instance a_instance, System.Int32 a_guid, T a_default)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rbp
+	mov [rsp+18h],rsi
+	push rdi
+	sub rsp,20h
+	mov rdi,[rsp+50h]
+	movzx esi,r9b
+	mov ebx,r8d
+	mov rbp,rcx
+	cmp qword ptr [rdi+38h],0
+	jne short 00000001810C8512h
+	mov rcx,rdi
+	call 00000001804B77D0h
+	xor r9d,r9d
+	mov qword ptr [rsp+50h],0
+	lea r8,[rsp+50h]
+	mov edx,ebx
+	mov rcx,rbp
+	call 0000000180B46860h
+	test al,al
+	je short 00000001810C857Eh
+	mov rax,[rdi+38h]
+	mov rbx,[rsp+50h]
+	mov rax,[rax+8]
+	test byte ptr [rax+135h],1
+	jne short 00000001810C854Fh
+	mov rcx,rax
+	call 00000001804B7750h
+	test rbx,rbx
+	je short 00000001810C857Eh
+	mov r8,[rbx]
+	movzx ecx,byte ptr [rax+130h]
+	cmp [r8+130h],cl
+	jb short 00000001810C857Eh
+	movzx edx,cl
+	mov rcx,[r8+0C8h]
+	cmp [rcx+rdx*8-8],rax
+	jne short 00000001810C857Eh
+	movzx eax,byte ptr [rbx+28h]
+	jmp short 00000001810C8582h
+	movzx eax,sil
+	mov rbx,[rsp+30h]
+	mov rbp,[rsp+38h]
+	mov rsi,[rsp+40h]
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rbp
+	003 Move stack:0x18, rsi
+	004 ShiftStack -8
+	005 Move stack:0x0, rdi
+	006 ShiftStack -32
+	007 Move rdi, stack:0x50
+	008 Move rsi, r9
+	009 Move rbx, r8
+	010 Move rbp, rcx
+	011 Compare [rdi+56], 0
+	012 JumpIfNotEqual {15}
+	013 Move rcx, rdi
+	014 Call 0x1804B77D0, rcx, rdx, r8, r9
+	015 Move r9, 0
+	016 Move stack:0x50, 0
+	017 LoadAddress r8, stack:0x50
+	018 Move rdx, rbx
+	019 Move rcx, rbp
+	020 Call Blackboard.TryGetVariable, rcx, rdx, r8
+	021 Compare rax, 0
+	022 JumpIfEqual {42}
+	023 Move rax, [rdi+56]
+	024 Move rbx, stack:0x50
+	025 Move rax, [rax+8]
+	026 Compare [rax+309], 1
+	027 JumpIfNotEqual {30}
+	028 Move rcx, rax
+	029 Call 0x1804B7750, rcx, rdx, r8, r9
+	030 Compare rbx, 0
+	031 JumpIfEqual {42}
+	032 Move r8, [rbx]
+	033 Move rcx, [rax+304]
+	034 Compare [r8+304], rcx
+	035 JumpIfLess {42}
+	036 Move rdx, rcx
+	037 Move rcx, [r8+200]
+	038 Compare [rcx+0xFFFFFFF8+rdx*8], rax
+	039 JumpIfNotEqual {42}
+	040 Move rax, [rbx+40]
+	041 Goto {43}
+	042 Move rax, rsi
+	043 Move rbx, stack:0x30
+	044 Move rbp, stack:0x38
+	045 Move rsi, stack:0x40
+	046 ShiftStack 32
+	047 Move rdi, stack:0x0
+	048 ShiftStack 8
+	049 Return rax
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

@@ -1,0 +1,157 @@
+Type: System.Net.BufferOffsetSize
+
+Method: System.Void .ctor(System.Byte[] buffer, System.Int32 offset, System.Int32 size, System.Boolean copyBuffer)
+
+Disassembly:
+	mov [rsp+18h],rbp
+	mov [rsp+20h],rsi
+	push rdi
+	sub rsp,30h
+	cmp byte ptr [184F339A9h],0
+	mov ebp,r8d
+	mov [rsp+48h],r14
+	mov rdi,rcx
+	mov r14,rdx
+	mov esi,r9d
+	jne short 00000001830D2541h
+	lea rcx,[184D47AA8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F339A9h],1
+	cmp byte ptr [rsp+60h],0
+	je short 00000001830D2586h
+	mov rcx,[184D47AA8h]
+	mov rdx,rsi
+	mov [rsp+40h],rbx
+	call 000000018050B540h
+	xor r9d,r9d
+	mov qword ptr [rsp+28h],0
+	mov r8,rax
+	mov [rsp+20h],esi
+	mov edx,ebp
+	mov rcx,r14
+	mov rbx,rax
+	call 0000000182A319A0h
+	mov r14,rbx
+	xor ebp,ebp
+	mov rbx,[rsp+40h]
+	cmp dword ptr [184F26B80h],0
+	mov [rdi+10h],r14
+	mov r14,[rsp+48h]
+	je short 00000001830D25D1h
+	lea r8,[rdi+10h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001830D25C0h
+	mov [rdi+1Ch],esi
+	mov rsi,[rsp+58h]
+	mov [rdi+18h],ebp
+	mov rbp,[rsp+50h]
+	add rsp,30h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x18, rbp
+	002 Move stack:0x20, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -48
+	006 Compare [0x184F339A9], 0
+	007 Move rbp, r8
+	008 Move stack:0x48, r14
+	009 Move rdi, rcx
+	010 Move r14, rdx
+	011 Move rsi, r9
+	012 JumpIfNotEqual {17}
+	013 LoadAddress rcx, [0x184D47AA8]
+	014 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	015 Or stack:0x0, stack:0x0, 0
+	016 Move [0x184F339A9], 1
+	017 Compare stack:0x60, 0
+	018 JumpIfEqual {34}
+	019 Move rcx, typeof(System.Byte[1])
+	020 Move rdx, rsi
+	021 Move stack:0x40, rbx
+	022 Call "il2cpp_vm_array_new_specific", rcx, rdx, r8, r9
+	023 Move r9, 0
+	024 Move stack:0x28, 0
+	025 Move r8, rax
+	026 Move stack:0x20, rsi
+	027 Move rdx, rbp
+	028 Move rcx, r14
+	029 Move rbx, rax
+	030 Call Buffer.BlockCopy, rcx, rdx, r8, r9, stack:0x0, stack:0x8
+	031 Move r14, rbx
+	032 Move rbp, 0
+	033 Move rbx, stack:0x40
+	034 Compare [0x184F26B80], 0
+	035 Move [rdi+16], r14
+	036 Move r14, stack:0x48
+	037 JumpIfEqual {57}
+	038 LoadAddress r8, [rdi+16]
+	039 ShiftRight r8, 12
+	040 LoadAddress rcx, [0x184F85C40]
+	041 And r8, r8, 0x1FFFFF
+	042 Move rax, r8
+	043 ShiftRight rax, 6
+	044 And r8, r8, 63
+	045 LoadAddress rdx, [rcx+rax*8]
+	046 Nop 
+	047 Move rax, [rdx]
+	048 Move rcx, rax
+	049 NotImplemented "bts rcx,r8"
+	050 Compare rax, [rdx]
+	051 JumpIfNotEqual {54}
+	052 Move [rdx], rcx
+	053 Goto {55}
+	054 Move rax, [rdx]
+	055 Nop 
+	056 JumpIfNotEqual {47}
+	057 Move [rdi+28], rsi
+	058 Move rsi, stack:0x58
+	059 Move [rdi+24], rbp
+	060 Move rbp, stack:0x50
+	061 ShiftStack 48
+	062 Move rdi, stack:0x0
+	063 ShiftStack 8
+	064 Return 
+
+Method: System.Void .ctor(System.Byte[] buffer, System.Boolean copyBuffer)
+
+Disassembly:
+	sub rsp,38h
+	test rdx,rdx
+	je short 00000001830D2618h
+	mov r9d,[rdx+18h]
+	mov qword ptr [rsp+28h],0
+	mov [rsp+20h],r8b
+	xor r8d,r8d
+	call 00000001830D2500h
+	add rsp,38h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -56
+	002 Compare rdx, 0
+	003 JumpIfEqual {11}
+	004 Move r9, [rdx+24]
+	005 Move stack:0x28, 0
+	006 Move stack:0x20, r8
+	007 Move r8, 0
+	008 Call BufferOffsetSize..ctor, rcx, rdx, r8, r9, stack:0x0
+	009 ShiftStack 56
+	010 Return 
+	011 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

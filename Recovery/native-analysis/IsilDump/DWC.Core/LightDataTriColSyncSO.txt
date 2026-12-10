@@ -1,0 +1,266 @@
+Type: LightDataTriColSyncSO
+
+Method: System.Boolean RequiresUpdatePerCamera()
+
+Disassembly:
+	xor al,al
+	ret
+
+ISIL:
+	001 Move rax, 0
+	002 Return rax
+
+Method: System.Void OnSetBindsInternal(LightMod a_lightMod, System.Boolean a_isFreshlyCreated)
+
+Disassembly:
+	sub rsp,28h
+	mov rax,rdx
+	test rdx,rdx
+	je short 000000018068DA4Eh
+	mov rdx,rcx
+	xor r8d,r8d
+	mov rcx,rax
+	add rsp,28h
+	jmp near ptr 000000018068EFA0h
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, rdx
+	003 Compare rdx, 0
+	004 JumpIfEqual {11}
+	005 Move rdx, rcx
+	006 Move r8, 0
+	007 Move rcx, rax
+	008 ShiftStack 40
+	009 Call LightMod.SetTriColSync, rcx, rdx
+	010 Return 
+	011 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void OnClearBindsInternal(LightMod a_lightMod)
+
+Disassembly:
+	mov [rsp+18h],rbp
+	push rsi
+	sub rsp,20h
+	mov rbp,rdx
+	test rdx,rdx
+	je near ptr 000000018068DBA6h
+	cmp byte ptr [184F274A6h],0
+	jne short 000000018068DAA8h
+	lea rcx,[184D58748h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D58738h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F274A6h],1
+	mov rsi,[rbp+0D0h]
+	test rsi,rsi
+	je near ptr 000000018068DBA6h
+	mov rsi,[rsi+10h]
+	test rsi,rsi
+	je near ptr 000000018068DBA6h
+	mov rcx,[184D58748h]
+	mov [rsp+30h],rbx
+	mov [rsp+38h],rdi
+	mov rdi,[rsi+0A8h]
+	call 000000018050C220h
+	mov rdx,rbp
+	mov rcx,rax
+	mov rbx,rax
+	call 0000000180010570h
+	xor r8d,r8d
+	mov rdx,rbx
+	mov rcx,rdi
+	call 0000000182A5D5F0h
+	mov rdi,[184D58748h]
+	mov rbx,rax
+	test rax,rax
+	jne short 000000018068DB16h
+	mov [rsi+0A8h],rax
+	jmp short 000000018068DB48h
+	mov rdx,rdi
+	mov rcx,rbx
+	call 000000018050C160h
+	mov rcx,rbx
+	test rax,rax
+	je near ptr 000000018068DBB8h
+	mov [rsi+0A8h],rax
+	mov rdi,[184D58748h]
+	mov rdx,rdi
+	call 000000018050C160h
+	test rax,rax
+	je short 000000018068DBACh
+	cmp dword ptr [184F26B80h],0
+	je short 000000018068DB91h
+	lea r8,[rsi+0A8h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 000000018068DB80h
+	mov rbx,[rsp+30h]
+	mov rdi,[rsp+38h]
+	mov rbp,[rsp+40h]
+	add rsp,20h
+	pop rsi
+	ret
+	call 00000001804BA9C0h
+	int 3
+	mov rdx,rdi
+	mov rcx,rbx
+	call 00000001804BB150h
+	int 3
+	mov rdx,rdi
+	call 00000001804BB150h
+
+ISIL:
+	001 Move stack:0x18, rbp
+	002 ShiftStack -8
+	003 Move stack:0x0, rsi
+	004 ShiftStack -32
+	005 Move rbp, rdx
+	006 Compare rdx, 0
+	007 JumpIfEqual {83}
+	008 Compare [0x184F274A6], 0
+	009 JumpIfNotEqual {17}
+	010 LoadAddress rcx, [0x184D58748]
+	011 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	012 Or stack:0x0, stack:0x0, 0
+	013 LoadAddress rcx, [0x184D58738]
+	014 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	015 Or stack:0x0, stack:0x0, 0
+	016 Move [0x184F274A6], 1
+	017 Move rsi, [rbp+208]
+	018 Compare rsi, 0
+	019 JumpIfEqual {83}
+	020 Move rsi, [rsi+16]
+	021 Compare rsi, 0
+	022 JumpIfEqual {83}
+	023 Move rcx, typeof(System.Action`1<ColourPalette>)
+	024 Move stack:0x30, rbx
+	025 Move stack:0x38, rdi
+	026 Move rdi, [rsi+168]
+	027 Call 0x18050C220, rcx, rdx, r8, r9
+	028 Move rdx, rbp
+	029 Move rcx, rax
+	030 Move rbx, rax
+	031 Call 0x180010570, rcx, rdx, r8, r9
+	032 Move r8, 0
+	033 Move rdx, rbx
+	034 Move rcx, rdi
+	035 Call Delegate.Remove, rcx, rdx, r8
+	036 Move rdi, typeof(System.Action`1<ColourPalette>)
+	037 Move rbx, rax
+	038 Compare rax, 0
+	039 JumpIfNotEqual {42}
+	040 Move [rsi+168], rax
+	041 Goto {54}
+	042 Move rdx, rdi
+	043 Move rcx, rbx
+	044 Call 0x18050C160, rcx, rdx, r8, r9
+	045 Move rcx, rbx
+	046 Compare rax, 0
+	047 JumpIfEqual {89}
+	048 Move [rsi+168], rax
+	049 Move rdi, typeof(System.Action`1<ColourPalette>)
+	050 Move rdx, rdi
+	051 Call 0x18050C160, rcx, rdx, r8, r9
+	052 Compare rax, 0
+	053 JumpIfEqual {85}
+	054 Compare [0x184F26B80], 0
+	055 JumpIfEqual {76}
+	056 LoadAddress r8, [rsi+168]
+	057 ShiftRight r8, 12
+	058 LoadAddress rcx, [0x184F85C40]
+	059 And r8, r8, 0x1FFFFF
+	060 Move rax, r8
+	061 ShiftRight rax, 6
+	062 And r8, r8, 63
+	063 LoadAddress rdx, [rcx+rax*8]
+	064 Nop 
+	065 Nop 
+	066 Move rax, [rdx]
+	067 Move rcx, rax
+	068 NotImplemented "bts rcx,r8"
+	069 Compare rax, [rdx]
+	070 JumpIfNotEqual {73}
+	071 Move [rdx], rcx
+	072 Goto {74}
+	073 Move rax, [rdx]
+	074 Nop 
+	075 JumpIfNotEqual {66}
+	076 Move rbx, stack:0x30
+	077 Move rdi, stack:0x38
+	078 Move rbp, stack:0x40
+	079 ShiftStack 32
+	080 Move rsi, stack:0x0
+	081 ShiftStack 8
+	082 Return 
+	083 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	084 Interrupt 
+	085 Move rdx, rdi
+	086 Move rcx, rbx
+	087 Call 0x1804BB150, rcx, rdx, r8, r9
+	088 Interrupt 
+	089 Move rdx, rdi
+	090 Call 0x1804BB150, rcx, rdx, r8, r9
+
+Method: System.Void Tick(LightMod a_lightMod, System.Single a_timeDelta, System.Single a_instanceRandVal)
+
+Disassembly:
+	sub rsp,28h
+	mov rax,rdx
+	test rdx,rdx
+	je short 000000018068DBEAh
+	xor edx,edx
+	mov rcx,rax
+	add rsp,28h
+	jmp near ptr 000000018068F9A0h
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, rdx
+	003 Compare rdx, 0
+	004 JumpIfEqual {10}
+	005 Move rdx, 0
+	006 Move rcx, rax
+	007 ShiftStack 40
+	008 Call LightMod.ApplyTriColSync, rcx, rdx
+	009 Return 
+	010 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void PostTick(LightMod a_lightMod, System.Single a_timeDelta, System.Single a_instanceRandVal)
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	xor edx,edx
+	mov dword ptr [rcx+28h],3F800000h
+	mov byte ptr [rcx+2Ch],1
+	jmp near ptr 00000001837BEC10h
+
+ISIL:
+	001 Move rdx, 0
+	002 Move [rcx+40], 0x3F800000
+	003 Move [rcx+44], 1
+	004 Call ScriptableObject..ctor, rcx, rdx
+	005 Return 
+

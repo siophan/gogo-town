@@ -1,0 +1,132 @@
+Type: System.Runtime.CompilerServices.ConfiguredValueTaskAwaitable`1
+
+Method: System.Void .ctor(System.Threading.Tasks.ValueTask`1<TResult> value)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r8,rcx
+	movups xmm0,[rdx]
+	movups [rcx],xmm0
+	je short 0000000180E26C31h
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000180E26C20h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r8, rcx
+	003 Move xmm0, [rdx]
+	004 Move [rcx], xmm0
+	005 JumpIfEqual {25}
+	006 ShiftRight r8, 12
+	007 LoadAddress rcx, [0x184F85C40]
+	008 And r8, r8, 0x1FFFFF
+	009 Move rax, r8
+	010 ShiftRight rax, 6
+	011 And r8, r8, 63
+	012 LoadAddress rdx, [rcx+rax*8]
+	013 Nop 
+	014 Nop 
+	015 Move rax, [rdx]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r8"
+	018 Compare rax, [rdx]
+	019 JumpIfNotEqual {22}
+	020 Move [rdx], rcx
+	021 Goto {23}
+	022 Move rax, [rdx]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Return 
+
+Method: System.Runtime.CompilerServices.ConfiguredValueTaskAwaitable`1+ConfiguredValueTaskAwaiter<TResult> GetAwaiter()
+
+Disassembly:
+	push rbx
+	sub rsp,30h
+	movups xmm0,[rdx]
+	mov rbx,rcx
+	movups [rsp+20h],xmm0
+	xorps xmm0,xmm0
+	movups [rcx],xmm0
+	mov rcx,[r8+20h]
+	test byte ptr [rcx+135h],1
+	jne short 00000001820F50A9h
+	call 00000001804B7750h
+	cmp dword ptr [184F26B80h],0
+	movups xmm0,[rsp+20h]
+	movups [rbx],xmm0
+	je short 00000001820F50F2h
+	mov r8,rbx
+	lea rcx,[184F85C40h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001820F50E1h
+	mov rax,rbx
+	add rsp,30h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -48
+	004 Move xmm0, [rdx]
+	005 Move rbx, rcx
+	006 Move stack:0x20, xmm0
+	007 Move xmm0, 0
+	008 Move [rcx], xmm0
+	009 Move rcx, [r8+32]
+	010 Compare [rcx+309], 1
+	011 JumpIfNotEqual {13}
+	012 Call 0x1804B7750, rcx, rdx, r8, r9
+	013 Compare [0x184F26B80], 0
+	014 Move xmm0, stack:0x20
+	015 Move [rbx], xmm0
+	016 JumpIfEqual {36}
+	017 Move r8, rbx
+	018 LoadAddress rcx, [0x184F85C40]
+	019 ShiftRight r8, 12
+	020 And r8, r8, 0x1FFFFF
+	021 Move rax, r8
+	022 ShiftRight rax, 6
+	023 And r8, r8, 63
+	024 LoadAddress rdx, [rcx+rax*8]
+	025 Nop 
+	026 Move rax, [rdx]
+	027 Move rcx, rax
+	028 NotImplemented "bts rcx,r8"
+	029 Compare rax, [rdx]
+	030 JumpIfNotEqual {33}
+	031 Move [rdx], rcx
+	032 Goto {34}
+	033 Move rax, [rdx]
+	034 Nop 
+	035 JumpIfNotEqual {26}
+	036 Move rax, rbx
+	037 ShiftStack 48
+	038 Move rbx, stack:0x0
+	039 ShiftStack 8
+	040 Return rax
+

@@ -1,0 +1,240 @@
+Type: Jailbreak.JailbreakElementCollection+JailbreakElement
+
+Method: Core.Utils.UID get_ID()
+
+Disassembly:
+	mov rax,[rcx+18h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+24]
+	002 Return rax
+
+Method: System.Void set_ID(Core.Utils.UID value)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov [rcx+18h],rdx
+	je short 000000018059F891h
+	lea r8,[rcx+18h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 000000018059F880h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move [rcx+24], rdx
+	003 JumpIfEqual {24}
+	004 LoadAddress r8, [rcx+24]
+	005 ShiftRight r8, 12
+	006 LoadAddress rcx, [0x184F85C40]
+	007 And r8, r8, 0x1FFFFF
+	008 Move rax, r8
+	009 ShiftRight rax, 6
+	010 And r8, r8, 63
+	011 LoadAddress rdx, [rcx+rax*8]
+	012 Nop 
+	013 Nop 
+	014 Move rax, [rdx]
+	015 Move rcx, rax
+	016 NotImplemented "bts rcx,r8"
+	017 Compare rax, [rdx]
+	018 JumpIfNotEqual {21}
+	019 Move [rdx], rcx
+	020 Goto {22}
+	021 Move rax, [rdx]
+	022 Nop 
+	023 JumpIfNotEqual {14}
+	024 Return 
+
+Method: System.String get_DebugName()
+
+Disassembly:
+	mov rax,[rcx+10h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+16]
+	002 Return rax
+
+Method: System.Void Trigger()
+
+Disassembly:
+	sub rsp,28h
+	cmp qword ptr [rcx+58h],0
+	je short 0000000180B79AE2h
+	mov [rsp+30h],rbx
+	mov [rsp+38h],rsi
+	mov [rsp+20h],rdi
+	mov rdi,[rcx+58h]
+	xor ebx,ebx
+	lea rsi,[rdi+20h]
+	mov eax,ebx
+	cmp ebx,[rdi+18h]
+	jge short 0000000180B79AD3h
+	cmp ebx,[rdi+18h]
+	jae short 0000000180B79AEDh
+	mov rcx,[rsi]
+	test rcx,rcx
+	je short 0000000180B79AE7h
+	mov rdx,[rcx]
+	mov rax,[rdx+188h]
+	mov rdx,[rdx+190h]
+	call rax
+	inc ebx
+	add rsi,8
+	jmp short 0000000180B79AA4h
+	mov rsi,[rsp+38h]
+	mov rbx,[rsp+30h]
+	mov rdi,[rsp+20h]
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [rcx+88], 0
+	003 JumpIfEqual {28}
+	004 Move stack:0x30, rbx
+	005 Move stack:0x38, rsi
+	006 Move stack:0x20, rdi
+	007 Move rdi, [rcx+88]
+	008 Move rbx, 0
+	009 LoadAddress rsi, [rdi+32]
+	010 Move rax, rbx
+	011 Compare rbx, [rdi+24]
+	012 JumpIfGreaterOrEqual {25}
+	013 Compare rbx, [rdi+24]
+	014 JumpIfGreaterOrEqual {32}
+	015 Move rcx, [rsi]
+	016 Compare rcx, 0
+	017 JumpIfEqual {30}
+	018 Move rdx, [rcx]
+	019 Move rax, [rdx+392]
+	020 Move rdx, [rdx+400]
+	021 Call rax
+	022 Add rbx, rbx, 1
+	023 Add rsi, rsi, 8
+	024 Goto {10}
+	025 Move rsi, stack:0x38
+	026 Move rbx, stack:0x30
+	027 Move rdi, stack:0x20
+	028 ShiftStack 40
+	029 Return 
+	030 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	031 Interrupt 
+	032 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: System.Boolean CanTrigger()
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rsi
+	push rdi
+	sub rsp,20h
+	cmp qword ptr [rcx+58h],0
+	je short 0000000180B79B65h
+	mov rsi,[rcx+58h]
+	xor ebx,ebx
+	lea rdi,[rsi+20h]
+	mov eax,ebx
+	cmp ebx,[rsi+18h]
+	jge short 0000000180B79B53h
+	cmp ebx,[rsi+18h]
+	jae short 0000000180B79B7Dh
+	mov rcx,[rdi]
+	test rcx,rcx
+	je short 0000000180B79B77h
+	mov rdx,[rcx]
+	mov rax,[rdx+178h]
+	mov rdx,[rdx+180h]
+	call rax
+	test al,al
+	je short 0000000180B79B65h
+	inc ebx
+	add rdi,8
+	jmp short 0000000180B79B20h
+	mov al,1
+	mov rbx,[rsp+30h]
+	mov rsi,[rsp+38h]
+	add rsp,20h
+	pop rdi
+	ret
+	mov rbx,[rsp+30h]
+	xor al,al
+	mov rsi,[rsp+38h]
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -32
+	006 Compare [rcx+88], 0
+	007 JumpIfEqual {35}
+	008 Move rsi, [rcx+88]
+	009 Move rbx, 0
+	010 LoadAddress rdi, [rsi+32]
+	011 Move rax, rbx
+	012 Compare rbx, [rsi+24]
+	013 JumpIfGreaterOrEqual {28}
+	014 Compare rbx, [rsi+24]
+	015 JumpIfGreaterOrEqual {44}
+	016 Move rcx, [rdi]
+	017 Compare rcx, 0
+	018 JumpIfEqual {42}
+	019 Move rdx, [rcx]
+	020 Move rax, [rdx+376]
+	021 Move rdx, [rdx+384]
+	022 Call rax
+	023 Compare rax, 0
+	024 JumpIfEqual {35}
+	025 Add rbx, rbx, 1
+	026 Add rdi, rdi, 8
+	027 Goto {11}
+	028 Move rax, 1
+	029 Move rbx, stack:0x30
+	030 Move rsi, stack:0x38
+	031 ShiftStack 32
+	032 Move rdi, stack:0x0
+	033 ShiftStack 8
+	034 Return rax
+	035 Move rbx, stack:0x30
+	036 Move rax, 0
+	037 Move rsi, stack:0x38
+	038 ShiftStack 32
+	039 Move rdi, stack:0x0
+	040 ShiftStack 8
+	041 Return rax
+	042 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	043 Interrupt 
+	044 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

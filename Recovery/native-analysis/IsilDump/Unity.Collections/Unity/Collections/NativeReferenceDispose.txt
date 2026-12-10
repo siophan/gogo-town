@@ -1,0 +1,36 @@
+Type: Unity.Collections.NativeReferenceDispose
+
+Method: System.Void Dispose()
+
+Disassembly:
+	sub rsp,48h
+	mov rax,[rcx]
+	test rax,rax
+	je short 000000018314031Ah
+	mov r9d,[rcx+8]
+	xor r8d,r8d
+	mov qword ptr [rsp+30h],0
+	mov rcx,rax
+	mov dword ptr [rsp+28h],1
+	mov edx,1
+	mov qword ptr [rsp+20h],1
+	call 000000018313FF60h
+	add rsp,48h
+	ret
+
+ISIL:
+	001 ShiftStack -72
+	002 Move rax, [rcx]
+	003 Compare rax, 0
+	004 JumpIfEqual {13}
+	005 Move r9, [rcx+8]
+	006 Move r8, 0
+	007 Move stack:0x30, 0
+	008 Move rcx, rax
+	009 Move stack:0x28, 1
+	010 Move rdx, 1
+	011 Move stack:0x20, 1
+	012 Call Array.Resize, rcx, rdx, r8, r9, stack:0x0, stack:0x8, stack:0x10
+	013 ShiftStack 72
+	014 Return 
+

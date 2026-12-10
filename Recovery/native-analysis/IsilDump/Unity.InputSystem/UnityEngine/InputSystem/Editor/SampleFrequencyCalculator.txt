@@ -1,0 +1,195 @@
+Type: UnityEngine.InputSystem.Editor.SampleFrequencyCalculator
+
+Method: System.Void .ctor(System.Single targetFrequency, System.Double realtimeSinceStartup)
+
+Disassembly:
+	xor eax,eax
+	movss dword ptr [rcx+0Ch],xmm1
+	mov [rcx+8],eax
+	mov [rcx+10h],eax
+	movsd qword ptr [rcx],xmm2
+	ret
+
+ISIL:
+	001 Move rax, 0
+	002 Move [rcx+12], xmm1
+	003 Move [rcx+8], rax
+	004 Move [rcx+16], rax
+	005 Move [rcx], xmm2
+	006 Return 
+
+Method: System.Single get_targetFrequency()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+0Ch]
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+12]
+	002 Return xmm0
+
+Method: System.Void set_targetFrequency(System.Single value)
+
+Disassembly:
+	movss dword ptr [rcx+0Ch],xmm1
+	ret
+
+ISIL:
+	001 Move [rcx+12], xmm1
+	002 Return 
+
+Method: System.Single get_frequency()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+10h]
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+16]
+	002 Return xmm0
+
+Method: System.Void set_frequency(System.Single value)
+
+Disassembly:
+	movss dword ptr [rcx+10h],xmm1
+	ret
+
+ISIL:
+	001 Move [rcx+16], xmm1
+	002 Return 
+
+Method: System.Void ProcessSample(UnityEngine.InputSystem.LowLevel.InputEventPtr eventPtr)
+
+Disassembly:
+	test rdx,rdx
+	je short 0000000183293848h
+	inc dword ptr [rcx+8]
+	ret
+
+ISIL:
+	001 Compare rdx, 0
+	002 JumpIfEqual {4}
+	003 Add [rcx+8], [rcx+8], 1
+	004 Return 
+
+Method: System.Boolean Update()
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mov rax,[184F3AAF0h]
+	mov rbx,rcx
+	test rax,rax
+	jne short 000000018329387Dh
+	lea rcx,[183DE0618h]
+	call 00000001804C9E80h
+	test rax,rax
+	je short 00000001832938C5h
+	mov [184F3AAF0h],rax
+	call rax
+	movsd xmm1,qword ptr [184808138h]
+	movaps xmm2,xmm0
+	subsd xmm2,qword ptr [rbx]
+	comisd xmm1,xmm2
+	ja short 00000001832938BDh
+	movsd qword ptr [rbx],xmm0
+	mov al,1
+	movd xmm0,dword ptr [rbx+8]
+	cvtdq2pd xmm0,xmm0
+	mov dword ptr [rbx+8],0
+	divsd xmm0,xmm2
+	cvtpd2ps xmm0,xmm0
+	movss dword ptr [rbx+10h],xmm0
+	add rsp,20h
+	pop rbx
+	ret
+	xor al,al
+	add rsp,20h
+	pop rbx
+	ret
+	lea rcx,[183DE0618h]
+	call 00000001804C9B20h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001804C78B0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rax, [0x184F3AAF0]
+	005 Move rbx, rcx
+	006 Compare rax, 0
+	007 JumpIfNotEqual {13}
+	008 LoadAddress rcx, [0x183DE0618]
+	009 Call "InternalCalls_Resolve", rcx, rdx, r8, r9
+	010 Compare rax, 0
+	011 JumpIfEqual {36}
+	012 Move [0x184F3AAF0], rax
+	013 Call rax
+	014 Move xmm1, [0x184808138]
+	015 Move xmm2, xmm0
+	016 NotImplemented "subsd xmm2,qword ptr [rbx]"
+	017 NotImplemented "comisd xmm1,xmm2"
+	018 JumpIfGreater {31}
+	019 Move [rbx], xmm0
+	020 Move rax, 1
+	021 Move xmm0, [rbx+8]
+	022 NotImplemented "cvtdq2pd xmm0,xmm0"
+	023 Move [rbx+8], 0
+	024 NotImplemented "divsd xmm0,xmm2"
+	025 NotImplemented "cvtpd2ps xmm0,xmm0"
+	026 Move [rbx+16], xmm0
+	027 ShiftStack 32
+	028 Move rbx, stack:0x0
+	029 ShiftStack 8
+	030 Return rax
+	031 Move rax, 0
+	032 ShiftStack 32
+	033 Move rbx, stack:0x0
+	034 ShiftStack 8
+	035 Return rax
+	036 LoadAddress rcx, [0x183DE0618]
+	037 Call 0x1804C9B20, rcx, rdx, r8, r9
+	038 Move rcx, rax
+	039 Move rdx, 0
+	040 Call "il2cpp_vm_exception_raise", rcx, rdx, r8, r9
+
+Method: System.Boolean Update(System.Double realtimeSinceStartup)
+
+Disassembly:
+	movsd xmm0,qword ptr [184808138h]
+	movaps xmm2,xmm1
+	subsd xmm2,qword ptr [rcx]
+	comisd xmm0,xmm2
+	ja short 0000000183293919h
+	movd xmm0,dword ptr [rcx+8]
+	mov al,1
+	cvtdq2pd xmm0,xmm0
+	mov dword ptr [rcx+8],0
+	movsd qword ptr [rcx],xmm1
+	divsd xmm0,xmm2
+	cvtpd2ps xmm0,xmm0
+	movss dword ptr [rcx+10h],xmm0
+	ret
+	xor al,al
+	ret
+
+ISIL:
+	001 Move xmm0, [0x184808138]
+	002 Move xmm2, xmm1
+	003 NotImplemented "subsd xmm2,qword ptr [rcx]"
+	004 NotImplemented "comisd xmm0,xmm2"
+	005 JumpIfGreater {15}
+	006 Move xmm0, [rcx+8]
+	007 Move rax, 1
+	008 NotImplemented "cvtdq2pd xmm0,xmm0"
+	009 Move [rcx+8], 0
+	010 Move [rcx], xmm1
+	011 NotImplemented "divsd xmm0,xmm2"
+	012 NotImplemented "cvtpd2ps xmm0,xmm0"
+	013 Move [rcx+16], xmm0
+	014 Return rax
+	015 Move rax, 0
+	016 Return rax
+

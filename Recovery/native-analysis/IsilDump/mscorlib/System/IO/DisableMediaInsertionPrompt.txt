@@ -1,0 +1,130 @@
+Type: System.IO.DisableMediaInsertionPrompt
+
+Method: System.IO.DisableMediaInsertionPrompt Create()
+
+Disassembly:
+	sub rsp,38h
+	cmp byte ptr [184F30917h],0
+	jne short 000000018299A2F5h
+	lea rcx,[184D1C9A8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F30917h],1
+	mov qword ptr [rsp+48h],0
+	mov rax,[184D1C9A8h]
+	mov rcx,[rax+0B8h]
+	cmp byte ptr [rcx],0
+	jne short 000000018299A344h
+	xor r8d,r8d
+	lea rdx,[rsp+4Ch]
+	mov ecx,1
+	call 00000001827DD550h
+	mov [rsp+48h],al
+	jmp short 000000018299A344h
+	lea rcx,[184D1C9A8h]
+	call 00000001804D48D0h
+	mov rcx,[rax+0B8h]
+	mov byte ptr [rcx],1
+	mov byte ptr [rsp+48h],0
+	mov rax,[rsp+48h]
+	add rsp,38h
+	ret
+
+ISIL:
+	001 ShiftStack -56
+	002 Compare [0x184F30917], 0
+	003 JumpIfNotEqual {8}
+	004 LoadAddress rcx, [0x184D1C9A8]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 Move [0x184F30917], 1
+	008 Move stack:0x48, 0
+	009 Move rax, typeof(System.IO.DisableMediaInsertionPrompt)
+	010 Move rcx, [rax+184]
+	011 Compare [rcx], 0
+	012 JumpIfNotEqual {24}
+	013 Move r8, 0
+	014 LoadAddress rdx, stack:0x4C
+	015 Move rcx, 1
+	016 Call Kernel32.SetThreadErrorMode, rcx, rdx, r8
+	017 Move stack:0x48, rax
+	018 Goto {24}
+	019 LoadAddress rcx, [0x184D1C9A8]
+	020 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	021 Move rcx, [rax+184]
+	022 Move [rcx], 1
+	023 Move stack:0x48, 0
+	024 Move rax, stack:0x48
+	025 ShiftStack 56
+	026 Return rax
+
+Method: System.Void Dispose()
+
+Disassembly:
+	sub rsp,58h
+	xor edx,edx
+	mov [rsp+60h],edx
+	cmp [rcx],dl
+	je near ptr 000000018299A3E5h
+	mov rax,[184F2FE20h]
+	mov [rsp+50h],rbx
+	mov ebx,[rcx+4]
+	test rax,rax
+	jne short 000000018299A3CAh
+	lea rax,[183DADA48h]
+	mov qword ptr [rsp+28h],0Ch
+	mov [rsp+20h],rax
+	lea rcx,[rsp+20h]
+	lea rax,[183DADAE8h]
+	mov qword ptr [rsp+38h],12h
+	mov [rsp+30h],rax
+	mov [rsp+40h],edx
+	mov dword ptr [rsp+44h],2
+	mov dword ptr [rsp+48h],0Ch
+	mov byte ptr [rsp+4Ch],1
+	call 000000018050C330h
+	mov [184F2FE20h],rax
+	lea rdx,[rsp+60h]
+	mov ecx,ebx
+	call rax
+	call qword ptr [183CA7540h]
+	mov ecx,eax
+	call 00000001804D5DF0h
+	mov rbx,[rsp+50h]
+	add rsp,58h
+	ret
+
+ISIL:
+	001 ShiftStack -88
+	002 Move rdx, 0
+	003 Move stack:0x60, rdx
+	004 Compare [rcx], rdx
+	005 JumpIfEqual {31}
+	006 Move rax, [0x184F2FE20]
+	007 Move stack:0x50, rbx
+	008 Move rbx, [rcx+4]
+	009 Compare rax, 0
+	010 JumpIfNotEqual {24}
+	011 LoadAddress rax, [0x183DADA48]
+	012 Move stack:0x28, 12
+	013 Move stack:0x20, rax
+	014 LoadAddress rcx, stack:0x20
+	015 LoadAddress rax, [0x183DADAE8]
+	016 Move stack:0x38, 18
+	017 Move stack:0x30, rax
+	018 Move stack:0x40, rdx
+	019 Move stack:0x44, 2
+	020 Move stack:0x48, 12
+	021 Move stack:0x4C, 1
+	022 Call 0x18050C330, rcx, rdx, r8, r9
+	023 Move [0x184F2FE20], rax
+	024 LoadAddress rdx, stack:0x60
+	025 Move rcx, rbx
+	026 Call rax
+	027 Call 0, rcx, rdx, r8, r9, stack:0x0, stack:0x8, stack:0x10, stack:0x18, stack:0x20, stack:0x28, stack:0x30, stack:0x38, stack:0x40
+	028 Move rcx, rax
+	029 Call 0x1804D5DF0, rcx, rdx, r8, r9
+	030 Move rbx, stack:0x50
+	031 ShiftStack 88
+	032 Return 
+

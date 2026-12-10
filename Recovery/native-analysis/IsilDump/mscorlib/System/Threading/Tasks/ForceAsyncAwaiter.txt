@@ -1,0 +1,268 @@
+Type: System.Threading.Tasks.ForceAsyncAwaiter
+
+Method: System.Void .ctor(System.Threading.Tasks.Task task)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r8,rcx
+	mov [rcx],rdx
+	je short 000000018064DC71h
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 000000018064DC60h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r8, rcx
+	003 Move [rcx], rdx
+	004 JumpIfEqual {25}
+	005 ShiftRight r8, 12
+	006 LoadAddress rcx, [0x184F85C40]
+	007 And r8, r8, 0x1FFFFF
+	008 Move rax, r8
+	009 ShiftRight rax, 6
+	010 And r8, r8, 63
+	011 LoadAddress rdx, [rcx+rax*8]
+	012 Nop 
+	013 Nop 
+	014 Nop 
+	015 Move rax, [rdx]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r8"
+	018 Compare rax, [rdx]
+	019 JumpIfNotEqual {22}
+	020 Move [rdx], rcx
+	021 Goto {23}
+	022 Move rax, [rdx]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Return 
+
+Method: System.Threading.Tasks.ForceAsyncAwaiter GetAwaiter()
+
+Disassembly:
+	mov rax,[rcx]
+	ret
+
+ISIL:
+	001 Move rax, [rcx]
+	002 Return rax
+
+Method: System.Boolean get_IsCompleted()
+
+Disassembly:
+	xor al,al
+	ret
+
+ISIL:
+	001 Move rax, 0
+	002 Return rax
+
+Method: System.Void GetResult()
+
+Disassembly:
+	sub rsp,28h
+	mov rax,[rcx]
+	test rax,rax
+	je near ptr 0000000182A954F2h
+	cmp dword ptr [184F26B80h],0
+	mov [rsp+30h],rax
+	je short 0000000182A954C6h
+	lea r8,[rsp+30h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000182A954B0h
+	mov rax,[rsp+30h]
+	test rax,rax
+	je short 0000000182A954F2h
+	mov ecx,[rax+38h]
+	lock or dword ptr [rsp],0
+	and ecx,11000000h
+	cmp ecx,1000000h
+	je short 0000000182A954EDh
+	mov rcx,[rsp+30h]
+	xor edx,edx
+	call 00000001828ED2D0h
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rax, [rcx]
+	003 Compare rax, 0
+	004 JumpIfEqual {41}
+	005 Compare [0x184F26B80], 0
+	006 Move stack:0x30, rax
+	007 JumpIfEqual {29}
+	008 LoadAddress r8, stack:0x30
+	009 ShiftRight r8, 12
+	010 LoadAddress rcx, [0x184F85C40]
+	011 And r8, r8, 0x1FFFFF
+	012 Move rax, r8
+	013 ShiftRight rax, 6
+	014 And r8, r8, 63
+	015 LoadAddress rdx, [rcx+rax*8]
+	016 Nop 
+	017 Nop 
+	018 Move rax, [rdx]
+	019 Move rcx, rax
+	020 NotImplemented "bts rcx,r8"
+	021 Compare rax, [rdx]
+	022 JumpIfNotEqual {25}
+	023 Move [rdx], rcx
+	024 Goto {26}
+	025 Move rax, [rdx]
+	026 Nop 
+	027 JumpIfNotEqual {18}
+	028 Move rax, stack:0x30
+	029 Compare rax, 0
+	030 JumpIfEqual {41}
+	031 Move rcx, [rax+56]
+	032 Or stack:0x0, stack:0x0, 0
+	033 And rcx, rcx, 0x11000000
+	034 Compare rcx, 0x1000000
+	035 JumpIfEqual {39}
+	036 Move rcx, stack:0x30
+	037 Move rdx, 0
+	038 Call TaskAwaiter.HandleNonSuccessAndDebuggerNotification, rcx, rdx
+	039 ShiftStack 40
+	040 Return 
+	041 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void UnsafeOnCompleted(System.Action action)
+
+Disassembly:
+	push rbx
+	sub rsp,40h
+	mov rbx,rdx
+	mov rdx,[rcx]
+	test rdx,rdx
+	je short 0000000182A95579h
+	xorps xmm0,xmm0
+	lea rcx,[rsp+30h]
+	xor r9d,r9d
+	xor r8d,r8d
+	movups [rsp+30h],xmm0
+	call 00000001828EDAE0h
+	test rbx,rbx
+	je short 0000000182A9557Fh
+	xor ecx,ecx
+	call 0000000182806920h
+	test al,al
+	je short 0000000182A9554Ch
+	mov rcx,[rsp+30h]
+	xor r8d,r8d
+	mov rdx,rbx
+	call 00000001828ED710h
+	mov rbx,rax
+	cmp qword ptr [rsp+30h],0
+	je short 0000000182A95579h
+	movzx r8d,byte ptr [rsp+38h]
+	xor r9d,r9d
+	mov rcx,[rsp+30h]
+	mov rdx,rbx
+	mov qword ptr [rsp+20h],0
+	call 0000000182A99980h
+	add rsp,40h
+	pop rbx
+	ret
+	call 00000001804BA9C0h
+	int 3
+	lea rcx,[184D47738h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	lea rcx,[184D0F498h]
+	mov rbx,rax
+	call 00000001804BA560h
+	mov rdx,rax
+	xor r8d,r8d
+	mov rcx,rbx
+	call 0000000182959CA0h
+	lea rcx,[184D0F490h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -64
+	004 Move rbx, rdx
+	005 Move rdx, [rcx]
+	006 Compare rdx, 0
+	007 JumpIfEqual {37}
+	008 Move xmm0, 0
+	009 LoadAddress rcx, stack:0x30
+	010 Move r9, 0
+	011 Move r8, 0
+	012 Move stack:0x30, xmm0
+	013 Call ConfiguredTaskAwaitable..ctor, rcx, rdx, r8
+	014 Compare rbx, 0
+	015 JumpIfEqual {39}
+	016 Move rcx, 0
+	017 Call TaskTrace.get_Enabled, rcx
+	018 Compare rax, 0
+	019 JumpIfEqual {25}
+	020 Move rcx, stack:0x30
+	021 Move r8, 0
+	022 Move rdx, rbx
+	023 Call TaskAwaiter.OutputWaitEtwEvents, rcx, rdx, r8
+	024 Move rbx, rax
+	025 Compare stack:0x30, 0
+	026 JumpIfEqual {37}
+	027 Move r8, stack:0x38
+	028 Move r9, 0
+	029 Move rcx, stack:0x30
+	030 Move rdx, rbx
+	031 Move stack:0x20, 0
+	032 Call Task.SetContinuationForAwait, rcx, rdx, r8, r9
+	033 ShiftStack 64
+	034 Move rbx, stack:0x0
+	035 ShiftStack 8
+	036 Return 
+	037 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	038 Interrupt 
+	039 LoadAddress rcx, [0x184D47738]
+	040 Call 0x1804BA560, rcx, rdx, r8, r9
+	041 Move rcx, rax
+	042 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	043 LoadAddress rcx, [0x184D0F498]
+	044 Move rbx, rax
+	045 Call 0x1804BA560, rcx, rdx, r8, r9
+	046 Move rdx, rax
+	047 Move r8, 0
+	048 Move rcx, rbx
+	049 Call ArgumentNullException..ctor, rcx, rdx
+	050 LoadAddress rcx, [0x184D0F490]
+	051 Call 0x1804BA560, rcx, rdx, r8, r9
+	052 Move rdx, rax
+	053 Move rcx, rbx
+	054 Call 0x1804BA980, rcx, rdx, r8, r9
+

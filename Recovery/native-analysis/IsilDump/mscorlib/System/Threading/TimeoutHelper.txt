@@ -1,0 +1,64 @@
+Type: System.Threading.TimeoutHelper
+
+Method: System.UInt32 GetTime()
+
+Disassembly:
+	jmp near ptr 0000000180524560h
+
+ISIL:
+	001 Call 0x180524560, rcx, rdx, r8, r9
+	002 Return rax
+
+Method: System.Int32 UpdateTimeOut(System.UInt32 startTime, System.Int32 originalWaitMillisecondsTimeout)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	mov edi,edx
+	mov ebx,ecx
+	call 0000000180524560h
+	sub eax,ebx
+	cmp eax,7FFFFFFFh
+	ja short 0000000182A7D06Fh
+	sub edi,eax
+	test edi,edi
+	jle short 0000000182A7D06Fh
+	mov eax,edi
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	mov rbx,[rsp+30h]
+	xor eax,eax
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Move rdi, rdx
+	006 Move rbx, rcx
+	007 Call 0x180524560, rcx, rdx, r8, r9
+	008 Subtract rax, rax, rbx
+	009 Compare rax, 0x7FFFFFFF
+	010 JumpIfGreater {20}
+	011 Subtract rdi, rdi, rax
+	012 Compare rdi, 0
+	013 JumpIfLessOrEqual {20}
+	014 Move rax, rdi
+	015 Move rbx, stack:0x30
+	016 ShiftStack 32
+	017 Move rdi, stack:0x0
+	018 ShiftStack 8
+	019 Return rax
+	020 Move rbx, stack:0x30
+	021 Move rax, 0
+	022 ShiftStack 32
+	023 Move rdi, stack:0x0
+	024 ShiftStack 8
+	025 Return rax
+

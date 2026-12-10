@@ -1,0 +1,227 @@
+Type: UnityEngine.TextCore.Text.RenderedText+Enumerator
+
+Method: System.Char get_Current()
+
+Disassembly:
+	movzx eax,word ptr [rcx+28h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+40]
+	002 Return rax
+
+Method: System.Void .ctor(in UnityEngine.TextCore.Text.RenderedText source)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r9,rcx
+	movups xmm0,[rdx]
+	movups xmm1,[rdx+10h]
+	movups [rcx],xmm0
+	movups [rcx+10h],xmm1
+	je short 0000000183914D82h
+	mov r8,rcx
+	lea rcx,[184F85C40h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000183914D71h
+	xor eax,eax
+	mov [r9+20h],rax
+	mov [r9+28h],ax
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r9, rcx
+	003 Move xmm0, [rdx]
+	004 Move xmm1, [rdx+16]
+	005 Move [rcx], xmm0
+	006 Move [rcx+16], xmm1
+	007 JumpIfEqual {27}
+	008 Move r8, rcx
+	009 LoadAddress rcx, [0x184F85C40]
+	010 ShiftRight r8, 12
+	011 And r8, r8, 0x1FFFFF
+	012 Move rax, r8
+	013 ShiftRight rax, 6
+	014 And r8, r8, 63
+	015 LoadAddress rdx, [rcx+rax*8]
+	016 Nop 
+	017 Move rax, [rdx]
+	018 Move rcx, rax
+	019 NotImplemented "bts rcx,r8"
+	020 Compare rax, [rdx]
+	021 JumpIfNotEqual {24}
+	022 Move [rdx], rcx
+	023 Goto {25}
+	024 Move rax, [rdx]
+	025 Nop 
+	026 JumpIfNotEqual {17}
+	027 Move rax, 0
+	028 Move [r9+32], rax
+	029 Move [r9+40], rax
+	030 Return 
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	sub rsp,28h
+	xor r10d,r10d
+	mov rdx,rcx
+	cmp [rcx+20h],r10d
+	jne short 0000000183914DF5h
+	cmp [rcx],r10
+	jbe short 0000000183914DEDh
+	mov ecx,[rcx+8]
+	mov eax,[rdx+0Ch]
+	add eax,ecx
+	cmp [rdx+24h],ecx
+	jge short 0000000183914DB5h
+	mov [rdx+24h],ecx
+	cmp [rdx+24h],eax
+	jge short 0000000183914DEDh
+	mov rcx,[rdx]
+	test rcx,rcx
+	je near ptr 0000000183914E74h
+	mov r8d,[rdx+24h]
+	movsxd rax,dword ptr [rcx+10h]
+	cmp r8,rax
+	jge near ptr 0000000183914E7Ah
+	movsxd rax,r8d
+	movzx ecx,word ptr [rcx+rax*2+14h]
+	mov al,1
+	inc dword ptr [rdx+24h]
+	mov [rdx+28h],cx
+	add rsp,28h
+	ret
+	mov qword ptr [rdx+20h],1
+	cmp dword ptr [rdx+20h],1
+	jne short 0000000183914E0Bh
+	mov eax,[rdx+1Ch]
+	cmp [rdx+24h],eax
+	jl short 0000000183914E38h
+	mov qword ptr [rdx+20h],2
+	cmp dword ptr [rdx+20h],2
+	jne short 0000000183914E31h
+	lea r8,[rdx+24h]
+	cmp [rdx+10h],r10
+	je short 0000000183914E27h
+	mov rax,[rdx+10h]
+	mov ecx,[rax+10h]
+	cmp [rdx+24h],ecx
+	jl short 0000000183914E4Ah
+	mov dword ptr [rdx+20h],3
+	mov [r8],r10d
+	xor al,al
+	add rsp,28h
+	ret
+	movzx eax,word ptr [rdx+18h]
+	inc dword ptr [rdx+24h]
+	mov [rdx+28h],ax
+	mov al,1
+	add rsp,28h
+	ret
+	mov rcx,rax
+	test rax,rax
+	je short 0000000183914E74h
+	mov r9d,[r8]
+	movsxd rax,dword ptr [rax+10h]
+	cmp r9,rax
+	jge short 0000000183914E7Ah
+	movsxd rax,r9d
+	movzx ecx,word ptr [rcx+rax*2+14h]
+	mov al,1
+	inc dword ptr [rdx+24h]
+	mov [rdx+28h],cx
+	add rsp,28h
+	ret
+	call 00000001804BA9C0h
+	int 3
+	xor ecx,ecx
+	call 0000000182A225C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move r10, 0
+	003 Move rdx, rcx
+	004 Compare [rcx+32], r10
+	005 JumpIfNotEqual {31}
+	006 Compare [rcx], r10
+	007 JumpIfLessOrEqual {30}
+	008 Move rcx, [rcx+8]
+	009 Move rax, [rdx+12]
+	010 Add rax, rax, rcx
+	011 Compare [rdx+36], rcx
+	012 JumpIfGreaterOrEqual {14}
+	013 Move [rdx+36], rcx
+	014 Compare [rdx+36], rax
+	015 JumpIfGreaterOrEqual {30}
+	016 Move rcx, [rdx]
+	017 Compare rcx, 0
+	018 JumpIfEqual {71}
+	019 Move r8, [rdx+36]
+	020 Move rax, [rcx+16]
+	021 Compare r8, rax
+	022 JumpIfGreaterOrEqual {73}
+	023 Move rax, r8
+	024 Move rcx, [rcx+20+rax*2]
+	025 Move rax, 1
+	026 Add [rdx+36], [rdx+36], 1
+	027 Move [rdx+40], rcx
+	028 ShiftStack 40
+	029 Return rax
+	030 Move [rdx+32], 1
+	031 Compare [rdx+32], 1
+	032 JumpIfNotEqual {37}
+	033 Move rax, [rdx+28]
+	034 Compare [rdx+36], rax
+	035 JumpIfLess {51}
+	036 Move [rdx+32], 2
+	037 Compare [rdx+32], 2
+	038 JumpIfNotEqual {48}
+	039 LoadAddress r8, [rdx+36]
+	040 Compare [rdx+16], r10
+	041 JumpIfEqual {46}
+	042 Move rax, [rdx+16]
+	043 Move rcx, [rax+16]
+	044 Compare [rdx+36], rcx
+	045 JumpIfLess {57}
+	046 Move [rdx+32], 3
+	047 Move [r8], r10
+	048 Move rax, 0
+	049 ShiftStack 40
+	050 Return rax
+	051 Move rax, [rdx+24]
+	052 Add [rdx+36], [rdx+36], 1
+	053 Move [rdx+40], rax
+	054 Move rax, 1
+	055 ShiftStack 40
+	056 Return rax
+	057 Move rcx, rax
+	058 Compare rax, 0
+	059 JumpIfEqual {71}
+	060 Move r9, [r8]
+	061 Move rax, [rax+16]
+	062 Compare r9, rax
+	063 JumpIfGreaterOrEqual {73}
+	064 Move rax, r9
+	065 Move rcx, [rcx+20+rax*2]
+	066 Move rax, 1
+	067 Add [rdx+36], [rdx+36], 1
+	068 Move [rdx+40], rcx
+	069 ShiftStack 40
+	070 Return rax
+	071 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	072 Interrupt 
+	073 Move rcx, 0
+	074 Call ThrowHelper.ThrowIndexOutOfRangeException, rcx
+

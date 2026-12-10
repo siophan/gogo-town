@@ -1,0 +1,74 @@
+Type: Jailbreak.JailbreakOperation+Bespoke_QuickCoop
+
+Method: System.Boolean CanTrigger()
+
+Disassembly:
+	mov al,1
+	ret
+
+ISIL:
+	001 Move rax, 1
+	002 Return rax
+
+Method: System.Void Trigger()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F29795h],0
+	jne short 0000000180B7B295h
+	lea rcx,[184D541B0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F29795h],1
+	call 000000018000BEB0h
+	test rax,rax
+	je short 0000000180B7B2D2h
+	cmp byte ptr [rax+10Ah],0
+	mov rcx,rax
+	jne short 0000000180B7B2BDh
+	xor edx,edx
+	mov byte ptr [rax+109h],1
+	add rsp,28h
+	jmp near ptr 0000000180916750h
+	xor r8d,r8d
+	mov byte ptr [rax+109h],0
+	mov dl,1
+	add rsp,28h
+	jmp near ptr 0000000180916980h
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F29795], 0
+	003 JumpIfNotEqual {8}
+	004 LoadAddress rcx, [0x184D541B0]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 Move [0x184F29795], 1
+	008 Call 0x18000BEB0, rcx, rdx, r8, r9
+	009 Compare rax, 0
+	010 JumpIfEqual {25}
+	011 Compare [rax+266], 0
+	012 Move rcx, rax
+	013 JumpIfNotEqual {19}
+	014 Move rdx, 0
+	015 Move [rax+265], 1
+	016 ShiftStack 40
+	017 Call PlayerManager.EnableQuickCoop, rcx, rdx
+	018 Return 
+	019 Move r8, 0
+	020 Move [rax+265], 0
+	021 Move rdx, 1
+	022 ShiftStack 40
+	023 Call PlayerManager.TryDisableQuickCoop, rcx, rdx
+	024 Return 
+	025 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

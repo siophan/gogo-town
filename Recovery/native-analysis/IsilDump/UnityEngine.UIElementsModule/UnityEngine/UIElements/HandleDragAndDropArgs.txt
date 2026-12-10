@@ -1,0 +1,61 @@
+Type: UnityEngine.UIElements.HandleDragAndDropArgs
+
+Method: System.Void .ctor(UnityEngine.Vector2 position, UnityEngine.UIElements.DragAndDropArgs dragAndDropArgs)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r9,rcx
+	movups xmm0,[r8]
+	mov [rcx+20h],rdx
+	movups xmm1,[r8+10h]
+	movups [rcx],xmm0
+	movups [rcx+10h],xmm1
+	je short 0000000183B4B9E1h
+	shr r9,0Ch
+	lea rcx,[184F85C40h]
+	and r9d,1FFFFFh
+	mov eax,r9d
+	shr rax,6
+	and r9d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax]
+	nop dword ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [rdx],rcx
+	jne short 0000000183B4B9D0h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r9, rcx
+	003 Move xmm0, [r8]
+	004 Move [rcx+32], rdx
+	005 Move xmm1, [r8+16]
+	006 Move [rcx], xmm0
+	007 Move [rcx+16], xmm1
+	008 JumpIfEqual {29}
+	009 ShiftRight r9, 12
+	010 LoadAddress rcx, [0x184F85C40]
+	011 And r9, r9, 0x1FFFFF
+	012 Move rax, r9
+	013 ShiftRight rax, 6
+	014 And r9, r9, 63
+	015 LoadAddress rdx, [rcx+rax*8]
+	016 Nop 
+	017 Nop 
+	018 Nop 
+	019 Move rax, [rdx]
+	020 Move rcx, rax
+	021 NotImplemented "bts rcx,r9"
+	022 Compare rax, [rdx]
+	023 JumpIfNotEqual {26}
+	024 Move [rdx], rcx
+	025 Goto {27}
+	026 Move rax, [rdx]
+	027 Nop 
+	028 JumpIfNotEqual {19}
+	029 Return 
+

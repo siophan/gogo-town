@@ -1,0 +1,98 @@
+Type: System.Security.Principal.WindowsImpersonationContext
+
+Method: System.Void .ctor(System.IntPtr token)
+
+Disassembly:
+	sub rsp,28h
+	mov rcx,rdx
+	xor edx,edx
+	call 0000000182871E10h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rcx, rdx
+	003 Move rdx, 0
+	004 Call WindowsImpersonationContext.DuplicateToken, rcx, rdx
+
+Method: System.Void Dispose()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [rcx+18h],0
+	je short 0000000182871DBFh
+	add rsp,28h
+	ret
+	xor edx,edx
+	call 0000000182871DD0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [rcx+24], 0
+	003 JumpIfEqual {6}
+	004 ShiftStack 40
+	005 Return 
+	006 Move rdx, 0
+	007 Call WindowsImpersonationContext.Undo, rcx, rdx
+
+Method: System.Void Undo()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F301BCh],0
+	jne short 0000000182871DF0h
+	lea rcx,[184D47160h]
+	call 00000001804BA540h
+	mov byte ptr [184F301BCh],1
+	xor ecx,ecx
+	call 0000000182871E30h
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F301BC], 0
+	003 JumpIfNotEqual {7}
+	004 LoadAddress rcx, [0x184D47160]
+	005 Call 0x1804BA540, rcx, rdx, r8, r9
+	006 Move [0x184F301BC], 1
+	007 Move rcx, 0
+	008 Call WindowsImpersonationContext.RevertToSelf, rcx
+
+Method: System.Boolean CloseToken(System.IntPtr token)
+
+Disassembly:
+	sub rsp,28h
+	call 00000001804C6460h
+
+ISIL:
+	001 ShiftStack -40
+	002 Call 0x1804C6460, rcx, rdx, r8, r9
+
+Method: System.IntPtr DuplicateToken(System.IntPtr token)
+
+Disassembly:
+	sub rsp,28h
+	call 00000001804C64C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Call 0x1804C64C0, rcx, rdx, r8, r9
+
+Method: System.Boolean SetCurrentToken(System.IntPtr token)
+
+Disassembly:
+	sub rsp,28h
+	call 00000001804C64A0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Call 0x1804C64A0, rcx, rdx, r8, r9
+
+Method: System.Boolean RevertToSelf()
+
+Disassembly:
+	sub rsp,28h
+	call 00000001804C6480h
+
+ISIL:
+	001 ShiftStack -40
+	002 Call 0x1804C6480, rcx, rdx, r8, r9
+

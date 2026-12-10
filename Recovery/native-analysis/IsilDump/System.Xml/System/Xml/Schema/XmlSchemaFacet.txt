@@ -1,0 +1,183 @@
+Type: System.Xml.Schema.XmlSchemaFacet
+
+Method: System.String get_Value()
+
+Disassembly:
+	mov rax,[rcx+50h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+80]
+	002 Return rax
+
+Method: System.Void set_Value(System.String value)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov [rcx+50h],rdx
+	je short 00000001805B82A1h
+	lea r8,[rcx+50h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001805B8290h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move [rcx+80], rdx
+	003 JumpIfEqual {24}
+	004 LoadAddress r8, [rcx+80]
+	005 ShiftRight r8, 12
+	006 LoadAddress rcx, [0x184F85C40]
+	007 And r8, r8, 0x1FFFFF
+	008 Move rax, r8
+	009 ShiftRight rax, 6
+	010 And r8, r8, 63
+	011 LoadAddress rdx, [rcx+rax*8]
+	012 Nop 
+	013 Nop 
+	014 Move rax, [rdx]
+	015 Move rcx, rax
+	016 NotImplemented "bts rcx,r8"
+	017 Compare rax, [rdx]
+	018 JumpIfNotEqual {21}
+	019 Move [rdx], rcx
+	020 Goto {22}
+	021 Move rax, [rdx]
+	022 Nop 
+	023 JumpIfNotEqual {14}
+	024 Return 
+
+Method: System.Boolean get_IsFixed()
+
+Disassembly:
+	movzx eax,byte ptr [rcx+58h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+88]
+	002 Return rax
+
+Method: System.Void set_IsFixed(System.Boolean value)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F32830h],0
+	movzx edi,dl
+	mov rbx,rcx
+	jne short 0000000182E3F892h
+	lea rcx,[184D49A08h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D499C0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F32830h],1
+	test rbx,rbx
+	je short 0000000182E3F8EAh
+	mov rdx,[184D49A08h]
+	mov r8,[rbx]
+	movzx eax,byte ptr [rdx+130h]
+	cmp [r8+130h],al
+	jb short 0000000182E3F8C2h
+	movzx ecx,al
+	mov rax,[r8+0C8h]
+	cmp [rax+rcx*8-8],rdx
+	je short 0000000182E3F8EEh
+	mov rdx,[184D499C0h]
+	movzx eax,byte ptr [rdx+130h]
+	cmp [r8+130h],al
+	jb short 0000000182E3F8EAh
+	movzx ecx,al
+	mov rax,[r8+0C8h]
+	cmp [rax+rcx*8-8],rdx
+	je short 0000000182E3F8EEh
+	mov [rbx+58h],dil
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F32830], 0
+	006 Move rdi, rdx
+	007 Move rbx, rcx
+	008 JumpIfNotEqual {16}
+	009 LoadAddress rcx, [0x184D49A08]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 LoadAddress rcx, [0x184D499C0]
+	013 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	014 Or stack:0x0, stack:0x0, 0
+	015 Move [0x184F32830], 1
+	016 Compare rbx, 0
+	017 JumpIfEqual {35}
+	018 Move rdx, typeof(System.Xml.Schema.XmlSchemaEnumerationFacet)
+	019 Move r8, [rbx]
+	020 Move rax, [rdx+304]
+	021 Compare [r8+304], rax
+	022 JumpIfLess {27}
+	023 Move rcx, rax
+	024 Move rax, [r8+200]
+	025 Compare [rax+0xFFFFFFF8+rcx*8], rdx
+	026 JumpIfEqual {36}
+	027 Move rdx, typeof(System.Xml.Schema.XmlSchemaPatternFacet)
+	028 Move rax, [rdx+304]
+	029 Compare [r8+304], rax
+	030 JumpIfLess {35}
+	031 Move rcx, rax
+	032 Move rax, [r8+200]
+	033 Compare [rax+0xFFFFFFF8+rcx*8], rdx
+	034 JumpIfEqual {36}
+	035 Move [rbx+88], rdi
+	036 Move rbx, stack:0x30
+	037 ShiftStack 32
+	038 Move rdi, stack:0x0
+	039 ShiftStack 8
+	040 Return 
+
+Method: System.Xml.Schema.FacetType get_FacetType()
+
+Disassembly:
+	mov eax,[rcx+5Ch]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+92]
+	002 Return rax
+
+Method: System.Void set_FacetType(System.Xml.Schema.FacetType value)
+
+Disassembly:
+	mov [rcx+5Ch],edx
+	ret
+
+ISIL:
+	001 Move [rcx+92], rdx
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

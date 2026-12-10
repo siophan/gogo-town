@@ -1,0 +1,38 @@
+Type: Unity.Networking.Transport.IPCNetworkInterface+SendUpdate
+
+Method: System.Void Execute()
+
+Disassembly:
+	sub rsp,68h
+	movups xmm0,[rcx+90h]
+	lea r8,[rcx+38h]
+	xor r9d,r9d
+	movups xmm1,[rcx+0A0h]
+	lea rdx,[rsp+20h]
+	movaps [rsp+20h],xmm0
+	movups xmm0,[rcx+0B0h]
+	movaps [rsp+30h],xmm1
+	movups xmm1,[rcx+0C0h]
+	movaps [rsp+40h],xmm0
+	movaps [rsp+50h],xmm1
+	call 00000001832C9CC0h
+	add rsp,68h
+	ret
+
+ISIL:
+	001 ShiftStack -104
+	002 Move xmm0, [rcx+144]
+	003 LoadAddress r8, [rcx+56]
+	004 Move r9, 0
+	005 Move xmm1, [rcx+160]
+	006 LoadAddress rdx, stack:0x20
+	007 Move stack:0x20, xmm0
+	008 Move xmm0, [rcx+176]
+	009 Move stack:0x30, xmm1
+	010 Move xmm1, [rcx+192]
+	011 Move stack:0x40, xmm0
+	012 Move stack:0x50, xmm1
+	013 Call IPCManager.Update, rcx, rdx, r8
+	014 ShiftStack 104
+	015 Return 
+

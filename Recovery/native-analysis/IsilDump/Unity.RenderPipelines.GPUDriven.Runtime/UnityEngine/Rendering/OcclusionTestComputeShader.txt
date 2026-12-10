@@ -1,0 +1,146 @@
+Type: UnityEngine.Rendering.OcclusionTestComputeShader
+
+Method: System.Void Init(UnityEngine.ComputeShader cs)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rsi
+	push rdi
+	sub rsp,40h
+	cmp byte ptr [184F35106h],0
+	mov rdi,rdx
+	mov rbx,rcx
+	jne short 0000000183490C06h
+	lea rcx,[184CEF438h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F35106h],1
+	cmp dword ptr [184F26B80h],0
+	lea rsi,[184F3F960h]
+	mov [rbx],rdi
+	je short 0000000183490C59h
+	mov r8,rbx
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rsi+rax*8]
+	prefetchw [rdx+462E0h]
+	nop dword ptr [rax]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 0000000183490C40h
+	mov r8,[184CEF438h]
+	lea rcx,[rsp+20h]
+	xorps xmm0,xmm0
+	xor eax,eax
+	xor r9d,r9d
+	mov [rsp+30h],rax
+	mov rdx,rdi
+	movups [rsp+20h],xmm0
+	call 0000000183823D60h
+	cmp dword ptr [184F26B80h],0
+	movups xmm0,[rsp+20h]
+	movsd xmm1,qword ptr [rsp+30h]
+	movups [rbx+8],xmm0
+	movsd qword ptr [rbx+18h],xmm1
+	je short 0000000183490CDAh
+	lea r8,[rbx+10h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rsi+rax*8]
+	prefetchw [rdx+462E0h]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 0000000183490CC1h
+	mov rbx,[rsp+50h]
+	mov rsi,[rsp+58h]
+	add rsp,40h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -64
+	006 Compare [0x184F35106], 0
+	007 Move rdi, rdx
+	008 Move rbx, rcx
+	009 JumpIfNotEqual {14}
+	010 LoadAddress rcx, [0x184CEF438]
+	011 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	012 Or stack:0x0, stack:0x0, 0
+	013 Move [0x184F35106], 1
+	014 Compare [0x184F26B80], 0
+	015 LoadAddress rsi, [0x184F3F960]
+	016 Move [rbx], rdi
+	017 JumpIfEqual {37}
+	018 Move r8, rbx
+	019 ShiftRight r8, 12
+	020 And r8, r8, 0x1FFFFF
+	021 Move rax, r8
+	022 ShiftRight rax, 6
+	023 And r8, r8, 63
+	024 LoadAddress rdx, [rsi+rax*8]
+	025 Nop 
+	026 Nop 
+	027 Move rax, [rdx+0x462E0]
+	028 Move rcx, rax
+	029 NotImplemented "bts rcx,r8"
+	030 Compare rax, [rdx+0x462E0]
+	031 JumpIfNotEqual {34}
+	032 Move [rdx+0x462E0], rcx
+	033 Goto {35}
+	034 Move rax, [rdx+0x462E0]
+	035 Nop 
+	036 JumpIfNotEqual {27}
+	037 Move r8, "OCCLUSION_DEBUG"
+	038 LoadAddress rcx, stack:0x20
+	039 Move xmm0, 0
+	040 Move rax, 0
+	041 Move r9, 0
+	042 Move stack:0x30, rax
+	043 Move rdx, rdi
+	044 Move stack:0x20, xmm0
+	045 Call LocalKeyword..ctor, rcx, rdx, r8
+	046 Compare [0x184F26B80], 0
+	047 Move xmm0, stack:0x20
+	048 Move xmm1, stack:0x30
+	049 Move [rbx+8], xmm0
+	050 Move [rbx+24], xmm1
+	051 JumpIfEqual {70}
+	052 LoadAddress r8, [rbx+16]
+	053 ShiftRight r8, 12
+	054 And r8, r8, 0x1FFFFF
+	055 Move rax, r8
+	056 ShiftRight rax, 6
+	057 And r8, r8, 63
+	058 LoadAddress rdx, [rsi+rax*8]
+	059 Nop 
+	060 Move rax, [rdx+0x462E0]
+	061 Move rcx, rax
+	062 NotImplemented "bts rcx,r8"
+	063 Compare rax, [rdx+0x462E0]
+	064 JumpIfNotEqual {67}
+	065 Move [rdx+0x462E0], rcx
+	066 Goto {68}
+	067 Move rax, [rdx+0x462E0]
+	068 Nop 
+	069 JumpIfNotEqual {60}
+	070 Move rbx, stack:0x50
+	071 Move rsi, stack:0x58
+	072 ShiftStack 64
+	073 Move rdi, stack:0x0
+	074 ShiftStack 8
+	075 Return 
+

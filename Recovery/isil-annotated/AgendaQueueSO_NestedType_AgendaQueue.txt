@@ -1,0 +1,181 @@
+Type: Core.Calendar.Agenda.AgendaQueueSO+AgendaQueue
+  FIELD +0x10 (16) AgendaQueue.m_id : Core.Utils.UID
+  FIELD +0x18 (24) AgendaQueue.m_description : string
+  FIELD +0x20 (32) AgendaQueue.DailySequence : AgendaQueueSO.AgendaQueueItem[]
+  VSLOT 4 @376 Core.Calendar.Agenda.AgendaQueueSO+AgendaQueue::get_DebugName()
+  VSLOT 5 @392 Core.Calendar.Agenda.AgendaQueueSO+AgendaQueue::get_ID()
+  VSLOT 6 @408 Core.Calendar.Agenda.AgendaQueueSO+AgendaQueue::set_ID(Core.Utils.UID)
+  VSLOT 7 @424 Core.Common.UIDValidation.IUIDSource::get_IDProperty()
+  VSLOT 8 @440 Core.Common.UIDValidation.IUIDSource::Validate(System.Collections.Generic.HashSet`1<Core.Utils.UID>,Core.Utils.UID)
+  VSLOT 9 @456 Core.Common.UIDValidation.IUIDSource::IsValid(System.Collections.Generic.List`1<Core.Common.UIDValidation.IUIDSource>)
+  VSLOT 10 @472 Core.Common.UIDValidation.IUIDSource::GetUniqueType()
+
+Method: Core.Utils.UID get_ID()
+
+Disassembly:
+	mov rax,[rcx+10h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+16]
+	002 Return rax
+
+Method: System.Void set_ID(Core.Utils.UID value)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov [rcx+10h],rdx
+	je short 00000001805A7D21h
+	lea r8,[rcx+10h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001805A7D10h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move [rcx+16], rdx
+	003 JumpIfEqual {24}
+	004 LoadAddress r8, [rcx+16]
+	005 ShiftRight r8, 12
+	006 LoadAddress rcx, [0x184F85C40]
+	007 And r8, r8, 0x1FFFFF
+	008 Move rax, r8
+	009 ShiftRight rax, 6
+	010 And r8, r8, 63
+	011 LoadAddress rdx, [rcx+rax*8]
+	012 Nop 
+	013 Nop 
+	014 Move rax, [rdx]
+	015 Move rcx, rax
+	016 NotImplemented "bts rcx,r8"
+	017 Compare rax, [rdx]
+	018 JumpIfNotEqual {21}
+	019 Move [rdx], rcx
+	020 Goto {22}
+	021 Move rax, [rdx]
+	022 Nop 
+	023 JumpIfNotEqual {14}
+	024 Return 
+
+Method: System.String get_DebugName()
+
+Disassembly:
+	mov rax,[rcx+18h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+24]
+	002 Return rax
+
+Method: System.Boolean Contains(Core.Calendar.Agenda.AgendaEventSO a_event)
+
+Disassembly:
+	mov [rsp+10h],rbx
+	mov [rsp+18h],rbp
+	push rsi
+	sub rsp,20h
+	mov rsi,[rcx+20h]
+	xor ebx,ebx
+	mov rbp,rdx
+	mov eax,ebx
+	test rsi,rsi
+	je short 0000000180CCF419h
+	mov [rsp+30h],rdi
+	lea rdi,[rsi+20h]
+	cmp eax,[rsi+18h]
+	jge short 0000000180CCF415h
+	cmp ebx,[rsi+18h]
+	jae short 0000000180CCF41Fh
+	mov rcx,[rdi]
+	test rcx,rcx
+	je short 0000000180CCF3F4h
+	mov r8,[rcx]
+	mov rdx,rbp
+	mov rax,[r8+188h]
+	mov r8,[r8+190h]
+	call rax
+	test al,al
+	jne short 0000000180CCF3FEh
+	inc ebx
+	add rdi,8
+	mov eax,ebx
+	jmp short 0000000180CCF3C8h
+	mov al,1
+	mov rdi,[rsp+30h]
+	mov rbx,[rsp+38h]
+	mov rbp,[rsp+40h]
+	add rsp,20h
+	pop rsi
+	ret
+	xor al,al
+	jmp short 0000000180CCF400h
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 Move stack:0x10, rbx
+	002 Move stack:0x18, rbp
+	003 ShiftStack -8
+	004 Move stack:0x0, rsi
+	005 ShiftStack -32
+	006 Move rsi, [rcx+32]
+	007 Move rbx, 0
+	008 Move rbp, rdx
+	009 Move rax, rbx
+	010 Compare rsi, 0
+	011 JumpIfEqual {42}
+	012 Move stack:0x30, rdi
+	013 LoadAddress rdi, [rsi+32]
+	014 Compare rax, [rsi+24]
+	015 JumpIfGreaterOrEqual {40}
+	016 Compare rbx, [rsi+24]
+	017 JumpIfGreaterOrEqual {44}
+	018 Move rcx, [rdi]
+	019 Compare rcx, 0
+	020 JumpIfEqual {28}
+	021 Move r8, [rcx]
+	022 Move rdx, rbp
+	023 Move rax, [r8+392]
+	024 Move r8, [r8+400]
+	025 Call rax
+	026 Compare rax, 0
+	027 JumpIfNotEqual {32}
+	028 Add rbx, rbx, 1
+	029 Add rdi, rdi, 8
+	030 Move rax, rbx
+	031 Goto {14}
+	032 Move rax, 1
+	033 Move rdi, stack:0x30
+	034 Move rbx, stack:0x38
+	035 Move rbp, stack:0x40
+	036 ShiftStack 32
+	037 Move rsi, stack:0x0
+	038 ShiftStack 8
+	039 Return rax
+	040 Move rax, 0
+	041 Goto {33}
+	042 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	043 Interrupt 
+	044 Call 0x1804BA9D0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

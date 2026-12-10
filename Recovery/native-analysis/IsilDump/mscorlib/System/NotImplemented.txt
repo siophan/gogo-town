@@ -1,0 +1,62 @@
+Type: System.NotImplemented
+
+Method: System.Exception get_ByDesign()
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	cmp byte ptr [184F30D81h],0
+	jne short 0000000182A220F7h
+	lea rcx,[184D54578h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F30D81h],1
+	mov rcx,[184D54578h]
+	call 000000018050C220h
+	cmp byte ptr [184F30C47h],0
+	mov rbx,rax
+	jne short 0000000182A22127h
+	lea rcx,[184D20C60h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F30C47h],1
+	mov rdx,[184D20C60h]
+	xor r8d,r8d
+	mov rcx,rbx
+	call 0000000182A16410h
+	mov rax,rbx
+	mov dword ptr [rbx+60h],80004001h
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Compare [0x184F30D81], 0
+	005 JumpIfNotEqual {10}
+	006 LoadAddress rcx, [0x184D54578]
+	007 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	008 Or stack:0x0, stack:0x0, 0
+	009 Move [0x184F30D81], 1
+	010 Move rcx, typeof(System.NotImplementedException)
+	011 Call 0x18050C220, rcx, rdx, r8, r9
+	012 Compare [0x184F30C47], 0
+	013 Move rbx, rax
+	014 JumpIfNotEqual {19}
+	015 LoadAddress rcx, [0x184D20C60]
+	016 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	017 Or stack:0x0, stack:0x0, 0
+	018 Move [0x184F30C47], 1
+	019 Move rdx, "The method or operation is not implemented."
+	020 Move r8, 0
+	021 Move rcx, rbx
+	022 Call SystemException..ctor, rcx, rdx
+	023 Move rax, rbx
+	024 Move [rbx+96], 0x80004001
+	025 ShiftStack 32
+	026 Move rbx, stack:0x0
+	027 ShiftStack 8
+	028 Return rax
+

@@ -1,0 +1,106 @@
+Type: UnityEngine.InputSystem.InputExtensions
+
+Method: System.Boolean IsInProgress(UnityEngine.InputSystem.InputActionPhase phase)
+
+Disassembly:
+	cmp ecx,2
+	jne short 0000000182AAD928h
+	mov al,1
+	ret
+	cmp ecx,3
+	sete al
+	ret
+
+ISIL:
+	001 Compare rcx, 2
+	002 JumpIfNotEqual {5}
+	003 Move rax, 1
+	004 Return rax
+	005 Compare rcx, 3
+	006 NotImplemented "sete al"
+	007 Return rax
+
+Method: System.Boolean IsEndedOrCanceled(UnityEngine.InputSystem.TouchPhase phase)
+
+Disassembly:
+	cmp ecx,4
+	jne short 000000018322DE68h
+	mov al,1
+	ret
+	cmp ecx,3
+	sete al
+	ret
+
+ISIL:
+	001 Compare rcx, 4
+	002 JumpIfNotEqual {5}
+	003 Move rax, 1
+	004 Return rax
+	005 Compare rcx, 3
+	006 NotImplemented "sete al"
+	007 Return rax
+
+Method: System.Boolean IsActive(UnityEngine.InputSystem.TouchPhase phase)
+
+Disassembly:
+	lea eax,[rcx-1]
+	cmp eax,1
+	jbe short 000000018322DE7Fh
+	cmp ecx,5
+	sete al
+	ret
+	mov al,1
+	ret
+
+ISIL:
+	001 LoadAddress rax, [rcx-1]
+	002 Compare rax, 1
+	003 JumpIfLessOrEqual {7}
+	004 Compare rcx, 5
+	005 NotImplemented "sete al"
+	006 Return rax
+	007 Move rax, 1
+	008 Return rax
+
+Method: System.Boolean IsModifierKey(UnityEngine.InputSystem.Key key)
+
+Disassembly:
+	lea eax,[rcx-33h]
+	cmp eax,7
+	setbe al
+	ret
+
+ISIL:
+	001 LoadAddress rax, [rcx-51]
+	002 Compare rax, 7
+	003 NotImplemented "setbe al"
+	004 Return rax
+
+Method: System.Boolean IsTextInputKey(UnityEngine.InputSystem.Key key)
+
+Disassembly:
+	cmp ecx,3
+	jbe short 000000018322DEB7h
+	lea eax,[rcx-33h]
+	cmp eax,1Ah
+	jbe short 000000018322DEB7h
+	lea eax,[rcx-5Eh]
+	cmp eax,1Dh
+	seta al
+	ret
+	xor al,al
+	ret
+
+ISIL:
+	001 Compare rcx, 3
+	002 JumpIfLessOrEqual {10}
+	003 LoadAddress rax, [rcx-51]
+	004 Compare rax, 26
+	005 JumpIfLessOrEqual {10}
+	006 LoadAddress rax, [rcx-94]
+	007 Compare rax, 29
+	008 NotImplemented "seta al"
+	009 Return rax
+	010 Move rax, 0
+	011 Return rax
+

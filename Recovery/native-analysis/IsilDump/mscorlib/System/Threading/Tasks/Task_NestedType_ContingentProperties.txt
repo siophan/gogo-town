@@ -1,0 +1,164 @@
+Type: System.Threading.Tasks.Task+ContingentProperties
+
+Method: System.Void SetCompleted()
+
+Disassembly:
+	sub rsp,28h
+	mov rcx,[rcx+18h]
+	lock or dword ptr [rsp],0
+	test rcx,rcx
+	je short 0000000182A9E8A0h
+	xor r8d,r8d
+	xor edx,edx
+	add rsp,28h
+	jmp near ptr 0000000182A7B960h
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rcx, [rcx+24]
+	003 Or stack:0x0, stack:0x0, 0
+	004 Compare rcx, 0
+	005 JumpIfEqual {11}
+	006 Move r8, 0
+	007 Move rdx, 0
+	008 ShiftStack 40
+	009 Call ManualResetEventSlim.Set, rcx, rdx
+	010 Return 
+	011 ShiftStack 40
+	012 Return 
+
+Method: System.Void UnregisterCancellationCallback()
+
+Disassembly:
+	mov [rsp+8],rcx
+	push rbx
+	sub rsp,50h
+	mov rbx,rcx
+	cmp byte ptr [184F310FAh],0
+	jne short 0000000182A9E8DEh
+	lea rcx,[184CE0350h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F310FAh],1
+	cmp qword ptr [rbx+30h],0
+	je near ptr 0000000182A9E981h
+	mov r8,[rbx+30h]
+	mov rdx,[184CE0350h]
+	test r8,r8
+	je near ptr 0000000182A9E98Fh
+	mov rcx,[r8]
+	mov rax,[rdx+40h]
+	cmp [rcx+40h],rax
+	jne near ptr 0000000182A9E987h
+	movups xmm0,[r8+10h]
+	movups [rsp+30h],xmm0
+	movsd xmm1,qword ptr [r8+20h]
+	movsd qword ptr [rsp+40h],xmm1
+	xor edx,edx
+	lea rcx,[rsp+30h]
+	call 0000000182A7D120h
+	nop
+	jmp short 0000000182A9E938h
+	mov rbx,[rsp+60h]
+	mov qword ptr [rbx+30h],0
+	cmp dword ptr [184F26B80h],0
+	je short 0000000182A9E981h
+	add rbx,30h
+	shr rbx,0Ch
+	and ebx,1FFFFFh
+	mov eax,ebx
+	shr rax,6
+	lea rcx,[184F85C40h]
+	lea rdx,[rcx+rax*8]
+	and ebx,3Fh
+	prefetchw [rdx]
+	xchg ax,ax
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,rbx
+	lock cmpxchg [rdx],rcx
+	jne short 0000000182A9E970h
+	add rsp,50h
+	pop rbx
+	ret
+	mov rcx,r8
+	call 00000001804BB150h
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rcx
+	002 ShiftStack -8
+	003 Move stack:0x0, rbx
+	004 ShiftStack -80
+	005 Move rbx, rcx
+	006 Compare [0x184F310FA], 0
+	007 JumpIfNotEqual {12}
+	008 LoadAddress rcx, [0x184CE0350]
+	009 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	010 Or stack:0x0, stack:0x0, 0
+	011 Move [0x184F310FA], 1
+	012 Compare [rbx+48], 0
+	013 JumpIfEqual {55}
+	014 Move r8, [rbx+48]
+	015 Move rdx, typeof(System.Threading.CancellationTokenRegistration)
+	016 Compare r8, 0
+	017 JumpIfEqual {61}
+	018 Move rcx, [r8]
+	019 Move rax, [rdx+64]
+	020 Compare [rcx+64], rax
+	021 JumpIfNotEqual {59}
+	022 Move xmm0, [r8+16]
+	023 Move stack:0x30, xmm0
+	024 Move xmm1, [r8+32]
+	025 Move stack:0x40, xmm1
+	026 Move rdx, 0
+	027 LoadAddress rcx, stack:0x30
+	028 Call CancellationTokenRegistration.Dispose, rcx, rdx
+	029 Nop 
+	030 Goto {32}
+	031 Move rbx, stack:0x60
+	032 Move [rbx+48], 0
+	033 Compare [0x184F26B80], 0
+	034 JumpIfEqual {55}
+	035 Add rbx, rbx, 48
+	036 ShiftRight rbx, 12
+	037 And rbx, rbx, 0x1FFFFF
+	038 Move rax, rbx
+	039 ShiftRight rax, 6
+	040 LoadAddress rcx, [0x184F85C40]
+	041 LoadAddress rdx, [rcx+rax*8]
+	042 And rbx, rbx, 63
+	043 Nop 
+	044 Nop 
+	045 Move rax, [rdx]
+	046 Move rcx, rax
+	047 NotImplemented "bts rcx,rbx"
+	048 Compare rax, [rdx]
+	049 JumpIfNotEqual {52}
+	050 Move [rdx], rcx
+	051 Goto {53}
+	052 Move rax, [rdx]
+	053 Nop 
+	054 JumpIfNotEqual {45}
+	055 ShiftStack 80
+	056 Move rbx, stack:0x0
+	057 ShiftStack 8
+	058 Return 
+	059 Move rcx, r8
+	060 Call 0x1804BB150, rcx, rdx, r8, r9
+	061 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	lock or dword ptr [rsp],0
+	mov dword ptr [rcx+3Ch],1
+	ret
+
+ISIL:
+	001 Or stack:0x0, stack:0x0, 0
+	002 Move [rcx+60], 1
+	003 Return 
+

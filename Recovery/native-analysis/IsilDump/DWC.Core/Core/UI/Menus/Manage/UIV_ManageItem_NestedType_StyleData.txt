@@ -1,0 +1,76 @@
+Type: Core.UI.Menus.Manage.UIV_ManageItem+StyleData
+
+Method: Core.Localization.LocalizedString GetSelectPrompt(Core.Localization.LocalizedString a_default)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rsi
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F278B8h],0
+	mov rsi,r8
+	mov rbx,rdx
+	mov rdi,rcx
+	jne short 000000018073BE19h
+	lea rcx,[184D60EA0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F278B8h],1
+	cmp byte ptr [rbx+40h],0
+	je short 000000018073BE43h
+	mov rax,[184D60EA0h]
+	mov rcx,[rax+20h]
+	test byte ptr [rcx+135h],1
+	jne short 000000018073BE38h
+	call 00000001804B7750h
+	movups xmm0,[rbx+48h]
+	movsd xmm1,qword ptr [rbx+58h]
+	jmp short 000000018073BE4Bh
+	movups xmm0,[rsi]
+	movsd xmm1,qword ptr [rsi+10h]
+	mov rbx,[rsp+30h]
+	mov rax,rdi
+	mov rsi,[rsp+38h]
+	movups [rdi],xmm0
+	movsd qword ptr [rdi+10h],xmm1
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -32
+	006 Compare [0x184F278B8], 0
+	007 Move rsi, r8
+	008 Move rbx, rdx
+	009 Move rdi, rcx
+	010 JumpIfNotEqual {15}
+	011 LoadAddress rcx, [0x184D60EA0]
+	012 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	013 Or stack:0x0, stack:0x0, 0
+	014 Move [0x184F278B8], 1
+	015 Compare [rbx+64], 0
+	016 JumpIfEqual {25}
+	017 Move rax, [0x184D60EA0]
+	018 Move rcx, [rax+32]
+	019 Compare [rcx+309], 1
+	020 JumpIfNotEqual {22}
+	021 Call 0x1804B7750, rcx, rdx, r8, r9
+	022 Move xmm0, [rbx+72]
+	023 Move xmm1, [rbx+88]
+	024 Goto {27}
+	025 Move xmm0, [rsi]
+	026 Move xmm1, [rsi+16]
+	027 Move rbx, stack:0x30
+	028 Move rax, rdi
+	029 Move rsi, stack:0x38
+	030 Move [rdi], xmm0
+	031 Move [rdi+16], xmm1
+	032 ShiftStack 32
+	033 Move rdi, stack:0x0
+	034 ShiftStack 8
+	035 Return rax
+

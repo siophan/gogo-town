@@ -1,0 +1,71 @@
+Type: System.Threading.CancellationCallbackInfo+WithSyncContext
+
+Method: System.Void .ctor(System.Action`1<System.Object> callback, System.Object stateForCallback, System.Threading.ExecutionContext targetExecutionContext, System.Threading.CancellationTokenSource cancellationTokenSource, System.Threading.SynchronizationContext targetSyncContext)
+
+Disassembly:
+	push rbx
+	sub rsp,30h
+	mov rax,[rsp+60h]
+	mov rbx,rcx
+	mov qword ptr [rsp+28h],0
+	mov [rsp+20h],rax
+	call 0000000181C09730h
+	cmp dword ptr [184F26B80h],0
+	mov rax,[rsp+68h]
+	mov [rbx+30h],rax
+	je short 0000000182A801D3h
+	lea r8,[rbx+30h]
+	shr r8,0Ch
+	lea r9,[184F85C40h]
+	and r8d,1FFFFFh
+	mov ecx,r8d
+	shr rcx,6
+	and r8d,3Fh
+	prefetchw [r9+rcx*8]
+	nop dword ptr [rax]
+	mov rax,[r9+rcx*8]
+	mov rdx,rax
+	bts rdx,r8
+	lock cmpxchg [r9+rcx*8],rdx
+	jne short 0000000182A801C0h
+	add rsp,30h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -48
+	004 Move rax, stack:0x60
+	005 Move rbx, rcx
+	006 Move stack:0x28, 0
+	007 Move stack:0x20, rax
+	008 Call 0x181C09730, rcx, rdx, r8, r9, stack:0x0
+	009 Compare [0x184F26B80], 0
+	010 Move rax, stack:0x68
+	011 Move [rbx+48], rax
+	012 JumpIfEqual {32}
+	013 LoadAddress r8, [rbx+48]
+	014 ShiftRight r8, 12
+	015 LoadAddress r9, [0x184F85C40]
+	016 And r8, r8, 0x1FFFFF
+	017 Move rcx, r8
+	018 ShiftRight rcx, 6
+	019 And r8, r8, 63
+	020 Nop 
+	021 Nop 
+	022 Move rax, [r9+rcx*8]
+	023 Move rdx, rax
+	024 NotImplemented "bts rdx,r8"
+	025 Compare rax, [r9+rcx*8]
+	026 JumpIfNotEqual {29}
+	027 Move [r9+rcx*8], rdx
+	028 Goto {30}
+	029 Move rax, [r9+rcx*8]
+	030 Nop 
+	031 JumpIfNotEqual {22}
+	032 ShiftStack 48
+	033 Move rbx, stack:0x0
+	034 ShiftStack 8
+	035 Return 
+

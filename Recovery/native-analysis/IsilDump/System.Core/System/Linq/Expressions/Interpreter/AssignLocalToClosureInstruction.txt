@@ -1,0 +1,148 @@
+Type: System.Linq.Expressions.Interpreter.AssignLocalToClosureInstruction
+
+Method: System.Void .ctor(System.Int32 index)
+
+Disassembly:
+	mov [rcx+10h],edx
+	ret
+
+ISIL:
+	001 Move [rcx+16], rdx
+	002 Return 
+
+Method: System.Int32 get_ConsumedStack()
+
+Disassembly:
+	mov eax,1
+	ret
+
+ISIL:
+	001 Move rax, 1
+	002 Return rax
+
+Method: System.Int32 get_ProducedStack()
+
+Disassembly:
+	mov eax,1
+	ret
+
+ISIL:
+	001 Move rax, 1
+	002 Return rax
+
+Method: System.String get_InstructionName()
+
+Disassembly:
+	sub rsp,28h
+	cmp byte ptr [184F31941h],0
+	jne short 0000000182BD2565h
+	lea rcx,[184CF60E8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F31941h],1
+	mov rax,[184CF60E8h]
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Compare [0x184F31941], 0
+	003 JumpIfNotEqual {8}
+	004 LoadAddress rcx, [0x184CF60E8]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 Move [0x184F31941], 1
+	008 Move rax, "AssignLocalClosure"
+	009 ShiftStack 40
+	010 Return rax
+
+Method: System.Int32 Run(System.Linq.Expressions.Interpreter.InterpretedFrame frame)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F31942h],0
+	mov rbx,rdx
+	mov rdi,rcx
+	jne short 0000000182BD25B1h
+	lea rcx,[184CF6240h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F31942h],1
+	test rbx,rbx
+	je short 0000000182BD260Eh
+	mov rdx,[rbx+40h]
+	test rdx,rdx
+	je short 0000000182BD260Eh
+	movsxd rax,dword ptr [rdi+10h]
+	cmp eax,[rdx+18h]
+	jae short 0000000182BD2614h
+	mov r9,[rbx+38h]
+	mov r8,[rdx+rax*8+20h]
+	test r9,r9
+	je short 0000000182BD260Eh
+	movsxd rax,dword ptr [rbx+48h]
+	dec rax
+	cmp eax,[r9+18h]
+	jae short 0000000182BD2614h
+	test r8,r8
+	je short 0000000182BD260Eh
+	mov r9,[r9+rax*8+20h]
+	mov ecx,1
+	mov rdx,[184CF6240h]
+	call 0000000180004FE0h
+	mov rbx,[rsp+30h]
+	mov eax,1
+	add rsp,20h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F31942], 0
+	006 Move rbx, rdx
+	007 Move rdi, rcx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184CF6240]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F31942], 1
+	013 Compare rbx, 0
+	014 JumpIfEqual {41}
+	015 Move rdx, [rbx+64]
+	016 Compare rdx, 0
+	017 JumpIfEqual {41}
+	018 Move rax, [rdi+16]
+	019 Compare rax, [rdx+24]
+	020 JumpIfGreaterOrEqual {43}
+	021 Move r9, [rbx+56]
+	022 Move r8, [rdx+32+rax*8]
+	023 Compare r9, 0
+	024 JumpIfEqual {41}
+	025 Move rax, [rbx+72]
+	026 Subtract rax, rax, 1
+	027 Compare rax, [r9+24]
+	028 JumpIfGreaterOrEqual {43}
+	029 Compare r8, 0
+	030 JumpIfEqual {41}
+	031 Move r9, [r9+32+rax*8]
+	032 Move rcx, 1
+	033 Move rdx, typeof(System.Runtime.CompilerServices.IStrongBox)
+	034 Call 0x180004FE0, rcx, rdx, r8, r9
+	035 Move rbx, stack:0x30
+	036 Move rax, 1
+	037 ShiftStack 32
+	038 Move rdi, stack:0x0
+	039 ShiftStack 8
+	040 Return rax
+	041 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	042 Interrupt 
+	043 Call 0x1804BA9D0, rcx, rdx, r8, r9
+

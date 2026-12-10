@@ -1,0 +1,63 @@
+Type: Mono.Security.X509.X520+Oid
+
+Method: System.Void .ctor(System.String oid)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r8,rcx
+	mov [rcx+10h],rdx
+	je short 00000001827C094Fh
+	lea r9,[rcx+10h]
+	shr r9,0Ch
+	lea rcx,[184F85C40h]
+	and r9d,1FFFFFh
+	mov eax,r9d
+	shr rax,6
+	and r9d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [rdx],rcx
+	jne short 00000001827C0930h
+	mov dword ptr [r8+20h],7FFFFFFFh
+	mov byte ptr [r8+24h],0FFh
+	ret
+	mov dword ptr [rcx+20h],7FFFFFFFh
+	mov byte ptr [rcx+24h],0FFh
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r8, rcx
+	003 Move [rcx+16], rdx
+	004 JumpIfEqual {28}
+	005 LoadAddress r9, [rcx+16]
+	006 ShiftRight r9, 12
+	007 LoadAddress rcx, [0x184F85C40]
+	008 And r9, r9, 0x1FFFFF
+	009 Move rax, r9
+	010 ShiftRight rax, 6
+	011 And r9, r9, 63
+	012 LoadAddress rdx, [rcx+rax*8]
+	013 Nop 
+	014 Nop 
+	015 Move rax, [rdx]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r9"
+	018 Compare rax, [rdx]
+	019 JumpIfNotEqual {22}
+	020 Move [rdx], rcx
+	021 Goto {23}
+	022 Move rax, [rdx]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Move [r8+32], 0x7FFFFFFF
+	026 Move [r8+36], 255
+	027 Return 
+	028 Move [rcx+32], 0x7FFFFFFF
+	029 Move [rcx+36], 255
+	030 Return 
+

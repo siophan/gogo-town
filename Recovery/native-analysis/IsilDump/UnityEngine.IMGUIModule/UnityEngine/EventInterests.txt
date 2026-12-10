@@ -1,0 +1,224 @@
+Type: UnityEngine.EventInterests
+
+Method: System.Boolean get_wantsMouseMove()
+
+Disassembly:
+	movzx eax,byte ptr [rcx]
+	ret
+
+ISIL:
+	001 Move rax, [rcx]
+	002 Return rax
+
+Method: System.Void set_wantsMouseMove(System.Boolean value)
+
+Disassembly:
+	mov [rcx],dl
+	ret
+
+ISIL:
+	001 Move [rcx], rdx
+	002 Return 
+
+Method: System.Boolean get_wantsMouseEnterLeaveWindow()
+
+Disassembly:
+	movzx eax,byte ptr [rcx+1]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+1]
+	002 Return rax
+
+Method: System.Void set_wantsMouseEnterLeaveWindow(System.Boolean value)
+
+Disassembly:
+	mov [rcx+1],dl
+	ret
+
+ISIL:
+	001 Move [rcx+1], rdx
+	002 Return 
+
+Method: System.Boolean get_wantsLessLayoutEvents()
+
+Disassembly:
+	movzx eax,byte ptr [rcx+2]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+2]
+	002 Return rax
+
+Method: System.Boolean WantsEvent(UnityEngine.EventType type)
+
+Disassembly:
+	cmp edx,2
+	jne short 000000018383BD69h
+	movzx eax,byte ptr [rcx]
+	ret
+	lea eax,[rdx-14h]
+	cmp eax,1
+	ja short 000000018383BD76h
+	movzx eax,byte ptr [rcx+1]
+	ret
+	mov al,1
+	ret
+
+ISIL:
+	001 Compare rdx, 2
+	002 JumpIfNotEqual {5}
+	003 Move rax, [rcx]
+	004 Return rax
+	005 LoadAddress rax, [rdx-20]
+	006 Compare rax, 1
+	007 JumpIfGreater {10}
+	008 Move rax, [rcx+1]
+	009 Return rax
+	010 Move rax, 1
+	011 Return rax
+
+Method: System.Boolean WantsLayoutPass(UnityEngine.EventType type)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F3C0B0h],0
+	mov rdi,rcx
+	movsxd rbx,edx
+	jne short 000000018383BDB1h
+	lea rcx,[184D59240h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3C0B0h],1
+	cmp byte ptr [rdi+2],0
+	je near ptr 000000018383BE50h
+	cmp ebx,7
+	ja short 000000018383BE27h
+	lea rdx,[180000000h]
+	mov ecx,[rdx+rbx*4+383BE74h]
+	add rcx,rdx
+	jmp rcx
+	movzx eax,byte ptr [rdi]
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	mov rcx,[184D59240h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 000000018383BDF6h
+	call 00000001804C1100h
+	mov rax,[184F3C490h]
+	test rax,rax
+	jne short 000000018383BE1Ah
+	lea rcx,[183DF2838h]
+	call 00000001804C9E80h
+	test rax,rax
+	je short 000000018383BE5Dh
+	mov [184F3C490h],rax
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	jmp rax
+	cmp ebx,0Eh
+	je short 000000018383BE50h
+	lea eax,[rbx-14h]
+	cmp eax,1
+	ja short 000000018383BE43h
+	movzx eax,byte ptr [rdi+1]
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	xor al,al
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	mov al,1
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	lea rcx,[183DF2838h]
+	call 00000001804C9B20h
+	mov rcx,rax
+	xor edx,edx
+	call 00000001804C78B0h
+	int 3
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F3C0B0], 0
+	006 Move rdi, rcx
+	007 Move rbx, rdx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184D59240]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F3C0B0], 1
+	013 Compare [rdi+2], 0
+	014 JumpIfEqual {61}
+	015 Compare rbx, 7
+	016 JumpIfGreater {44}
+	017 LoadAddress rdx, [0x180000000]
+	018 Move rcx, [rdx+0x383BE74+rbx*4]
+	019 Add rcx, rcx, rdx
+	020 CallNoReturn rcx
+	021 Move rax, [rdi]
+	022 Move rbx, stack:0x30
+	023 ShiftStack 32
+	024 Move rdi, stack:0x0
+	025 ShiftStack 8
+	026 Return rax
+	027 Move rcx, typeof(UnityEngine.GUIUtility)
+	028 Compare [rcx+228], 0
+	029 JumpIfNotEqual {31}
+	030 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	031 Move rax, [0x184F3C490]
+	032 Compare rax, 0
+	033 JumpIfNotEqual {39}
+	034 LoadAddress rcx, [0x183DF2838]
+	035 Call "InternalCalls_Resolve", rcx, rdx, r8, r9
+	036 Compare rax, 0
+	037 JumpIfEqual {67}
+	038 Move [0x184F3C490], rax
+	039 Move rbx, stack:0x30
+	040 ShiftStack 32
+	041 Move rdi, stack:0x0
+	042 ShiftStack 8
+	043 CallNoReturn rax
+	044 Compare rbx, 14
+	045 JumpIfEqual {61}
+	046 LoadAddress rax, [rbx-20]
+	047 Compare rax, 1
+	048 JumpIfGreater {55}
+	049 Move rax, [rdi+1]
+	050 Move rbx, stack:0x30
+	051 ShiftStack 32
+	052 Move rdi, stack:0x0
+	053 ShiftStack 8
+	054 Return rax
+	055 Move rax, 0
+	056 Move rbx, stack:0x30
+	057 ShiftStack 32
+	058 Move rdi, stack:0x0
+	059 ShiftStack 8
+	060 Return rax
+	061 Move rax, 1
+	062 Move rbx, stack:0x30
+	063 ShiftStack 32
+	064 Move rdi, stack:0x0
+	065 ShiftStack 8
+	066 Return rax
+	067 LoadAddress rcx, [0x183DF2838]
+	068 Call 0x1804C9B20, rcx, rdx, r8, r9
+	069 Move rcx, rax
+	070 Move rdx, 0
+	071 Call "il2cpp_vm_exception_raise", rcx, rdx, r8, r9
+	072 Interrupt 
+

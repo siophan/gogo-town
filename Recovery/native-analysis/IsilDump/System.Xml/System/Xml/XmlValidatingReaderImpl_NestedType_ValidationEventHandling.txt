@@ -1,0 +1,352 @@
+Type: System.Xml.XmlValidatingReaderImpl+ValidationEventHandling
+
+Method: System.Void .ctor(System.Xml.XmlValidatingReaderImpl reader)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov [rcx+10h],rdx
+	je short 00000001805A7D21h
+	lea r8,[rcx+10h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001805A7D10h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move [rcx+16], rdx
+	003 JumpIfEqual {24}
+	004 LoadAddress r8, [rcx+16]
+	005 ShiftRight r8, 12
+	006 LoadAddress rcx, [0x184F85C40]
+	007 And r8, r8, 0x1FFFFF
+	008 Move rax, r8
+	009 ShiftRight rax, 6
+	010 And r8, r8, 63
+	011 LoadAddress rdx, [rcx+rax*8]
+	012 Nop 
+	013 Nop 
+	014 Move rax, [rdx]
+	015 Move rcx, rax
+	016 NotImplemented "bts rcx,r8"
+	017 Compare rax, [rdx]
+	018 JumpIfNotEqual {21}
+	019 Move [rdx], rcx
+	020 Goto {22}
+	021 Move rax, [rdx]
+	022 Nop 
+	023 JumpIfNotEqual {14}
+	024 Return 
+
+Method: System.Object System.Xml.IValidationEventHandling.get_EventHandler()
+
+Disassembly:
+	mov rax,[rcx+18h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+24]
+	002 Return rax
+
+Method: System.Void System.Xml.IValidationEventHandling.SendEvent(System.Exception exception, System.Xml.Schema.XmlSeverityType severity)
+
+Disassembly:
+	mov [rsp+18h],rbx
+	mov [rsp+20h],rbp
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F32B37h],0
+	mov ebp,r8d
+	mov rbx,rdx
+	mov rdi,rcx
+	jne short 0000000182ECBABAh
+	lea rcx,[184D590C0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D55C90h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F32B37h],1
+	cmp qword ptr [rdi+18h],0
+	mov [rsp+30h],rsi
+	mov [rsp+38h],r14
+	jne short 0000000182ECBAE8h
+	mov rax,[rdi+10h]
+	test rax,rax
+	je near ptr 0000000182ECBB94h
+	cmp dword ptr [rax+28h],0
+	je short 0000000182ECBB59h
+	test ebp,ebp
+	je near ptr 0000000182ECBB7Ch
+	jmp short 0000000182ECBB59h
+	mov rcx,[184D590C0h]
+	mov rsi,[rdi+18h]
+	mov r14,[rdi+10h]
+	call 000000018050C220h
+	mov rdx,[184D55C90h]
+	mov rdi,rax
+	test rbx,rbx
+	je short 0000000182ECBB2Fh
+	mov r8,[rbx]
+	movzx eax,byte ptr [rdx+130h]
+	cmp [r8+130h],al
+	jb short 0000000182ECBB73h
+	movzx ecx,al
+	mov rax,[r8+0C8h]
+	cmp [rax+rcx*8-8],rdx
+	jne short 0000000182ECBB73h
+	xor r9d,r9d
+	mov r8d,ebp
+	mov rdx,rbx
+	mov rcx,rdi
+	call 0000000182E23230h
+	test rsi,rsi
+	je short 0000000182ECBB94h
+	mov rax,[rsi+18h]
+	mov r8,rdi
+	mov r9,[rsi+28h]
+	mov rdx,r14
+	mov rcx,[rsi+40h]
+	call rax
+	mov r14,[rsp+38h]
+	mov rsi,[rsp+30h]
+	mov rbx,[rsp+40h]
+	mov rbp,[rsp+48h]
+	add rsp,20h
+	pop rdi
+	ret
+	mov rcx,rbx
+	call 00000001804BB150h
+	int 3
+	lea rcx,[184D60480h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+	int 3
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x18, rbx
+	002 Move stack:0x20, rbp
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -32
+	006 Compare [0x184F32B37], 0
+	007 Move rbp, r8
+	008 Move rbx, rdx
+	009 Move rdi, rcx
+	010 JumpIfNotEqual {18}
+	011 LoadAddress rcx, [0x184D590C0]
+	012 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	013 Or stack:0x0, stack:0x0, 0
+	014 LoadAddress rcx, [0x184D55C90]
+	015 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	016 Or stack:0x0, stack:0x0, 0
+	017 Move [0x184F32B37], 1
+	018 Compare [rdi+24], 0
+	019 Move stack:0x30, rsi
+	020 Move stack:0x38, r14
+	021 JumpIfNotEqual {30}
+	022 Move rax, [rdi+16]
+	023 Compare rax, 0
+	024 JumpIfEqual {76}
+	025 Compare [rax+40], 0
+	026 JumpIfEqual {59}
+	027 Compare rbp, 0
+	028 JumpIfEqual {70}
+	029 Goto {59}
+	030 Move rcx, typeof(System.Xml.Schema.ValidationEventArgs)
+	031 Move rsi, [rdi+24]
+	032 Move r14, [rdi+16]
+	033 Call 0x18050C220, rcx, rdx, r8, r9
+	034 Move rdx, typeof(System.Xml.Schema.XmlSchemaException)
+	035 Move rdi, rax
+	036 Compare rbx, 0
+	037 JumpIfEqual {46}
+	038 Move r8, [rbx]
+	039 Move rax, [rdx+304]
+	040 Compare [r8+304], rax
+	041 JumpIfLess {67}
+	042 Move rcx, rax
+	043 Move rax, [r8+200]
+	044 Compare [rax+0xFFFFFFF8+rcx*8], rdx
+	045 JumpIfNotEqual {67}
+	046 Move r9, 0
+	047 Move r8, rbp
+	048 Move rdx, rbx
+	049 Move rcx, rdi
+	050 Call ValidationEventArgs..ctor, rcx, rdx, r8
+	051 Compare rsi, 0
+	052 JumpIfEqual {76}
+	053 Move rax, [rsi+24]
+	054 Move r8, rdi
+	055 Move r9, [rsi+40]
+	056 Move rdx, r14
+	057 Move rcx, [rsi+64]
+	058 Call rax
+	059 Move r14, stack:0x38
+	060 Move rsi, stack:0x30
+	061 Move rbx, stack:0x40
+	062 Move rbp, stack:0x48
+	063 ShiftStack 32
+	064 Move rdi, stack:0x0
+	065 ShiftStack 8
+	066 Return 
+	067 Move rcx, rbx
+	068 Call 0x1804BB150, rcx, rdx, r8, r9
+	069 Interrupt 
+	070 LoadAddress rcx, [0x184D60480]
+	071 Call 0x1804BA560, rcx, rdx, r8, r9
+	072 Move rdx, rax
+	073 Move rcx, rbx
+	074 Call 0x1804BA980, rcx, rdx, r8, r9
+	075 Interrupt 
+	076 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void AddHandler(System.Xml.Schema.ValidationEventHandler handler)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F32B38h],0
+	mov rdi,rdx
+	mov rbx,rcx
+	jne short 0000000182ECBBD1h
+	lea rcx,[184D5BCF8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F32B38h],1
+	mov rcx,[rbx+18h]
+	xor r8d,r8d
+	mov rdx,rdi
+	call 0000000182A5D270h
+	mov r8,[184D5BCF8h]
+	xor ecx,ecx
+	test rax,rax
+	jne short 0000000182ECBBF4h
+	mov [rbx+18h],rcx
+	jmp short 0000000182ECBC1Ah
+	cmp [rax],r8
+	mov rdx,rcx
+	cmove rdx,rax
+	test rdx,rdx
+	je short 0000000182ECBC6Ch
+	mov [rbx+18h],rdx
+	mov rdx,[184D5BCF8h]
+	cmp [rax],rdx
+	cmove rcx,rax
+	test rcx,rcx
+	je short 0000000182ECBC78h
+	cmp dword ptr [184F26B80h],0
+	je short 0000000182ECBC61h
+	lea r8,[rbx+18h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop dword ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000182ECBC50h
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+	mov rdx,r8
+	mov rcx,rax
+	call 00000001804BB150h
+	int 3
+	mov rcx,rax
+	call 00000001804BB150h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F32B38], 0
+	006 Move rdi, rdx
+	007 Move rbx, rcx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184D5BCF8]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F32B38], 1
+	013 Move rcx, [rbx+24]
+	014 Move r8, 0
+	015 Move rdx, rdi
+	016 Call Delegate.Combine, rcx, rdx, r8
+	017 Move r8, typeof(System.Xml.Schema.ValidationEventHandler)
+	018 Move rcx, 0
+	019 Compare rax, 0
+	020 JumpIfNotEqual {23}
+	021 Move [rbx+24], rcx
+	022 Goto {38}
+	023 Compare [rax], r8
+	024 Move rdx, rcx
+	025 JumpIfNotEqual {27}
+	026 Move rdx, rax
+	027 Nop 
+	028 Compare rdx, 0
+	029 JumpIfEqual {65}
+	030 Move [rbx+24], rdx
+	031 Move rdx, typeof(System.Xml.Schema.ValidationEventHandler)
+	032 Compare [rax], rdx
+	033 JumpIfNotEqual {35}
+	034 Move rcx, rax
+	035 Nop 
+	036 Compare rcx, 0
+	037 JumpIfEqual {69}
+	038 Compare [0x184F26B80], 0
+	039 JumpIfEqual {60}
+	040 LoadAddress r8, [rbx+24]
+	041 ShiftRight r8, 12
+	042 LoadAddress rcx, [0x184F85C40]
+	043 And r8, r8, 0x1FFFFF
+	044 Move rax, r8
+	045 ShiftRight rax, 6
+	046 And r8, r8, 63
+	047 LoadAddress rdx, [rcx+rax*8]
+	048 Nop 
+	049 Nop 
+	050 Move rax, [rdx]
+	051 Move rcx, rax
+	052 NotImplemented "bts rcx,r8"
+	053 Compare rax, [rdx]
+	054 JumpIfNotEqual {57}
+	055 Move [rdx], rcx
+	056 Goto {58}
+	057 Move rax, [rdx]
+	058 Nop 
+	059 JumpIfNotEqual {50}
+	060 Move rbx, stack:0x30
+	061 ShiftStack 32
+	062 Move rdi, stack:0x0
+	063 ShiftStack 8
+	064 Return 
+	065 Move rdx, r8
+	066 Move rcx, rax
+	067 Call 0x1804BB150, rcx, rdx, r8, r9
+	068 Interrupt 
+	069 Move rcx, rax
+	070 Call 0x1804BB150, rcx, rdx, r8, r9
+

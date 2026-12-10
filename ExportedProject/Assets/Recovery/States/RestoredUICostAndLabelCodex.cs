@@ -1,0 +1,12 @@
+using Core.Currency;using Core.Localization;using Core.Input.Wrapper;using Core.UI.Visuals;using Core.UI.Visuals.TabGroup;using UnityEngine;
+namespace GGT.Recovery.States{public static class RestoredUICostAndLabelCodex{
+ const string T="Core.UI.Visuals.UIV_CurrencyCostDisplay";
+ [Restores("Core.UI.Visuals.TabGroup.UIV_LabelTab","RefreshInternal")]public static void Label(UIV_LabelTab self){var d=self.Data as UIV_LabelTab.ILabelData;self.m_label.Set(d==null?LocalizedString.Empty:d.Label,ELocalPlayerId.None);}
+ [Restores(T,"Set")]public static void Set(UIV_CurrencyCostDisplay self,CurrencyValue value){self.m_value=value;self.RegisterBinds();self.Refresh();}
+ [Restores(T,"RegisterEventsInternal")]public static void Register(UIV_CurrencyCostDisplay self){self.RegisterBinds();}
+ [Restores(T,"DeregisterEventsInternal")]public static void Deregister(UIV_CurrencyCostDisplay self){self.DeregisterBinds();}
+ [Restores(T,"RegisterBinds")]public static void Bind(UIV_CurrencyCostDisplay self){if(self.m_currentBindValue==self.m_value.Currency)return;if(self.m_currentBindValue)self.DeregisterBinds();self.m_currentBindValue=self.m_value.Currency;if(self.m_currentBindValue)self.m_currentBindValue.AddOnChangedListener(self.EVENT_OnChanged);}
+ [Restores(T,"EVENT_OnChanged")]public static void Changed(UIV_CurrencyCostDisplay self,int value,int delta){self.Refresh();}
+ [Restores(T,"DeregisterBinds")]public static void Unbind(UIV_CurrencyCostDisplay self){if(!self.m_currentBindValue)return;self.m_currentBindValue.RemoveOnChangedListener(self.EVENT_OnChanged);self.m_currentBindValue=null;}
+ [Restores(T,"Refresh")]public static void Refresh(UIV_CurrencyCostDisplay self){if(!self.m_value.Currency){self.m_noCurrencyContainer.SetActive(true);self.m_paidContainer.SetActive(false);return;}self.m_noCurrencyContainer.SetActive(false);self.m_paidContainer.SetActive(true);self.m_icon.Load(self.m_value.Currency.m_icon);self.m_valueLabel.text=LocalizationUtils.FormatNumber(self.m_value.Value);if(self.m_value.Value!=0){self.m_tintableBG.color=self.m_value.Currency.CanAfford(self.m_value.Value)?self.m_value.Currency.m_colour:self.m_invalidColour.GetOrElse(Color.red);self.m_valueLabel.text=LocalizationUtils.FormatNumber(self.m_value.Value);}else{self.m_tintableBG.color=self.m_freeColour.GetOrElse(Color.green);self.m_valueLabel.text=new LocalizedString("UI/StockItems/Free").GetTranslation(ELocalPlayerId.None);}}
+}}

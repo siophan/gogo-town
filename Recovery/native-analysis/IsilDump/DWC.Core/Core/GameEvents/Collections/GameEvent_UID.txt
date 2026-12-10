@@ -1,0 +1,248 @@
+Type: Core.GameEvents.Collections.GameEvent_UID
+
+Method: System.Void .ctor(Core.Utils.UID a_id, System.Int32 a_actorId)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov r10,rcx
+	mov [rcx],rdx
+	je short 0000000180588066h
+	mov r9,rcx
+	lea rcx,[184F85C40h]
+	shr r9,0Ch
+	and r9d,1FFFFFh
+	mov eax,r9d
+	shr rax,6
+	and r9d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [rdx],rcx
+	jne short 0000000180588050h
+	mov [r10+8],r8d
+	ret
+	mov [rcx+8],r8d
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move r10, rcx
+	003 Move [rcx], rdx
+	004 JumpIfEqual {27}
+	005 Move r9, rcx
+	006 LoadAddress rcx, [0x184F85C40]
+	007 ShiftRight r9, 12
+	008 And r9, r9, 0x1FFFFF
+	009 Move rax, r9
+	010 ShiftRight rax, 6
+	011 And r9, r9, 63
+	012 LoadAddress rdx, [rcx+rax*8]
+	013 Nop 
+	014 Nop 
+	015 Move rax, [rdx]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r9"
+	018 Compare rax, [rdx]
+	019 JumpIfNotEqual {22}
+	020 Move [rdx], rcx
+	021 Goto {23}
+	022 Move rax, [rdx]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Move [r10+8], r8
+	026 Return 
+	027 Move [rcx+8], r8
+	028 Return 
+
+Method: Core.GameEvents.ILogicEvent GetLogicEvent()
+
+Disassembly:
+	sub rsp,38h
+	cmp byte ptr [184F298EBh],0
+	jne short 0000000180BA2FE5h
+	lea rcx,[184CF28E8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F298EBh],1
+	mov rcx,[184CF28E8h]
+	lea rdx,[rsp+20h]
+	xorps xmm0,xmm0
+	movdqa [rsp+20h],xmm0
+	call 000000018050BE70h
+	add rsp,38h
+	ret
+
+ISIL:
+	001 ShiftStack -56
+	002 Compare [0x184F298EB], 0
+	003 JumpIfNotEqual {8}
+	004 LoadAddress rcx, [0x184CF28E8]
+	005 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	006 Or stack:0x0, stack:0x0, 0
+	007 Move [0x184F298EB], 1
+	008 Move rcx, typeof(Core.GameEvents.Collections.GameEvent_UID+Logic)
+	009 LoadAddress rdx, stack:0x20
+	010 Move xmm0, 0
+	011 Move stack:0x20, xmm0
+	012 Call "il2cpp_vm_object_box", rcx, rdx, r8, r9
+	013 ShiftStack 56
+	014 Return rax
+
+Method: System.String GetLog(System.String a_eventName)
+
+Disassembly:
+	mov rax,rdx
+	ret
+
+ISIL:
+	001 Move rax, rdx
+	002 Return rax
+
+Method: System.Void Trigger(Core.GameEvents.GameEventTypes+GGT_GameEvents_UID a_id, Core.Utils.UID a_uid, System.Int32 a_actorId)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rbp
+	mov [rsp+18h],rsi
+	push rdi
+	sub rsp,50h
+	cmp byte ptr [184F298ECh],0
+	mov ebp,r8d
+	mov rbx,rdx
+	mov esi,ecx
+	jne short 0000000180BA306Fh
+	lea rcx,[184D22F98h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184CF28B0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D5F2C0h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F298ECh],1
+	call 00000001800146F0h
+	mov rcx,[184D22F98h]
+	xor edx,edx
+	mov [rsp+30h],rcx
+	mov rdi,rax
+	lea rcx,[rsp+30h]
+	mov qword ptr [rsp+38h],0FFFFFFFFFFFFFFFFh
+	mov [rsp+40h],esi
+	call 0000000182A3BD00h
+	cmp dword ptr [184F26B80h],0
+	mov r10,rax
+	mov qword ptr [rsp+28h],0
+	mov [rsp+20h],rbx
+	je short 0000000180BA30F1h
+	lea r8,[rsp+20h]
+	shr r8,0Ch
+	lea rax,[184F85C40h]
+	and r8d,1FFFFFh
+	mov ecx,r8d
+	shr rcx,6
+	and r8d,3Fh
+	lea rdx,[rax+rcx*8]
+	prefetchw [rdx]
+	nop
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 0000000180BA30E0h
+	mov [rsp+28h],ebp
+	test rdi,rdi
+	je short 0000000180BA3131h
+	movaps xmm0,[rsp+20h]
+	lea r8,[rsp+30h]
+	mov r9,[184CF28B0h]
+	mov rdx,r10
+	mov rcx,rdi
+	movdqa [rsp+30h],xmm0
+	call 000000018114C080h
+	mov rbx,[rsp+60h]
+	mov rbp,[rsp+68h]
+	mov rsi,[rsp+70h]
+	add rsp,50h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rbp
+	003 Move stack:0x18, rsi
+	004 ShiftStack -8
+	005 Move stack:0x0, rdi
+	006 ShiftStack -80
+	007 Compare [0x184F298EC], 0
+	008 Move rbp, r8
+	009 Move rbx, rdx
+	010 Move rsi, rcx
+	011 JumpIfNotEqual {22}
+	012 LoadAddress rcx, [0x184D22F98]
+	013 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	014 Or stack:0x0, stack:0x0, 0
+	015 LoadAddress rcx, [0x184CF28B0]
+	016 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	017 Or stack:0x0, stack:0x0, 0
+	018 LoadAddress rcx, [0x184D5F2C0]
+	019 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	020 Or stack:0x0, stack:0x0, 0
+	021 Move [0x184F298EC], 1
+	022 Call 0x1800146F0, rcx, rdx, r8, r9
+	023 Move rcx, typeof(Core.GameEvents.GameEventTypes+GGT_GameEvents_UID)
+	024 Move rdx, 0
+	025 Move stack:0x30, rcx
+	026 Move rdi, rax
+	027 LoadAddress rcx, stack:0x30
+	028 Move stack:0x38, 18446744073709551615
+	029 Move stack:0x40, rsi
+	030 Call Enum.ToString, rcx, rdx
+	031 Compare [0x184F26B80], 0
+	032 Move r10, rax
+	033 Move stack:0x28, 0
+	034 Move stack:0x20, rbx
+	035 JumpIfEqual {56}
+	036 LoadAddress r8, stack:0x20
+	037 ShiftRight r8, 12
+	038 LoadAddress rax, [0x184F85C40]
+	039 And r8, r8, 0x1FFFFF
+	040 Move rcx, r8
+	041 ShiftRight rcx, 6
+	042 And r8, r8, 63
+	043 LoadAddress rdx, [rax+rcx*8]
+	044 Nop 
+	045 Nop 
+	046 Move rax, [rdx]
+	047 Move rcx, rax
+	048 NotImplemented "bts rcx,r8"
+	049 Compare rax, [rdx]
+	050 JumpIfNotEqual {53}
+	051 Move [rdx], rcx
+	052 Goto {54}
+	053 Move rax, [rdx]
+	054 Nop 
+	055 JumpIfNotEqual {46}
+	056 Move stack:0x28, rbp
+	057 Compare rdi, 0
+	058 JumpIfEqual {73}
+	059 Move xmm0, stack:0x20
+	060 LoadAddress r8, stack:0x30
+	061 Move r9, [0x184CF28B0]
+	062 Move rdx, r10
+	063 Move rcx, rdi
+	064 Move stack:0x30, xmm0
+	065 Call GameEventManager.Trigger, rcx, rdx, r8
+	066 Move rbx, stack:0x60
+	067 Move rbp, stack:0x68
+	068 Move rsi, stack:0x70
+	069 ShiftStack 80
+	070 Move rdi, stack:0x0
+	071 ShiftStack 8
+	072 Return 
+	073 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

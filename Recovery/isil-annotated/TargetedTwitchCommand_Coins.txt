@@ -1,0 +1,80 @@
+Type: Core.Twitch.Commands.TargetedTwitchCommand_Coins
+  FIELD +0x10 (16) TargetedTwitchCommand_Coins.Amount : int
+  VSLOT 4 @376 Core.Twitch.Commands.TargetedTwitchCommand_Coins::CanTrigger(System.Int32,Core.Twitch.Commands.TwitchCommand+EFailReason)
+  VSLOT 5 @392 Core.Twitch.Commands.TargetedTwitchCommand_Coins::Trigger(System.Int32)
+
+Method: System.Boolean CanTrigger(System.Int32 a_target, out Core.Twitch.Commands.TwitchCommand+EFailReason a_reason)
+
+Disassembly:
+	mov dword ptr [r8],0
+	mov al,1
+	ret
+
+ISIL:
+	001 Move [r8], 0
+	002 Move rax, 1
+	003 Return rax
+
+Method: System.Void Trigger(System.Int32 a_target)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F27D9Ch],0
+	mov edi,edx
+	mov rbx,rcx
+	jne short 00000001807FEDE0h
+	lea rcx,[184D2E9F8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F27D9Ch],1
+	mov rcx,[184D2E9F8h]
+	mov ebx,[rbx+10h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 00000001807FEDF8h
+	call 00000001804C1100h
+	xor r8d,r8d
+	mov edx,edi
+	mov ecx,ebx
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	jmp near ptr 0000000180A29BE0h    ; TAILCALL Core.ImportExport.MiniExportModule+Component::TriggerCoins(System.Int32,System.Int32)
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F27D9C], 0
+	006 Move rdi, rdx
+	007 Move rbx, rcx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184D2E9F8]    ; [184D2E9F8]=TypeInfo:MiniExportModule.Component
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F27D9C], 1
+	013 Move rcx, typeof(Core.ImportExport.MiniExportModule+Component)
+	014 Move rbx, [rbx+16]
+	015 Compare [rcx+228], 0
+	016 JumpIfNotEqual {18}
+	017 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	018 Move r8, 0
+	019 Move rdx, rdi
+	020 Move rcx, rbx
+	021 Move rbx, stack:0x30
+	022 ShiftStack 32
+	023 Move rdi, stack:0x0
+	024 ShiftStack 8
+	025 Call Component.TriggerCoins, rcx, rdx, r8
+	026 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

@@ -1,0 +1,70 @@
+Type: Core.Grids.GridRayHitInfo
+
+Method: UnityEngine.Vector3 GetWorldSpaceHitPos()
+
+Disassembly:
+	mov eax,[rdx+8]
+	mov [rcx],eax
+	mov eax,[rdx+0Ch]
+	mov [rcx+8],eax
+	mov rax,rcx
+	mov dword ptr [rcx+4],0
+	ret
+
+ISIL:
+	001 Move rax, [rdx+8]
+	002 Move [rcx], rax
+	003 Move rax, [rdx+12]
+	004 Move [rcx+8], rax
+	005 Move rax, rcx
+	006 Move [rcx+4], 0
+	007 Return rax
+
+Method: UnityEngine.Vector3 GetWorldSpaceNormal()
+
+Disassembly:
+	mov eax,[rdx+10h]
+	mov [rcx],eax
+	mov eax,[rdx+14h]
+	mov [rcx+8],eax
+	mov rax,rcx
+	mov dword ptr [rcx+4],0
+	ret
+
+ISIL:
+	001 Move rax, [rdx+16]
+	002 Move [rcx], rax
+	003 Move rax, [rdx+20]
+	004 Move [rcx+8], rax
+	005 Move rax, rcx
+	006 Move [rcx+4], 0
+	007 Return rax
+
+Method: UnityEngine.Vector2 GetCellWorldPos2D()
+
+Disassembly:
+	mov rax,[rcx]
+	movd xmm0,eax
+	shr rax,20h
+	cvtdq2ps xmm0,xmm0
+	movd xmm1,eax
+	cvtdq2ps xmm1,xmm1
+	unpcklps xmm0,xmm1
+	movq rax,xmm0
+	ret
+
+ISIL:
+	001 Move rax, [rcx]
+	002 Move xmm0, rax
+	003 ShiftRight rax, 32
+	004 Move xmm0, xmm0
+	005 Move xmm1, rax
+	006 Move xmm1, xmm1
+	007 Move XMM_TEMP.S[0], xmm0.S[0]
+	008 Move XMM_TEMP.S[1], xmm1.S[0]
+	009 Move XMM_TEMP.S[2], xmm0.S[1]
+	010 Move XMM_TEMP.S[3], xmm1.S[1]
+	011 Move xmm0, XMM_TEMP
+	012 Move rax, xmm0
+	013 Return rax
+

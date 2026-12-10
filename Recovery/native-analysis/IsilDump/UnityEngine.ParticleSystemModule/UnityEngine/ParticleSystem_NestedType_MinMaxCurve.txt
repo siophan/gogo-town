@@ -1,0 +1,156 @@
+Type: UnityEngine.ParticleSystem+MinMaxCurve
+
+Method: System.Void .ctor(System.Single constant)
+
+Disassembly:
+	mov eax,[184F26B80h]
+	lea r10,[184F3F960h]
+	xor r11d,r11d
+	mov rdx,rcx
+	mov [rcx],r11
+	mov [rcx+8],r11
+	test eax,eax
+	je short 0000000183888182h
+	lea r9,[rcx+8]
+	shr r9,0Ch
+	and r9d,1FFFFFh
+	mov r8d,r9d
+	shr r8,6
+	and r9d,3Fh
+	prefetchw [r10+r8*8+462E0h]
+	mov rax,[r10+r8*8+462E0h]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [r10+r8*8+462E0h],rcx
+	jne short 0000000183888161h
+	mov eax,[184F26B80h]
+	mov [rdx+10h],r11
+	test eax,eax
+	je short 00000001838881CBh
+	lea r9,[rdx+10h]
+	shr r9,0Ch
+	and r9d,1FFFFFh
+	mov r8d,r9d
+	shr r8,6
+	and r9d,3Fh
+	prefetchw [r10+r8*8+462E0h]
+	nop dword ptr [rax]
+	mov rax,[r10+r8*8+462E0h]
+	mov rcx,rax
+	bts rcx,r9
+	lock cmpxchg [r10+r8*8+462E0h],rcx
+	jne short 00000001838881B0h
+	movss dword ptr [rdx+1Ch],xmm1
+	mov [rdx+18h],r11d
+	ret
+
+ISIL:
+	001 Move rax, [0x184F26B80]
+	002 LoadAddress r10, [0x184F3F960]
+	003 Move r11, 0
+	004 Move rdx, rcx
+	005 Move [rcx], r11
+	006 Move [rcx+8], r11
+	007 Compare rax, 0
+	008 JumpIfEqual {27}
+	009 LoadAddress r9, [rcx+8]
+	010 ShiftRight r9, 12
+	011 And r9, r9, 0x1FFFFF
+	012 Move r8, r9
+	013 ShiftRight r8, 6
+	014 And r9, r9, 63
+	015 Nop 
+	016 Move rax, [r10+0x462E0+r8*8]
+	017 Move rcx, rax
+	018 NotImplemented "bts rcx,r9"
+	019 Compare rax, [r10+0x462E0+r8*8]
+	020 JumpIfNotEqual {23}
+	021 Move [r10+0x462E0+r8*8], rcx
+	022 Goto {24}
+	023 Move rax, [r10+0x462E0+r8*8]
+	024 Nop 
+	025 JumpIfNotEqual {16}
+	026 Move rax, [0x184F26B80]
+	027 Move [rdx+16], r11
+	028 Compare rax, 0
+	029 JumpIfEqual {48}
+	030 LoadAddress r9, [rdx+16]
+	031 ShiftRight r9, 12
+	032 And r9, r9, 0x1FFFFF
+	033 Move r8, r9
+	034 ShiftRight r8, 6
+	035 And r9, r9, 63
+	036 Nop 
+	037 Nop 
+	038 Move rax, [r10+0x462E0+r8*8]
+	039 Move rcx, rax
+	040 NotImplemented "bts rcx,r9"
+	041 Compare rax, [r10+0x462E0+r8*8]
+	042 JumpIfNotEqual {45}
+	043 Move [r10+0x462E0+r8*8], rcx
+	044 Goto {46}
+	045 Move rax, [r10+0x462E0+r8*8]
+	046 Nop 
+	047 JumpIfNotEqual {38}
+	048 Move [rdx+28], xmm1
+	049 Move [rdx+24], r11
+	050 Return 
+
+Method: System.Single get_constant()
+
+Disassembly:
+	xchg ax,ax
+	movss xmm0,dword ptr [rcx+1Ch]
+	ret
+
+ISIL:
+	001 Nop 
+	002 Move xmm0, [rcx+28]
+	003 Return xmm0
+
+Method: UnityEngine.ParticleSystem+MinMaxCurve op_Implicit(System.Single constant)
+
+Disassembly:
+	push rbx
+	sub rsp,40h
+	xorps xmm0,xmm0
+	mov rbx,rcx
+	movups [rcx],xmm0
+	xor r8d,r8d
+	movups [rcx+10h],xmm0
+	lea rcx,[rsp+20h]
+	movups [rsp+20h],xmm0
+	movups [rsp+30h],xmm0
+	call 0000000183888120h
+	movups xmm0,[rsp+20h]
+	movups xmm1,[rsp+30h]
+	movups [rbx],xmm0
+	movups [rbx+10h],xmm1
+	mov rax,rbx
+	add rsp,40h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -64
+	004 Move xmm0, 0
+	005 Move rbx, rcx
+	006 Move [rcx], xmm0
+	007 Move r8, 0
+	008 Move [rcx+16], xmm0
+	009 LoadAddress rcx, stack:0x20
+	010 Move stack:0x20, xmm0
+	011 Move stack:0x30, xmm0
+	012 Call MinMaxCurve..ctor, rcx, rdx
+	013 Move xmm0, stack:0x20
+	014 Move xmm1, stack:0x30
+	015 Move [rbx], xmm0
+	016 Move [rbx+16], xmm1
+	017 Move rax, rbx
+	018 ShiftStack 64
+	019 Move rbx, stack:0x0
+	020 ShiftStack 8
+	021 Return rax
+

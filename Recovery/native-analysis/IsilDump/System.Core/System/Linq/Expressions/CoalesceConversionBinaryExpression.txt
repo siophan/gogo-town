@@ -1,0 +1,117 @@
+Type: System.Linq.Expressions.CoalesceConversionBinaryExpression
+
+Method: System.Void .ctor(System.Linq.Expressions.Expression left, System.Linq.Expressions.Expression right, System.Linq.Expressions.LambdaExpression conversion)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	mov rbx,r9
+	mov rdi,rcx
+	xor r9d,r9d
+	call 0000000182B60B40h
+	cmp dword ptr [184F26B80h],0
+	mov [rdi+20h],rbx
+	je short 0000000182B63503h
+	lea r8,[rdi+20h]
+	shr r8,0Ch
+	lea r9,[184F85C40h]
+	and r8d,1FFFFFh
+	mov ecx,r8d
+	shr rcx,6
+	and r8d,3Fh
+	prefetchw [r9+rcx*8]
+	nop dword ptr [rax+rax]
+	mov rax,[r9+rcx*8]
+	mov rdx,rax
+	bts rdx,r8
+	lock cmpxchg [r9+rcx*8],rdx
+	jne short 0000000182B634F0h
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Move rbx, r9
+	006 Move rdi, rcx
+	007 Move r9, 0
+	008 Call BinaryExpression..ctor, rcx, rdx, r8
+	009 Compare [0x184F26B80], 0
+	010 Move [rdi+32], rbx
+	011 JumpIfEqual {31}
+	012 LoadAddress r8, [rdi+32]
+	013 ShiftRight r8, 12
+	014 LoadAddress r9, [0x184F85C40]
+	015 And r8, r8, 0x1FFFFF
+	016 Move rcx, r8
+	017 ShiftRight rcx, 6
+	018 And r8, r8, 63
+	019 Nop 
+	020 Nop 
+	021 Move rax, [r9+rcx*8]
+	022 Move rdx, rax
+	023 NotImplemented "bts rdx,r8"
+	024 Compare rax, [r9+rcx*8]
+	025 JumpIfNotEqual {28}
+	026 Move [r9+rcx*8], rdx
+	027 Goto {29}
+	028 Move rax, [r9+rcx*8]
+	029 Nop 
+	030 JumpIfNotEqual {21}
+	031 Move rbx, stack:0x30
+	032 ShiftStack 32
+	033 Move rdi, stack:0x0
+	034 ShiftStack 8
+	035 Return 
+
+Method: System.Linq.Expressions.LambdaExpression GetConversion()
+
+Disassembly:
+	mov rax,[rcx+20h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+32]
+	002 Return rax
+
+Method: System.Linq.Expressions.ExpressionType get_NodeType()
+
+Disassembly:
+	mov eax,7
+	ret
+
+ISIL:
+	001 Move rax, 7
+	002 Return rax
+
+Method: System.Type get_Type()
+
+Disassembly:
+	sub rsp,28h
+	mov rcx,[rcx+10h]
+	test rcx,rcx
+	je short 0000000182B63535h
+	mov rdx,[rcx]
+	mov rax,[rdx+188h]
+	mov rdx,[rdx+190h]
+	add rsp,28h
+	jmp rax
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -40
+	002 Move rcx, [rcx+16]
+	003 Compare rcx, 0
+	004 JumpIfEqual {10}
+	005 Move rdx, [rcx]
+	006 Move rax, [rdx+392]
+	007 Move rdx, [rdx+400]
+	008 ShiftStack 40
+	009 CallNoReturn rax
+	010 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

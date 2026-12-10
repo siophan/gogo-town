@@ -1,0 +1,63 @@
+Type: System.Linq.Expressions.NewExpression
+
+Method: System.Reflection.ConstructorInfo get_Constructor()
+
+Disassembly:
+	mov rax,[rcx+18h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+24]
+	002 Return rax
+
+Method: System.Linq.Expressions.Expression GetArgument(System.Int32 index)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F31763h],0
+	mov edi,edx
+	mov rbx,rcx
+	jne short 0000000182B924D0h
+	lea rcx,[184CEEA30h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F31763h],1
+	mov r8,[rbx+10h]
+	test r8,r8
+	je short 0000000182B924F2h
+	mov rdx,[184CEEA30h]
+	mov r9d,edi
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	jmp near ptr 00000001800052F0h
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F31763], 0
+	006 Move rdi, rdx
+	007 Move rbx, rcx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184CEEA30]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F31763], 1
+	013 Move r8, [rbx+16]
+	014 Compare r8, 0
+	015 JumpIfEqual {24}
+	016 Move rdx, typeof(System.Collections.Generic.IReadOnlyList`1<Expression>)
+	017 Move r9, rdi
+	018 Move rbx, stack:0x30
+	019 ShiftStack 32
+	020 Move rdi, stack:0x0
+	021 ShiftStack 8
+	022 Call 0x1800052F0, rcx, rdx, r8, r9
+	023 Return rax
+	024 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

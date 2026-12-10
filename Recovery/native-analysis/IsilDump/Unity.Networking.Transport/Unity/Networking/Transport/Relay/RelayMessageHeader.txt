@@ -1,0 +1,115 @@
+Type: Unity.Networking.Transport.Relay.RelayMessageHeader
+
+Method: System.Boolean IsValid()
+
+Disassembly:
+	mov eax,72DAh
+	cmp [rcx],ax
+	je short 00000001832F95DDh
+	xor al,al
+	ret
+	cmp byte ptr [rcx+2],0
+	sete al
+	ret
+
+ISIL:
+	001 Move rax, 0x72DA
+	002 Compare [rcx], rax
+	003 JumpIfEqual {6}
+	004 Move rax, 0
+	005 Return rax
+	006 Compare [rcx+2], 0
+	007 NotImplemented "sete al"
+	008 Return rax
+
+Method: Unity.Networking.Transport.Relay.RelayMessageHeader Create(Unity.Networking.Transport.Relay.RelayMessageType type)
+
+Disassembly:
+	mov eax,72DAh
+	mov byte ptr [rsp+0Ah],0
+	mov [rsp+8],ax
+	mov [rsp+0Bh],cl
+	mov eax,[rsp+8]
+	ret
+
+ISIL:
+	001 Move rax, 0x72DA
+	002 Move stack:0xA, 0
+	003 Move stack:0x8, rax
+	004 Move stack:0xB, rcx
+	005 Move rax, stack:0x8
+	006 Return rax
+
+Method: System.Void Write(ref Unity.Networking.Transport.PacketProcessor packetProcessor, Unity.Networking.Transport.Relay.RelayMessageType type)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F34796h],0
+	movzx edi,dl
+	mov rbx,rcx
+	jne short 00000001832F9663h
+	lea rcx,[184D1D730h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D1D820h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D19300h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F34796h],1
+	mov r8,[184D19300h]
+	mov edx,72DAh
+	mov rcx,rbx
+	call 00000001800C8250h
+	mov r8,[184D1D730h]
+	xor edx,edx
+	mov rcx,rbx
+	call 00000001800C7BB0h
+	mov r8,[184D1D820h]
+	movzx edx,dil
+	mov rcx,rbx
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	jmp near ptr 00000001812B1A80h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F34796], 0
+	006 Move rdi, rdx
+	007 Move rbx, rcx
+	008 JumpIfNotEqual {19}
+	009 LoadAddress rcx, [0x184D1D730]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 LoadAddress rcx, [0x184D1D820]
+	013 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	014 Or stack:0x0, stack:0x0, 0
+	015 LoadAddress rcx, [0x184D19300]
+	016 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	017 Or stack:0x0, stack:0x0, 0
+	018 Move [0x184F34796], 1
+	019 Move r8, [0x184D19300]
+	020 Move rdx, 0x72DA
+	021 Move rcx, rbx
+	022 Call 0x1800C8250, rcx, rdx, r8, r9
+	023 Move r8, [0x184D1D730]
+	024 Move rdx, 0
+	025 Move rcx, rbx
+	026 Call 0x1800C7BB0, rcx, rdx, r8, r9
+	027 Move r8, [0x184D1D820]
+	028 Move rdx, rdi
+	029 Move rcx, rbx
+	030 Move rbx, stack:0x30
+	031 ShiftStack 32
+	032 Move rdi, stack:0x0
+	033 ShiftStack 8
+	034 Call 0x1812B1A80, rcx, rdx
+	035 Return 
+

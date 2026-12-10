@@ -1,0 +1,153 @@
+Type: Core.Level.LevelRefAttribute
+  FIELD +0x10 (16) PropertyAttribute.<applyToCollection>k__BackingField : bool
+  FIELD +0x18 (24) LevelRefAttribute.<ModuleRequirement>k__BackingField : System.Type
+  FIELD +0x20 (32) LevelRefAttribute.<ActorTypeRequirement>k__BackingField : System.Type
+  FIELD +0x28 (40) LevelRefAttribute.<UseActiveLevel>k__BackingField : bool
+  VSLOT 4 @376 System.Attribute::get_TypeId()
+  VSLOT 5 @392 System.Attribute::Match(System.Object)
+  VSLOT 6 @408 System.Attribute::IsDefaultAttribute()
+
+Method: System.Type get_ModuleRequirement()
+
+Disassembly:
+	mov rax,[rcx+18h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+24]
+	002 Return rax
+
+Method: System.Type get_ActorTypeRequirement()
+
+Disassembly:
+	mov rax,[rcx+20h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+32]
+	002 Return rax
+
+Method: System.Boolean get_UseActiveLevel()
+
+Disassembly:
+	movzx eax,byte ptr [rcx+28h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+40]
+	002 Return rax
+
+Method: System.Void .ctor(System.Boolean a_useActiveLevel = False)
+
+Disassembly:
+	mov byte ptr [rcx+10h],0
+	mov [rcx+28h],dl
+	ret
+
+ISIL:
+	001 Move [rcx+16], 0
+	002 Move [rcx+40], rdx
+	003 Return 
+
+Method: System.Void .ctor(System.Type a_moduleRequirement, System.Type a_actorTypeRequirement = null, System.Boolean a_useActiveLevel = False)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov eax,[184F26B80h]
+	lea rbx,[184F3F960h]
+	mov byte ptr [rcx+10h],0
+	mov r10,rcx
+	mov [rcx+18h],rdx
+	test eax,eax
+	je short 00000001809BCB8Fh
+	lea r11,[rcx+18h]
+	shr r11,0Ch
+	and r11d,1FFFFFh
+	mov eax,r11d
+	shr rax,6
+	and r11d,3Fh
+	lea rdx,[rbx+rax*8]
+	prefetchw [rdx+462E0h]
+	nop word ptr [rax+rax]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r11
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 00000001809BCB70h
+	mov eax,[184F26B80h]
+	mov [r10+20h],r8
+	test eax,eax
+	je short 00000001809BCBD9h
+	lea r8,[r10+20h]
+	shr r8,0Ch
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rbx+rax*8]
+	prefetchw [rdx+462E0h]
+	nop dword ptr [rax]
+	mov rax,[rdx+462E0h]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx+462E0h],rcx
+	jne short 00000001809BCBC0h
+	mov rbx,[rsp+8]
+	mov [r10+28h],r9b
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move rax, [0x184F26B80]
+	003 LoadAddress rbx, [0x184F3F960]
+	004 Move [rcx+16], 0
+	005 Move r10, rcx
+	006 Move [rcx+24], rdx
+	007 Compare rax, 0
+	008 JumpIfEqual {29}
+	009 LoadAddress r11, [rcx+24]
+	010 ShiftRight r11, 12
+	011 And r11, r11, 0x1FFFFF
+	012 Move rax, r11
+	013 ShiftRight rax, 6
+	014 And r11, r11, 63
+	015 LoadAddress rdx, [rbx+rax*8]
+	016 Nop 
+	017 Nop 
+	018 Move rax, [rdx+0x462E0]
+	019 Move rcx, rax
+	020 NotImplemented "bts rcx,r11"
+	021 Compare rax, [rdx+0x462E0]
+	022 JumpIfNotEqual {25}
+	023 Move [rdx+0x462E0], rcx
+	024 Goto {26}
+	025 Move rax, [rdx+0x462E0]
+	026 Nop 
+	027 JumpIfNotEqual {18}
+	028 Move rax, [0x184F26B80]
+	029 Move [r10+32], r8
+	030 Compare rax, 0
+	031 JumpIfEqual {51}
+	032 LoadAddress r8, [r10+32]
+	033 ShiftRight r8, 12
+	034 And r8, r8, 0x1FFFFF
+	035 Move rax, r8
+	036 ShiftRight rax, 6
+	037 And r8, r8, 63
+	038 LoadAddress rdx, [rbx+rax*8]
+	039 Nop 
+	040 Nop 
+	041 Move rax, [rdx+0x462E0]
+	042 Move rcx, rax
+	043 NotImplemented "bts rcx,r8"
+	044 Compare rax, [rdx+0x462E0]
+	045 JumpIfNotEqual {48}
+	046 Move [rdx+0x462E0], rcx
+	047 Goto {49}
+	048 Move rax, [rdx+0x462E0]
+	049 Nop 
+	050 JumpIfNotEqual {41}
+	051 Move rbx, stack:0x8
+	052 Move [r10+40], r9
+	053 Return 
+

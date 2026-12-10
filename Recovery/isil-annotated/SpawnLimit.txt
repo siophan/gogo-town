@@ -1,0 +1,192 @@
+Type: Core.Spawning.SpawnLimit
+  FIELD +0x0 (0) SpawnLimit.SpawnCountLimits : SpawnLimit.ELimitType
+  FIELD +0x4 (4) SpawnLimit.Min : int
+  FIELD +0x8 (8) SpawnLimit.Max : int
+  FIELD +0x10 (16) SpawnLimit.m_equation : Core.Equations.EquationSO
+
+Method: System.Int32 GetRandom(Core.Utils.Rando a_transitory, System.Int32 a_safetyMax = 20)
+
+Disassembly:
+	sub rsp,48h
+	mov r9d,[rcx]
+	mov r10,rdx
+	test r9d,r9d
+	je near ptr 00000001808C7AF1h
+	sub r9d,1
+	je near ptr 00000001808C7AD7h
+	sub r9d,1
+	je near ptr 00000001808C7ABDh
+	sub r9d,1
+	je short 00000001808C7A9Bh
+	cmp r9d,1
+	jne near ptr 00000001808C7AF9h
+	mov r8,[rcx+10h]
+	test r8,r8
+	je near ptr 00000001808C7B3Bh
+	mov eax,[rcx+8]
+	xor edx,edx
+	movaps [rsp+30h],xmm6
+	inc eax
+	movaps [rsp+20h],xmm7
+	movd xmm7,dword ptr [rcx+4]
+	mov rcx,r8
+	cvtdq2ps xmm7,xmm7
+	movd xmm6,eax
+	cvtdq2ps xmm6,xmm6
+	call 0000000180BC0C00h
+	xorps xmm1,xmm1
+	comiss xmm1,xmm0
+	ja short 00000001808C7A76h
+	movss xmm1,dword ptr [184808048h]
+	comiss xmm0,xmm1
+	jbe short 00000001808C7A79h
+	movaps xmm0,xmm1
+	jmp short 00000001808C7A79h
+	xorps xmm0,xmm0
+	subss xmm6,xmm7
+	mulss xmm6,xmm0
+	addss xmm6,xmm7
+	movaps xmm0,xmm6
+	movaps xmm7,[rsp+20h]
+	movaps xmm6,[rsp+30h]
+	add rsp,48h
+	jmp near ptr 00000001805A68A0h
+	test r10,r10
+	je near ptr 00000001808C7B3Bh
+	mov r8d,[rcx+8]
+	xor r9d,r9d
+	mov edx,[rcx+4]
+	inc r8d
+	mov rcx,r10
+	add rsp,48h
+	jmp near ptr 0000000180B97FA0h    ; TAILCALL Core.Utils.Rando::Next(System.Int32,System.Int32)
+	test r10,r10
+	je short 00000001808C7B3Bh
+	mov edx,[rcx+8]
+	inc r8d
+	mov rcx,r10
+	xor r9d,r9d
+	add rsp,48h
+	jmp near ptr 0000000180B97FA0h    ; TAILCALL Core.Utils.Rando::Next(System.Int32,System.Int32)
+	test r10,r10
+	je short 00000001808C7B3Bh
+	mov edx,[rcx+4]
+	inc r8d
+	mov rcx,r10
+	xor r9d,r9d
+	add rsp,48h
+	jmp near ptr 0000000180B97FA0h    ; TAILCALL Core.Utils.Rando::Next(System.Int32,System.Int32)
+	mov eax,r8d
+	add rsp,48h
+	ret
+	mov [rsp+40h],rbx
+	lea rcx,[184D47A58h]
+	call 00000001804BA560h
+	mov rcx,rax
+	call 00000001804BA970h
+	xor edx,edx
+	mov rcx,rax
+	mov rbx,rax
+	call 0000000182959D30h
+	lea rcx,[184D413C0h]
+	call 00000001804BA560h
+	mov rdx,rax
+	mov rcx,rbx
+	call 00000001804BA980h
+	mov rbx,[rsp+40h]
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -72
+	002 Move r9, [rcx]
+	003 Move r10, rdx
+	004 Compare r9, 0
+	005 JumpIfEqual {74}
+	006 Subtract r9, r9, 1
+	007 JumpIfEqual {65}
+	008 Subtract r9, r9, 1
+	009 JumpIfEqual {56}
+	010 Subtract r9, r9, 1
+	011 JumpIfEqual {46}
+	012 Compare r9, 1
+	013 JumpIfNotEqual {77}
+	014 Move r8, [rcx+16]
+	015 Compare r8, 0
+	016 JumpIfEqual {92}
+	017 Move rax, [rcx+8]
+	018 Move rdx, 0
+	019 Move stack:0x30, xmm6
+	020 Add rax, rax, 1
+	021 Move stack:0x20, xmm7
+	022 Move xmm7, [rcx+4]
+	023 Move rcx, r8
+	024 Move xmm7, xmm7
+	025 Move xmm6, rax
+	026 Move xmm6, xmm6
+	027 Call EquationSO.Evaluate, rcx, rdx
+	028 Move xmm1, 0
+	029 Compare xmm1, xmm0
+	030 JumpIfGreater {36}
+	031 Move xmm1, [0x184808048]
+	032 Compare xmm0, xmm1
+	033 JumpIfLessOrEqual {37}
+	034 Move xmm0, xmm1
+	035 Goto {37}
+	036 Move xmm0, 0
+	037 Subtract xmm6, xmm6, xmm7
+	038 Multiply xmm6, xmm6, xmm0
+	039 Add xmm6, xmm6, xmm7
+	040 Move xmm0, xmm6
+	041 Move xmm7, stack:0x20
+	042 Move xmm6, stack:0x30
+	043 ShiftStack 72
+	044 Call 0x1805A68A0, rcx, rdx, r8, r9
+	045 Return rax
+	046 Compare r10, 0
+	047 JumpIfEqual {92}
+	048 Move r8, [rcx+8]
+	049 Move r9, 0
+	050 Move rdx, [rcx+4]
+	051 Add r8, r8, 1
+	052 Move rcx, r10
+	053 ShiftStack 72
+	054 Call Rando.Next, rcx, rdx, r8
+	055 Return rax
+	056 Compare r10, 0
+	057 JumpIfEqual {92}
+	058 Move rdx, [rcx+8]
+	059 Add r8, r8, 1
+	060 Move rcx, r10
+	061 Move r9, 0
+	062 ShiftStack 72
+	063 Call Rando.Next, rcx, rdx, r8
+	064 Return rax
+	065 Compare r10, 0
+	066 JumpIfEqual {92}
+	067 Move rdx, [rcx+4]
+	068 Add r8, r8, 1
+	069 Move rcx, r10
+	070 Move r9, 0
+	071 ShiftStack 72
+	072 Call Rando.Next, rcx, rdx, r8
+	073 Return rax
+	074 Move rax, r8
+	075 ShiftStack 72
+	076 Return rax
+	077 Move stack:0x40, rbx
+	078 LoadAddress rcx, [0x184D47A58]    ; [184D47A58]=TypeInfo:System.ArgumentOutOfRangeException
+	079 Call 0x1804BA560, rcx, rdx, r8, r9
+	080 Move rcx, rax
+	081 Call "il2cpp_codegen_object_new", rcx, rdx, r8, r9
+	082 Move rdx, 0
+	083 Move rcx, rax
+	084 Move rbx, rax
+	085 Call ArgumentOutOfRangeException..ctor, rcx, rdx
+	086 LoadAddress rcx, [0x184D413C0]    ; [184D413C0]=MethodDef:Core.Spawning.SpawnLimit::GetRandom(Core.Utils.Rando,System.Int32)
+	087 Call 0x1804BA560, rcx, rdx, r8, r9
+	088 Move rdx, rax
+	089 Move rcx, rbx
+	090 Call 0x1804BA980, rcx, rdx, r8, r9
+	091 Move rbx, stack:0x40
+	092 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

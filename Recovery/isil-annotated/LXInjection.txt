@@ -1,0 +1,257 @@
+Type: LXInjection
+  FIELD +0x10 (16) LXInjection.m_opColHeight : UnityEngine.Vector4
+  VSLOT 4 @376 LXInjection::Set(UnityEngine.Color,System.Single)
+  VSLOT 5 @392 LXInjection::Set(UnityEngine.Color)
+
+Method: System.Void Set(UnityEngine.Color a_color, System.Single a_weight)
+
+Disassembly:
+	movaps xmm0,xmm2
+	movaps xmm1,xmm2
+	mulss xmm0,dword ptr [rdx]
+	mulss xmm1,dword ptr [rdx+4]
+	mulss xmm2,dword ptr [rdx+8]
+	movss dword ptr [rcx+10h],xmm0
+	movss dword ptr [rcx+14h],xmm1
+	movss dword ptr [rcx+18h],xmm2
+	mov dword ptr [rcx+1Ch],0
+	ret
+
+ISIL:
+	001 Move xmm0, xmm2
+	002 Move xmm1, xmm2
+	003 Multiply xmm0, xmm0, [rdx]
+	004 Multiply xmm1, xmm1, [rdx+4]
+	005 Multiply xmm2, xmm2, [rdx+8]
+	006 Move [rcx+16], xmm0
+	007 Move [rcx+20], xmm1
+	008 Move [rcx+24], xmm2
+	009 Move [rcx+28], 0
+	010 Return 
+
+Method: System.Void Set(UnityEngine.Color a_color)
+
+Disassembly:
+	mov eax,[rdx]
+	mov [rcx+10h],eax
+	mov eax,[rdx+4]
+	mov [rcx+14h],eax
+	mov eax,[rdx+8]
+	mov [rcx+18h],eax
+	mov dword ptr [rcx+1Ch],0
+	ret
+
+ISIL:
+	001 Move rax, [rdx]
+	002 Move [rcx+16], rax
+	003 Move rax, [rdx+4]
+	004 Move [rcx+20], rax
+	005 Move rax, [rdx+8]
+	006 Move [rcx+24], rax
+	007 Move [rcx+28], 0
+	008 Return 
+
+Method: System.Void Apply(Core.Grids.GridManager+Grid a_gridDest, UnityEngine.Vector3 a_worldPosition)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rbp
+	mov [rsp+18h],rsi
+	push rdi
+	sub rsp,60h
+	cmp byte ptr [184F27DBBh],0
+	mov rbp,r8
+	mov rbx,rdx
+	mov rsi,rcx
+	jne short 000000018080510Eh
+	lea rcx,[184D58670h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F27DBBh],1
+	movaps [rsp+50h],xmm6
+	call 0000000180010650h
+	mov rdi,rax
+	test rax,rax
+	je near ptr 0000000180805256h
+	cmp byte ptr [184F293E6h],0
+	movups xmm6,[rsi+10h]
+	jne short 0000000180805149h
+	lea rcx,[184D5A700h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F293E6h],1
+	xor edx,edx
+	mov rcx,rdi
+	call 0000000180B20450h
+	mov rcx,[184D5A700h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000180805168h
+	call 00000001804C1100h
+	movsd xmm0,qword ptr [rbp]
+	lea r8,[rsp+20h]
+	mov eax,[rbp+8]
+	lea rcx,[rsp+30h]
+	xor r9d,r9d
+	movsd qword ptr [rsp+20h],xmm0
+	mov rdx,rbx
+	mov [rsp+28h],eax
+	call 0000000180A452F0h
+	cmp byte ptr [184F28F69h],0
+	movsd xmm0,qword ptr [rax]
+	mov esi,[rax+8]
+	movsd qword ptr [rsp+20h],xmm0
+	jne short 00000001808051BDh
+	lea rcx,[184D5A700h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F28F69h],1
+	mov rcx,[184D5A700h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 00000001808051D2h
+	call 00000001804C1100h
+	movss xmm2,dword ptr [rsp+20h]
+	xorps xmm3,xmm3
+	comiss xmm3,xmm2
+	ja short 0000000180805239h
+	test rbx,rbx
+	je short 0000000180805256h
+	movd xmm0,dword ptr [rbx+14h]
+	cvtdq2ps xmm0,xmm0
+	comiss xmm2,xmm0
+	jae short 0000000180805239h
+	movd xmm1,esi
+	comiss xmm3,xmm1
+	ja short 0000000180805239h
+	movd xmm0,dword ptr [rbx+18h]
+	cvtdq2ps xmm0,xmm0
+	comiss xmm1,xmm0
+	jae short 0000000180805239h
+	cvttss2si edx,xmm1
+	cvttss2si eax,xmm2
+	imul edx,[rbx+14h]
+	add edx,eax
+	js short 0000000180805239h
+	cmp edx,[rbx+1Ch]
+	jge short 0000000180805239h
+	mov [rsp+40h],edx
+	lea r8,[rsp+30h]
+	mov rdx,rbx
+	xor r9d,r9d
+	mov rcx,rdi
+	movups [rsp+30h],xmm6
+	call 0000000180B1FB40h
+	movaps xmm6,[rsp+50h]
+	mov rbx,[rsp+70h]
+	mov rbp,[rsp+78h]
+	mov rsi,[rsp+80h]
+	add rsp,60h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rbp
+	003 Move stack:0x18, rsi
+	004 ShiftStack -8
+	005 Move stack:0x0, rdi
+	006 ShiftStack -96
+	007 Compare [0x184F27DBB], 0
+	008 Move rbp, r8
+	009 Move rbx, rdx
+	010 Move rsi, rcx
+	011 JumpIfNotEqual {16}
+	012 LoadAddress rcx, [0x184D58670]    ; [184D58670]=MethodRef:T Core.Managers.SingletonManager`1<Core.Managers.Common.LXManager>.get_Instance
+	013 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	014 Or stack:0x0, stack:0x0, 0
+	015 Move [0x184F27DBB], 1
+	016 Move stack:0x50, xmm6
+	017 Call 0x180010650, rcx, rdx, r8, r9
+	018 Move rdi, rax
+	019 Compare rax, 0
+	020 JumpIfEqual {96}
+	021 Compare [0x184F293E6], 0
+	022 Move xmm6, [rsi+16]
+	023 JumpIfNotEqual {28}
+	024 LoadAddress rcx, [0x184D5A700]    ; [184D5A700]=TypeInfo:Core.Grids.GridHelper
+	025 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	026 Or stack:0x0, stack:0x0, 0
+	027 Move [0x184F293E6], 1
+	028 Move rdx, 0
+	029 Move rcx, rdi
+	030 Call LXManager.ResetAllLXGridCullOp, rcx, rdx
+	031 Move rcx, typeof(Core.Grids.GridHelper)
+	032 Compare [rcx+228], 0
+	033 JumpIfNotEqual {35}
+	034 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	035 Move xmm0, [rbp]
+	036 LoadAddress r8, stack:0x20
+	037 Move rax, [rbp+8]
+	038 LoadAddress rcx, stack:0x30
+	039 Move r9, 0
+	040 Move stack:0x20, xmm0
+	041 Move rdx, rbx
+	042 Move stack:0x28, rax
+	043 Call GridHelper.UnityWorldToGridSpace, rcx, rdx, r8
+	044 Compare [0x184F28F69], 0
+	045 Move xmm0, [rax]
+	046 Move rsi, [rax+8]
+	047 Move stack:0x20, xmm0
+	048 JumpIfNotEqual {53}
+	049 LoadAddress rcx, [0x184D5A700]    ; [184D5A700]=TypeInfo:Core.Grids.GridHelper
+	050 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	051 Or stack:0x0, stack:0x0, 0
+	052 Move [0x184F28F69], 1
+	053 Move rcx, typeof(Core.Grids.GridHelper)
+	054 Compare [rcx+228], 0
+	055 JumpIfNotEqual {57}
+	056 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	057 Move xmm2, stack:0x20
+	058 Move xmm3, 0
+	059 Compare xmm3, xmm2
+	060 JumpIfGreater {88}
+	061 Compare rbx, 0
+	062 JumpIfEqual {96}
+	063 Move xmm0, [rbx+20]
+	064 Move xmm0, xmm0
+	065 Compare xmm2, xmm0
+	066 JumpIfGreaterOrEqual {88}
+	067 Move xmm1, rsi
+	068 Compare xmm3, xmm1
+	069 JumpIfGreater {88}
+	070 Move xmm0, [rbx+24]
+	071 Move xmm0, xmm0
+	072 Compare xmm1, xmm0
+	073 JumpIfGreaterOrEqual {88}
+	074 NotImplemented "cvttss2si edx,xmm1"
+	075 NotImplemented "cvttss2si eax,xmm2"
+	076 Multiply rdx, rdx, [rbx+20]
+	077 Add rdx, rdx, rax
+	078 JumpIfSign {88}
+	079 Compare rdx, [rbx+28]
+	080 JumpIfGreaterOrEqual {88}
+	081 Move stack:0x40, rdx
+	082 LoadAddress r8, stack:0x30
+	083 Move rdx, rbx
+	084 Move r9, 0
+	085 Move rcx, rdi
+	086 Move stack:0x30, xmm6
+	087 Call LXManager.AddInjectionLoxel, rcx, rdx, r8
+	088 Move xmm6, stack:0x50
+	089 Move rbx, stack:0x70
+	090 Move rbp, stack:0x78
+	091 Move rsi, stack:0x80
+	092 ShiftStack 96
+	093 Move rdi, stack:0x0
+	094 ShiftStack 8
+	095 Return 
+	096 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

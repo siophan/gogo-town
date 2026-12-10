@@ -1,0 +1,108 @@
+Type: Core.Utils.SpringHelper+SpringFloat
+  FIELD +0x10 (16) SpringFloat.currentVal : float
+  FIELD +0x14 (20) SpringFloat.velocity : float
+  FIELD +0x18 (24) SpringFloat.damping : float
+  FIELD +0x1C (28) SpringFloat.frequency : float
+
+Method: System.Void .ctor(System.Single startingVal, System.Single dampingIn, System.Single frequencyIn)
+
+Disassembly:
+	movss dword ptr [rcx+10h],xmm1
+	mov dword ptr [rcx+14h],0
+	movss dword ptr [rcx+18h],xmm2
+	movss dword ptr [rcx+1Ch],xmm3
+	ret
+
+ISIL:
+	001 Move [rcx+16], xmm1
+	002 Move [rcx+20], 0
+	003 Move [rcx+24], xmm2
+	004 Move [rcx+28], xmm3
+	005 Return 
+
+Method: System.Void UpdateSettings(System.Single dampingIn, System.Single frequencyIn)
+
+Disassembly:
+	movss dword ptr [rcx+18h],xmm1
+	movss dword ptr [rcx+1Ch],xmm2
+	ret
+
+ISIL:
+	001 Move [rcx+24], xmm1
+	002 Move [rcx+28], xmm2
+	003 Return 
+
+Method: System.Void SetCurrentVal(System.Single currentValIn, System.Boolean bClearVelocity)
+
+Disassembly:
+	movss dword ptr [rcx+10h],xmm1
+	test r8b,r8b
+	je short 0000000180B8EA01h
+	mov dword ptr [rcx+14h],0
+	ret
+
+ISIL:
+	001 Move [rcx+16], xmm1
+	002 Compare r8, 0
+	003 JumpIfEqual {5}
+	004 Move [rcx+20], 0
+	005 Return 
+
+Method: System.Single SimulateSpring(System.Single timeDelta, System.Single targetVal)
+
+Disassembly:
+	push rbx
+	sub rsp,40h
+	mov rbx,rcx
+	mov qword ptr [rsp+30h],0
+	lea rdx,[rcx+14h]
+	movss dword ptr [rsp+28h],xmm1
+	add rcx,10h
+	movss xmm0,dword ptr [rbx+1Ch]
+	movss xmm3,dword ptr [rbx+18h]
+	movss dword ptr [rsp+20h],xmm0
+	call 0000000180B8E920h
+	movss xmm0,dword ptr [rbx+10h]
+	add rsp,40h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -64
+	004 Move rbx, rcx
+	005 Move stack:0x30, 0
+	006 LoadAddress rdx, [rcx+20]
+	007 Move stack:0x28, xmm1
+	008 Add rcx, rcx, 16
+	009 Move xmm0, [rbx+28]
+	010 Move xmm3, [rbx+24]
+	011 Move stack:0x20, xmm0
+	012 Call SpringHelper.EvalAnalyticSpring, rcx, rdx, xmm2, xmm3, stack:0x0, stack:0x8, stack:0x10
+	013 Move xmm0, [rbx+16]
+	014 ShiftStack 64
+	015 Move rbx, stack:0x0
+	016 ShiftStack 8
+	017 Return xmm0
+
+Method: System.Single GetCurrentVal()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+10h]
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+16]
+	002 Return xmm0
+
+Method: System.Single GetCurrentVelocity()
+
+Disassembly:
+	movss xmm0,dword ptr [rcx+14h]
+	ret
+
+ISIL:
+	001 Move xmm0, [rcx+20]
+	002 Return xmm0
+

@@ -1,0 +1,34 @@
+MENU / PROFILE RESTORATION (2026-11-16)
+
+Source evidence:
+- native-analysis/IsilDump/DWC.Core/Core/UI/Menus/TownCreate/UIMenu_TownCreate.txt
+- native-analysis/IsilDump/DWC.Core/Core/Platform/TownProfileInfo.txt
+- native-analysis/IsilDump/DWC.Core/Core/Saving/LoadSaveManager.txt
+- matching decompiled outputs are analysis aids; native routines determine intended semantics.
+
+Implemented:
+- Original FrontEndBase + FrontEnd + TownCreate prefab instances and localized New button.
+- Real menu layer/stack membership, focus/open flags, parent/child membership, serialized initial visibility.
+- Clone original label-button prefab, bind pointer/submit handler at its UIS_Button object (avoids child stub swallowing parent events).
+- Original town input field, 32 character limit, original UI/DefaultTownName translation, submit/cancel.
+- Create actual Core.Platform.TownProfileInfo pending profile with original world UID, name, data, pending flag, callback object.
+- Native SetPendingProfile semantics: active profile plus cleared 64 manual / 12 auto-save metadata slots.
+- GameModeData.Instance selected world and starting level before Run_In.
+- Profile data/name/valid/pending/serialization helper methods in mappings; metadata decoder remains unimplemented.
+- Fresh isolated Editor profile startup produces no active profile and no fabricated saves.
+- Original LocalizedTextComponent.Label / RefreshText / Set(localized string or UID, player ID), plus string UIV_LabelButton.SetLabel helpers.
+
+Editor adaptations / limitations:
+- All storage access stays under Recovery/editor-profile/towns; an existing nonempty directory blocks decoding, preserving data.
+- Pending profiles are in-memory only as in the native create flow. No successful save is claimed or faked.
+- Menu transitions complete immediately rather than using unrecovered DOTween/transition events.
+- Original UI menu business events and player UI selections are not all restored; direct callbacks cover New/Create/Cancel only.
+- This SKU has one world. Multiple-world mode selection and tutorial-choice prompt deliberately fail clearly rather than silently picking.
+- TownProfileInfo.Data fallback covers fresh-profile cached UID/default world; saved LastSaveMeta fallback is not restored.
+- Existing Core game simulation, gameplay and full save roundtrip remain separate unresolved work.
+
+Integration:
+- Read menu-profile-mappings.json; apply after old TownProfileInit mapping so RecoveredProfiles.EnterProfileState wins.
+- SetLabel has two one-argument overloads; select parameterTypes System.String. LocalizedTextComponent.Set likewise needs the parameterTypes selector.
+- No constructor method bodies patched; helper constructs initialize fields without stripping required base ctor IL.
+- Root owns Unity compile/Play verification. This agent did not launch Unity.

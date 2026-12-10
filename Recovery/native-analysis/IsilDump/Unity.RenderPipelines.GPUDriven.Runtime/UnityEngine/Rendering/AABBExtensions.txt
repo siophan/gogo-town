@@ -1,0 +1,126 @@
+Type: UnityEngine.Rendering.AABBExtensions
+
+Method: UnityEngine.Rendering.AABB ToAABB(UnityEngine.Bounds bounds)
+
+Disassembly:
+	sub rsp,18h
+	movsd xmm0,qword ptr [rdx]
+	movss xmm2,dword ptr [rdx+8]
+	movaps xmm1,xmm0
+	shufps xmm1,xmm1,55h
+	unpcklps xmm0,xmm1
+	movsd qword ptr [rcx],xmm0
+	movss dword ptr [rcx+8],xmm2
+	movsd xmm0,qword ptr [rdx+0Ch]
+	mov rax,rcx
+	movss xmm2,dword ptr [rdx+14h]
+	movaps xmm1,xmm0
+	shufps xmm1,xmm1,55h
+	unpcklps xmm0,xmm1
+	movsd qword ptr [rcx+0Ch],xmm0
+	movss dword ptr [rcx+14h],xmm2
+	add rsp,18h
+	ret
+
+ISIL:
+	001 ShiftStack -24
+	002 Move xmm0, [rdx]
+	003 Move xmm2, [rdx+8]
+	004 Move xmm1, xmm0
+	005 Move XMM_TEMP.S[0], xmm1.S[1]
+	006 Move XMM_TEMP.S[1], xmm1.S[1]
+	007 Move XMM_TEMP.S[2], xmm1.S[1]
+	008 Move XMM_TEMP.S[3], xmm1.S[1]
+	009 Move xmm1, XMM_TEMP
+	010 Move XMM_TEMP.S[0], xmm0.S[0]
+	011 Move XMM_TEMP.S[1], xmm1.S[0]
+	012 Move XMM_TEMP.S[2], xmm0.S[1]
+	013 Move XMM_TEMP.S[3], xmm1.S[1]
+	014 Move xmm0, XMM_TEMP
+	015 Move [rcx], xmm0
+	016 Move [rcx+8], xmm2
+	017 Move xmm0, [rdx+12]
+	018 Move rax, rcx
+	019 Move xmm2, [rdx+20]
+	020 Move xmm1, xmm0
+	021 Move XMM_TEMP.S[0], xmm1.S[1]
+	022 Move XMM_TEMP.S[1], xmm1.S[1]
+	023 Move XMM_TEMP.S[2], xmm1.S[1]
+	024 Move XMM_TEMP.S[3], xmm1.S[1]
+	025 Move xmm1, XMM_TEMP
+	026 Move XMM_TEMP.S[0], xmm0.S[0]
+	027 Move XMM_TEMP.S[1], xmm1.S[0]
+	028 Move XMM_TEMP.S[2], xmm0.S[1]
+	029 Move XMM_TEMP.S[3], xmm1.S[1]
+	030 Move xmm0, XMM_TEMP
+	031 Move [rcx+12], xmm0
+	032 Move [rcx+20], xmm2
+	033 ShiftStack 24
+	034 Return rax
+
+Method: UnityEngine.Bounds ToBounds(UnityEngine.Rendering.AABB aabb)
+
+Disassembly:
+	sub rsp,28h
+	movups xmm3,[rdx]
+	mov rax,rcx
+	movaps xmm1,xmm3
+	movaps xmm0,xmm3
+	shufps xmm1,xmm3,55h
+	movaps xmm2,xmm3
+	unpcklps xmm0,xmm1
+	movsd xmm1,qword ptr [rdx+10h]
+	shufps xmm2,xmm3,0AAh
+	movsd qword ptr [rcx],xmm0
+	movss xmm0,dword ptr [rdx+0Ch]
+	movss dword ptr [rcx+8],xmm2
+	movaps xmm2,xmm1
+	unpcklps xmm0,xmm1
+	shufps xmm2,xmm2,55h
+	movsd qword ptr [rcx+0Ch],xmm0
+	movss dword ptr [rcx+14h],xmm2
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Move xmm3, [rdx]
+	003 Move rax, rcx
+	004 Move xmm1, xmm3
+	005 Move xmm0, xmm3
+	006 Move XMM_TEMP.S[0], xmm1.S[1]
+	007 Move XMM_TEMP.S[1], xmm1.S[1]
+	008 Move XMM_TEMP.S[2], xmm3.S[1]
+	009 Move XMM_TEMP.S[3], xmm3.S[1]
+	010 Move xmm1, XMM_TEMP
+	011 Move xmm2, xmm3
+	012 Move XMM_TEMP.S[0], xmm0.S[0]
+	013 Move XMM_TEMP.S[1], xmm1.S[0]
+	014 Move XMM_TEMP.S[2], xmm0.S[1]
+	015 Move XMM_TEMP.S[3], xmm1.S[1]
+	016 Move xmm0, XMM_TEMP
+	017 Move xmm1, [rdx+16]
+	018 Move XMM_TEMP.S[0], xmm2.S[2]
+	019 Move XMM_TEMP.S[1], xmm2.S[2]
+	020 Move XMM_TEMP.S[2], xmm3.S[2]
+	021 Move XMM_TEMP.S[3], xmm3.S[2]
+	022 Move xmm2, XMM_TEMP
+	023 Move [rcx], xmm0
+	024 Move xmm0, [rdx+12]
+	025 Move [rcx+8], xmm2
+	026 Move xmm2, xmm1
+	027 Move XMM_TEMP.S[0], xmm0.S[0]
+	028 Move XMM_TEMP.S[1], xmm1.S[0]
+	029 Move XMM_TEMP.S[2], xmm0.S[1]
+	030 Move XMM_TEMP.S[3], xmm1.S[1]
+	031 Move xmm0, XMM_TEMP
+	032 Move XMM_TEMP.S[0], xmm2.S[1]
+	033 Move XMM_TEMP.S[1], xmm2.S[1]
+	034 Move XMM_TEMP.S[2], xmm2.S[1]
+	035 Move XMM_TEMP.S[3], xmm2.S[1]
+	036 Move xmm2, XMM_TEMP
+	037 Move [rcx+12], xmm0
+	038 Move [rcx+20], xmm2
+	039 ShiftStack 40
+	040 Return rax
+

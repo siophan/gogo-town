@@ -1,0 +1,211 @@
+Type: Unity.Networking.Transport.UnderlyingConnectionList
+
+Method: System.Void .ctor(ref Unity.Networking.Transport.ConnectionList connections)
+
+Disassembly:
+	movups xmm1,[rdx]
+	movups xmm2,[rdx+10h]
+	movups xmm3,[rdx+20h]
+	movsd xmm0,qword ptr [rdx+30h]
+	movups [rcx],xmm1
+	movups [rcx+10h],xmm2
+	movups [rcx+20h],xmm3
+	movsd qword ptr [rcx+30h],xmm0
+	ret
+
+ISIL:
+	001 Move xmm1, [rdx]
+	002 Move xmm2, [rdx+16]
+	003 Move xmm3, [rdx+32]
+	004 Move xmm0, [rdx+48]
+	005 Move [rcx], xmm1
+	006 Move [rcx+16], xmm2
+	007 Move [rcx+32], xmm3
+	008 Move [rcx+48], xmm0
+	009 Return 
+
+Method: System.Boolean TryConnect(ref Unity.Networking.Transport.NetworkEndpoint endpoint, ref Unity.Networking.Transport.ConnectionId underlyingConnection)
+
+Disassembly:
+	push rbx
+	sub rsp,20h
+	mov rax,[r8]
+	mov rbx,r8
+	test eax,eax
+	jne short 00000001832F27ABh
+	shr rax,20h
+	test eax,eax
+	jne short 00000001832F27ABh
+	xor r8d,r8d
+	call 00000001832C8450h
+	mov [rbx],rax
+	xor al,al
+	add rsp,20h
+	pop rbx
+	ret
+	mov rdx,[rbx]
+	xor r8d,r8d
+	call 00000001832C7D50h
+	cmp eax,3
+	sete al
+	add rsp,20h
+	pop rbx
+	ret
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rbx
+	003 ShiftStack -32
+	004 Move rax, [r8]
+	005 Move rbx, r8
+	006 Compare rax, 0
+	007 JumpIfNotEqual {19}
+	008 ShiftRight rax, 32
+	009 Compare rax, 0
+	010 JumpIfNotEqual {19}
+	011 Move r8, 0
+	012 Call ConnectionList.StartConnecting, rcx, rdx
+	013 Move [rbx], rax
+	014 Move rax, 0
+	015 ShiftStack 32
+	016 Move rbx, stack:0x0
+	017 ShiftStack 8
+	018 Return rax
+	019 Move rdx, [rbx]
+	020 Move r8, 0
+	021 Call ConnectionList.GetConnectionState, rcx, rdx
+	022 Compare rax, 3
+	023 NotImplemented "sete al"
+	024 ShiftStack 32
+	025 Move rbx, stack:0x0
+	026 ShiftStack 8
+	027 Return rax
+
+Method: System.Void Disconnect(ref Unity.Networking.Transport.ConnectionId connectionId)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	mov rbx,rdx
+	xor r8d,r8d
+	mov rdx,[rdx]
+	mov rdi,rcx
+	call 00000001832C7D50h
+	cmp eax,1
+	jbe short 00000001832F2801h
+	xor r9d,r9d
+	xor r8d,r8d
+	mov rdx,rbx
+	mov rcx,rdi
+	call 00000001832C88C0h
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Move rbx, rdx
+	006 Move r8, 0
+	007 Move rdx, [rdx]
+	008 Move rdi, rcx
+	009 Call ConnectionList.GetConnectionState, rcx, rdx
+	010 Compare rax, 1
+	011 JumpIfLessOrEqual {17}
+	012 Move r9, 0
+	013 Move r8, 0
+	014 Move rdx, rbx
+	015 Move rcx, rdi
+	016 Call ConnectionList.StartDisconnecting, rcx, rdx, r8
+	017 Move rbx, stack:0x30
+	018 ShiftStack 32
+	019 Move rdi, stack:0x0
+	020 ShiftStack 8
+	021 Return 
+
+Method: Unity.Collections.NativeArray`1<Unity.Networking.Transport.ConnectionList+IncomingDisconnection> QueryIncomingDisconnections(Unity.Collections.Allocator allocator)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rsi
+	push rdi
+	sub rsp,30h
+	cmp byte ptr [184F3465Ah],0
+	mov edi,r8d
+	mov rsi,rdx
+	mov rbx,rcx
+	jne short 00000001832C8089h
+	lea rcx,[184D1C200h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3465Ah],1
+	xor eax,eax
+	mov [rsp+50h],di
+	mov rdi,[rsi+18h]
+	mov [rsp+52h],ax
+	mov rax,[184D1C200h]
+	mov rax,[rax+20h]
+	test byte ptr [rax+135h],1
+	jne short 00000001832C80B5h
+	mov rcx,rax
+	call 00000001804B7750h
+	mov r9,[rax+0C0h]
+	lea rcx,[rsp+20h]
+	mov r8d,[rsp+50h]
+	mov rdx,rdi
+	mov r9,[r9+80h]
+	call 00000001820516E0h
+	movups xmm0,[rsp+20h]
+	mov rsi,[rsp+48h]
+	mov rax,rbx
+	movups [rbx],xmm0
+	mov rbx,[rsp+40h]
+	add rsp,30h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -48
+	006 Compare [0x184F3465A], 0
+	007 Move rdi, r8
+	008 Move rsi, rdx
+	009 Move rbx, rcx
+	010 JumpIfNotEqual {15}
+	011 LoadAddress rcx, [0x184D1C200]
+	012 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	013 Or stack:0x0, stack:0x0, 0
+	014 Move [0x184F3465A], 1
+	015 Move rax, 0
+	016 Move stack:0x50, rdi
+	017 Move rdi, [rsi+24]
+	018 Move stack:0x52, rax
+	019 Move rax, [0x184D1C200]
+	020 Move rax, [rax+32]
+	021 Compare [rax+309], 1
+	022 JumpIfNotEqual {25}
+	023 Move rcx, rax
+	024 Call 0x1804B7750, rcx, rdx, r8, r9
+	025 Move r9, [rax+192]
+	026 LoadAddress rcx, stack:0x20
+	027 Move r8, stack:0x50
+	028 Move rdx, rdi
+	029 Move r9, [r9+128]
+	030 Call UnsafeQueue`1<IncomingDisconnection>.ToArray, rcx, rdx
+	031 Move xmm0, stack:0x20
+	032 Move rsi, stack:0x48
+	033 Move rax, rbx
+	034 Move [rbx], xmm0
+	035 Move rbx, stack:0x40
+	036 ShiftStack 48
+	037 Move rdi, stack:0x0
+	038 ShiftStack 8
+	039 Return rax
+

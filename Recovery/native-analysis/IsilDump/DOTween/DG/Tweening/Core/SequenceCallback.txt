@@ -1,0 +1,53 @@
+Type: DG.Tweening.Core.SequenceCallback
+
+Method: System.Void .ctor(System.Single sequencedPosition, DG.Tweening.TweenCallback callback)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	movss dword ptr [rcx+14h],xmm1
+	mov dword ptr [rcx+10h],2
+	mov [rcx+20h],r8
+	je short 0000000180636433h
+	lea r8,[rcx+20h]
+	shr r8,0Ch
+	lea r9,[184F85C40h]
+	and r8d,1FFFFFh
+	mov edx,r8d
+	shr rdx,6
+	and r8d,3Fh
+	prefetchw [r9+rdx*8]
+	nop
+	mov rax,[r9+rdx*8]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [r9+rdx*8],rcx
+	jne short 0000000180636420h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move [rcx+20], xmm1
+	003 Move [rcx+16], 2
+	004 Move [rcx+32], r8
+	005 JumpIfEqual {25}
+	006 LoadAddress r8, [rcx+32]
+	007 ShiftRight r8, 12
+	008 LoadAddress r9, [0x184F85C40]
+	009 And r8, r8, 0x1FFFFF
+	010 Move rdx, r8
+	011 ShiftRight rdx, 6
+	012 And r8, r8, 63
+	013 Nop 
+	014 Nop 
+	015 Move rax, [r9+rdx*8]
+	016 Move rcx, rax
+	017 NotImplemented "bts rcx,r8"
+	018 Compare rax, [r9+rdx*8]
+	019 JumpIfNotEqual {22}
+	020 Move [r9+rdx*8], rcx
+	021 Goto {23}
+	022 Move rax, [r9+rdx*8]
+	023 Nop 
+	024 JumpIfNotEqual {15}
+	025 Return 
+

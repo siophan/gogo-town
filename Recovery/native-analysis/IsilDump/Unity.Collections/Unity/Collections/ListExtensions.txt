@@ -1,0 +1,109 @@
+Type: Unity.Collections.ListExtensions
+
+Method: System.Void RemoveAtSwapBack(System.Collections.Generic.List`1<T> list, System.Int32 index)
+
+Disassembly:
+	mov [rsp+10h],rbx
+	mov [rsp+18h],rsi
+	push rdi
+	sub rsp,20h
+	cmp qword ptr [r8+38h],0
+	mov rdi,r8
+	movsxd rsi,edx
+	mov rbx,rcx
+	jne short 00000001811B4097h
+	mov rcx,r8
+	call 00000001804B77D0h
+	mov [rsp+30h],rbp
+	test rbx,rbx
+	je short 00000001811B4102h
+	movsxd rax,dword ptr [rbx+18h]
+	lea ebp,[rax-1]
+	cmp ebp,[rbx+18h]
+	jae short 00000001811B410Eh
+	mov r8,[rbx+10h]
+	test r8,r8
+	je short 00000001811B4102h
+	dec rax
+	cmp eax,[r8+18h]
+	jae short 00000001811B4108h
+	cmp esi,[rbx+18h]
+	jae short 00000001811B410Eh
+	mov rcx,r8
+	test r8,r8
+	je short 00000001811B4102h
+	mov r8,[r8+rax*8+20h]
+	mov rdx,rsi
+	call 00000001800022F0h
+	inc dword ptr [rbx+1Ch]
+	mov edx,ebp
+	mov r8,[rdi+38h]
+	mov rcx,rbx
+	mov r8,[r8+28h]
+	mov rbp,[rsp+30h]
+	mov rbx,[rsp+38h]
+	mov rsi,[rsp+40h]
+	add rsp,20h
+	pop rdi
+	jmp near ptr 00000001819EDB70h
+	call 00000001804BA9C0h
+	int 3
+	call 00000001804BA9D0h
+	int 3
+	xor ecx,ecx
+	call 0000000182A23050h
+
+ISIL:
+	001 Move stack:0x10, rbx
+	002 Move stack:0x18, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -32
+	006 Compare [r8+56], 0
+	007 Move rdi, r8
+	008 Move rsi, rdx
+	009 Move rbx, rcx
+	010 JumpIfNotEqual {13}
+	011 Move rcx, r8
+	012 Call 0x1804B77D0, rcx, rdx, r8, r9
+	013 Move stack:0x30, rbp
+	014 Compare rbx, 0
+	015 JumpIfEqual {47}
+	016 Move rax, [rbx+24]
+	017 LoadAddress rbp, [rax-1]
+	018 Compare rbp, [rbx+24]
+	019 JumpIfGreaterOrEqual {51}
+	020 Move r8, [rbx+16]
+	021 Compare r8, 0
+	022 JumpIfEqual {47}
+	023 Subtract rax, rax, 1
+	024 Compare rax, [r8+24]
+	025 JumpIfGreaterOrEqual {49}
+	026 Compare rsi, [rbx+24]
+	027 JumpIfGreaterOrEqual {51}
+	028 Move rcx, r8
+	029 Compare r8, 0
+	030 JumpIfEqual {47}
+	031 Move r8, [r8+32+rax*8]
+	032 Move rdx, rsi
+	033 Call 0x1800022F0, rcx, rdx, r8, r9
+	034 Add [rbx+28], [rbx+28], 1
+	035 Move rdx, rbp
+	036 Move r8, [rdi+56]
+	037 Move rcx, rbx
+	038 Move r8, [r8+40]
+	039 Move rbp, stack:0x30
+	040 Move rbx, stack:0x38
+	041 Move rsi, stack:0x40
+	042 ShiftStack 32
+	043 Move rdi, stack:0x0
+	044 ShiftStack 8
+	045 Call 0x1819EDB70, rcx, rdx
+	046 Return 
+	047 Call 0x1804BA9C0, rcx, rdx, r8, r9
+	048 Interrupt 
+	049 Call 0x1804BA9D0, rcx, rdx, r8, r9
+	050 Interrupt 
+	051 Move rcx, 0
+	052 Call ThrowHelper.ThrowArgumentOutOfRange_IndexException, rcx
+

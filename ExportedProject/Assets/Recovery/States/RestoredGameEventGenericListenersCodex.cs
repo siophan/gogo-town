@@ -1,0 +1,9 @@
+using System.Collections.Generic;using Core.GameEvents;
+namespace GGT.Recovery.States {public static class RestoredGameEventGenericListenersCodex {
+ const string G="Core.GameEvents.GameEventManager/GenericEventGroup";const string M="Core.GameEvents.GameEventManager";
+ [Restores(G,"AddListener")]public static void Add(GameEventManager.GenericEventGroup self,GameEventManager.GenericEventGroup.Delegate callback){ref var events=ref GameEventManager.GenericEventGroup.__f_m_events(self);(events??=new List<GameEventManager.GenericEventGroup.Delegate>()).Add(callback);}
+ [Restores(G,"RemoveListener")]public static void Remove(GameEventManager.GenericEventGroup self,GameEventManager.GenericEventGroup.Delegate callback){GameEventManager.GenericEventGroup.__f_m_events(self)?.Remove(callback);}
+ [Restores(G,"OnChanged")]public static void Changed(GameEventManager.GenericEventGroup self,EGenericEventTypes type,int actor,int owner){if(GameEventManager.GenericEventGroup.__f_m_events(self)==null)return;using(ThreadSafeListPool<GameEventManager.GenericEventGroup.Delegate>.Get(out var snapshot)){snapshot.AddRange(GameEventManager.GenericEventGroup.__f_m_events(self));foreach(var callback in snapshot)callback?.Invoke(type,actor,owner);}}
+ [Restores(M,"AddGenericListener")]public static void Add(GameEventManager self,EGenericEventTypes type,GameEventManager.GenericEventGroup.Delegate callback){self.m_genericEventGroups.TryAdd(type,new GameEventManager.GenericEventGroup());self.m_genericEventGroups[type].AddListener(callback);}
+ [Restores(M,"RemoveGenericListener")]public static void Remove(GameEventManager self,EGenericEventTypes type,GameEventManager.GenericEventGroup.Delegate callback){if(self.m_genericEventGroups.ContainsKey(type))self.m_genericEventGroups[type].RemoveListener(callback);}
+}}

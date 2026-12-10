@@ -1,0 +1,20 @@
+GGT Unity restoration — work in progress, 2026-11-16
+
+User target: complete the startup dependencies and enter a running town. This target is NOT yet verified.
+Last completed headless Play: stage3-play.log / boot-verification.json.
+- Original Loader -> isolated Editor options (136) -> original GenericPC offline branch -> Game scene -> Splash -> town profile -> front-end -> GameState_Run_In.
+- Real preload: 6351 data assets, 48 labels, 65 menu prefabs, 6320 localization entries.
+- Original default SKU: DemoTownDigital; original world/level data retained.
+- Initial town visual test instantiated 5782 source cells and 178 actor visuals. It had duplicate terrain generation (23128 instances), wrong heading multiplier and height basis, now being corrected. Visual-only data loading is NOT gameplay recovery.
+- No Play exception in that completed run. An Editor shutdown TMP_FontAsset atlas warning/exception remains under investigation.
+
+Three parallel agents are active: player/input native chain; terrain/actor visuals; menu/pending profile flow. Root integrates and runs Unity, verifies graphics, and restores shared callback/options infrastructure.
+The current environment supports root plus 3 concurrent subagents, not 30 concurrent agents.
+
+Method counts are written by RuntimePatch to method-recovery-progress.json after a build; current-method-progress.json audits the DLL. Separate interface compatibility additions (3614) must not be counted as restored game logic.
+The 97-method figure reported to the user was measured before the latest work-in-progress integrations; it included Editor adapters and the direct singleton getter, and did not include unfinished source code.
+
+Known adaptations/limits: isolated local Editor profile, exported-asset provider instead of Windows Addressable bundles; Steam/network/save-decoding/full Actor/Sim/gameplay systems remain incomplete. No complete original-game-playable claim is made.
+Missing source evidence: PlayerEmoteSortOrder was restored from its original bundle with 8 resolved entries and 2 unresolved references to an absent source CAB. WorldData_GGTSandbox and LevelData_Anthony_DairyMaker were restored from raw data with 59 pointers resolved.
+
+Original Windows game directory is unchanged. Original core DLL, Loader scene and compatibility-removed Unsafe assembly backups remain under Recovery/backups. Earlier startup checkpoint is Recovery/checkpoints/startup30. Never copy the raw automatic recovered-assemblies DLL into the project: it contains invalid IL.

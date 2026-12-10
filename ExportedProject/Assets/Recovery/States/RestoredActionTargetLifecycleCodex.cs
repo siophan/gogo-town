@@ -1,0 +1,7 @@
+using System.Collections.Generic;using Core.Actors.Actions;using Core.Actors.Modules;using Core.Sim.Systems;
+namespace GGT.Recovery.States {public static class RestoredActionTargetLifecycleCodex {
+ const string T="Core.Actors.Modules.ActionTargetModule/Component";
+ [Restores(T,"ClearPotentialActions")]public static void Clear(ref ActionTargetModule.Component self){if(self.PotentialActions==null){self.PotentialActions=new Dictionary<ActionArchetype,PotentialAction.Collection>();return;}foreach(var collection in self.PotentialActions.Values)collection.Return();self.PotentialActions.Clear();}
+ [Restores(T,"Release")]public static void Release(ref ActionTargetModule.Component self){self.ClearPotentialActions();if(self.TargetActions!=null){self.TargetActions.Return();self.TargetActions=null;}if(self.SelfActions!=null){self.SelfActions.Return();self.SelfActions=null;}}
+ [Restores("Core.Sim.Systems.PlayerActionSystem","InitActionTargetC")]public static void Init(PlayerActionSystem self,ref ActionTargetModule.Component a_targetC){if(a_targetC.TargetActorId>0)a_targetC.LastValidTarget=a_targetC.TargetActorId;a_targetC.TargetActorId=0;if(a_targetC.TargetActions==null)a_targetC.TargetActions=PotentialAction.Collection.Get();if(a_targetC.SelfActions==null)a_targetC.SelfActions=PotentialAction.Collection.Get();if(a_targetC.ArchetypeOrder==null)a_targetC.ArchetypeOrder=new List<ActionArchetype>();a_targetC.SelfActions.Clear();a_targetC.TargetActions.Clear();a_targetC.ArchetypeOrder.Clear();a_targetC.ClearPotentialActions();}
+}}

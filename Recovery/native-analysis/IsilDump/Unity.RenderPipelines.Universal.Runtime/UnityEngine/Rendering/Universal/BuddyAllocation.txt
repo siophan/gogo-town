@@ -1,0 +1,102 @@
+Type: UnityEngine.Rendering.Universal.BuddyAllocation
+
+Method: System.Void .ctor(System.Int32 level, System.Int32 index)
+
+Disassembly:
+	mov [rcx],edx
+	mov [rcx+4],r8d
+	ret
+
+ISIL:
+	001 Move [rcx], rdx
+	002 Move [rcx+4], r8
+	003 Return 
+
+Method: Unity.Mathematics.uint2 get_index2D()
+
+Disassembly:
+	mov edx,[rcx+4]
+	mov eax,edx
+	and eax,55555555h
+	shr edx,1
+	mov ecx,eax
+	and edx,55555555h
+	shr ecx,1
+	xor ecx,eax
+	and ecx,33333333h
+	mov eax,ecx
+	shr eax,2
+	xor eax,ecx
+	and eax,0F0F0F0Fh
+	mov r8d,eax
+	shr r8d,4
+	xor r8d,eax
+	mov eax,edx
+	shr eax,1
+	and r8d,0FF00FFh
+	xor eax,edx
+	and eax,33333333h
+	mov ecx,eax
+	shr ecx,2
+	xor ecx,eax
+	mov eax,r8d
+	shr eax,8
+	and ecx,0F0F0F0Fh
+	xor eax,r8d
+	mov edx,ecx
+	movzx eax,ax
+	mov [rsp+8],eax
+	shr edx,4
+	xor edx,ecx
+	and edx,0FF00FFh
+	mov eax,edx
+	shr eax,8
+	xor eax,edx
+	movzx eax,ax
+	mov [rsp+0Ch],eax
+	mov rax,[rsp+8]
+	ret
+
+ISIL:
+	001 Move rdx, [rcx+4]
+	002 Move rax, rdx
+	003 And rax, rax, 0x55555555
+	004 ShiftRight rdx, 1
+	005 Move rcx, rax
+	006 And rdx, rdx, 0x55555555
+	007 ShiftRight rcx, 1
+	008 Xor rcx, rcx, rax
+	009 And rcx, rcx, 0x33333333
+	010 Move rax, rcx
+	011 ShiftRight rax, 2
+	012 Xor rax, rax, rcx
+	013 And rax, rax, 0xF0F0F0F
+	014 Move r8, rax
+	015 ShiftRight r8, 4
+	016 Xor r8, r8, rax
+	017 Move rax, rdx
+	018 ShiftRight rax, 1
+	019 And r8, r8, 0xFF00FF
+	020 Xor rax, rax, rdx
+	021 And rax, rax, 0x33333333
+	022 Move rcx, rax
+	023 ShiftRight rcx, 2
+	024 Xor rcx, rcx, rax
+	025 Move rax, r8
+	026 ShiftRight rax, 8
+	027 And rcx, rcx, 0xF0F0F0F
+	028 Xor rax, rax, r8
+	029 Move rdx, rcx
+	030 Move rax, rax
+	031 Move stack:0x8, rax
+	032 ShiftRight rdx, 4
+	033 Xor rdx, rdx, rcx
+	034 And rdx, rdx, 0xFF00FF
+	035 Move rax, rdx
+	036 ShiftRight rax, 8
+	037 Xor rax, rax, rdx
+	038 Move rax, rax
+	039 Move stack:0xC, rax
+	040 Move rax, stack:0x8
+	041 Return rax
+

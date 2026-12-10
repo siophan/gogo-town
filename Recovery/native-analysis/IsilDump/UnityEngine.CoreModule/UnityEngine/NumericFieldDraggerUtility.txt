@@ -1,0 +1,612 @@
+Type: UnityEngine.NumericFieldDraggerUtility
+
+Method: System.Single Acceleration(System.Boolean shiftPressed, System.Boolean altPressed)
+
+Disassembly:
+	xchg ax,ax
+	test cl,cl
+	mov eax,4
+	mov r8d,1
+	cmove eax,r8d
+	test dl,dl
+	je short 00000001837AB35Bh
+	movss xmm1,dword ptr [184807EB0h]
+	movd xmm0,eax
+	cvtdq2ps xmm0,xmm0
+	mulss xmm0,xmm1
+	ret
+	movss xmm1,dword ptr [184808048h]
+	movd xmm0,eax
+	cvtdq2ps xmm0,xmm0
+	mulss xmm0,xmm1
+	ret
+
+ISIL:
+	001 Nop 
+	002 Compare rcx, 0
+	003 Move rax, 4
+	004 Move r8, 1
+	005 JumpIfNotEqual {7}
+	006 Move rax, r8
+	007 Nop 
+	008 Compare rdx, 0
+	009 JumpIfEqual {15}
+	010 Move xmm1, [0x184807EB0]
+	011 Move xmm0, rax
+	012 Move xmm0, xmm0
+	013 Multiply xmm0, xmm0, xmm1
+	014 Return xmm0
+	015 Move xmm1, [0x184808048]
+	016 Move xmm0, rax
+	017 Move xmm0, xmm0
+	018 Multiply xmm0, xmm0, xmm1
+	019 Return xmm0
+
+Method: System.Single NiceDelta(UnityEngine.Vector2 deviceDelta, System.Single acceleration)
+
+Disassembly:
+	sub rsp,48h
+	cmp byte ptr [184F3A114h],0
+	movaps [rsp+20h],xmm7
+	movaps xmm7,xmm1
+	mov [rsp+68h],rcx
+	jne short 00000001837AB3A2h
+	lea rcx,[184D26030h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3A114h],1
+	movss xmm4,dword ptr [rsp+6Ch]
+	xorps xmm4,[1848093D0h]
+	movss dword ptr [rsp+6Ch],xmm4
+	movdqa xmm3,[184809390h]
+	movaps xmm0,xmm4
+	movss xmm5,dword ptr [rsp+68h]
+	andps xmm0,xmm3
+	movaps xmm2,xmm5
+	movaps xmm1,xmm5
+	andps xmm2,xmm3
+	andps xmm1,xmm3
+	subss xmm2,xmm0
+	movaps xmm0,xmm4
+	andps xmm0,xmm3
+	maxss xmm1,xmm0
+	andps xmm2,xmm3
+	divss xmm2,xmm1
+	comiss xmm2,dword ptr [184807E28h]
+	jbe short 00000001837AB41Ah
+	movaps xmm1,xmm5
+	movaps xmm0,xmm4
+	andps xmm1,xmm3
+	andps xmm0,xmm3
+	comiss xmm1,xmm0
+	mov rax,[184D26030h]
+	mov rcx,[rax+0B8h]
+	ja short 00000001837AB417h
+	mov byte ptr [rcx],1
+	jmp short 00000001837AB41Ah
+	mov byte ptr [rcx],0
+	mov rax,[184D26030h]
+	movaps [rsp+30h],xmm6
+	mov rcx,[rax+0B8h]
+	cmp byte ptr [rcx],0
+	xorps xmm0,xmm0
+	jne short 00000001837AB444h
+	comiss xmm5,xmm0
+	jb short 00000001837AB453h
+	movss xmm6,dword ptr [184808048h]
+	jmp short 00000001837AB45Bh
+	comiss xmm4,xmm0
+	jb short 00000001837AB453h
+	movss xmm6,dword ptr [184808048h]
+	jmp short 00000001837AB45Bh
+	movss xmm6,dword ptr [184808660h]
+	lea rcx,[rsp+68h]
+	call 00000001805BFB40h
+	mulss xmm0,xmm6
+	movaps xmm6,[rsp+30h]
+	mulss xmm0,xmm7
+	movaps xmm7,[rsp+20h]
+	add rsp,48h
+	ret
+
+ISIL:
+	001 ShiftStack -72
+	002 Compare [0x184F3A114], 0
+	003 Move stack:0x20, xmm7
+	004 Move xmm7, xmm1
+	005 Move stack:0x68, rcx
+	006 JumpIfNotEqual {11}
+	007 LoadAddress rcx, [0x184D26030]
+	008 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	009 Or stack:0x0, stack:0x0, 0
+	010 Move [0x184F3A114], 1
+	011 Move xmm4, stack:0x6C
+	012 Xor xmm4, xmm4, [0x1848093D0]
+	013 Move stack:0x6C, xmm4
+	014 Move xmm3, [0x184809390]
+	015 Move xmm0, xmm4
+	016 Move xmm5, stack:0x68
+	017 And xmm0, xmm0, xmm3
+	018 Move xmm2, xmm5
+	019 Move xmm1, xmm5
+	020 And xmm2, xmm2, xmm3
+	021 And xmm1, xmm1, xmm3
+	022 Subtract xmm2, xmm2, xmm0
+	023 Move xmm0, xmm4
+	024 And xmm0, xmm0, xmm3
+	025 Compare xmm1, xmm0
+	026 JumpIfGreaterOrEqual {28}
+	027 Move xmm1, xmm0
+	028 Nop 
+	029 And xmm2, xmm2, xmm3
+	030 Divide xmm2, xmm2, xmm1
+	031 Compare xmm2, [0x184807E28]
+	032 JumpIfLessOrEqual {44}
+	033 Move xmm1, xmm5
+	034 Move xmm0, xmm4
+	035 And xmm1, xmm1, xmm3
+	036 And xmm0, xmm0, xmm3
+	037 Compare xmm1, xmm0
+	038 Move rax, typeof(UnityEngine.NumericFieldDraggerUtility)
+	039 Move rcx, [rax+184]
+	040 JumpIfGreater {43}
+	041 Move [rcx], 1
+	042 Goto {44}
+	043 Move [rcx], 0
+	044 Move rax, typeof(UnityEngine.NumericFieldDraggerUtility)
+	045 Move stack:0x30, xmm6
+	046 Move rcx, [rax+184]
+	047 Compare [rcx], 0
+	048 Move xmm0, 0
+	049 JumpIfNotEqual {54}
+	050 Compare xmm5, xmm0
+	051 JumpIfLess {58}
+	052 Move xmm6, [0x184808048]
+	053 Goto {59}
+	054 Compare xmm4, xmm0
+	055 JumpIfLess {58}
+	056 Move xmm6, [0x184808048]
+	057 Goto {59}
+	058 Move xmm6, [0x184808660]
+	059 LoadAddress rcx, stack:0x68
+	060 Call 0x1805BFB40, rcx, rdx, r8, r9
+	061 Multiply xmm0, xmm0, xmm6
+	062 Move xmm6, stack:0x30
+	063 Multiply xmm0, xmm0, xmm7
+	064 Move xmm7, stack:0x20
+	065 ShiftStack 72
+	066 Return xmm0
+
+Method: System.Double CalculateFloatDragSensitivity(System.Double value)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,30h
+	cmp byte ptr [184F3A115h],0
+	movaps [rsp+20h],xmm6
+	movaps xmm6,xmm0
+	jne short 00000001837AB4B3h
+	lea rcx,[184D476A8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3A115h],1
+	movq rax,xmm6
+	mov rbx,7FFFFFFFFFFFFFFFh
+	and rax,rbx
+	mov rdi,7FF0000000000000h
+	cmp rax,rdi
+	je short 00000001837AB546h
+	movq rax,xmm6
+	and rax,rbx
+	cmp rax,rdi
+	ja short 00000001837AB546h
+	mov rcx,[184D476A8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 00000001837AB4F6h
+	call 00000001804C1100h
+	andps xmm6,[1848093B0h]
+	xor r8d,r8d
+	movsd xmm1,qword ptr [1848080E8h]
+	movaps xmm0,xmm6
+	call 00000001829FE860h
+	movsd xmm1,qword ptr [184808138h]
+	comisd xmm1,xmm0
+	ja short 00000001837AB52Bh
+	movq rax,xmm1
+	and rax,rbx
+	cmp rax,rdi
+	jbe short 00000001837AB52Eh
+	movaps xmm0,xmm1
+	mulsd xmm0,qword ptr [184808088h]
+	mov rbx,[rsp+40h]
+	movaps xmm6,[rsp+20h]
+	add rsp,30h
+	pop rdi
+	ret
+	xorps xmm0,xmm0
+	mov rbx,[rsp+40h]
+	movaps xmm6,[rsp+20h]
+	add rsp,30h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -48
+	005 Compare [0x184F3A115], 0
+	006 Move stack:0x20, xmm6
+	007 Move xmm6, xmm0
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184D476A8]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F3A115], 1
+	013 Move rax, xmm6
+	014 Move rbx, 9223372036854775807
+	015 And rax, rax, rbx
+	016 Move rdi, 0x7FF0000000000000
+	017 Compare rax, rdi
+	018 JumpIfEqual {47}
+	019 Move rax, xmm6
+	020 And rax, rax, rbx
+	021 Compare rax, rdi
+	022 JumpIfGreater {47}
+	023 Move rcx, typeof(System.Math)
+	024 Compare [rcx+228], 0
+	025 JumpIfNotEqual {27}
+	026 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	027 And xmm6, xmm6, [0x1848093B0]
+	028 Move r8, 0
+	029 Move xmm1, [0x1848080E8]
+	030 Move xmm0, xmm6
+	031 Call Math.Pow, xmm0, xmm1, r8
+	032 Move xmm1, [0x184808138]
+	033 NotImplemented "comisd xmm1,xmm0"
+	034 JumpIfGreater {39}
+	035 Move rax, xmm1
+	036 And rax, rax, rbx
+	037 Compare rax, rdi
+	038 JumpIfLessOrEqual {40}
+	039 Move xmm0, xmm1
+	040 NotImplemented "mulsd xmm0,qword ptr [184808088h]"
+	041 Move rbx, stack:0x40
+	042 Move xmm6, stack:0x20
+	043 ShiftStack 48
+	044 Move rdi, stack:0x0
+	045 ShiftStack 8
+	046 Return xmm0
+	047 Move xmm0, 0
+	048 Move rbx, stack:0x40
+	049 Move xmm6, stack:0x20
+	050 ShiftStack 48
+	051 Move rdi, stack:0x0
+	052 ShiftStack 8
+	053 Return xmm0
+
+Method: System.Double CalculateFloatDragSensitivity(System.Double value, System.Double minValue, System.Double maxValue)
+
+Disassembly:
+	sub rsp,58h
+	cmp byte ptr [184F3A116h],0
+	movaps [rsp+40h],xmm6
+	movaps xmm6,xmm2
+	movaps [rsp+30h],xmm7
+	movaps xmm7,xmm0
+	movaps [rsp+20h],xmm8
+	movaps xmm8,xmm1
+	jne short 00000001837AB59Fh
+	lea rcx,[184D476A8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3A116h],1
+	movq rax,xmm7
+	mov rcx,7FFFFFFFFFFFFFFFh
+	and rax,rcx
+	mov rdx,7FF0000000000000h
+	cmp rax,rdx
+	je short 00000001837AB603h
+	movq rax,xmm7
+	and rax,rcx
+	cmp rax,rdx
+	ja short 00000001837AB603h
+	mov rcx,[184D476A8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 00000001837AB5E2h
+	call 00000001804C1100h
+	subsd xmm6,xmm8
+	andps xmm6,[1848093B0h]
+	divsd xmm6,qword ptr [184808200h]
+	mulsd xmm6,qword ptr [184808088h]
+	movaps xmm0,xmm6
+	jmp short 00000001837AB606h
+	xorps xmm0,xmm0
+	movaps xmm6,[rsp+40h]
+	movaps xmm7,[rsp+30h]
+	movaps xmm8,[rsp+20h]
+	add rsp,58h
+	ret
+
+ISIL:
+	001 ShiftStack -88
+	002 Compare [0x184F3A116], 0
+	003 Move stack:0x40, xmm6
+	004 Move xmm6, xmm2
+	005 Move stack:0x30, xmm7
+	006 Move xmm7, xmm0
+	007 Move stack:0x20, xmm8
+	008 Move xmm8, xmm1
+	009 JumpIfNotEqual {14}
+	010 LoadAddress rcx, [0x184D476A8]
+	011 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	012 Or stack:0x0, stack:0x0, 0
+	013 Move [0x184F3A116], 1
+	014 Move rax, xmm7
+	015 Move rcx, 9223372036854775807
+	016 And rax, rax, rcx
+	017 Move rdx, 0x7FF0000000000000
+	018 Compare rax, rdx
+	019 JumpIfEqual {34}
+	020 Move rax, xmm7
+	021 And rax, rax, rcx
+	022 Compare rax, rdx
+	023 JumpIfGreater {34}
+	024 Move rcx, typeof(System.Math)
+	025 Compare [rcx+228], 0
+	026 JumpIfNotEqual {28}
+	027 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	028 NotImplemented "subsd xmm6,xmm8"
+	029 And xmm6, xmm6, [0x1848093B0]
+	030 NotImplemented "divsd xmm6,qword ptr [184808200h]"
+	031 NotImplemented "mulsd xmm6,qword ptr [184808088h]"
+	032 Move xmm0, xmm6
+	033 Goto {35}
+	034 Move xmm0, 0
+	035 Move xmm6, stack:0x40
+	036 Move xmm7, stack:0x30
+	037 Move xmm8, stack:0x20
+	038 ShiftStack 88
+	039 Return xmm0
+
+Method: System.Int64 CalculateIntDragSensitivity(System.Int64 value)
+
+Disassembly:
+	sub rsp,28h
+	xorps xmm0,xmm0
+	xor edx,edx
+	cvtsi2sd xmm0,rcx
+	call 00000001837AB6C0h
+	cvttsd2si rax,xmm0
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Move xmm0, 0
+	003 Move rdx, 0
+	004 NotImplemented "cvtsi2sd xmm0,rcx"
+	005 Call NumericFieldDraggerUtility.CalculateIntDragSensitivity, xmm0, rdx
+	006 Move rax, xmm0
+	007 ShiftStack 40
+	008 Return rax
+
+Method: System.UInt64 CalculateIntDragSensitivity(System.UInt64 value)
+
+Disassembly:
+	sub rsp,28h
+	xorps xmm0,xmm0
+	test rcx,rcx
+	js short 00000001837AB653h
+	cvtsi2sd xmm0,rcx
+	jmp short 00000001837AB668h
+	mov rax,rcx
+	and ecx,1
+	shr rax,1
+	or rax,rcx
+	cvtsi2sd xmm0,rax
+	addsd xmm0,xmm0
+	xor edx,edx
+	call 00000001837AB6C0h
+	xorps xmm1,xmm1
+	comisd xmm1,xmm0
+	jbe short 00000001837AB682h
+	cvttsd2si rax,xmm0
+	add rsp,28h
+	ret
+	movsd xmm1,qword ptr [184808500h]
+	xor ecx,ecx
+	comisd xmm0,xmm1
+	jb short 00000001837AB6A9h
+	subsd xmm0,xmm1
+	comisd xmm0,xmm1
+	jae short 00000001837AB6A9h
+	mov rax,8000000000000000h
+	mov rcx,rax
+	cvttsd2si rax,xmm0
+	add rax,rcx
+	add rsp,28h
+	ret
+
+ISIL:
+	001 ShiftStack -40
+	002 Move xmm0, 0
+	003 Compare rcx, 0
+	004 JumpIfSign {7}
+	005 NotImplemented "cvtsi2sd xmm0,rcx"
+	006 Goto {13}
+	007 Move rax, rcx
+	008 And rcx, rcx, 1
+	009 ShiftRight rax, 1
+	010 Or rax, rax, rcx
+	011 NotImplemented "cvtsi2sd xmm0,rax"
+	012 NotImplemented "addsd xmm0,xmm0"
+	013 Move rdx, 0
+	014 Call NumericFieldDraggerUtility.CalculateIntDragSensitivity, xmm0, rdx
+	015 Move xmm1, 0
+	016 NotImplemented "comisd xmm1,xmm0"
+	017 JumpIfLessOrEqual {21}
+	018 Move rax, xmm0
+	019 ShiftStack 40
+	020 Return rax
+	021 Move xmm1, [0x184808500]
+	022 Move rcx, 0
+	023 NotImplemented "comisd xmm0,xmm1"
+	024 JumpIfLess {30}
+	025 NotImplemented "subsd xmm0,xmm1"
+	026 NotImplemented "comisd xmm0,xmm1"
+	027 JumpIfGreaterOrEqual {30}
+	028 Move rax, 9223372036854775808
+	029 Move rcx, rax
+	030 Move rax, xmm0
+	031 Add rax, rax, rcx
+	032 ShiftStack 40
+	033 Return rax
+
+Method: System.Double CalculateIntDragSensitivity(System.Double value)
+
+Disassembly:
+	sub rsp,38h
+	cmp byte ptr [184F3A117h],0
+	movaps [rsp+20h],xmm6
+	movaps xmm6,xmm0
+	jne short 00000001837AB6EDh
+	lea rcx,[184D476A8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3A117h],1
+	mov rcx,[184D476A8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 00000001837AB702h
+	call 00000001804C1100h
+	andps xmm6,[1848093B0h]
+	xor r8d,r8d
+	movsd xmm1,qword ptr [1848080E8h]
+	movaps xmm0,xmm6
+	call 00000001829FE860h
+	movaps xmm1,xmm0
+	movsd xmm0,qword ptr [184808138h]
+	mulsd xmm1,qword ptr [184808088h]
+	comisd xmm0,xmm1
+	ja short 00000001837AB759h
+	mov rcx,7FFFFFFFFFFFFFFFh
+	movq rax,xmm0
+	and rax,rcx
+	mov rcx,7FF0000000000000h
+	cmp rax,rcx
+	ja short 00000001837AB759h
+	movaps xmm0,xmm1
+	movaps xmm6,[rsp+20h]
+	add rsp,38h
+	ret
+
+ISIL:
+	001 ShiftStack -56
+	002 Compare [0x184F3A117], 0
+	003 Move stack:0x20, xmm6
+	004 Move xmm6, xmm0
+	005 JumpIfNotEqual {10}
+	006 LoadAddress rcx, [0x184D476A8]
+	007 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	008 Or stack:0x0, stack:0x0, 0
+	009 Move [0x184F3A117], 1
+	010 Move rcx, typeof(System.Math)
+	011 Compare [rcx+228], 0
+	012 JumpIfNotEqual {14}
+	013 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	014 And xmm6, xmm6, [0x1848093B0]
+	015 Move r8, 0
+	016 Move xmm1, [0x1848080E8]
+	017 Move xmm0, xmm6
+	018 Call Math.Pow, xmm0, xmm1, r8
+	019 Move xmm1, xmm0
+	020 Move xmm0, [0x184808138]
+	021 NotImplemented "mulsd xmm1,qword ptr [184808088h]"
+	022 NotImplemented "comisd xmm0,xmm1"
+	023 JumpIfGreater {31}
+	024 Move rcx, 9223372036854775807
+	025 Move rax, xmm0
+	026 And rax, rax, rcx
+	027 Move rcx, 0x7FF0000000000000
+	028 Compare rax, rcx
+	029 JumpIfGreater {31}
+	030 Move xmm0, xmm1
+	031 Move xmm6, stack:0x20
+	032 ShiftStack 56
+	033 Return xmm0
+
+Method: System.Int64 CalculateIntDragSensitivity(System.Int64 value, System.Int64 minValue, System.Int64 maxValue)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F3A118h],0
+	mov rbx,r8
+	mov rdi,rdx
+	jne short 00000001837AB7A1h
+	lea rcx,[184D476A8h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F3A118h],1
+	mov rcx,[184D476A8h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 00000001837AB7B6h
+	call 00000001804C1100h
+	sub rbx,rdi
+	xorps xmm0,xmm0
+	mov rax,rbx
+	mov ecx,1
+	neg rax
+	cmovs rax,rbx
+	cvtsi2ss xmm0,rax
+	mulss xmm0,dword ptr [184807DD0h]
+	divss xmm0,dword ptr [184808450h]
+	cvttss2si rax,xmm0
+	cmp rax,rcx
+	cmovle rax,rcx
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F3A118], 0
+	006 Move rbx, r8
+	007 Move rdi, rdx
+	008 JumpIfNotEqual {13}
+	009 LoadAddress rcx, [0x184D476A8]
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 Move [0x184F3A118], 1
+	013 Move rcx, typeof(System.Math)
+	014 Compare [rcx+228], 0
+	015 JumpIfNotEqual {17}
+	016 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	017 Subtract rbx, rbx, rdi
+	018 Move xmm0, 0
+	019 Move rax, rbx
+	020 Move rcx, 1
+	021 Neg rax
+	022 JumpIfNotSign {24}
+	023 Move rax, rbx
+	024 Nop 
+	025 NotImplemented "cvtsi2ss xmm0,rax"
+	026 Multiply xmm0, xmm0, [0x184807DD0]
+	027 Divide xmm0, xmm0, [0x184808450]
+	028 NotImplemented "cvttss2si rax,xmm0"
+	029 Compare rax, rcx
+	030 JumpIfGreater {32}
+	031 Move rax, rcx
+	032 Nop 
+	033 Move rbx, stack:0x30
+	034 ShiftStack 32
+	035 Move rdi, stack:0x0
+	036 ShiftStack 8
+	037 Return rax
+

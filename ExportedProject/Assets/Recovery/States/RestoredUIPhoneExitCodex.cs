@@ -1,0 +1,7 @@
+using Core.GameData;using Core.GameData.Data;using Core.Phone;using Core.UI;using Core.UI.Menus.Phone;using DG.Tweening;using UnityEngine;
+namespace GGT.Recovery.States {public static class RestoredUIPhoneExitCodex {
+ const string T="Core.UI.Menus.Phone.UIMenu_Phone";
+ [Restores(T,"OnGameExitInternal")]public static void Exit(UIMenu_Phone self){GGT.Recovery.UI.RestoredUIMenuController.OnGameExitInternal(self);self.m_bootSequenceSeen=false;self.m_appContainer.DOComplete(false);foreach(var icon in self.m_phoneApps)icon.OnSubmitted.RemoveListener(self.INPUT_OnAppSubmit);self.ReturnAllChildren(self.m_appIconPrefab,ref self.m_phoneApps);self.ResetOrientation();if(self.ActiveApp){UIManager.Instance.Close(self.ActiveApp);self.m_phoneTitle.Set(null);self.RefreshAppIcons();self.m_appContainer.GetComponent<CanvasGroup>().interactable=true;self.m_phoneAppSelectionGroup.PrevSelectedObject=null;self.m_egoWallet.Deactivate(true);self.m_appTransition.Deactivate(true);}self.m_navigation.Toggle(0,true);self.m_hoverLabel.Deactivate(true);}
+ [Restores(T,"UnlockApp")]public static void Unlock(UIMenu_Phone self,PhoneAppDef a_app){if(GameDataManager.Instance.TryGetData<GameData_Inventory_Apps>(out var apps)){apps.Add(-1,true,a_app,1,true);self.AddApp(a_app);self.RegenerateNavigation();}}
+ [Restores(T,"ShakeAppContainer")]public static void Shake(UIMenu_Phone self){self.m_appContainer.DOComplete(false);self.m_appContainer.DOShakeAnchorPos(.3f,5f,10,90f,false,true,ShakeRandomnessMode.Full);}
+}}

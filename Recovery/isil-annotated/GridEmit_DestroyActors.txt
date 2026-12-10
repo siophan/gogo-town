@@ -1,0 +1,144 @@
+Type: Core.Actors.GridEmit.Operations.GridEmit_DestroyActors
+  FIELD +0x10 (16) GridEmit_DestroyActors.m_usePFX : bool
+  FIELD +0x18 (24) GridEmit_DestroyActors.m_particleAsset : UnityEngine.AddressableAssets.AssetReference
+  FIELD +0x20 (32) GridEmit_DestroyActors.m_localPosOffset : UnityEngine.Vector3
+  VSLOT 4 @376 Core.Actors.GridEmit.Operations.GridEmit_DestroyActors::Apply(Core.Calendar.CalendarTime,System.Int32,System.Int32,UnityEngine.Vector2,System.Single)
+
+Method: System.Boolean Apply(Core.Calendar.CalendarTime a_time, System.Int32 a_targetActorId, System.Int32 a_sourceActorId, UnityEngine.Vector2 a_heading, System.Single a_strength)
+
+Disassembly:
+	push rdi
+	sub rsp,40h
+	cmp byte ptr [184F2B0D8h],0
+	mov edi,r8d
+	mov [rsp+58h],rbx
+	mov rbx,rcx
+	jne short 0000000180E6FF23h
+	lea rcx,[184D3B438h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	lea rcx,[184D55F10h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F2B0D8h],1
+	cmp byte ptr [rbx+10h],0
+	je short 0000000180E6FF85h
+	movsd xmm0,qword ptr [rbx+20h]
+	mov rcx,[184D3B438h]
+	mov [rsp+60h],rsi
+	mov rsi,[rbx+18h]
+	mov ebx,[rbx+28h]
+	cmp dword ptr [rcx+0E4h],0
+	movsd qword ptr [rsp+50h],xmm0
+	jne short 0000000180E6FF5Bh
+	call 00000001804C1100h
+	movsd xmm0,qword ptr [rsp+50h]
+	xor r9d,r9d
+	movsd qword ptr [rsp+30h],xmm0
+	lea r8,[rsp+30h]
+	mov [rsp+38h],ebx
+	mov edx,edi
+	mov qword ptr [rsp+20h],0
+	mov rcx,rsi
+	call 0000000180AB0A30h
+	mov rsi,[rsp+60h]
+	mov rax,[184D55F10h]
+	mov rbx,[rsp+58h]
+	mov rax,[rax+20h]
+	test byte ptr [rax+135h],1
+	jne short 0000000180E6FFA6h
+	mov rcx,rax
+	call 00000001804B7750h
+	mov rax,[rax+0C0h]
+	mov rax,[rax+10h]
+	test byte ptr [rax+135h],1
+	jne short 0000000180E6FFC2h
+	mov rcx,rax
+	call 00000001804B7750h
+	mov rax,[rax+0B8h]
+	mov rcx,[rax]
+	test rcx,rcx
+	je short 0000000180E6FFE6h
+	xor r9d,r9d
+	xor r8d,r8d
+	mov edx,edi
+	call 0000000180D10040h
+	mov al,1
+	add rsp,40h
+	pop rdi
+	ret
+	call 00000001804BA9C0h
+
+ISIL:
+	001 ShiftStack -8
+	002 Move stack:0x0, rdi
+	003 ShiftStack -64
+	004 Compare [0x184F2B0D8], 0
+	005 Move rdi, r8
+	006 Move stack:0x58, rbx
+	007 Move rbx, rcx
+	008 JumpIfNotEqual {16}
+	009 LoadAddress rcx, [0x184D3B438]    ; [184D3B438]=TypeInfo:Core.Visuals.PFXHelper
+	010 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	011 Or stack:0x0, stack:0x0, 0
+	012 LoadAddress rcx, [0x184D55F10]    ; [184D55F10]=MethodRef:T Core.Managers.SingletonManager`1<Core.Actors.ActorManager>.get_Instance
+	013 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	014 Or stack:0x0, stack:0x0, 0
+	015 Move [0x184F2B0D8], 1
+	016 Compare [rbx+16], 0
+	017 JumpIfEqual {37}
+	018 Move xmm0, [rbx+32]
+	019 Move rcx, typeof(Core.Visuals.PFXHelper)
+	020 Move stack:0x60, rsi
+	021 Move rsi, [rbx+24]
+	022 Move rbx, [rbx+40]
+	023 Compare [rcx+228], 0
+	024 Move stack:0x50, xmm0
+	025 JumpIfNotEqual {28}
+	026 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	027 Move xmm0, stack:0x50
+	028 Move r9, 0
+	029 Move stack:0x30, xmm0
+	030 LoadAddress r8, stack:0x30
+	031 Move stack:0x38, rbx
+	032 Move rdx, rdi
+	033 Move stack:0x20, 0
+	034 Move rcx, rsi
+	035 Call PFXHelper.TriggerAtActorPosition, rcx, rdx, r8, r9, stack:0x0
+	036 Move rsi, stack:0x60
+	037 Move rax, [0x184D55F10]    ; [184D55F10]=MethodRef:T Core.Managers.SingletonManager`1<Core.Actors.ActorManager>.get_Instance
+	038 Move rbx, stack:0x58
+	039 Move rax, [rax+32]
+	040 Compare [rax+309], 1
+	041 JumpIfNotEqual {44}
+	042 Move rcx, rax
+	043 Call 0x1804B7750, rcx, rdx, r8, r9
+	044 Move rax, [rax+192]
+	045 Move rax, [rax+16]
+	046 Compare [rax+309], 1
+	047 JumpIfNotEqual {50}
+	048 Move rcx, rax
+	049 Call 0x1804B7750, rcx, rdx, r8, r9
+	050 Move rax, [rax+184]
+	051 Move rcx, [rax]
+	052 Compare rcx, 0
+	053 JumpIfEqual {63}
+	054 Move r9, 0
+	055 Move r8, 0
+	056 Move rdx, rdi
+	057 Call ActorManager.DestroyActor, rcx, rdx, r8
+	058 Move rax, 1
+	059 ShiftStack 64
+	060 Move rdi, stack:0x0
+	061 ShiftStack 8
+	062 Return rax
+	063 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

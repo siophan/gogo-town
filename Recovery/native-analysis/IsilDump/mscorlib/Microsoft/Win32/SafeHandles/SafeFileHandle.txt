@@ -1,0 +1,100 @@
+Type: Microsoft.Win32.SafeHandles.SafeFileHandle
+
+Method: System.Void .ctor(System.IntPtr preexistingHandle, System.Boolean ownsHandle)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	mov rdi,rdx
+	xor r9d,r9d
+	xor edx,edx
+	mov rbx,rcx
+	call 00000001828E7DB0h
+	mov [rbx+10h],rdi
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Move rdi, rdx
+	006 Move r9, 0
+	007 Move rdx, 0
+	008 Move rbx, rcx
+	009 Call SafeHandle..ctor, rcx, rdx, r8
+	010 Move [rbx+16], rdi
+	011 Move rbx, stack:0x30
+	012 ShiftStack 32
+	013 Move rdi, stack:0x0
+	014 ShiftStack 8
+	015 Return 
+
+Method: System.Boolean ReleaseHandle()
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	cmp byte ptr [184F2FF8Dh],0
+	mov rbx,rcx
+	jne short 00000001828066EEh
+	lea rcx,[184D00A78h]
+	call 00000001804D48D0h
+	lock or dword ptr [rsp],0
+	mov byte ptr [184F2FF8Dh],1
+	mov rcx,[184D00A78h]
+	mov rdi,[rbx+10h]
+	cmp dword ptr [rcx+0E4h],0
+	jne short 0000000182806707h
+	call 00000001804C1100h
+	mov rcx,rdi
+	xor ebx,ebx
+	call qword ptr [183CA7088h]
+	test eax,eax
+	jne short 000000018280671Eh
+	call qword ptr [183CA7540h]
+	mov ebx,eax
+	test ebx,ebx
+	mov rbx,[rsp+30h]
+	sete al
+	add rsp,20h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Compare [0x184F2FF8D], 0
+	006 Move rbx, rcx
+	007 JumpIfNotEqual {12}
+	008 LoadAddress rcx, [0x184D00A78]
+	009 Call "il2cpp_codegen_initialize_runtime_metadata", rcx, rdx, r8, r9
+	010 Or stack:0x0, stack:0x0, 0
+	011 Move [0x184F2FF8D], 1
+	012 Move rcx, typeof(System.IO.MonoIO)
+	013 Move rdi, [rbx+16]
+	014 Compare [rcx+228], 0
+	015 JumpIfNotEqual {17}
+	016 Call "il2cpp_runtime_class_init_actual", rcx, rdx, r8, r9
+	017 Move rcx, rdi
+	018 Move rbx, 0
+	019 Call 0, rcx, rdx, r8, r9, stack:0x0, stack:0x8, stack:0x10, stack:0x18, stack:0x20, stack:0x28, stack:0x30, stack:0x38, stack:0x40
+	020 Compare rax, 0
+	021 JumpIfNotEqual {24}
+	022 Call 0, rcx, rdx, r8, r9, stack:0x0, stack:0x8, stack:0x10, stack:0x18, stack:0x20, stack:0x28, stack:0x30, stack:0x38, stack:0x40
+	023 Move rbx, rax
+	024 Compare rbx, 0
+	025 Move rbx, stack:0x30
+	026 NotImplemented "sete al"
+	027 ShiftStack 32
+	028 Move rdi, stack:0x0
+	029 ShiftStack 8
+	030 Return rax
+

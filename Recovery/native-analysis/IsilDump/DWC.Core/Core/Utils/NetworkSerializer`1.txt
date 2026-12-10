@@ -1,0 +1,164 @@
+Type: Core.Utils.NetworkSerializer`1
+
+Method: System.Void .ctor(Core.Utils.INetworkSerializer`1<T1> serializer1)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov [rcx+10h],rdx
+	je short 00000001805A7D21h
+	lea r8,[rcx+10h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 00000001805A7D10h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move [rcx+16], rdx
+	003 JumpIfEqual {24}
+	004 LoadAddress r8, [rcx+16]
+	005 ShiftRight r8, 12
+	006 LoadAddress rcx, [0x184F85C40]
+	007 And r8, r8, 0x1FFFFF
+	008 Move rax, r8
+	009 ShiftRight rax, 6
+	010 And r8, r8, 63
+	011 LoadAddress rdx, [rcx+rax*8]
+	012 Nop 
+	013 Nop 
+	014 Move rax, [rdx]
+	015 Move rcx, rax
+	016 NotImplemented "bts rcx,r8"
+	017 Compare rax, [rdx]
+	018 JumpIfNotEqual {21}
+	019 Move [rdx], rcx
+	020 Goto {22}
+	021 Move rax, [rdx]
+	022 Nop 
+	023 JumpIfNotEqual {14}
+	024 Return 
+
+Method: System.Void Write(Core.Serialization.SerializerNetworkWrite writer, T1 value1)
+
+Disassembly:
+	mov [rsp+8],rbx
+	mov [rsp+10h],rsi
+	push rdi
+	sub rsp,30h
+	mov rbx,[rcx+10h]
+	mov edi,r8d
+	mov rsi,rdx
+	test rbx,rbx
+	je short 0000000181C06AAFh
+	mov rax,[r9+20h]
+	mov rcx,[rax+0C0h]
+	mov rax,[rcx]
+	test byte ptr [rax+135h],1
+	jne short 0000000181C06A9Dh
+	mov rcx,rax
+	call 00000001804B7750h
+	mov r9,rsi
+	mov [rsp+20h],edi
+	mov r8,rbx
+	mov rdx,rax
+	call 000000018021D970h
+	mov rbx,[rsp+40h]
+	mov rsi,[rsp+48h]
+	add rsp,30h
+	pop rdi
+	ret
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 Move stack:0x10, rsi
+	003 ShiftStack -8
+	004 Move stack:0x0, rdi
+	005 ShiftStack -48
+	006 Move rbx, [rcx+16]
+	007 Move rdi, r8
+	008 Move rsi, rdx
+	009 Compare rbx, 0
+	010 JumpIfEqual {23}
+	011 Move rax, [r9+32]
+	012 Move rcx, [rax+192]
+	013 Move rax, [rcx]
+	014 Compare [rax+309], 1
+	015 JumpIfNotEqual {18}
+	016 Move rcx, rax
+	017 Call 0x1804B7750, rcx, rdx, r8, r9
+	018 Move r9, rsi
+	019 Move stack:0x20, rdi
+	020 Move r8, rbx
+	021 Move rdx, rax
+	022 Call 0x18021D970, rcx, rdx, r8, r9
+	023 Move rbx, stack:0x40
+	024 Move rsi, stack:0x48
+	025 ShiftStack 48
+	026 Move rdi, stack:0x0
+	027 ShiftStack 8
+	028 Return 
+
+Method: T1 Read(Core.Serialization.SerializerNetworkRead reader)
+
+Disassembly:
+	mov [rsp+8],rbx
+	push rdi
+	sub rsp,20h
+	mov rbx,[rcx+10h]
+	mov rdi,rdx
+	test rbx,rbx
+	je short 0000000181C06B0Dh
+	mov rax,[r8+20h]
+	mov rcx,[rax+0C0h]
+	mov rax,[rcx]
+	test byte ptr [rax+135h],1
+	jne short 0000000181C06AF5h
+	mov rcx,rax
+	call 00000001804B7750h
+	mov r9,rdi
+	mov r8,rbx
+	mov rdx,rax
+	mov rbx,[rsp+30h]
+	add rsp,20h
+	pop rdi
+	jmp near ptr 000000018021D700h
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x8, rbx
+	002 ShiftStack -8
+	003 Move stack:0x0, rdi
+	004 ShiftStack -32
+	005 Move rbx, [rcx+16]
+	006 Move rdi, rdx
+	007 Compare rbx, 0
+	008 JumpIfEqual {25}
+	009 Move rax, [r8+32]
+	010 Move rcx, [rax+192]
+	011 Move rax, [rcx]
+	012 Compare [rax+309], 1
+	013 JumpIfNotEqual {16}
+	014 Move rcx, rax
+	015 Call 0x1804B7750, rcx, rdx, r8, r9
+	016 Move r9, rdi
+	017 Move r8, rbx
+	018 Move rdx, rax
+	019 Move rbx, stack:0x30
+	020 ShiftStack 32
+	021 Move rdi, stack:0x0
+	022 ShiftStack 8
+	023 Call 0x18021D700, rcx, rdx, r8, r9
+	024 Return rax
+	025 Call 0x1804BA9C0, rcx, rdx, r8, r9
+

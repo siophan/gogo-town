@@ -1,0 +1,217 @@
+Type: Core.TownSettings.TownSettingElementCollection+TownSettingElement
+  FIELD +0x10 (16) TownSettingElement.m_name : string
+  FIELD +0x18 (24) TownSettingElement.m_id : Core.Utils.UID
+  FIELD +0x20 (32) TownSettingElement.m_defaultState : bool
+  FIELD +0x28 (40) TownSettingElement.m_displayName : Core.Localization.LocalizedString
+  FIELD +0x40 (64) TownSettingElement.m_operations : TownSettingOperation[]
+  VSLOT 4 @376 Core.TownSettings.TownSettingElementCollection+TownSettingElement::get_DebugName()
+  VSLOT 5 @392 Core.TownSettings.TownSettingElementCollection+TownSettingElement::get_ID()
+  VSLOT 6 @408 Core.TownSettings.TownSettingElementCollection+TownSettingElement::set_ID(Core.Utils.UID)
+  VSLOT 7 @424 Core.Common.UIDValidation.IUIDSource::get_IDProperty()
+  VSLOT 8 @440 Core.Common.UIDValidation.IUIDSource::Validate(System.Collections.Generic.HashSet`1<Core.Utils.UID>,Core.Utils.UID)
+  VSLOT 9 @456 Core.Common.UIDValidation.IUIDSource::IsValid(System.Collections.Generic.List`1<Core.Common.UIDValidation.IUIDSource>)
+  VSLOT 10 @472 Core.Common.UIDValidation.IUIDSource::GetUniqueType()
+
+Method: Core.Utils.UID get_ID()
+
+Disassembly:
+	mov rax,[rcx+18h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+24]
+	002 Return rax
+
+Method: System.Void set_ID(Core.Utils.UID value)
+
+Disassembly:
+	cmp dword ptr [184F26B80h],0
+	mov [rcx+18h],rdx
+	je short 000000018059F891h
+	lea r8,[rcx+18h]
+	shr r8,0Ch
+	lea rcx,[184F85C40h]
+	and r8d,1FFFFFh
+	mov eax,r8d
+	shr rax,6
+	and r8d,3Fh
+	lea rdx,[rcx+rax*8]
+	prefetchw [rdx]
+	nop word ptr [rax+rax]
+	mov rax,[rdx]
+	mov rcx,rax
+	bts rcx,r8
+	lock cmpxchg [rdx],rcx
+	jne short 000000018059F880h
+	ret
+
+ISIL:
+	001 Compare [0x184F26B80], 0
+	002 Move [rcx+24], rdx
+	003 JumpIfEqual {24}
+	004 LoadAddress r8, [rcx+24]
+	005 ShiftRight r8, 12
+	006 LoadAddress rcx, [0x184F85C40]
+	007 And r8, r8, 0x1FFFFF
+	008 Move rax, r8
+	009 ShiftRight rax, 6
+	010 And r8, r8, 63
+	011 LoadAddress rdx, [rcx+rax*8]
+	012 Nop 
+	013 Nop 
+	014 Move rax, [rdx]
+	015 Move rcx, rax
+	016 NotImplemented "bts rcx,r8"
+	017 Compare rax, [rdx]
+	018 JumpIfNotEqual {21}
+	019 Move [rdx], rcx
+	020 Goto {22}
+	021 Move rax, [rdx]
+	022 Nop 
+	023 JumpIfNotEqual {14}
+	024 Return 
+
+Method: System.String get_DebugName()
+
+Disassembly:
+	mov rax,[rcx+10h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+16]
+	002 Return rax
+
+Method: Core.Localization.LocalizedString get_DisplayName()
+
+Disassembly:
+	movups xmm0,[rdx+28h]
+	mov rax,rcx
+	movsd xmm1,qword ptr [rdx+38h]
+	movups [rcx],xmm0
+	movsd qword ptr [rcx+10h],xmm1
+	ret
+
+ISIL:
+	001 Move xmm0, [rdx+40]
+	002 Move rax, rcx
+	003 Move xmm1, [rdx+56]
+	004 Move [rcx], xmm0
+	005 Move [rcx+16], xmm1
+	006 Return rax
+
+Method: System.Boolean get_DefaultState()
+
+Disassembly:
+	movzx eax,byte ptr [rcx+20h]
+	ret
+
+ISIL:
+	001 Move rax, [rcx+32]
+	002 Return rax
+
+Method: System.Void Set(Core.TownSettings.TownSettingsSO+Instance a_source, System.Boolean a_state, System.Boolean a_isLoad)
+
+Disassembly:
+	mov [rsp+10h],rbx
+	mov [rsp+18h],rbp
+	push rsi
+	push r14
+	push r15
+	sub rsp,30h
+	mov rsi,[rcx+40h]
+	xor ebx,ebx
+	movzx ebp,r9b
+	movzx r14d,r8b
+	mov r15,rdx
+	mov eax,ebx
+	test rsi,rsi
+	je short 0000000180837CF5h
+	mov [rsp+50h],rdi
+	lea rdi,[rsi+20h]
+	cmp eax,[rsi+18h]
+	jge short 0000000180837CD6h
+	cmp ebx,[rsi+18h]
+	jae short 0000000180837CEFh
+	mov rdx,[rdi]
+	test rdx,rdx
+	je short 0000000180837CCCh
+	mov ecx,0Ah
+	mov [rsp+20h],bpl
+	movzx r9d,r14b
+	mov r8,r15
+	call 0000000180021CA0h
+	inc ebx
+	add rdi,8
+	mov eax,ebx
+	jmp short 0000000180837CA4h
+	mov rdi,[rsp+50h]
+	mov rbx,[rsp+58h]
+	mov rbp,[rsp+60h]
+	add rsp,30h
+	pop r15
+	pop r14
+	pop rsi
+	ret
+	call 00000001804BA9D0h
+	int 3
+	call 00000001804BA9C0h
+
+ISIL:
+	001 Move stack:0x10, rbx
+	002 Move stack:0x18, rbp
+	003 ShiftStack -8
+	004 Move stack:0x0, rsi
+	005 ShiftStack -8
+	006 Move stack:0x0, r14
+	007 ShiftStack -8
+	008 Move stack:0x0, r15
+	009 ShiftStack -48
+	010 Move rsi, [rcx+64]
+	011 Move rbx, 0
+	012 Move rbp, r9
+	013 Move r14, r8
+	014 Move r15, rdx
+	015 Move rax, rbx
+	016 Compare rsi, 0
+	017 JumpIfEqual {49}
+	018 Move stack:0x50, rdi
+	019 LoadAddress rdi, [rsi+32]
+	020 Compare rax, [rsi+24]
+	021 JumpIfGreaterOrEqual {36}
+	022 Compare rbx, [rsi+24]
+	023 JumpIfGreaterOrEqual {47}
+	024 Move rdx, [rdi]
+	025 Compare rdx, 0
+	026 JumpIfEqual {32}
+	027 Move rcx, 10
+	028 Move stack:0x20, rbp
+	029 Move r9, r14
+	030 Move r8, r15
+	031 Call 0x180021CA0, rcx, rdx, r8, r9
+	032 Add rbx, rbx, 1
+	033 Add rdi, rdi, 8
+	034 Move rax, rbx
+	035 Goto {20}
+	036 Move rdi, stack:0x50
+	037 Move rbx, stack:0x58
+	038 Move rbp, stack:0x60
+	039 ShiftStack 48
+	040 Move r15, stack:0x0
+	041 ShiftStack 8
+	042 Move r14, stack:0x0
+	043 ShiftStack 8
+	044 Move rsi, stack:0x0
+	045 ShiftStack 8
+	046 Return 
+	047 Call 0x1804BA9D0, rcx, rdx, r8, r9
+	048 Interrupt 
+	049 Call 0x1804BA9C0, rcx, rdx, r8, r9
+
+Method: System.Void .ctor()
+
+Disassembly:
+	ret 0
+
+ISIL:
+	001 Return 
+

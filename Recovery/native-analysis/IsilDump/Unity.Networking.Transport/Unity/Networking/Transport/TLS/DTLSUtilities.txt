@@ -1,0 +1,62 @@
+Type: Unity.Networking.Transport.TLS.DTLSUtilities
+
+Method: System.Boolean IsClientHello(ref Unity.Networking.Transport.PacketProcessor packetProcessor)
+
+Disassembly:
+	mov rax,[rcx]
+	cmp dword ptr [rax],19h
+	jl short 00000001832F714Fh
+	movsxd rdx,dword ptr [rax+4]
+	mov rax,[rcx+8]
+	cmp byte ptr [rdx+rax],16h
+	jne short 00000001832F714Fh
+	cmp byte ptr [rdx+rax+0Dh],1
+	sete al
+	ret
+	xor al,al
+	ret
+
+ISIL:
+	001 Move rax, [rcx]
+	002 Compare [rax], 25
+	003 JumpIfLess {11}
+	004 Move rdx, [rax+4]
+	005 Move rax, [rcx+8]
+	006 Compare [rdx+rax], 22
+	007 JumpIfNotEqual {11}
+	008 Compare [rdx+13+rax], 1
+	009 NotImplemented "sete al"
+	010 Return rax
+	011 Move rax, 0
+	012 Return rax
+
+Method: System.Boolean IsServerHello(ref Unity.Networking.Transport.PacketProcessor packetProcessor)
+
+Disassembly:
+	mov rax,[rcx]
+	cmp dword ptr [rax],19h
+	jl short 00000001832F717Fh
+	movsxd rdx,dword ptr [rax+4]
+	mov rax,[rcx+8]
+	cmp byte ptr [rdx+rax],16h
+	jne short 00000001832F717Fh
+	cmp byte ptr [rdx+rax+0Dh],2
+	sete al
+	ret
+	xor al,al
+	ret
+
+ISIL:
+	001 Move rax, [rcx]
+	002 Compare [rax], 25
+	003 JumpIfLess {11}
+	004 Move rdx, [rax+4]
+	005 Move rax, [rcx+8]
+	006 Compare [rdx+rax], 22
+	007 JumpIfNotEqual {11}
+	008 Compare [rdx+13+rax], 2
+	009 NotImplemented "sete al"
+	010 Return rax
+	011 Move rax, 0
+	012 Return rax
+
