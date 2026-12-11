@@ -22,7 +22,7 @@ Shader "DWC/UI/UGUI Map Overlay" {
   ColorMask [_ColorMask]
   Pass {
    CGPROGRAM
-   #pragma target 4.0
+   #pragma target 5.0
    #pragma vertex vert
    #pragma fragment frag
    #pragma multi_compile_local _ UNITY_UI_CLIP_RECT
