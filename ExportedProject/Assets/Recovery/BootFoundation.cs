@@ -93,8 +93,11 @@ namespace GGT.Recovery
             var method=queue.GetType().GetMethod("TryDequeue");var args=new object[]{null};
             while((bool)method.Invoke(queue,args))try{apply(args[0]);}catch(Exception e){Debug.LogException(e.InnerException??e);}
         }
-        public static void BeforeEverything() { var cb=Field(Core("CustomPlayerLoopSystem"),"OnBeforeEverythingUpdate").GetValue(null);if(cb!=null)InvokeCallback(cb); }
-        public static void PostLate() { var cb=Field(Core("CustomPlayerLoopSystem"),"OnPostLateUpdate").GetValue(null);if(cb!=null)InvokeCallback(cb); }
+        // The two systems stay in the player loop after Play stops, and the Editor keeps ticking the player loop
+        // in edit mode: without the isPlaying check, work the game queued during Play ran in edit mode (an NPC
+        // visual was instantiated into the open scene). In a player build isPlaying is always true.
+        public static void BeforeEverything() { if(!Application.isPlaying)return; var cb=Field(Core("CustomPlayerLoopSystem"),"OnBeforeEverythingUpdate").GetValue(null);if(cb!=null)InvokeCallback(cb); }
+        public static void PostLate() { if(!Application.isPlaying)return; var cb=Field(Core("CustomPlayerLoopSystem"),"OnPostLateUpdate").GetValue(null);if(cb!=null)InvokeCallback(cb); }
         public static void InjectLoop()
         {
             StaticObject(Core("CustomPlayerLoopSystem"),"OnBeforeEverythingUpdate");

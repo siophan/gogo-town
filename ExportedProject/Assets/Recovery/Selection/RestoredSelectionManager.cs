@@ -498,10 +498,19 @@ namespace GGT.Recovery.Selection {
 
         // The native code calls Type.GetType from inside DWC.Core, so names without an assembly
         // part resolve against DWC.Core; this helper lives in another assembly and has to say so.
+        // The DWC.Core part of a name is bound to the DWC.Core that is running instead of being looked up by
+        // name. While a domain reload deserializes the assets already in memory, Type.GetType("X, DWC.Core, ...")
+        // throws TypeLoadException for every type, which left m_type null in all those assets; most native
+        // code reads m_type directly (inlined getter), so a Play that starts with a domain reload after an
+        // earlier Play failed in IScheduleManagerInstance.CreateModules and the other direct readers.
         static Type Resolve(string name) {
-            var type = Type.GetType(name);
-            if (type == null && name.IndexOf(',') < 0) type = typeof(TypeRef).Assembly.GetType(name);
-            return type;
+            var core = typeof(TypeRef).Assembly;
+            if (name.IndexOf(',') < 0) return Type.GetType(name) ?? core.GetType(name);
+            string coreName = core.GetName().Name;
+            return Type.GetType(name, an => {
+                if (an.Name == coreName) return core;
+                try { return System.Reflection.Assembly.Load(an); } catch (Exception) { return null; }
+            }, null, false);
         }
     }
 }
